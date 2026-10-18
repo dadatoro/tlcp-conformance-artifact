@@ -1,0 +1,1243 @@
+{
+  "_baseline": {
+    "sessions": 96,
+    "tp": 106,
+    "fn": 0,
+    "extra": 0,
+    "recall": 1.0,
+    "global_detected": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ]
+  },
+  "A1_kg": {
+    "global_rules_expected": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ],
+    "with_kg": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ],
+    "per_session_only": [
+      "X02"
+    ],
+    "lost": [
+      "X01",
+      "X03",
+      "X04",
+      "X05"
+    ],
+    "global_findings_with_kg": 12,
+    "raw_tuples_with_kg": 41
+  },
+  "A3_trivalent": {
+    "sessions_total": 96,
+    "clean_with_trivalent": 1,
+    "false_clean_if_binary": 24,
+    "of_which_cert_group": 3,
+    "sessions": [
+      {
+        "session": "b01_baseline_tls13",
+        "scopes": [
+          "C-group"
+        ],
+        "reasons": [
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "b02_baseline_tls12",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "b18_rng_reuse_a",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "b19_rng_reuse_b",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "b20_shared_cert_host1",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "b21_shared_cert_host2",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "b22_identity_cert_a",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "b23_identity_cert_b",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "b25_cert_ku_correct",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      },
+      {
+        "session": "gm01_t850p2_ecc_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm02_gotlcp_ecdhe_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "peer-point-validation",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm03_t850p2_ecc_cbc",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm12_rfc8998_sm4gcm",
+        "scopes": [
+          "C-group"
+        ],
+        "reasons": [
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "gm19_t840_ecc_cbc",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm20_t840_ecc_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm23_rfc8998_sm4ccm",
+        "scopes": [
+          "C-group"
+        ],
+        "reasons": [
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "gm31_gotlcp_ecc_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm32_gotlcp_ecc_cbc",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm36_point_unrecognized_ske",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "peer-point-validation",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "密钥交换消息中 ECPoint 所声称的命名曲线不在已核对参数的曲线表内，无法代",
+          "密钥交换消息中 ECPoint 的点编码无法识别（首字节与长度不匹配 X9.62",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gs01_tlcp_cert_baseline",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gs06_spki_algorithm_oid",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gs10_profile_gate_load_bearing",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "p10_pki_crl_stale",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "给出吊销结论的 CRL 或 OCSP 响应已过有效期（nextUpdate 早于"
+        ]
+      },
+      {
+        "session": "p11_pki_crl_forged",
+        "scopes": [
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL"
+        ]
+      }
+    ]
+  },
+  "A4_dual": {
+    "baseline_identical_to_souffle": true,
+    "bugs": [
+      {
+        "bug": "neg_ignored",
+        "desc": "否定字面量被忽略（恒为真）",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 330,
+          "undetermined": 26,
+          "global_finding": 86,
+          "confirmed": 15
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.5
+      },
+      {
+        "bug": "neg_inverted",
+        "desc": "否定语义取反",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 299,
+          "undetermined": 71,
+          "global_finding": 111,
+          "confirmed": 175
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.5
+      },
+      {
+        "bug": "no_stratify",
+        "desc": "不分层：全部规则在同一轮不动点里求值",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 3,
+          "global_finding": 1,
+          "confirmed": 10
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.5
+      },
+      {
+        "bug": "one_iteration",
+        "desc": "每层只迭代一轮且不报错（不动点未收敛）",
+        "labels_catch": false,
+        "souffle_catch": false,
+        "souffle_diff_by_relation": {},
+        "sessions_errored": 0,
+        "elapsed_s": 1.3
+      },
+      {
+        "bug": "join_unchecked",
+        "desc": "重复变量不做相等约束（连接条件失效）",
+        "timeout_s": 60,
+        "outcome": "nonterminating"
+      },
+      {
+        "bug": "lt_as_le",
+        "desc": "比较运算 < 实现成 <=",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 172,
+          "global_finding": 27
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.6
+      },
+      {
+        "bug": "head_swap",
+        "desc": "finding 规则头投影时把 subject 与 detail 两列写反",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 276,
+          "global_finding": 33
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.3
+      },
+      {
+        "bug": "undet_dropped",
+        "desc": "编号以 3/4 结尾的 undetermined 规则被跳过（部分边界声明静默丢失）",
+        "labels_catch": false,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "undetermined": 95
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.4
+      }
+    ]
+  },
+  "A2_onto": [
+    {
+      "relation": "protocol_profile",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "protocol_profile",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "protocol_profile",
+      "corruption": "domain",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "profile_family",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "profile_family",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "profile_family",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "kx_branch",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "kx_branch",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "kx_branch",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "observed",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "observed",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "observed",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "tlcp_cert_role",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 39,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "tlcp_cert_role",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 39,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "tlcp_cert_role",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 39,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_suite",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_suite",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_suite",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "suite",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "suite",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "suite",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_version",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_version",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_version",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "blocked"
+    },
+    {
+      "relation": "cert_key_usage",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 54,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_usage",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 54,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_usage",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 54,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_layout",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_layout",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_layout",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_oid",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_oid",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_oid",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "ext_present",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 82,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "ext_present",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 82,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "ext_present",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "ext_list_incomplete",
+      "corruption": "rename",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "ext_list_incomplete",
+      "corruption": "arity",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "ext_list_incomplete",
+      "corruption": "domain",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "cert_time_status",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_time_status",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_time_status",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_wildcard_scope",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 2,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_wildcard_scope",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 2,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_wildcard_scope",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 2,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_spki_hash",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_spki_hash",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_spki_hash",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "cert_key_anomaly",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 2,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_anomaly",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 2,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_anomaly",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "client_random",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "client_random",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "client_random",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "downgrade_sentinel",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 5,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "downgrade_sentinel",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 5,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "downgrade_sentinel",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "negotiated_group",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 69,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_group",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 69,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "negotiated_group",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 69,
+      "gate_off": "blocked"
+    },
+    {
+      "relation": "compression_negotiated",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "compression_negotiated",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "compression_negotiated",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 96,
+      "gate_off": "blocked"
+    },
+    {
+      "relation": "cert_sig_hash",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_sig_hash",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_sig_hash",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_self_issued",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_self_issued",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_self_issued",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_validity_days",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_validity_days",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_validity_days",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "blocked"
+    },
+    {
+      "relation": "cert_ca_flag",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_ca_flag",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_ca_flag",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_eku",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 5,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_eku",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 5,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_eku",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "sig_scheme_offered",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 70,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "sig_scheme_offered",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 70,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "sig_scheme_offered",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_status",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_status",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_status",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "cert_path_problem",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 9,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_problem",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 9,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_problem",
+      "corruption": "domain",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "cert_revocation",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_revocation",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_revocation",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "trust_anchors_configured",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "trust_anchors_configured",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "trust_anchors_configured",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 88,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "session_ticket_key",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 47,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "session_ticket_key",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 47,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "session_ticket_key",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "hs_sig",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "hs_sig",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "hs_sig",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "hs_sig_struct",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "hs_sig_struct",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "hs_sig_struct",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 25,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_sm2cipher",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 10,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_sm2cipher",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 10,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_sm2cipher",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 10,
+      "gate_off": "caught_by_labels"
+    }
+  ]
+}

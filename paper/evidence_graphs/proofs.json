@@ -1,0 +1,2287 @@
+{
+ "generated_at": "2026-10-17T15:17:20+00:00",
+ "criteria_fingerprint_live": "7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749",
+ "criteria_fingerprint_frozen": "7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749",
+ "fingerprint_match": true,
+ "checker": "cryptoimpl.analyze.analyze_pcap (unmodified)",
+ "rule_sources": {
+  "G11": [
+   {
+    "file": "rules/gm.dl",
+    "line": 522,
+    "text": "finding(S, \"G11\", \"cke_layout\", \"bare\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"ECDHE\"),\n    cke_layout(S, _, \"bare\").\nfinding(S, \"G11\", \"cke_layout\", \"bare\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"IBSDH\"),\n    cke_layout(S, _, \"bare\").",
+    "head": "finding",
+    "body_predicates": [
+     "cke_layout",
+     "kx_branch",
+     "profile_family",
+     "protocol_profile"
+    ]
+   },
+   {
+    "file": "rules/gm.dl",
+    "line": 535,
+    "text": "confirmed(S, \"G11\", \"遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"ECDHE\"),\n    cke_layout(S, _, \"u16_prefixed\").\nconfirmed(S, \"G11\", \"遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"IBSDH\"),\n    cke_layout(S, _, \"u16_prefixed\").",
+    "head": "confirmed",
+    "body_predicates": [
+     "cke_layout",
+     "kx_branch",
+     "profile_family",
+     "protocol_profile"
+    ]
+   }
+  ],
+  "C14": [
+   {
+    "file": "rules/pki.dl",
+    "line": 21,
+    "text": "finding(S, \"C14\", F, Code) :-\n    cert_path_status(S, F, \"invalid\", _), cert_path_problem(S, F, Code, _).",
+    "head": "finding",
+    "body_predicates": [
+     "cert_path_problem",
+     "cert_path_status"
+    ]
+   },
+   {
+    "file": "rules/pki.dl",
+    "line": 52,
+    "text": "confirmed(S, \"C14\", \"证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）\") :-\n    cert_path_status(S, _, \"valid\", _), !cert_path_bad_session(S).",
+    "head": "confirmed",
+    "body_predicates": [
+     "cert_path_bad_session",
+     "cert_path_status"
+    ]
+   }
+  ],
+  "D15": [
+   {
+    "file": "rules/rules.dl",
+    "line": 129,
+    "text": "finding(S, \"D15\", F, D) :-\n    session_ticket_key(S, \"zero_key_confirmed\", F, D).",
+    "head": "finding",
+    "body_predicates": [
+     "session_ticket_key"
+    ]
+   },
+   {
+    "file": "rules/rules.dl",
+    "line": 133,
+    "text": "confirmed(S, \"D15\", \"会话票据不能被全零密钥通过完整性校验\") :-\n    session_ticket_key(S, \"not_zero_key\", _, _).",
+    "head": "confirmed",
+    "body_predicates": [
+     "session_ticket_key"
+    ]
+   },
+   {
+    "file": "rules/rules.dl",
+    "line": 137,
+    "text": "undetermined(S, \"D15\", \"会话票据结构不属已知格式，无法核验其保护密钥\") :-\n    session_ticket_key(S, \"unknown_format\", _, _).",
+    "head": "undetermined",
+    "body_predicates": [
+     "session_ticket_key"
+    ]
+   }
+  ]
+ },
+ "sessions": {
+  "b12_cert_expired": {
+   "rules": [
+    "C14"
+   ],
+   "expected_rules": [
+    "C03",
+    "C14"
+   ],
+   "description": "服务端证书已过期",
+   "all_finding_rules": [
+    "C03",
+    "C14"
+   ],
+   "findings": [
+    {
+     "rule": "C14",
+     "title": "证书路径校验不通过",
+     "severity": "high",
+     "sr": "SR-1",
+     "spec": "RFC 5280 §6.1.3（签名、有效期、签发者名称）与 §6.1.4(k)–(o)（中间证书 cA、pathLenConstraint、keyCertSign、未识别关键扩展）；nameConstraints 只做 dNSName",
+     "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.1.4"
+     ],
+     "impact": "证书链在结构上不成立：客户端若照单全收，任何能拿到一张普通终端证书的人都可能冒充签发者，或让过期、越权的中间 CA 继续生效。",
+     "remediation": "按违反项修正证书链：更换过期证书、确保中间证书为 CA 且置 keyCertSign、遵守 pathLenConstraint。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "b12_cert_expired",
+     "subject": "ff0745e7399e353e",
+     "detail": "expired",
+     "message": "路径违反项：expired（以流量采集时刻为基准）",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(b12_cert_expired, C14, ff0745e7399e353e, expired)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 C14",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_status(b12_cert_expired, ff0745e7399e353e, invalid, expired:ff0745e7399e353e)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 1010,
+        "bytes": "308203ee30820256a003020102021409",
+        "label": "证书链第 0 张（DER）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_problem(b12_cert_expired, ff0745e7399e353e, expired, expired:ff0745e7399e353e)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 1010,
+        "bytes": "308203ee30820256a003020102021409",
+        "label": "证书链第 0 张（DER），expired 的涉事证书"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 626,
+       "stream_offset": 85,
+       "length": 1010,
+       "bytes": "308203ee30820256a003020102021409",
+       "label": "证书链第 0 张（DER）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "cert_path_status",
+     "args": [
+      "b12_cert_expired",
+      "ff0745e7399e353e",
+      "invalid",
+      "expired:ff0745e7399e353e"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 1010,
+      "bytes": "308203ee30820256a003020102021409",
+      "label": "证书链第 0 张（DER）"
+     }
+    },
+    {
+     "rel": "cert_path_problem",
+     "args": [
+      "b12_cert_expired",
+      "ff0745e7399e353e",
+      "expired",
+      "expired:ff0745e7399e353e"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 1010,
+      "bytes": "308203ee30820256a003020102021409",
+      "label": "证书链第 0 张（DER），expired 的涉事证书"
+     }
+    }
+   ],
+   "error": null
+  },
+  "b30_cert_not_yet_valid": {
+   "rules": [
+    "C14"
+   ],
+   "expected_rules": [
+    "C03",
+    "C14"
+   ],
+   "description": "服务端证书 notBefore 在 30 天后（尚未生效）",
+   "all_finding_rules": [
+    "C03",
+    "C14"
+   ],
+   "findings": [
+    {
+     "rule": "C14",
+     "title": "证书路径校验不通过",
+     "severity": "high",
+     "sr": "SR-1",
+     "spec": "RFC 5280 §6.1.3（签名、有效期、签发者名称）与 §6.1.4(k)–(o)（中间证书 cA、pathLenConstraint、keyCertSign、未识别关键扩展）；nameConstraints 只做 dNSName",
+     "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.1.4"
+     ],
+     "impact": "证书链在结构上不成立：客户端若照单全收，任何能拿到一张普通终端证书的人都可能冒充签发者，或让过期、越权的中间 CA 继续生效。",
+     "remediation": "按违反项修正证书链：更换过期证书、确保中间证书为 CA 且置 keyCertSign、遵守 pathLenConstraint。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "b30_cert_not_yet_valid",
+     "subject": "75bc44aead3e5c53",
+     "detail": "not_yet_valid",
+     "message": "路径违反项：not_yet_valid（以流量采集时刻为基准）",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(b30_cert_not_yet_valid, C14, 75bc44aead3e5c53, not_yet_valid)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 C14",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_status(b30_cert_not_yet_valid, 75bc44aead3e5c53, invalid, not_yet_valid:75bc44aead3e5c53)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 993,
+        "bytes": "308203dd30820245a00302010202142a",
+        "label": "证书链第 0 张（DER）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_problem(b30_cert_not_yet_valid, 75bc44aead3e5c53, not_yet_valid, not_yet_valid:75bc44aead3e5c53)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 993,
+        "bytes": "308203dd30820245a00302010202142a",
+        "label": "证书链第 0 张（DER），not_yet_valid 的涉事证书"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 626,
+       "stream_offset": 85,
+       "length": 993,
+       "bytes": "308203dd30820245a00302010202142a",
+       "label": "证书链第 0 张（DER）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "cert_path_status",
+     "args": [
+      "b30_cert_not_yet_valid",
+      "75bc44aead3e5c53",
+      "invalid",
+      "not_yet_valid:75bc44aead3e5c53"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 993,
+      "bytes": "308203dd30820245a00302010202142a",
+      "label": "证书链第 0 张（DER）"
+     }
+    },
+    {
+     "rel": "cert_path_problem",
+     "args": [
+      "b30_cert_not_yet_valid",
+      "75bc44aead3e5c53",
+      "not_yet_valid",
+      "not_yet_valid:75bc44aead3e5c53"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 993,
+      "bytes": "308203dd30820245a00302010202142a",
+      "label": "证书链第 0 张（DER），not_yet_valid 的涉事证书"
+     }
+    }
+   ],
+   "error": null
+  },
+  "cve01_gnutls3613_ticket_zerokey": {
+   "rules": [
+    "D15"
+   ],
+   "expected_rules": [
+    "C04",
+    "C15",
+    "D15"
+   ],
+   "description": "真实 GnuTLS 3.6.13 TLS 1.2 握手：首次密钥轮换前签发的会话票据由全零密钥保护（CVE-2020-13777 受影响版本）",
+   "all_finding_rules": [
+    "C04",
+    "C15",
+    "D15"
+   ],
+   "findings": [
+    {
+     "rule": "D15",
+     "title": "会话票据以全零密钥保护",
+     "severity": "high",
+     "sr": "SR-1",
+     "spec": "RFC 5077 §5.2（TLS 服务端 MUST 对票据施加强加密与完整性保护）",
+     "clauses": [
+      "RFC5077#5.2"
+     ],
+     "impact": "票据内含会话主密钥。以全零密钥保护等于不保护：任何旁观者可解出票据、恢复主密钥并解密该会话及其恢复会话。CVE-2020-13777（GnuTLS 3.6.4–3.6.13，首次密钥轮换之前）即属此类。",
+     "remediation": "升级到已修复版本（GnuTLS ≥ 3.6.14）；或关闭会话票据直到完成升级；并核查票据密钥的生成与轮换机制。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "cve01_gnutls3613_ticket_zerokey",
+     "subject": "hmac_sha1",
+     "detail": "hmac_sha1 零密钥校验通过；key_name 全零=True",
+     "message": "NewSessionTicket 中的票据可被全零密钥通过完整性校验（hmac_sha1；hmac_sha1 零密钥校验通过；key_name 全零=True）",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(cve01_gnutls3613_ticket_zerokey, D15, hmac_sha1, hmac_sha1 零密钥校验通过；key_name 全零=True)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 D15",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "session_ticket_key(cve01_gnutls3613_ticket_zerokey, zero_key_confirmed, hmac_sha1, hmac_sha1 零密钥校验通过；key_name 全零=True)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 10,
+        "file_offset": 2440,
+        "stream_offset": 1276,
+        "length": 390,
+        "bytes": "00000000000000000000000000000000",
+        "label": "NewSessionTicket.ticket"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 10,
+       "file_offset": 2440,
+       "stream_offset": 1276,
+       "length": 390,
+       "bytes": "00000000000000000000000000000000",
+       "label": "NewSessionTicket.ticket"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "session_ticket_key",
+     "args": [
+      "cve01_gnutls3613_ticket_zerokey",
+      "zero_key_confirmed",
+      "hmac_sha1",
+      "hmac_sha1 零密钥校验通过；key_name 全零=True"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 10,
+      "file_offset": 2440,
+      "stream_offset": 1276,
+      "length": 390,
+      "bytes": "00000000000000000000000000000000",
+      "label": "NewSessionTicket.ticket"
+     }
+    }
+   ],
+   "error": null
+  },
+  "cve02_gnutls3614_ticket_ok": {
+   "rules": [
+    "D15"
+   ],
+   "expected_rules": [
+    "C04",
+    "C15"
+   ],
+   "description": "真实 GnuTLS 3.6.14 TLS 1.2 握手：同一构建方式、只差版本，票据不能被全零密钥通过完整性校验（CVE-2020-13777 已修复版本）",
+   "all_finding_rules": [
+    "C04",
+    "C15"
+   ],
+   "findings": [],
+   "confirmed": [
+    {
+     "rule": "D15",
+     "reason": "会话票据不能被全零密钥通过完整性校验",
+     "title": "会话票据以全零密钥保护"
+    }
+   ],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "session_ticket_key",
+     "args": [
+      "cve02_gnutls3614_ticket_ok",
+      "not_zero_key",
+      "hmac_sha1",
+      "结构符合 hmac_sha1，零密钥校验不通过"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 10,
+      "file_offset": 2440,
+      "stream_offset": 1276,
+      "length": 390,
+      "bytes": "02158545dcbcd1e42327ae6042d22440",
+      "label": "NewSessionTicket.ticket"
+     }
+    }
+   ],
+   "error": null
+  },
+  "gm10_t850p2_ecdhe_gcm": {
+   "rules": [
+    "G11"
+   ],
+   "expected_rules": [
+    "G11"
+   ],
+   "description": "真实 Tongsuo 8.5.0-pre2 TLCP 握手：ECDHE_SM4_GCM_SM3（0xE051）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+   "all_finding_rules": [
+    "G11"
+   ],
+   "findings": [
+    {
+     "rule": "G11",
+     "title": "TLCP ECDHE ClientKeyExchange 缺少向量长度前缀",
+     "severity": "high",
+     "sr": "SR-1（判据只依赖 CKE 的线上字节长度与结构，无 LLM 环节）；但须注意：本条偏差的根因不止于实现方疏忽——Tongsuo 与 gotlcp 两个主流实现默认都不发该前缀，gotlcp 服务端两种长度都收，Tongsuo 服务端反而拒收合规的 71 字节编码。标准的引用链在 GB/T 35276 处落空（该标准通篇 ASN.1，不含 TLS presentation language），故这是标准自身可实现性缺陷与实现偏差的叠加。",
+     "spec": "GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节",
+     "clauses": [
+      "GBT38636-2020#6.4.5.8"
+     ],
+     "impact": "Tongsuo 8.4.0 / 8.5.0-pre2 在 ECDHE 分支直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少 u16 向量前缀。按标准实现的对端会在解析 CKE 时因长度前缀缺失而失败，导致互操作性问题。",
+     "remediation": "修正 ClientKeyExchange 的编码：在 ECDHE/IBSDH 分支的 point 数据前添加 u16 长度前缀，使其符合 GB/T 38636-2020 §6.4.5.8 的向量语法定义。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "gm10_t850p2_ecdhe_gcm",
+     "subject": "cke_layout",
+     "detail": "bare",
+     "message": "ClientKeyExchange 采用无前缀的裸编码（bare），不符合 §6.4.5.8 定义的向量语法",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(gm10_t850p2_ecdhe_gcm, G11, cke_layout, bare)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 G11",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "protocol_profile(gm10_t850p2_ecdhe_gcm, tlcp_ext, 版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 599,
+        "stream_offset": 9,
+        "length": 2,
+        "bytes": "0101",
+        "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "profile_family(tlcp_ext, tlcp)",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "kx_branch(gm10_t850p2_ecdhe_gcm, ECDHE)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 634,
+        "stream_offset": 44,
+        "length": 2,
+        "bytes": "e051",
+        "label": "协商套件的密钥交换分支（kx=ECDHE）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cke_layout(gm10_t850p2_ecdhe_gcm, ECDHE, bare)",
+       "evidence": {
+        "direction": "client→server",
+        "frame": 8,
+        "file_offset": 3427,
+        "stream_offset": 1239,
+        "length": 69,
+        "bytes": "0300294104ef47431f9bd1a3a362f6df",
+        "label": "TLCP CKE 结构（bare）"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 599,
+       "stream_offset": 9,
+       "length": 2,
+       "bytes": "0101",
+       "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 634,
+       "stream_offset": 44,
+       "length": 2,
+       "bytes": "e051",
+       "label": "协商套件的密钥交换分支（kx=ECDHE）"
+      },
+      {
+       "direction": "client→server",
+       "frame": 8,
+       "file_offset": 3427,
+       "stream_offset": 1239,
+       "length": 69,
+       "bytes": "0300294104ef47431f9bd1a3a362f6df",
+       "label": "TLCP CKE 结构（bare）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls13_sm",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp_ext",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "unknown",
+      "unknown"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "protocol_profile",
+     "args": [
+      "gm10_t850p2_ecdhe_gcm",
+      "tlcp_ext",
+      "版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 599,
+      "stream_offset": 9,
+      "length": 2,
+      "bytes": "0101",
+      "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     }
+    },
+    {
+     "rel": "kx_branch",
+     "args": [
+      "gm10_t850p2_ecdhe_gcm",
+      "ECDHE"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 634,
+      "stream_offset": 44,
+      "length": 2,
+      "bytes": "e051",
+      "label": "协商套件的密钥交换分支（kx=ECDHE）"
+     }
+    },
+    {
+     "rel": "cke_layout",
+     "args": [
+      "gm10_t850p2_ecdhe_gcm",
+      "ECDHE",
+      "bare"
+     ],
+     "evidence": {
+      "direction": "client→server",
+      "frame": 8,
+      "file_offset": 3427,
+      "stream_offset": 1239,
+      "length": 69,
+      "bytes": "0300294104ef47431f9bd1a3a362f6df",
+      "label": "TLCP CKE 结构（bare）"
+     }
+    }
+   ],
+   "error": null
+  },
+  "gm18_t850p2_ecdhe_cbc": {
+   "rules": [
+    "G11"
+   ],
+   "expected_rules": [
+    "G11"
+   ],
+   "description": "真实 Tongsuo 8.5.0-pre2 TLCP 握手：ECDHE_SM4_CBC_SM3（0xE011）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+   "all_finding_rules": [
+    "G11"
+   ],
+   "findings": [
+    {
+     "rule": "G11",
+     "title": "TLCP ECDHE ClientKeyExchange 缺少向量长度前缀",
+     "severity": "high",
+     "sr": "SR-1（判据只依赖 CKE 的线上字节长度与结构，无 LLM 环节）；但须注意：本条偏差的根因不止于实现方疏忽——Tongsuo 与 gotlcp 两个主流实现默认都不发该前缀，gotlcp 服务端两种长度都收，Tongsuo 服务端反而拒收合规的 71 字节编码。标准的引用链在 GB/T 35276 处落空（该标准通篇 ASN.1，不含 TLS presentation language），故这是标准自身可实现性缺陷与实现偏差的叠加。",
+     "spec": "GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节",
+     "clauses": [
+      "GBT38636-2020#6.4.5.8"
+     ],
+     "impact": "Tongsuo 8.4.0 / 8.5.0-pre2 在 ECDHE 分支直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少 u16 向量前缀。按标准实现的对端会在解析 CKE 时因长度前缀缺失而失败，导致互操作性问题。",
+     "remediation": "修正 ClientKeyExchange 的编码：在 ECDHE/IBSDH 分支的 point 数据前添加 u16 长度前缀，使其符合 GB/T 38636-2020 §6.4.5.8 的向量语法定义。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "gm18_t850p2_ecdhe_cbc",
+     "subject": "cke_layout",
+     "detail": "bare",
+     "message": "ClientKeyExchange 采用无前缀的裸编码（bare），不符合 §6.4.5.8 定义的向量语法",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(gm18_t850p2_ecdhe_cbc, G11, cke_layout, bare)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 G11",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "protocol_profile(gm18_t850p2_ecdhe_cbc, tlcp_ext, 版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 599,
+        "stream_offset": 9,
+        "length": 2,
+        "bytes": "0101",
+        "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "profile_family(tlcp_ext, tlcp)",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "kx_branch(gm18_t850p2_ecdhe_cbc, ECDHE)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 634,
+        "stream_offset": 44,
+        "length": 2,
+        "bytes": "e011",
+        "label": "协商套件的密钥交换分支（kx=ECDHE）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cke_layout(gm18_t850p2_ecdhe_cbc, ECDHE, bare)",
+       "evidence": {
+        "direction": "client→server",
+        "frame": 8,
+        "file_offset": 3430,
+        "stream_offset": 1240,
+        "length": 69,
+        "bytes": "0300294104103928c865a8d52178430a",
+        "label": "TLCP CKE 结构（bare）"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 599,
+       "stream_offset": 9,
+       "length": 2,
+       "bytes": "0101",
+       "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 634,
+       "stream_offset": 44,
+       "length": 2,
+       "bytes": "e011",
+       "label": "协商套件的密钥交换分支（kx=ECDHE）"
+      },
+      {
+       "direction": "client→server",
+       "frame": 8,
+       "file_offset": 3430,
+       "stream_offset": 1240,
+       "length": 69,
+       "bytes": "0300294104103928c865a8d52178430a",
+       "label": "TLCP CKE 结构（bare）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls13_sm",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp_ext",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "unknown",
+      "unknown"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "protocol_profile",
+     "args": [
+      "gm18_t850p2_ecdhe_cbc",
+      "tlcp_ext",
+      "版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 599,
+      "stream_offset": 9,
+      "length": 2,
+      "bytes": "0101",
+      "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     }
+    },
+    {
+     "rel": "kx_branch",
+     "args": [
+      "gm18_t850p2_ecdhe_cbc",
+      "ECDHE"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 634,
+      "stream_offset": 44,
+      "length": 2,
+      "bytes": "e011",
+      "label": "协商套件的密钥交换分支（kx=ECDHE）"
+     }
+    },
+    {
+     "rel": "cke_layout",
+     "args": [
+      "gm18_t850p2_ecdhe_cbc",
+      "ECDHE",
+      "bare"
+     ],
+     "evidence": {
+      "direction": "client→server",
+      "frame": 8,
+      "file_offset": 3430,
+      "stream_offset": 1240,
+      "length": 69,
+      "bytes": "0300294104103928c865a8d52178430a",
+      "label": "TLCP CKE 结构（bare）"
+     }
+    }
+   ],
+   "error": null
+  },
+  "gm21_t840_ecdhe_cbc": {
+   "rules": [
+    "G11"
+   ],
+   "expected_rules": [
+    "G11"
+   ],
+   "description": "真实 Tongsuo 8.4.0 TLCP 握手：ECDHE_SM4_CBC_SM3（0xE011）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+   "all_finding_rules": [
+    "G11"
+   ],
+   "findings": [
+    {
+     "rule": "G11",
+     "title": "TLCP ECDHE ClientKeyExchange 缺少向量长度前缀",
+     "severity": "high",
+     "sr": "SR-1（判据只依赖 CKE 的线上字节长度与结构，无 LLM 环节）；但须注意：本条偏差的根因不止于实现方疏忽——Tongsuo 与 gotlcp 两个主流实现默认都不发该前缀，gotlcp 服务端两种长度都收，Tongsuo 服务端反而拒收合规的 71 字节编码。标准的引用链在 GB/T 35276 处落空（该标准通篇 ASN.1，不含 TLS presentation language），故这是标准自身可实现性缺陷与实现偏差的叠加。",
+     "spec": "GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节",
+     "clauses": [
+      "GBT38636-2020#6.4.5.8"
+     ],
+     "impact": "Tongsuo 8.4.0 / 8.5.0-pre2 在 ECDHE 分支直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少 u16 向量前缀。按标准实现的对端会在解析 CKE 时因长度前缀缺失而失败，导致互操作性问题。",
+     "remediation": "修正 ClientKeyExchange 的编码：在 ECDHE/IBSDH 分支的 point 数据前添加 u16 长度前缀，使其符合 GB/T 38636-2020 §6.4.5.8 的向量语法定义。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "gm21_t840_ecdhe_cbc",
+     "subject": "cke_layout",
+     "detail": "bare",
+     "message": "ClientKeyExchange 采用无前缀的裸编码（bare），不符合 §6.4.5.8 定义的向量语法",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(gm21_t840_ecdhe_cbc, G11, cke_layout, bare)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 G11",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "protocol_profile(gm21_t840_ecdhe_cbc, tlcp_ext, 版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 599,
+        "stream_offset": 9,
+        "length": 2,
+        "bytes": "0101",
+        "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "profile_family(tlcp_ext, tlcp)",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "kx_branch(gm21_t840_ecdhe_cbc, ECDHE)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 634,
+        "stream_offset": 44,
+        "length": 2,
+        "bytes": "e011",
+        "label": "协商套件的密钥交换分支（kx=ECDHE）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cke_layout(gm21_t840_ecdhe_cbc, ECDHE, bare)",
+       "evidence": {
+        "direction": "client→server",
+        "frame": 8,
+        "file_offset": 3407,
+        "stream_offset": 1230,
+        "length": 69,
+        "bytes": "0300294104048650d840fa1c6fe003be",
+        "label": "TLCP CKE 结构（bare）"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 599,
+       "stream_offset": 9,
+       "length": 2,
+       "bytes": "0101",
+       "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 634,
+       "stream_offset": 44,
+       "length": 2,
+       "bytes": "e011",
+       "label": "协商套件的密钥交换分支（kx=ECDHE）"
+      },
+      {
+       "direction": "client→server",
+       "frame": 8,
+       "file_offset": 3407,
+       "stream_offset": 1230,
+       "length": 69,
+       "bytes": "0300294104048650d840fa1c6fe003be",
+       "label": "TLCP CKE 结构（bare）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls13_sm",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp_ext",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "unknown",
+      "unknown"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "protocol_profile",
+     "args": [
+      "gm21_t840_ecdhe_cbc",
+      "tlcp_ext",
+      "版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 599,
+      "stream_offset": 9,
+      "length": 2,
+      "bytes": "0101",
+      "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     }
+    },
+    {
+     "rel": "kx_branch",
+     "args": [
+      "gm21_t840_ecdhe_cbc",
+      "ECDHE"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 634,
+      "stream_offset": 44,
+      "length": 2,
+      "bytes": "e011",
+      "label": "协商套件的密钥交换分支（kx=ECDHE）"
+     }
+    },
+    {
+     "rel": "cke_layout",
+     "args": [
+      "gm21_t840_ecdhe_cbc",
+      "ECDHE",
+      "bare"
+     ],
+     "evidence": {
+      "direction": "client→server",
+      "frame": 8,
+      "file_offset": 3407,
+      "stream_offset": 1230,
+      "length": 69,
+      "bytes": "0300294104048650d840fa1c6fe003be",
+      "label": "TLCP CKE 结构（bare）"
+     }
+    }
+   ],
+   "error": null
+  },
+  "gm22_t840_ecdhe_gcm": {
+   "rules": [
+    "G11"
+   ],
+   "expected_rules": [
+    "G11"
+   ],
+   "description": "真实 Tongsuo 8.4.0 TLCP 握手：ECDHE_SM4_GCM_SM3（0xE051）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+   "all_finding_rules": [
+    "G11"
+   ],
+   "findings": [
+    {
+     "rule": "G11",
+     "title": "TLCP ECDHE ClientKeyExchange 缺少向量长度前缀",
+     "severity": "high",
+     "sr": "SR-1（判据只依赖 CKE 的线上字节长度与结构，无 LLM 环节）；但须注意：本条偏差的根因不止于实现方疏忽——Tongsuo 与 gotlcp 两个主流实现默认都不发该前缀，gotlcp 服务端两种长度都收，Tongsuo 服务端反而拒收合规的 71 字节编码。标准的引用链在 GB/T 35276 处落空（该标准通篇 ASN.1，不含 TLS presentation language），故这是标准自身可实现性缺陷与实现偏差的叠加。",
+     "spec": "GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节",
+     "clauses": [
+      "GBT38636-2020#6.4.5.8"
+     ],
+     "impact": "Tongsuo 8.4.0 / 8.5.0-pre2 在 ECDHE 分支直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少 u16 向量前缀。按标准实现的对端会在解析 CKE 时因长度前缀缺失而失败，导致互操作性问题。",
+     "remediation": "修正 ClientKeyExchange 的编码：在 ECDHE/IBSDH 分支的 point 数据前添加 u16 长度前缀，使其符合 GB/T 38636-2020 §6.4.5.8 的向量语法定义。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "gm22_t840_ecdhe_gcm",
+     "subject": "cke_layout",
+     "detail": "bare",
+     "message": "ClientKeyExchange 采用无前缀的裸编码（bare），不符合 §6.4.5.8 定义的向量语法",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(gm22_t840_ecdhe_gcm, G11, cke_layout, bare)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 G11",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "protocol_profile(gm22_t840_ecdhe_gcm, tlcp_ext, 版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 599,
+        "stream_offset": 9,
+        "length": 2,
+        "bytes": "0101",
+        "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "profile_family(tlcp_ext, tlcp)",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "kx_branch(gm22_t840_ecdhe_gcm, ECDHE)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 634,
+        "stream_offset": 44,
+        "length": 2,
+        "bytes": "e051",
+        "label": "协商套件的密钥交换分支（kx=ECDHE）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cke_layout(gm22_t840_ecdhe_gcm, ECDHE, bare)",
+       "evidence": {
+        "direction": "client→server",
+        "frame": 8,
+        "file_offset": 3408,
+        "stream_offset": 1230,
+        "length": 69,
+        "bytes": "0300294104674b14581f69a7595cd7fe",
+        "label": "TLCP CKE 结构（bare）"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 599,
+       "stream_offset": 9,
+       "length": 2,
+       "bytes": "0101",
+       "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 634,
+       "stream_offset": 44,
+       "length": 2,
+       "bytes": "e051",
+       "label": "协商套件的密钥交换分支（kx=ECDHE）"
+      },
+      {
+       "direction": "client→server",
+       "frame": 8,
+       "file_offset": 3408,
+       "stream_offset": 1230,
+       "length": 69,
+       "bytes": "0300294104674b14581f69a7595cd7fe",
+       "label": "TLCP CKE 结构（bare）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls13_sm",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp_ext",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "unknown",
+      "unknown"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "protocol_profile",
+     "args": [
+      "gm22_t840_ecdhe_gcm",
+      "tlcp_ext",
+      "版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 599,
+      "stream_offset": 9,
+      "length": 2,
+      "bytes": "0101",
+      "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     }
+    },
+    {
+     "rel": "kx_branch",
+     "args": [
+      "gm22_t840_ecdhe_gcm",
+      "ECDHE"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 634,
+      "stream_offset": 44,
+      "length": 2,
+      "bytes": "e051",
+      "label": "协商套件的密钥交换分支（kx=ECDHE）"
+     }
+    },
+    {
+     "rel": "cke_layout",
+     "args": [
+      "gm22_t840_ecdhe_gcm",
+      "ECDHE",
+      "bare"
+     ],
+     "evidence": {
+      "direction": "client→server",
+      "frame": 8,
+      "file_offset": 3408,
+      "stream_offset": 1230,
+      "length": 69,
+      "bytes": "0300294104674b14581f69a7595cd7fe",
+      "label": "TLCP CKE 结构（bare）"
+     }
+    }
+   ],
+   "error": null
+  },
+  "gm29_gotlcp_ecdhe_bare": {
+   "rules": [
+    "G11"
+   ],
+   "expected_rules": [
+    "G11"
+   ],
+   "description": "gotlcp（gitee.com/Trisia/gotlcp v1.5.0）以 **ClientECDHEParamsAsVector=false**（**其默认值**）产出的 TLCP ECDHE_SM4_GCM_SM3 握手——ClientKeyExchange 为 **69 字节裸结构** `03 00 29|41|<65>`，缺 GB/T 38636-2020 §6.4.5.8 的 2 字节向量前缀。**这是 G11 在第二个独立实现上的真实阳性**",
+   "all_finding_rules": [
+    "G11"
+   ],
+   "findings": [
+    {
+     "rule": "G11",
+     "title": "TLCP ECDHE ClientKeyExchange 缺少向量长度前缀",
+     "severity": "high",
+     "sr": "SR-1（判据只依赖 CKE 的线上字节长度与结构，无 LLM 环节）；但须注意：本条偏差的根因不止于实现方疏忽——Tongsuo 与 gotlcp 两个主流实现默认都不发该前缀，gotlcp 服务端两种长度都收，Tongsuo 服务端反而拒收合规的 71 字节编码。标准的引用链在 GB/T 35276 处落空（该标准通篇 ASN.1，不含 TLS presentation language），故这是标准自身可实现性缺陷与实现偏差的叠加。",
+     "spec": "GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节",
+     "clauses": [
+      "GBT38636-2020#6.4.5.8"
+     ],
+     "impact": "Tongsuo 8.4.0 / 8.5.0-pre2 在 ECDHE 分支直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少 u16 向量前缀。按标准实现的对端会在解析 CKE 时因长度前缀缺失而失败，导致互操作性问题。",
+     "remediation": "修正 ClientKeyExchange 的编码：在 ECDHE/IBSDH 分支的 point 数据前添加 u16 长度前缀，使其符合 GB/T 38636-2020 §6.4.5.8 的向量语法定义。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "gm29_gotlcp_ecdhe_bare",
+     "subject": "cke_layout",
+     "detail": "bare",
+     "message": "ClientKeyExchange 采用无前缀的裸编码（bare），不符合 §6.4.5.8 定义的向量语法",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(gm29_gotlcp_ecdhe_bare, G11, cke_layout, bare)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 G11",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "protocol_profile(gm29_gotlcp_ecdhe_bare, tlcp_ext, 版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 451,
+        "stream_offset": 9,
+        "length": 2,
+        "bytes": "0101",
+        "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "profile_family(tlcp_ext, tlcp)",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "kx_branch(gm29_gotlcp_ecdhe_bare, ECDHE)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 518,
+        "stream_offset": 76,
+        "length": 2,
+        "bytes": "e051",
+        "label": "协商套件的密钥交换分支（kx=ECDHE）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cke_layout(gm29_gotlcp_ecdhe_bare, ECDHE, bare)",
+       "evidence": {
+        "direction": "client→server",
+        "frame": 6,
+        "file_offset": 2881,
+        "stream_offset": 1088,
+        "length": 69,
+        "bytes": "03002941047295e3fc2f7365333b57df",
+        "label": "TLCP CKE 结构（bare）"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 451,
+       "stream_offset": 9,
+       "length": 2,
+       "bytes": "0101",
+       "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 518,
+       "stream_offset": 76,
+       "length": 2,
+       "bytes": "e051",
+       "label": "协商套件的密钥交换分支（kx=ECDHE）"
+      },
+      {
+       "direction": "client→server",
+       "frame": 6,
+       "file_offset": 2881,
+       "stream_offset": 1088,
+       "length": 69,
+       "bytes": "03002941047295e3fc2f7365333b57df",
+       "label": "TLCP CKE 结构（bare）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls13_sm",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp_ext",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "unknown",
+      "unknown"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "protocol_profile",
+     "args": [
+      "gm29_gotlcp_ecdhe_bare",
+      "tlcp_ext",
+      "版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 451,
+      "stream_offset": 9,
+      "length": 2,
+      "bytes": "0101",
+      "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     }
+    },
+    {
+     "rel": "kx_branch",
+     "args": [
+      "gm29_gotlcp_ecdhe_bare",
+      "ECDHE"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 518,
+      "stream_offset": 76,
+      "length": 2,
+      "bytes": "e051",
+      "label": "协商套件的密钥交换分支（kx=ECDHE）"
+     }
+    },
+    {
+     "rel": "cke_layout",
+     "args": [
+      "gm29_gotlcp_ecdhe_bare",
+      "ECDHE",
+      "bare"
+     ],
+     "evidence": {
+      "direction": "client→server",
+      "frame": 6,
+      "file_offset": 2881,
+      "stream_offset": 1088,
+      "length": 69,
+      "bytes": "03002941047295e3fc2f7365333b57df",
+      "label": "TLCP CKE 结构（bare）"
+     }
+    }
+   ],
+   "error": null
+  },
+  "gm30_gotlcp_ecdhe_cbc_bare": {
+   "rules": [
+    "G11"
+   ],
+   "expected_rules": [
+    "G11"
+   ],
+   "description": "gotlcp ECDHE_SM4_CBC_SM3（0xE011），ClientECDHEParamsAsVector=false（默认）——69 字节裸 CKE。gm29 的 CBC 对应件",
+   "all_finding_rules": [
+    "G11"
+   ],
+   "findings": [
+    {
+     "rule": "G11",
+     "title": "TLCP ECDHE ClientKeyExchange 缺少向量长度前缀",
+     "severity": "high",
+     "sr": "SR-1（判据只依赖 CKE 的线上字节长度与结构，无 LLM 环节）；但须注意：本条偏差的根因不止于实现方疏忽——Tongsuo 与 gotlcp 两个主流实现默认都不发该前缀，gotlcp 服务端两种长度都收，Tongsuo 服务端反而拒收合规的 71 字节编码。标准的引用链在 GB/T 35276 处落空（该标准通篇 ASN.1，不含 TLS presentation language），故这是标准自身可实现性缺陷与实现偏差的叠加。",
+     "spec": "GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节",
+     "clauses": [
+      "GBT38636-2020#6.4.5.8"
+     ],
+     "impact": "Tongsuo 8.4.0 / 8.5.0-pre2 在 ECDHE 分支直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少 u16 向量前缀。按标准实现的对端会在解析 CKE 时因长度前缀缺失而失败，导致互操作性问题。",
+     "remediation": "修正 ClientKeyExchange 的编码：在 ECDHE/IBSDH 分支的 point 数据前添加 u16 长度前缀，使其符合 GB/T 38636-2020 §6.4.5.8 的向量语法定义。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "gm30_gotlcp_ecdhe_cbc_bare",
+     "subject": "cke_layout",
+     "detail": "bare",
+     "message": "ClientKeyExchange 采用无前缀的裸编码（bare），不符合 §6.4.5.8 定义的向量语法",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(gm30_gotlcp_ecdhe_cbc_bare, G11, cke_layout, bare)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 G11",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "protocol_profile(gm30_gotlcp_ecdhe_cbc_bare, tlcp_ext, 版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 451,
+        "stream_offset": 9,
+        "length": 2,
+        "bytes": "0101",
+        "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "profile_family(tlcp_ext, tlcp)",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "kx_branch(gm30_gotlcp_ecdhe_cbc_bare, ECDHE)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 518,
+        "stream_offset": 76,
+        "length": 2,
+        "bytes": "e011",
+        "label": "协商套件的密钥交换分支（kx=ECDHE）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cke_layout(gm30_gotlcp_ecdhe_cbc_bare, ECDHE, bare)",
+       "evidence": {
+        "direction": "client→server",
+        "frame": 6,
+        "file_offset": 2881,
+        "stream_offset": 1088,
+        "length": 69,
+        "bytes": "0300294104aa351d524632c0b63ff7be",
+        "label": "TLCP CKE 结构（bare）"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 451,
+       "stream_offset": 9,
+       "length": 2,
+       "bytes": "0101",
+       "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 518,
+       "stream_offset": 76,
+       "length": 2,
+       "bytes": "e011",
+       "label": "协商套件的密钥交换分支（kx=ECDHE）"
+      },
+      {
+       "direction": "client→server",
+       "frame": 6,
+       "file_offset": 2881,
+       "stream_offset": 1088,
+       "length": 69,
+       "bytes": "0300294104aa351d524632c0b63ff7be",
+       "label": "TLCP CKE 结构（bare）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tls13_sm",
+      "tls"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "tlcp_ext",
+      "tlcp"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "profile_family",
+     "args": [
+      "unknown",
+      "unknown"
+     ],
+     "evidence": null
+    },
+    {
+     "rel": "protocol_profile",
+     "args": [
+      "gm30_gotlcp_ecdhe_cbc_bare",
+      "tlcp_ext",
+      "版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 451,
+      "stream_offset": 9,
+      "length": 2,
+      "bytes": "0101",
+      "label": "剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 38636-2020 未定义扩展）"
+     }
+    },
+    {
+     "rel": "kx_branch",
+     "args": [
+      "gm30_gotlcp_ecdhe_cbc_bare",
+      "ECDHE"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 518,
+      "stream_offset": 76,
+      "length": 2,
+      "bytes": "e011",
+      "label": "协商套件的密钥交换分支（kx=ECDHE）"
+     }
+    },
+    {
+     "rel": "cke_layout",
+     "args": [
+      "gm30_gotlcp_ecdhe_cbc_bare",
+      "ECDHE",
+      "bare"
+     ],
+     "evidence": {
+      "direction": "client→server",
+      "frame": 6,
+      "file_offset": 2881,
+      "stream_offset": 1088,
+      "length": 69,
+      "bytes": "0300294104aa351d524632c0b63ff7be",
+      "label": "TLCP CKE 结构（bare）"
+     }
+    }
+   ],
+   "error": null
+  },
+  "p04_pki_issuer_not_ca": {
+   "rules": [
+    "C14"
+   ],
+   "expected_rules": [
+    "C14"
+   ],
+   "description": "中间证书 basicConstraints cA=FALSE，却签发了服务端证书",
+   "all_finding_rules": [
+    "C14"
+   ],
+   "findings": [
+    {
+     "rule": "C14",
+     "title": "证书路径校验不通过",
+     "severity": "high",
+     "sr": "SR-1",
+     "spec": "RFC 5280 §6.1.3（签名、有效期、签发者名称）与 §6.1.4(k)–(o)（中间证书 cA、pathLenConstraint、keyCertSign、未识别关键扩展）；nameConstraints 只做 dNSName",
+     "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.1.4"
+     ],
+     "impact": "证书链在结构上不成立：客户端若照单全收，任何能拿到一张普通终端证书的人都可能冒充签发者，或让过期、越权的中间 CA 继续生效。",
+     "remediation": "按违反项修正证书链：更换过期证书、确保中间证书为 CA 且置 keyCertSign、遵守 pathLenConstraint。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "p04_pki_issuer_not_ca",
+     "subject": "7e3b974c4946ff5e",
+     "detail": "issuer_not_ca",
+     "message": "路径违反项：issuer_not_ca（以流量采集时刻为基准）",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(p04_pki_issuer_not_ca, C14, 7e3b974c4946ff5e, issuer_not_ca)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 C14",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_status(p04_pki_issuer_not_ca, 7e3b974c4946ff5e, invalid, issuer_not_ca:5240433be227ed2f)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 979,
+        "bytes": "308203cf308202b7a00302010202140a",
+        "label": "证书链第 0 张（DER）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_problem(p04_pki_issuer_not_ca, 7e3b974c4946ff5e, issuer_not_ca, issuer_not_ca:5240433be227ed2f)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 1608,
+        "stream_offset": 1067,
+        "length": 919,
+        "bytes": "308203933082027ba00302010202146e",
+        "label": "证书链第 1 张（DER），issuer_not_ca 的涉事证书"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 626,
+       "stream_offset": 85,
+       "length": 979,
+       "bytes": "308203cf308202b7a00302010202140a",
+       "label": "证书链第 0 张（DER）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 1608,
+       "stream_offset": 1067,
+       "length": 919,
+       "bytes": "308203933082027ba00302010202146e",
+       "label": "证书链第 1 张（DER），issuer_not_ca 的涉事证书"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "cert_path_status",
+     "args": [
+      "p04_pki_issuer_not_ca",
+      "7e3b974c4946ff5e",
+      "invalid",
+      "issuer_not_ca:5240433be227ed2f"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 979,
+      "bytes": "308203cf308202b7a00302010202140a",
+      "label": "证书链第 0 张（DER）"
+     }
+    },
+    {
+     "rel": "cert_path_problem",
+     "args": [
+      "p04_pki_issuer_not_ca",
+      "7e3b974c4946ff5e",
+      "issuer_not_ca",
+      "issuer_not_ca:5240433be227ed2f"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 1608,
+      "stream_offset": 1067,
+      "length": 919,
+      "bytes": "308203933082027ba00302010202146e",
+      "label": "证书链第 1 张（DER），issuer_not_ca 的涉事证书"
+     }
+    }
+   ],
+   "error": null
+  },
+  "p05_pki_pathlen_exceeded": {
+   "rules": [
+    "C14"
+   ],
+   "expected_rules": [
+    "C14"
+   ],
+   "description": "中间 CA pathLenConstraint=0，其下又挂了一级中间 CA 再签叶证书",
+   "all_finding_rules": [
+    "C14"
+   ],
+   "findings": [
+    {
+     "rule": "C14",
+     "title": "证书路径校验不通过",
+     "severity": "high",
+     "sr": "SR-1",
+     "spec": "RFC 5280 §6.1.3（签名、有效期、签发者名称）与 §6.1.4(k)–(o)（中间证书 cA、pathLenConstraint、keyCertSign、未识别关键扩展）；nameConstraints 只做 dNSName",
+     "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.1.4"
+     ],
+     "impact": "证书链在结构上不成立：客户端若照单全收，任何能拿到一张普通终端证书的人都可能冒充签发者，或让过期、越权的中间 CA 继续生效。",
+     "remediation": "按违反项修正证书链：更换过期证书、确保中间证书为 CA 且置 keyCertSign、遵守 pathLenConstraint。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "p05_pki_pathlen_exceeded",
+     "subject": "983f37d4329f4e46",
+     "detail": "pathlen_exceeded",
+     "message": "路径违反项：pathlen_exceeded（以流量采集时刻为基准）",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(p05_pki_pathlen_exceeded, C14, 983f37d4329f4e46, pathlen_exceeded)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 C14",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_status(p05_pki_pathlen_exceeded, 983f37d4329f4e46, invalid, pathlen_exceeded:3da9010c39511f77)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 975,
+        "bytes": "308203cb308202b3a003020102021407",
+        "label": "证书链第 0 张（DER）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_problem(p05_pki_pathlen_exceeded, 983f37d4329f4e46, pathlen_exceeded, pathlen_exceeded:3da9010c39511f77)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 6,
+        "file_offset": 2609,
+        "stream_offset": 1998,
+        "length": 923,
+        "bytes": "308203973082027fa003020102021472",
+        "label": "证书链第 2 张（DER），pathlen_exceeded 的涉事证书"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 626,
+       "stream_offset": 85,
+       "length": 975,
+       "bytes": "308203cb308202b3a003020102021407",
+       "label": "证书链第 0 张（DER）"
+      },
+      {
+       "direction": "server→client",
+       "frame": 6,
+       "file_offset": 2609,
+       "stream_offset": 1998,
+       "length": 923,
+       "bytes": "308203973082027fa003020102021472",
+       "label": "证书链第 2 张（DER），pathlen_exceeded 的涉事证书"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "cert_path_status",
+     "args": [
+      "p05_pki_pathlen_exceeded",
+      "983f37d4329f4e46",
+      "invalid",
+      "pathlen_exceeded:3da9010c39511f77"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 975,
+      "bytes": "308203cb308202b3a003020102021407",
+      "label": "证书链第 0 张（DER）"
+     }
+    },
+    {
+     "rel": "cert_path_problem",
+     "args": [
+      "p05_pki_pathlen_exceeded",
+      "983f37d4329f4e46",
+      "pathlen_exceeded",
+      "pathlen_exceeded:3da9010c39511f77"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 6,
+      "file_offset": 2609,
+      "stream_offset": 1998,
+      "length": 923,
+      "bytes": "308203973082027fa003020102021472",
+      "label": "证书链第 2 张（DER），pathlen_exceeded 的涉事证书"
+     }
+    }
+   ],
+   "error": null
+  },
+  "p06_pki_unknown_critical": {
+   "rules": [
+    "C14"
+   ],
+   "expected_rules": [
+    "C14"
+   ],
+   "description": "叶证书带一个未识别的关键扩展（OID 1.3.6.1.4.1.55555.1.1，critical）",
+   "all_finding_rules": [
+    "C14"
+   ],
+   "findings": [
+    {
+     "rule": "C14",
+     "title": "证书路径校验不通过",
+     "severity": "high",
+     "sr": "SR-1",
+     "spec": "RFC 5280 §6.1.3（签名、有效期、签发者名称）与 §6.1.4(k)–(o)（中间证书 cA、pathLenConstraint、keyCertSign、未识别关键扩展）；nameConstraints 只做 dNSName",
+     "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.1.4"
+     ],
+     "impact": "证书链在结构上不成立：客户端若照单全收，任何能拿到一张普通终端证书的人都可能冒充签发者，或让过期、越权的中间 CA 继续生效。",
+     "remediation": "按违反项修正证书链：更换过期证书、确保中间证书为 CA 且置 keyCertSign、遵守 pathLenConstraint。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "p06_pki_unknown_critical",
+     "subject": "6332c56b26fda031",
+     "detail": "unknown_critical_extension",
+     "message": "路径违反项：unknown_critical_extension（以流量采集时刻为基准）",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(p06_pki_unknown_critical, C14, 6332c56b26fda031, unknown_critical_extension)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 C14",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_status(p06_pki_unknown_critical, 6332c56b26fda031, invalid, unknown_critical_extension:1.3.6.1.4.1.55555.1.1@6332c56b26fda031)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 992,
+        "bytes": "308203dc308202c4a003020102021470",
+        "label": "证书链第 0 张（DER）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_problem(p06_pki_unknown_critical, 6332c56b26fda031, unknown_critical_extension, unknown_critical_extension:1.3.6.1.4.1.55555.1.1@6332c56b26fda031)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 992,
+        "bytes": "308203dc308202c4a003020102021470",
+        "label": "证书链第 0 张（DER），unknown_critical_extension 的涉事证书"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 626,
+       "stream_offset": 85,
+       "length": 992,
+       "bytes": "308203dc308202c4a003020102021470",
+       "label": "证书链第 0 张（DER）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "cert_path_status",
+     "args": [
+      "p06_pki_unknown_critical",
+      "6332c56b26fda031",
+      "invalid",
+      "unknown_critical_extension:1.3.6.1.4.1.55555.1.1@6332c56b26fda031"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 992,
+      "bytes": "308203dc308202c4a003020102021470",
+      "label": "证书链第 0 张（DER）"
+     }
+    },
+    {
+     "rel": "cert_path_problem",
+     "args": [
+      "p06_pki_unknown_critical",
+      "6332c56b26fda031",
+      "unknown_critical_extension",
+      "unknown_critical_extension:1.3.6.1.4.1.55555.1.1@6332c56b26fda031"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 992,
+      "bytes": "308203dc308202c4a003020102021470",
+      "label": "证书链第 0 张（DER），unknown_critical_extension 的涉事证书"
+     }
+    }
+   ],
+   "error": null
+  },
+  "p07_pki_name_constraints": {
+   "rules": [
+    "C14"
+   ],
+   "expected_rules": [
+    "C14"
+   ],
+   "description": "中间 CA nameConstraints 只许 allowed.test，叶证书 SAN 为 outside.test",
+   "all_finding_rules": [
+    "C14"
+   ],
+   "findings": [
+    {
+     "rule": "C14",
+     "title": "证书路径校验不通过",
+     "severity": "high",
+     "sr": "SR-1",
+     "spec": "RFC 5280 §6.1.3（签名、有效期、签发者名称）与 §6.1.4(k)–(o)（中间证书 cA、pathLenConstraint、keyCertSign、未识别关键扩展）；nameConstraints 只做 dNSName",
+     "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.1.4"
+     ],
+     "impact": "证书链在结构上不成立：客户端若照单全收，任何能拿到一张普通终端证书的人都可能冒充签发者，或让过期、越权的中间 CA 继续生效。",
+     "remediation": "按违反项修正证书链：更换过期证书、确保中间证书为 CA 且置 keyCertSign、遵守 pathLenConstraint。",
+     "citation_caveat": "",
+     "advisory": false,
+     "session": "p07_pki_name_constraints",
+     "subject": "bd002ee92d2ff072",
+     "detail": "name_constraints_not_permitted",
+     "message": "路径违反项：name_constraints_not_permitted（以流量采集时刻为基准）",
+     "proof": [
+      {
+       "depth": 0,
+       "line": "finding(p07_pki_name_constraints, C14, bd002ee92d2ff072, name_constraints_not_permitted)",
+       "evidence": null
+      },
+      {
+       "depth": 1,
+       "line": "⇐ 规则 C14",
+       "evidence": null
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_status(p07_pki_name_constraints, bd002ee92d2ff072, invalid, name_constraints_not_permitted:www.outside.test)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 989,
+        "bytes": "308203d9308202c1a003020102021479",
+        "label": "证书链第 0 张（DER）"
+       }
+      },
+      {
+       "depth": 2,
+       "line": "cert_path_problem(p07_pki_name_constraints, bd002ee92d2ff072, name_constraints_not_permitted, name_constraints_not_permitted:www.outside.test)",
+       "evidence": {
+        "direction": "server→client",
+        "frame": 5,
+        "file_offset": 626,
+        "stream_offset": 85,
+        "length": 989,
+        "bytes": "308203d9308202c1a003020102021479",
+        "label": "证书链第 0 张（DER）；name_constraints_not_permitted：涉事的是叶证书自身的 SAN，证据指向被验证的叶证书"
+       }
+      }
+     ],
+     "evidence": [
+      {
+       "direction": "server→client",
+       "frame": 5,
+       "file_offset": 626,
+       "stream_offset": 85,
+       "length": 989,
+       "bytes": "308203d9308202c1a003020102021479",
+       "label": "证书链第 0 张（DER）"
+      }
+     ]
+    }
+   ],
+   "confirmed": [],
+   "undetermined": [],
+   "body_facts": [
+    {
+     "rel": "cert_path_status",
+     "args": [
+      "p07_pki_name_constraints",
+      "bd002ee92d2ff072",
+      "invalid",
+      "name_constraints_not_permitted:www.outside.test"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 989,
+      "bytes": "308203d9308202c1a003020102021479",
+      "label": "证书链第 0 张（DER）"
+     }
+    },
+    {
+     "rel": "cert_path_problem",
+     "args": [
+      "p07_pki_name_constraints",
+      "bd002ee92d2ff072",
+      "name_constraints_not_permitted",
+      "name_constraints_not_permitted:www.outside.test"
+     ],
+     "evidence": {
+      "direction": "server→client",
+      "frame": 5,
+      "file_offset": 626,
+      "stream_offset": 85,
+      "length": 989,
+      "bytes": "308203d9308202c1a003020102021479",
+      "label": "证书链第 0 张（DER）；name_constraints_not_permitted：涉事的是叶证书自身的 SAN，证据指向被验证的叶证书"
+     }
+    }
+   ],
+   "error": null
+  }
+ },
+ "cve57826_pathval": {
+  "evaluated_at": "2026-10-17T15:17:23+00:00",
+  "source": "samples/_raw_cve57826/*.crt via cryptoimpl.pki.pathval.validate",
+  "v1inter": {
+   "status": "invalid",
+   "problems": [
+    "issuer_not_ca:8fb8ab11bf7e06dd"
+   ],
+   "path": [
+    "7569b45c63135259",
+    "8fb8ab11bf7e06dd",
+    "b53e0418196f8649"
+   ],
+   "leaf_file": "leaf.crt",
+   "inter_file": "inter.crt"
+  },
+  "v3inter": {
+   "status": "valid",
+   "problems": [],
+   "path": [
+    "cf470421c222bee8",
+    "5798766ec0104d52",
+    "b53e0418196f8649"
+   ],
+   "leaf_file": "leaf3.crt",
+   "inter_file": "inter3.crt"
+  }
+ }
+}

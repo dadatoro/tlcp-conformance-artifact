@@ -1,0 +1,12 @@
+{
+  "clause_6_3_3_4_3": "conformant",
+  "verdict": "indistinguishable",
+  "pad_ok": {
+    "alert:fatal/bad_record_mac": 4
+  },
+  "pad_bad": {
+    "alert:fatal/bad_record_mac": 1996
+  },
+  "n_pad_ok": 4,
+  "n_pad_bad": 1996
+}

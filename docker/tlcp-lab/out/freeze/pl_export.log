@@ -1,0 +1,5 @@
+· 分析样本以收集事实 …
+· 导出完成：/work/freeze/cib/out/souffle/cryptoimpl.dl
+  83 个输入关系，事实合计 8008 条，输出关系 finding, undetermined, not_applicable, global_finding, confirmed, weakness
+· 自洽性校验通过：所有事实文件的列数与 .decl 元数一致
+· 仅导出模式：不在本机执行 souffle（由调用方负责远程执行与比对）

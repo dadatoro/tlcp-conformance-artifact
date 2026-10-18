@@ -1,0 +1,49 @@
+{
+  "identical": true,
+  "relations": {
+    "finding": {
+      "ours": 138,
+      "souffle": 138,
+      "only_ours": [],
+      "only_souffle": [],
+      "identical": true
+    },
+    "undetermined": {
+      "ours": 390,
+      "souffle": 390,
+      "only_ours": [],
+      "only_souffle": [],
+      "identical": true
+    },
+    "not_applicable": {
+      "ours": 1,
+      "souffle": 1,
+      "only_ours": [],
+      "only_souffle": [],
+      "identical": true
+    },
+    "global_finding": {
+      "ours": 41,
+      "souffle": 41,
+      "only_ours": [],
+      "only_souffle": [],
+      "identical": true
+    },
+    "confirmed": {
+      "ours": 325,
+      "souffle": 325,
+      "only_ours": [],
+      "only_souffle": [],
+      "identical": true
+    },
+    "weakness": {
+      "ours": 30,
+      "souffle": 30,
+      "only_ours": [],
+      "only_souffle": [],
+      "identical": true
+    }
+  },
+  "criteria_fingerprint": "7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749",
+  "benchmark_fingerprint": "00c722dad38be58ba6d0571f9df7a6d4b043f650d4e8e6b682a5ffd8073216db"
+}

@@ -1,0 +1,10 @@
+{
+  "clause_6_3_3_4_3": "conformant",
+  "verdict": "inconclusive",
+  "pad_ok": {},
+  "pad_bad": {
+    "alert:fatal/bad_record_mac": 200
+  },
+  "n_pad_ok": 0,
+  "n_pad_bad": 200
+}

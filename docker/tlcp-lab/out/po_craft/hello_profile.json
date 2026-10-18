@@ -1,0 +1,13 @@
+{
+ "hello_profile": {
+  "normal": "strict",
+  "go_ecdhe": "strict",
+  "openhitls": "strict",
+  "ts840_ecc": "strict",
+  "gmssl_ecc": "strict",
+  "ts850_ecc": "strict",
+  "faulty": "strict",
+  "ts840_ecdhe": "strict",
+  "lax": "strict"
+ }
+}

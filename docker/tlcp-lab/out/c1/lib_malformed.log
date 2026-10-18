@@ -1,0 +1,5 @@
+Public Key operation error
+C0F0D2F8B67F0000:error:0680009B:asn1 encoding routines:ASN1_get_object:too long:crypto/asn1/asn1_lib.c:95:
+C0F0D2F8B67F0000:error:06800066:asn1 encoding routines:asn1_check_tlen:bad object header:crypto/asn1/tasn_dec.c:1178:
+C0F0D2F8B67F0000:error:0688010A:asn1 encoding routines:asn1_item_embed_d2i:nested asn1 error:crypto/asn1/tasn_dec.c:349:Type=SM2_Ciphertext
+C0F0D2F8B67F0000:error:1A800068:SM2 routines:ossl_sm2_plaintext_size:reason(104):crypto/sm2/sm2_crypt.c:78:

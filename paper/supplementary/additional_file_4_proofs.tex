@@ -1,0 +1,241 @@
+
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Additional file 4: Soundness Proofs for Propositions 1--3}
+\author{Accompanies the manuscript\\ ``Evidence-grounded Conformance Checking of TLCP Implementations\\ for On-site Cryptographic Inspection''\\
+submitted to \emph{Cybersecurity} (authors withheld for double-anonymous review)}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+This additional file gives the proofs of Propositions 1--3 stated in Section~8.1 of the main text.
+Each statement is restated from the main text (cross-references adapted). Throughout, PRF denotes the HMAC-SM3-based function of GB/T 38636.
+
+\section*{Proposition 1: Finished Closure}
+
+Proposition~1 is restated from Section~8.1 of the main text. Throughout, PRF denotes the HMAC-SM3-based function of GB/T 38636.
+
+\textbf{Proposition 1 (Finished closure).}
+Let $H^*$ denote the handshake message sequence as observed by the inspector (the range specified in GB/T 38636 \S6.4.5.10),
+$pms^*$ the pre-master secret on the inspector's side, $ms^* = \text{PRF}(pms^*, \text{``master secret''}, \text{CR}\|\text{SR})[0..47]$ (\S6.5.1),
+$k^*$ the server write key derived from $ms^*$, and
+$vd^* = \text{PRF}(ms^*, \text{``server finished''}, \text{SM3}(H^*))[0..11]$.
+If the target server's Finished record decrypts and passes record-layer integrity check under $k^*$,
+and its $\mathtt{verify\_data} = vd^*$, then (a) output agreement holds unconditionally; (b) in the experiment below, except with probability
+at most $2^{-96} + q\cdot 2^{-384}$ per session, the target queried PRF at $(ms^*, \text{``server finished''}, \text{SM3}(H^*))$ and at
+$(pms^*, \text{``master secret''}, \text{CR}\|\text{SR})$; (c) under the additional hardness assumption stated below, the target had the use of the
+private key of the server's encryption certificate.
+
+\textbf{Experiment.} PRF is replaced by a random oracle $\mathcal{O}$: on each new input it returns fresh uniform bytes, and repeated inputs return
+the same output. The inspector samples its secrets (the random part of $pms^*$ in ECC suites; $r_B$ in ECDHE suites; its client random) freshly
+and uniformly. The target $\mathcal{T}$ is an arbitrary algorithm: it receives the inspector's handshake messages of this session and any
+auxiliary input $z$ that is independent of the inspector's fresh secrets, may query $\mathcal{O}$ at most $q$ times, and outputs a server
+Finished record. \emph{Success} means that the record verifies under $k^*$ and contains $vd^*$. Nothing is assumed about how $\mathcal{T}$
+computes; it need not follow the protocol. Leakage of the inspector's secrets to $\mathcal{T}$ (e.g., through the inspector's key log) is
+outside the experiment.
+
+\begin{proof}
+\textbf{Part (a).} The inspector decrypts the server's Finished record under $k^*$, checks its record-layer integrity
+(MAC or GCM tag), reads $\mathtt{verify\_data}$ and compares it byte by byte with $vd^*$. Both are concrete byte strings
+computed from observed bytes and the inspector's own secrets, so the equality is a deterministic fact about this session
+and needs no assumption.
+
+\textbf{Part (b).} Let $Q_F$ be the event that $\mathcal{T}$ queries $\mathcal{O}$ at $(ms^*, \text{``server finished''}, \text{SM3}(H^*))$
+and $Q_M$ the event that it queries $\mathcal{O}$ at $(pms^*, \text{``master secret''}, \text{CR}\|\text{SR})$.
+
+\emph{Step 1.} If $Q_F$ does not occur, $vd^*$ is uniform and independent of $\mathcal{T}$'s view, so $\Pr[\text{Success} \wedge \neg Q_F] \le 2^{-96}$.
+
+\emph{Step 2.} If $Q_M$ does not occur, $ms^*$ is a uniform 48-byte value independent of $\mathcal{T}$'s view (the inspector's messages
+depend on $ms^*$ only through the client Finished record, whose keys and $\mathtt{verify\_data}$ are $\mathcal{O}$ outputs at inputs containing $ms^*$;
+as long as those inputs are unqueried, the outputs are uniform and independent of $ms^*$; and $ms^*$ itself depends on $pms^*$ only through $\mathcal{O}$). Each of the at most $q$ queries then has $ms^*$ as its key with probability at most $2^{-384}$, so
+$\Pr[Q_F \wedge \neg Q_M] \le q\cdot 2^{-384}$.
+
+Combining, $\Pr[\text{Success} \wedge \neg(Q_F \wedge Q_M)] \le 2^{-96} + q\cdot 2^{-384}$. For $S$ sessions with independent inspector
+secrets the union bound gives $S\,(2^{-96} + q\cdot 2^{-384})$.
+
+\emph{What (b) does and does not say.} $Q_M$ means $\mathcal{T}$ knew $pms^*$. $Q_F$ means it used the hash value $\text{SM3}(H^*)$;
+if it hashed a message sequence $H \neq H^*$ to that value, that is an SM3 collision. Neither event says which steps $\mathcal{T}$ executed. In
+particular, $\mathcal{T}$ need not have decrypted or processed the received client Finished record: knowing $ms^*$, it can compute the expected
+client Finished itself and hash that value. Statements about internal processing are therefore not part of the proposition.
+
+\textbf{Part (c).} Suppose $\mathcal{T}$ does not hold the private key of the server's encryption certificate, nor the use of it.
+\emph{ECC suites}: $pms^*$ reaches $\mathcal{T}$ only as an SM2 ciphertext under that certificate's public key, so $Q_M$ yields an algorithm that
+recovers SM2 plaintexts without the private key, contradicting one-wayness of SM2 encryption.
+\emph{ECDHE suites}: the server is SM2 key-exchange initiator A ($R_A$ in ServerKeyExchange, $P_A$ from its encryption certificate)
+and the inspector is responder B holding $d_B$ and $r_B$ (Sections~5.1 and~5.2 of the main text); the inspector checks that
+$r_B \cdot G$ equals the $R_B$ it sent. $Q_M$ then yields an algorithm that computes the GB/T 32918.3 shared secret without $d_A$ (and $r_A$),
+contradicting the computational assumption underlying SM2 key exchange.
+Either way the conclusion is ``had the use of'' the key---a hardware module or a remote signer would also qualify---and it is only as strong as
+the stated assumption. $\square$
+\end{proof}
+
+\emph{No standard-model reduction.} We do not pursue a standard-model PRF reduction: an erroneous key used by a non-conformant
+implementation may be a deterministic function of public inputs and thus related to $ms^*$; standard PRF security definitions do not cover
+such related-key cases. Modelling HMAC-SM3 as a random oracle is itself a heuristic.
+
+The four boundaries that narrow this conclusion in practice---output agreement does not imply step agreement; ``standard value'' means the
+inspector's formalization; the client Finished provides no evidence about the target server; and the scope of a single session---are stated
+after the proposition in Section~8.1 of the main text.
+
+\section*{Proposition 2: Order-Two Probe}
+
+\subsection*{Statement}
+
+On the SM2 recommended curve $E$ the order $n$ is prime and the cofactor is 1, so $E(\mathbb{F}_p)$ has no point
+of order two and no $(x_0, 0)$ lies on $E$, whatever $x_0$ is. A receiver that performs step B1 of GB/T 32918.4 \S7.1 must therefore reject $C_1 = (x_0, 0)$;
+if the handshake succeeds, the receiver did \emph{not} perform B1. (Moreover, $(x_0,0)$ lies on $E': y^2 = x^3 + ax + b'$ with $b' = -(x_0^3 + ax_0)$, and has order two
+there provided $E'$ is nonsingular, $4a^3 + 27b'^2 \not\equiv 0 \pmod p$; this holds for the $x_0$ we use and is checked separately. Only this remark, not the rejection claim, needs the premise.)
+
+The rejection claim is proved by Steps~1 and~4 below and uses only $h = 1$ and $n$ odd prime; Step~3 concerns the remark and is
+needed only to explain why the probe can succeed on a receiver that skips B1.
+
+\subsection*{Proof}
+
+Let $E: y^2 = x^3 + ax + b$ be the SM2 recommended curve over $\mathbb{F}_p$ with $a = p - 3$, and let $n$ be the order of the base point $G$,
+with cofactor $h = \#E(\mathbb{F}_p)/n = 1$.
+
+\textbf{Step 1 ($E$ has no point with $y = 0$).} Since $h = 1$, $\#E(\mathbb{F}_p) = n$, an odd prime.
+A point $(x, 0) \in E(\mathbb{F}_p)$ equals its own negative $(x, -0)$, so it has order exactly two, and by Lagrange's theorem $2 \mid n$,
+a contradiction. Hence $f(x) = x^3 + ax + b$ has no root in $\mathbb{F}_p$, and $(x_0, 0) \notin E$ for every $x_0 \in \mathbb{F}_p$.
+(order2\_check.py step~1 checks that $G$ is on $E$, $nG = \mathcal{O}$, $n$ is prime and $a = p-3$.)
+
+\textbf{Step 2 (choice of $x_0$).} The probe fixes $x_0$ deterministically:
+\[
+x_0 = \text{int}\bigl(\text{SM3}(\texttt{"CRYPTOIMPL-C1-ORDER2"})\bigr),
+\]
+the 256-bit SM3 digest of a fixed label read as a big-endian integer; order2\_check.py step~2 checks $0 < x_0 < p$ and, consistently with Step~1,
+that $x_0^3 + ax_0 + b \not\equiv 0 \pmod p$. Nothing in the proof depends on the particular label: Step~1 holds for every $x_0$.
+
+\textbf{Step 3 (the auxiliary curve $E'$; remark only).} Put $b' = -(x_0^3 + ax_0) \bmod p$. Then $0^2 = x_0^3 + ax_0 + b'$, so $(x_0, 0)$ lies on
+$E': y^2 = x^3 + ax + b'$, which shares $a$ with $E$; since $(x_0,0)\notin E$, $b' \neq b$. If $E'$ is nonsingular,
+$4a^3 + 27b'^2 \not\equiv 0 \pmod p$, it is an elliptic curve, the tangent at a point with $y = 0$ is vertical, and $2(x_0, 0) = \mathcal{O}$
+on $E'$: the point has order two. (order2\_check.py steps 3--4 check $b' \ne b$, $(x_0,0) \in E'$,
+$(x_0,0) \notin E$ and $2(x_0,0) = \mathcal{O}$ with affine arithmetic that uses only $a$; step~5 repeats this for eight further $x_0$.
+Nonsingularity of $E'$ is not asserted by the script; we evaluated it separately for the $x_0$ of Step~2, where it holds.
+The rejection claim (Step~4) does not use this step.)
+
+\textbf{Step 4 (B1 rejects).} GB/T 32918.4 \S7.1 step B1 requires the decryptor to check that $C_1$ satisfies the equation of $E$.
+For $C_1 = (x_0, 0)$ the check reads $0 \equiv x_0^3 + ax_0 + b \pmod p$, which is false by Step~1. A receiver performing B1 therefore
+reports an error and does not proceed to compute $[d_B]C_1$, so the handshake cannot complete.
+Contrapositively, if the handshake succeeds, B1 was not performed. $\square$
+
+\subsection*{Why the Probe Can Succeed on a Non-Checking Receiver}
+
+The proposition only needs B1 to reject. For the probe to be informative, a receiver that skips B1 must also be able to complete the handshake,
+which requires the inspector to predict the shared point $[d]C_1$ without knowing the decryption key $d$. A random off-curve point does not allow
+this: the shared point is unpredictable, $C_3$ fails and the handshake fails either way.
+If an implementation's scalar multiplication uses $a$ but not $b$ (as common Jacobian formulas do), then without B1 it effectively computes on $E'$,
+and since $(x_0,0)$ has order two there, $[d]C_1 = C_1$ for odd $d$ and $[d]C_1 = \mathcal{O}$ for even $d$
+(order2\_check.py step~6 checks this for eight values of $d$). The inspector therefore builds two ciphertexts whose $C_2, C_3$ are consistent with each prediction:
+\begin{itemize}
+\item \texttt{order2} assumes $d$ odd: shared point $(x_0, 0)$;
+\item \texttt{order2e} assumes $d$ even: shared point $\mathcal{O}$, encoded as the empty string.
+\end{itemize}
+In both, $C_2 = pms \oplus \text{KDF}(x_2\|y_2)$ and $C_3 = \text{SM3}(x_2\|pms\|y_2)$ over the predicted encoding $x_2\|y_2$.
+A non-checking receiver completes the handshake under the matching prediction; a checking receiver rejects both at B1.
+The construction and predicted shared points are computed by independent stdlib-only code (order2\_check.py) and cross-checked byte by byte against gmsm.
+
+The detection is conditional. \texttt{order2e} relies on the implementation encoding the point at infinity as an empty string, which
+GB/T 32918.4 does not specify; an implementation using complete formulas involving $b$ is not computing on $E'$.
+The main text reports that gmsm, the cryptographic base of GoTLCP, collapses the product to the point at infinity for every $d > 1$,
+so on gmsm \texttt{order2e} is effective regardless of parity; this is a gmsm phenomenon whose mechanism was not investigated, not a general
+property of order-two points, and other non-checking libraries may fail under both predictions.
+
+\subsection*{One-Way Implication and Positive Control}
+
+The implication is one-way: handshake failure does \emph{not} prove that B1 was performed, because failure may have other causes
+(e.g., ciphertext parsing). This is why Section~7 of the main text uses a matched pair differing only in the point check:
+the side with the check removed (\texttt{gotlcp-nocheck}) completes the handshake under \texttt{order2e}, showing that ``without B1 the handshake
+does succeed''; only then does the failure of the side that keeps the check (\texttt{gotlcp-nlen}) carry information about B1.
+Without such a control or library-level evidence that decryption stops at the curve-equation check, a failure supports only ``no violation observed''.
+
+\section*{Proposition 3: Padding Detection Bound}
+
+\subsection*{Statement}
+
+In random probing, let each trial replace the ciphertext after the IV with fresh uniform bytes,
+and let the receiver read the padding length from the last plaintext byte (the TLS field order; see Section~10.2 of the main text, item (iii)).
+Then the last plaintext block is exactly uniform in each trial (it is a block-cipher inverse of a uniform block, XORed with a fixed or uniform block),
+and trials are independent; a trial yields valid padding with probability $p \geq 2^{-8}$ (last byte zero suffices), so $N$ trials all miss with probability at most $(1 - 2^{-8})^N$.
+Obtaining a sample for the distinguishability verdict with probability $\geq 1 - \delta$ needs $N \geq \ln \delta / \ln(1 - 2^{-8})$, i.e., $N \geq 1177$ for $\delta = 0.01$.
+If the distribution of the last byte is only within statistical distance $\varepsilon$ of uniform per trial, the bound becomes $p \geq 2^{-8} - \varepsilon$. With no valid-padding sample the second
+level returns \emph{undecidable}, never negative; the 100-trial batch of Section~9.3 of the main text illustrates that branch and is not a detection-rate comparison.
+
+\subsection*{Proof}
+
+\textbf{Padding format.} TLCP CBC records use TLS-style padding; the checker's ground-truth function cites GB/T 38636 \S6.3.3.4.3 and RFC~2246 \S6.2.3.2
+for it. Item f) (\emph{Padding}) of GB/T 38636 \S6.3.3.4.3 states that before encryption the data is padded to an integer multiple of
+the cipher's block length, that the padding is at most 255 bytes, that each padding byte contains the number of padding bytes, and that
+the receiver shall check the padding and send a \texttt{bad\_record\_mac} alert if it is wrong; the alert table of \S6.4.3.3 lists
+\texttt{bad\_record\_mac} (20) as fatal. The clause's \texttt{GenericBlockCipher} structure lists \texttt{padding\_length} before
+\texttt{padding}; the checker's test follows the TLS byte order (padding, then the length byte; \texttt{analyze\_batch.py:143-148}).
+In the TLS layout, ends with a padding-length byte $L \in \{0, \dots, 255\}$, preceded by $L$ padding bytes, and \emph{every} one of these
+$L+1$ bytes equals $L$. The checker's ground-truth test is exactly this: the last byte is $L$, the plaintext is longer than $L$, and the last $L+1$
+bytes all equal $L$. Padding is thus not confined to one SM4 block (the \texttt{maxpad} case builds the longest block-aligned valid padding with $L \le 255$), and the patterns are
+\texttt{00}, \texttt{01 01}, \texttt{02 02 02}, \dots, up to 256 bytes of \texttt{FF}, restricted to those that fit in the record.
+
+\textbf{Probability of valid padding.} In random probing a relay keeps the record header and explicit IV and replaces the remaining ciphertext
+with fresh uniform bytes in each trial. 
+In CBC decryption the last plaintext block is $D_k(c_m) \oplus c_{m-1}$, where $c_m$ is uniform and $c_{m-1}$ is either the kept IV (fixed)
+or another fresh uniform block independent of $c_m$; since $D_k$ is a permutation, the last plaintext block is exactly uniform in each trial,
+and fresh randomness makes trials independent. Reading the padding length from the last byte is the TLS field order; GB/T 38636 lists
+\texttt{padding\_length} before \texttt{padding}, so this reading is an interpretive choice (Section~10.2 of the main text, item (iii)).
+(More generally, with the IV fixed, the map from the replaced ciphertext blocks to the plaintext blocks is a bijection, so the whole plaintext
+after the IV is uniform.) Padding length $L$ is valid with probability $2^{-8(L+1)}$ (all $L+1$ bytes must equal $L$), and these events are
+disjoint because they fix different values of the last byte. Hence
+\[
+p \ \ge\ \Pr[\text{last byte} = \texttt{00}] \ =\ 2^{-8},
+\]
+the $L = 0$ term alone giving the bound; the remaining terms add at most a factor $1 + 2^{-8} + 2^{-16} + \cdots < 1.004$.
+Only the last byte matters for $L = 0$, so the bound needs uniformity of that byte only. If that byte is only within statistical
+distance $\varepsilon$ of uniform per trial, $\Pr[\text{last byte} = \texttt{00}] \ge 2^{-8} - \varepsilon$, hence $p \ge 2^{-8} - \varepsilon$.
+
+\textbf{Probability of no valid sample.} Since trials are independent, all $N$ miss with probability $(1-p)^N \le (1-2^{-8})^N$.
+Requiring $(1 - 2^{-8})^N \le \delta$ and dividing by $\ln(1 - 2^{-8}) < 0$ gives $N \ge \ln \delta / \ln(1 - 2^{-8})$.
+For $\delta = 0.01$ this is $N \ge 1176.6$, i.e., $N \ge 1177$; indeed $(1 - 2^{-8})^{1177} \approx 0.00999$.
+For comparison, $(1 - 2^{-8})^{100} \approx 0.68$ and $(1 - 2^{-8})^{2000} \approx 4.0 \times 10^{-4}$.
+
+\textbf{Undecidable, never negative.} Level~2 compares responses to valid-padding and invalid-padding records. Because the inspector holds the
+session keys, it decrypts every tampered record and knows, per trial, whether padding happened to be valid. If no trial falls in the valid-padding group,
+there is nothing to compare; the checker returns \emph{undecidable} (\texttt{inconclusive}) rather than ``indistinguishable'', since absence of a
+sample is not evidence of equal responses. $\square$
+
+\subsection*{Application in the Main Text}
+
+Proposition~3 concerns random probing only. The deterministic construction of Section~6 of the main text uses the inspector's write key to fix each record's padding
+and MAC status, so every case supplies both comparison classes by construction and the bound does not apply; each of the six cases is run
+100 times per configuration (\texttt{summary.json}: $R = 100$).
+
+Random probing (method in Section~6.2, result in Section~9.3 of the main text) was used on the lax positive control. The logged result (\texttt{lax\_rand\_verdict.json}, \texttt{lax\_rand\_analyze.log})
+contains 100 tampered connections, all with invalid padding and all answered with a fatal \texttt{bad\_record\_mac}, and \emph{no} valid-padding sample
+($n_{\text{pad\_ok}} = 0$, $n_{\text{pad\_bad}} = 100$): Level~1 conformant, Level~2 inconclusive. This is the outcome Proposition~3 predicts for a batch
+far below its bound, since 100 trials miss all valid-padding samples with probability about $0.68$. The batch therefore illustrates the
+\emph{undecidable} branch; it is not a Level~2 measurement and not a detection-rate comparison. Two trial counts appear in the records and
+come from different runs: the logged lax batch has $N_{\text{rand}} = 100$ (100 flows matched to 100 key-log lines) and is a separate rerun of
+the random-probe segment; the value $N_{\text{rand}} = 2000$ in \texttt{po\_craft/env.txt} is the harness default recorded by the earlier
+deterministic-case run (the same run that produced \texttt{summary.json}), whose random segment is not the logged one. The frozen
+random-probing batches in \texttt{paper\_numbers.json} (2000 trials per configuration, \texttt{po\_multi}) concern six other configurations,
+not the lax control.
+The main conclusion does not depend on this: the lax control is flagged by the deterministic \texttt{padcontent} case,
+which does not rely on random valid-padding samples.
+
+\section*{Conclusion}
+
+\begin{itemize}
+\item Proposition~2: since $E$ contains no point $(x_0,0)$, a completed handshake with $C_1 = (x_0,0)$ proves B1 was skipped, without any premise on $E'$;
+  the converse needs a positive control.
+\item Proposition~3: with fresh uniform ciphertext after the IV and the padding length read from the last byte, random probing needs
+  $N \ge 1177$ trials for a valid-padding sample with probability $0.99$ ($p \ge 2^{-8} - \varepsilon$ if only $\varepsilon$-close to uniform); without one, Level~2 is undecidable.
+\end{itemize}
+
+\end{document}

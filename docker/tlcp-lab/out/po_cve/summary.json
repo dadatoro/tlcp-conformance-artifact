@@ -1,0 +1,38 @@
+[
+ {
+  "config": "ossl102g",
+  "clause_6_3_3_4_3": "conformant",
+  "verdict": "indistinguishable",
+  "pad_ok": {
+   "alert:fatal/bad_record_mac": 1
+  },
+  "pad_bad": {
+   "alert:fatal/bad_record_mac": 49
+  },
+  "n_pad_ok": 1,
+  "n_pad_bad": 49,
+  "n": 50,
+  "expected": [
+   "violation",
+   "distinguishable"
+  ],
+  "matches_expectation": false
+ },
+ {
+  "config": "ossl102h",
+  "clause_6_3_3_4_3": "conformant",
+  "verdict": "inconclusive",
+  "pad_ok": {},
+  "pad_bad": {
+   "alert:fatal/bad_record_mac": 50
+  },
+  "n_pad_ok": 0,
+  "n_pad_bad": 50,
+  "n": 50,
+  "expected": [
+   "conformant",
+   "indistinguishable"
+  ],
+  "matches_expectation": false
+ }
+]

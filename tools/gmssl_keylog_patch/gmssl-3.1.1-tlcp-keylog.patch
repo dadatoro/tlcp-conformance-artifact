@@ -1,0 +1,113 @@
+diff -ru a/include/gmssl/tls.h b/include/gmssl/tls.h
+--- a/include/gmssl/tls.h	2026-09-28 13:29:55.821346807 -0400
++++ b/include/gmssl/tls.h	2026-09-28 13:29:55.824025332 -0400
+@@ -704,6 +704,10 @@
+ 
+ #define TLS_MAX_CIPHER_SUITES_COUNT	64
+ 
++// Keylog callback function type for NSS Key Log Format
++// Called after handshake completes with client_random and master_secret
++typedef void (*tls_keylog_callback_func)(const void *ctx, const uint8_t *client_random, const uint8_t *master_secret);
++
+ typedef struct {
+ 	int protocol;
+ 	int is_client;
+@@ -716,6 +720,10 @@
+ 	SM2_KEY signkey;
+ 	SM2_KEY kenckey;
+ 	int verify_depth;
++
++	// Keylog callback for debugging/testing (writes CLIENT_RANDOM lines)
++	tls_keylog_callback_func keylog_cb;
++	void *keylog_cb_arg;  // User data passed to callback
+ } TLS_CTX;
+ 
+ int tls_ctx_init(TLS_CTX *ctx, int protocol, int is_client);
+@@ -726,6 +734,7 @@
+ int tls_ctx_set_tlcp_server_certificate_and_keys(TLS_CTX *ctx, const char *chainfile,
+ 	const char *signkeyfile, const char *signkeypass,
+ 	const char *kenckeyfile, const char *kenckeypass);
++void tls_ctx_set_keylog_callback(TLS_CTX *ctx, tls_keylog_callback_func cb, void *arg);
+ void tls_ctx_cleanup(TLS_CTX *ctx);
+ 
+ 
+@@ -768,6 +777,7 @@
+ 
+ 	int verify_result;
+ 
++	uint8_t client_random[32];  // For keylog callback
+ 	uint8_t master_secret[48];
+ 	uint8_t key_block[96];
+ 
+@@ -783,6 +793,9 @@
+ 	BLOCK_CIPHER_KEY client_write_key;
+ 	BLOCK_CIPHER_KEY server_write_key;
+ 
++	// Pointer to TLS_CTX for keylog callback access
++	const TLS_CTX *ctx;
++
+ } TLS_CONNECT;
+ 
+ 
+diff -ru a/src/tlcp.c b/src/tlcp.c
+--- a/src/tlcp.c	2026-09-28 13:29:55.832141529 -0400
++++ b/src/tlcp.c	2026-09-28 13:29:55.835644824 -0400
+@@ -562,6 +562,14 @@
+ 	conn->protocol = TLS_protocol_tlcp;
+ 	conn->cipher_suite = cipher_suite;
+ 
++	// Save client_random for keylog callback
++	memcpy(conn->client_random, client_random, 32);
++
++	// Call keylog callback if configured
++	if (conn->ctx && conn->ctx->keylog_cb) {
++		conn->ctx->keylog_cb(conn->ctx->keylog_cb_arg, conn->client_random, conn->master_secret);
++	}
++
+ 	ret = 1;
+ 
+ end:
+@@ -997,6 +1005,15 @@
+ 	conn->protocol = TLS_protocol_tlcp;
+ 
+ 	fprintf(stderr, "Connection Established!\n\n");
++
++	// Save client_random for keylog callback
++	memcpy(conn->client_random, client_random, 32);
++
++	// Call keylog callback if configured
++	if (conn->ctx && conn->ctx->keylog_cb) {
++		conn->ctx->keylog_cb(conn->ctx->keylog_cb_arg, conn->client_random, conn->master_secret);
++	}
++
+ 	ret = 1;
+ 
+ end:
+diff -ru a/src/tls.c b/src/tls.c
+--- a/src/tls.c	2026-09-28 13:29:55.826752563 -0400
++++ b/src/tls.c	2026-09-28 13:29:55.829394976 -0400
+@@ -2219,6 +2219,14 @@
+ 	return ret;
+ }
+ 
++void tls_ctx_set_keylog_callback(TLS_CTX *ctx, tls_keylog_callback_func cb, void *arg)
++{
++	if (ctx) {
++		ctx->keylog_cb = cb;
++		ctx->keylog_cb_arg = arg;
++	}
++}
++
+ int tls_init(TLS_CONNECT *conn, const TLS_CTX *ctx)
+ {
+ 	size_t i;
+@@ -2254,6 +2262,9 @@
+ 	conn->sign_key = ctx->signkey;
+ 	conn->kenc_key = ctx->kenckey;
+ 
++	// Save ctx pointer for keylog callback access
++	conn->ctx = ctx;
++
+ 	return 1;
+ }
+ 

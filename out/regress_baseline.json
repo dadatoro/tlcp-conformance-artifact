@@ -1,0 +1,4848 @@
+{
+ "finding": [
+  [
+   "b03_tls10_legacy",
+   "D01",
+   "-",
+   "TLS1.0"
+  ],
+  [
+   "b03_tls10_legacy",
+   "D04",
+   "0xC014",
+   "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+  ],
+  [
+   "b04_tls11_legacy",
+   "D01",
+   "-",
+   "TLS1.1"
+  ],
+  [
+   "b04_tls11_legacy",
+   "D04",
+   "0xC014",
+   "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+  ],
+  [
+   "b05_null_cipher",
+   "D02",
+   "0x003B",
+   "TLS_RSA_WITH_NULL_SHA256"
+  ],
+  [
+   "b05_null_cipher",
+   "D04",
+   "0x003B",
+   "TLS_RSA_WITH_NULL_SHA256"
+  ],
+  [
+   "b05_null_cipher",
+   "D06",
+   "0x003B",
+   "TLS_RSA_WITH_NULL_SHA256"
+  ],
+  [
+   "b05_null_cipher",
+   "D12",
+   "0x003B",
+   "TLS_RSA_WITH_NULL_SHA256"
+  ],
+  [
+   "b06_anon_dh",
+   "D03",
+   "0x0034",
+   "TLS_DH_anon_WITH_AES_128_CBC_SHA"
+  ],
+  [
+   "b06_anon_dh",
+   "D04",
+   "0x0034",
+   "TLS_DH_anon_WITH_AES_128_CBC_SHA"
+  ],
+  [
+   "b06_anon_dh",
+   "D08",
+   "ffdhe-custom-1024",
+   "80"
+  ],
+  [
+   "b06_anon_dh",
+   "D12",
+   "0x0034",
+   "TLS_DH_anon_WITH_AES_128_CBC_SHA"
+  ],
+  [
+   "b07_cbc_sha1",
+   "D04",
+   "0xC013",
+   "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+  ],
+  [
+   "b08_static_rsa_kx",
+   "D04",
+   "0x003C",
+   "TLS_RSA_WITH_AES_128_CBC_SHA256"
+  ],
+  [
+   "b08_static_rsa_kx",
+   "D06",
+   "0x003C",
+   "TLS_RSA_WITH_AES_128_CBC_SHA256"
+  ],
+  [
+   "b09_downgrade_sentinel",
+   "D05",
+   "-",
+   "TLS1.2"
+  ],
+  [
+   "b10_cert_sha1",
+   "C01",
+   "053363be89d127c5",
+   "SHA1"
+  ],
+  [
+   "b11_cert_rsa1024",
+   "C02",
+   "153ff6e00e2cbf7d",
+   "1024"
+  ],
+  [
+   "b12_cert_expired",
+   "C03",
+   "ff0745e7399e353e",
+   "expired"
+  ],
+  [
+   "b12_cert_expired",
+   "C14",
+   "ff0745e7399e353e",
+   "expired"
+  ],
+  [
+   "b13_cert_selfsigned_nosan",
+   "C04",
+   "ed663ba782c3271c",
+   "self_issued"
+  ],
+  [
+   "b13_cert_selfsigned_nosan",
+   "C05",
+   "ed663ba782c3271c",
+   "no_san"
+  ],
+  [
+   "b13_cert_selfsigned_nosan",
+   "C09",
+   "ed663ba782c3271c",
+   "demo.example.com"
+  ],
+  [
+   "b13_cert_selfsigned_nosan",
+   "C15",
+   "ed663ba782c3271c",
+   ""
+  ],
+  [
+   "b14_cert_longlife",
+   "C06",
+   "65085fab96555cd1",
+   "3650"
+  ],
+  [
+   "b15_cert_overbroad_wildcard",
+   "C07",
+   "08d4a1e45fb9fe45",
+   "*.com"
+  ],
+  [
+   "b15_cert_overbroad_wildcard",
+   "C08",
+   "08d4a1e45fb9fe45",
+   "demo.example.com"
+  ],
+  [
+   "b16_version_rollback",
+   "D07",
+   "TLS1.3",
+   "TLS1.2"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x0001",
+   "TLS_RSA_WITH_NULL_MD5"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x0002",
+   "TLS_RSA_WITH_NULL_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x0034",
+   "TLS_DH_anon_WITH_AES_128_CBC_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x003A",
+   "TLS_DH_anon_WITH_AES_256_CBC_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x003B",
+   "TLS_RSA_WITH_NULL_SHA256"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x0046",
+   "TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x006C",
+   "TLS_DH_anon_WITH_AES_128_CBC_SHA256"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x006D",
+   "TLS_DH_anon_WITH_AES_256_CBC_SHA256"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x0089",
+   "TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x00A6",
+   "TLS_DH_anon_WITH_AES_128_GCM_SHA256"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x00A7",
+   "TLS_DH_anon_WITH_AES_256_GCM_SHA384"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x00BF",
+   "TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA256"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0x00C5",
+   "TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA256"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0xC006",
+   "TLS_ECDHE_ECDSA_WITH_NULL_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0xC010",
+   "TLS_ECDHE_RSA_WITH_NULL_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0xC015",
+   "TLS_ECDH_anon_WITH_NULL_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0xC018",
+   "TLS_ECDH_anon_WITH_AES_128_CBC_SHA"
+  ],
+  [
+   "b17_client_offers_null",
+   "D12",
+   "0xC019",
+   "TLS_ECDH_anon_WITH_AES_256_CBC_SHA"
+  ],
+  [
+   "b24_cert_ku_mismatch",
+   "C12",
+   "fb1d0848b78707b2",
+   "digitalSignature"
+  ],
+  [
+   "b24_cert_ku_mismatch",
+   "C13",
+   "fb1d0848b78707b2",
+   "extKeyUsage 不含 serverAuth"
+  ],
+  [
+   "b26_client_offers_deflate",
+   "D14",
+   "-",
+   "1"
+  ],
+  [
+   "b27_client_offers_weak_group",
+   "D13",
+   "secp192r1",
+   "96"
+  ],
+  [
+   "b28_server_negotiates_deflate",
+   "D10",
+   "-",
+   "1"
+  ],
+  [
+   "b29_cert_ecdsa_p192",
+   "C02",
+   "28792c6bd3495f6b",
+   "192"
+  ],
+  [
+   "b29_cert_ecdsa_p192",
+   "D13",
+   "secp192r1",
+   "96"
+  ],
+  [
+   "b30_cert_not_yet_valid",
+   "C03",
+   "75bc44aead3e5c53",
+   "not_yet_valid"
+  ],
+  [
+   "b30_cert_not_yet_valid",
+   "C14",
+   "75bc44aead3e5c53",
+   "not_yet_valid"
+  ],
+  [
+   "b31_cert_wildcard_private",
+   "C07",
+   "46765f90a2921757",
+   "*.corp"
+  ],
+  [
+   "b32_no_ems",
+   "D09",
+   "client",
+   "extended_master_secret"
+  ],
+  [
+   "b33_scsv_no_ri",
+   "D11",
+   "-",
+   "renegotiation_info"
+  ],
+  [
+   "b34_ri_ext_no_ri",
+   "D11",
+   "-",
+   "renegotiation_info"
+  ],
+  [
+   "b35_cert_leaf_ca_true",
+   "C10",
+   "895a3e43cd7018d8",
+   "ca_true_on_leaf"
+  ],
+  [
+   "b36_cert_partial_wildcard",
+   "C08",
+   "ae8e4c5f881c94a4",
+   "foo.example.com"
+  ],
+  [
+   "b36_cert_partial_wildcard",
+   "C11",
+   "ae8e4c5f881c94a4",
+   "f*.example.com"
+  ],
+  [
+   "cve01_gnutls3613_ticket_zerokey",
+   "C04",
+   "c6d49405c0f55201",
+   "self_issued"
+  ],
+  [
+   "cve01_gnutls3613_ticket_zerokey",
+   "C15",
+   "c6d49405c0f55201",
+   ""
+  ],
+  [
+   "cve01_gnutls3613_ticket_zerokey",
+   "D15",
+   "hmac_sha1",
+   "hmac_sha1 零密钥校验通过；key_name 全零=True"
+  ],
+  [
+   "cve02_gnutls3614_ticket_ok",
+   "C04",
+   "b4dc18076014aea5",
+   "self_issued"
+  ],
+  [
+   "cve02_gnutls3614_ticket_ok",
+   "C15",
+   "b4dc18076014aea5",
+   ""
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G11",
+   "cke_layout",
+   "bare"
+  ],
+  [
+   "gm13_rfc8998_no_sm2_group",
+   "G14",
+   "supported_groups",
+   "RFC 8998 要求 ClientHello 的 supported_groups 必须包含 curveSM2"
+  ],
+  [
+   "gm14_profile_confusion",
+   "D04",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm14_profile_confusion",
+   "D06",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm14_profile_confusion",
+   "G01",
+   "protocol_profile",
+   "协商套件 0xE013 属 tlcp 剖面（tlcp 族），但版本字节 0x0303 属 tls 族——两套握手语义不可混用"
+  ],
+  [
+   "gm14_profile_confusion",
+   "G02",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm15_tlcp_masquerade",
+   "D01",
+   "-",
+   "TLS1.0"
+  ],
+  [
+   "gm15_tlcp_masquerade",
+   "D04",
+   "0xC014",
+   "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+  ],
+  [
+   "gm15_tlcp_masquerade",
+   "G01",
+   "protocol_profile",
+   "ServerHello.legacy_version 为 0x0101（tlcp），但承载它的记录层版本为 0x0301（tls）——真实实现两处同族，此处更像是对版本字段的伪造"
+  ],
+  [
+   "gm15_tlcp_masquerade",
+   "G01",
+   "protocol_profile",
+   "协商套件 0xC014 属 tls 剖面（tls 族），但版本字节 0x0101 属 tlcp 族——两套握手语义不可混用"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G11",
+   "cke_layout",
+   "bare"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G11",
+   "cke_layout",
+   "bare"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G11",
+   "cke_layout",
+   "bare"
+  ],
+  [
+   "gm24_rfc8998_keyshare_not_sm2",
+   "G14",
+   "key_share",
+   "RFC 8998 要求 ClientHello 的 key_share 必须包含 curveSM2 的 KeyShareEntry"
+  ],
+  [
+   "gm25_rfc8998_suite_on_tls12",
+   "D07",
+   "TLS1.3",
+   "TLS1.2"
+  ],
+  [
+   "gm25_rfc8998_suite_on_tls12",
+   "D09",
+   "server",
+   "extended_master_secret"
+  ],
+  [
+   "gm25_rfc8998_suite_on_tls12",
+   "G13",
+   "0x00C6",
+   "TLS1.2"
+  ],
+  [
+   "gm25_rfc8998_suite_on_tls12",
+   "P01",
+   "rfc8446_4.2.1",
+   "ServerHello 的 supported_versions 指向 0x0303（非 TLS 1.3），违反 RFC 8446 §4.2.1；该扩展不予采信"
+  ],
+  [
+   "gm26_rfc8998_no_sm2sig",
+   "G14",
+   "signature_algorithms",
+   "RFC 8998 要求 ClientHello 的 signature_algorithms 必须包含 sm2sig_sm3"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G19",
+   "client_key_exchange",
+   "ECPoint 采用 X9.62 压缩编码 02/03‖X（33 字节），非 GB/T 35276-2017 7.1 要求的未压缩 04‖X‖Y"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G19",
+   "server_key_exchange",
+   "ECPoint 采用 X9.62 混合编码 06/07‖X‖Y（65 字节），非 GB/T 35276-2017 7.1 要求的未压缩 04‖X‖Y"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G11",
+   "cke_layout",
+   "bare"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G11",
+   "cke_layout",
+   "bare"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "G03",
+   "certificate_chain",
+   "TLCP 服务端证书消息中缺少加密证书；GB/T 38636-2020 表 3 规定 RSA/ECC/ECDHE 分支应使用加密证书中的公钥"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G20",
+   "server_key_exchange",
+   "ECPoint 不满足其声称命名曲线的曲线方程，该点不在该曲线上"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G12",
+   "group",
+   "secp256r1"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G23",
+   "server_key_exchange",
+   "ServerKeyExchange 签名未通过 SM2 验签"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G24",
+   "certificate_verify",
+   "CertificateVerify 签名未通过 SM2 验签"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G25",
+   "server_key_exchange",
+   "握手签名值不符合 SM2Signature ::= SEQUENCE{R INTEGER, S INTEGER}（或 R/S 越出 [1, n−1]）"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G27",
+   "client_key_exchange",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 不在 sm2p256v1 曲线上"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G26",
+   "client_key_exchange",
+   "ECC ClientKeyExchange 的 SM2 密文不符合 SM2Cipher 结构（字段个数/类型/顺序、HASH 32 字节或 CipherText 48 字节）"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G26",
+   "client_key_exchange",
+   "ECC ClientKeyExchange 的 SM2 密文不符合 SM2Cipher 结构（字段个数/类型/顺序、HASH 32 字节或 CipherText 48 字节）"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G04",
+   "b49b04def6485ddf",
+   "签名证书的 KeyUsage 未置 digitalSignature 位"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G04",
+   "b49b04def6485ddf",
+   "签名证书的 KeyUsage 未置 nonRepudiation 位"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G04",
+   "b49b04def6485ddf",
+   "签名证书置了 dataEncipherment 位；GM/T 0015 表 C.3 规定签名证书该位为 0"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G04",
+   "b49b04def6485ddf",
+   "签名证书置了 keyAgreement 位；GM/T 0015 表 C.3 规定签名证书该位为 0"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G04",
+   "b49b04def6485ddf",
+   "签名证书置了 keyEncipherment 位；GM/T 0015 表 C.3 规定签名证书该位为 0"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G05",
+   "e0a5fbdb6f00a48e",
+   "加密证书的 KeyUsage 未置 dataEncipherment 位；GM/T 0015 表 C.4 要求三个加密/协商位全置"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G05",
+   "e0a5fbdb6f00a48e",
+   "加密证书的 KeyUsage 未置 keyAgreement 位；GM/T 0015 表 C.4 要求三个加密/协商位全置"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G05",
+   "e0a5fbdb6f00a48e",
+   "加密证书的 KeyUsage 未置 keyEncipherment 位；GM/T 0015 表 C.4 要求三个加密/协商位全置"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G05",
+   "e0a5fbdb6f00a48e",
+   "加密证书置了 digitalSignature 位；GM/T 0015 表 C.4 规定加密证书该位为 0"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G05",
+   "e0a5fbdb6f00a48e",
+   "加密证书置了 nonRepudiation 位；GM/T 0015 表 C.4 规定加密证书该位为 0"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "G06",
+   "ef9f1307162eddfe",
+   "签名证书与加密证书的 SubjectPublicKeyInfo 完全相同，密钥对未分离"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "G07",
+   "ee8bc599837c594f",
+   "1.2.840.10045.3.1.7"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "G08",
+   "958463c9576f2a73",
+   "1.2.840.10045.4.3.2"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "G08",
+   "f27c7657d98cf992",
+   "1.2.840.10045.4.3.2"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "G08",
+   "ff7f05960ad0ea28",
+   "1.2.156.10197.1.503"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "G09",
+   "ff7f05960ad0ea28",
+   "1.2.156.10197.1.503"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "C15",
+   "70f48489355396ca",
+   "signature_invalid:70f48489355396ca->aab5af11f277b63a"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "G17",
+   "70f48489355396ca",
+   "X9.62 混合点编码（首字节 0x06）；该编码在 X9.62 下合法，但 GM/T 0015 要求未压缩形式 04||X||Y"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "C15",
+   "80c8a16c88d7c339",
+   "signature_invalid:80c8a16c88d7c339->fd0c8bb222e74755"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "G17",
+   "80c8a16c88d7c339",
+   "压缩点格式（GM/T 0015 要求未压缩 04||X||Y）"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "G18",
+   "5f9851ad4def66ef",
+   "国密终端实体证书缺少 KeyUsage 扩展（GM/T 0015 列为必须的扩展）"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "G18",
+   "abbe35c2c95cec2e",
+   "国密终端实体证书缺少 KeyUsage 扩展（GM/T 0015 列为必须的扩展）"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "C15",
+   "8b081466cd4486a9",
+   "signature_invalid:8b081466cd4486a9->40e94a88ad0eae8e"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "G21",
+   "8b081466cd4486a9",
+   "证书公钥点不满足 sm2p256v1 的曲线方程，该点不是合法的 SM2 公钥"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G05",
+   "7c45c1c2b18648ac",
+   "加密证书的 KeyUsage 未置 dataEncipherment 位；GM/T 0015 表 C.4 要求三个加密/协商位全置"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G05",
+   "7c45c1c2b18648ac",
+   "加密证书的 KeyUsage 未置 keyAgreement 位；GM/T 0015 表 C.4 要求三个加密/协商位全置"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G05",
+   "7c45c1c2b18648ac",
+   "加密证书的 KeyUsage 未置 keyEncipherment 位；GM/T 0015 表 C.4 要求三个加密/协商位全置"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G05",
+   "7c45c1c2b18648ac",
+   "加密证书置了 digitalSignature 位；GM/T 0015 表 C.4 规定加密证书该位为 0"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G05",
+   "7c45c1c2b18648ac",
+   "加密证书置了 nonRepudiation 位；GM/T 0015 表 C.4 规定加密证书该位为 0"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G06",
+   "7c45c1c2b18648ac",
+   "签名证书与加密证书是同一张证书"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "G07",
+   "6d3f1e2a71d2d6aa",
+   "1.2.840.113549.1.1.1"
+  ],
+  [
+   "p02_pki_revoked_crl",
+   "C16",
+   "437a814c745fae36",
+   "unspecified"
+  ],
+  [
+   "p03_pki_revoked_after_capture",
+   "C17",
+   "0d7808321870f5e5",
+   "unspecified"
+  ],
+  [
+   "p04_pki_issuer_not_ca",
+   "C14",
+   "7e3b974c4946ff5e",
+   "issuer_not_ca"
+  ],
+  [
+   "p05_pki_pathlen_exceeded",
+   "C14",
+   "983f37d4329f4e46",
+   "pathlen_exceeded"
+  ],
+  [
+   "p06_pki_unknown_critical",
+   "C14",
+   "6332c56b26fda031",
+   "unknown_critical_extension"
+  ],
+  [
+   "p07_pki_name_constraints",
+   "C14",
+   "bd002ee92d2ff072",
+   "name_constraints_not_permitted"
+  ],
+  [
+   "p08_pki_untrusted_root",
+   "C15",
+   "5ed604d6353e8a59",
+   ""
+  ],
+  [
+   "p09_pki_ocsp_staple_revoked",
+   "C16",
+   "cdad3e3710d41164",
+   "unspecified"
+  ]
+ ],
+ "undetermined": [
+  [
+   "b01_baseline_tls13",
+   "C-group",
+   "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+  ],
+  [
+   "b02_baseline_tls12",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b02_baseline_tls12",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b03_tls10_legacy",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b03_tls10_legacy",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b04_tls11_legacy",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b04_tls11_legacy",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b05_null_cipher",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b05_null_cipher",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b07_cbc_sha1",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b07_cbc_sha1",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b08_static_rsa_kx",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b08_static_rsa_kx",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b09_downgrade_sentinel",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b09_downgrade_sentinel",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b10_cert_sha1",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b10_cert_sha1",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b11_cert_rsa1024",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b11_cert_rsa1024",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b12_cert_expired",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b12_cert_expired",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b13_cert_selfsigned_nosan",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b13_cert_selfsigned_nosan",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b14_cert_longlife",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b14_cert_longlife",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b15_cert_overbroad_wildcard",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b15_cert_overbroad_wildcard",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b16_version_rollback",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b16_version_rollback",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b17_client_offers_null",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b17_client_offers_null",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b18_rng_reuse_a",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b18_rng_reuse_a",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b19_rng_reuse_b",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b19_rng_reuse_b",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b20_shared_cert_host1",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b20_shared_cert_host1",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b21_shared_cert_host2",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b21_shared_cert_host2",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b22_identity_cert_a",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b22_identity_cert_a",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b23_identity_cert_b",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b23_identity_cert_b",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b24_cert_ku_mismatch",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b24_cert_ku_mismatch",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b25_cert_ku_correct",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b25_cert_ku_correct",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b26_client_offers_deflate",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b26_client_offers_deflate",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b27_client_offers_weak_group",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b27_client_offers_weak_group",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b28_server_negotiates_deflate",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b28_server_negotiates_deflate",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b29_cert_ecdsa_p192",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b29_cert_ecdsa_p192",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b30_cert_not_yet_valid",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b30_cert_not_yet_valid",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b31_cert_wildcard_private",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b31_cert_wildcard_private",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b32_no_ems",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b32_no_ems",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b33_scsv_no_ri",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b33_scsv_no_ri",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b34_ri_ext_no_ri",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b34_ri_ext_no_ri",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b35_cert_leaf_ca_true",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b35_cert_leaf_ca_true",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "b36_cert_partial_wildcard",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "b36_cert_partial_wildcard",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "cve01_gnutls3613_ticket_zerokey",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "cve01_gnutls3613_ticket_zerokey",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "cve02_gnutls3614_ticket_ok",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "cve02_gnutls3614_ticket_ok",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm12_rfc8998_sm4gcm",
+   "C-group",
+   "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+  ],
+  [
+   "gm13_rfc8998_no_sm2_group",
+   "C-group",
+   "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+  ],
+  [
+   "gm14_profile_confusion",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm14_profile_confusion",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm14_profile_confusion",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm15_tlcp_masquerade",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm15_tlcp_masquerade",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm23_rfc8998_sm4ccm",
+   "C-group",
+   "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+  ],
+  [
+   "gm24_rfc8998_keyshare_not_sm2",
+   "C-group",
+   "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+  ],
+  [
+   "gm25_rfc8998_suite_on_tls12",
+   "C-group",
+   "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+  ],
+  [
+   "gm26_rfc8998_no_sm2sig",
+   "C-group",
+   "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "all",
+   "TCP 流存在空洞（丢包或未捕获），重组结果不完整"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "hs-sig",
+   "握手签名无法验签：签名证书或签名值无法解析、ECC 分支缺加密证书（签名原文需要它），或握手消息不全"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G-group",
+   "密钥交换消息中 ECPoint 所声称的命名曲线不在已核对参数的曲线表内，无法代入曲线方程判定该点是否合法"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G-group",
+   "密钥交换消息中 ECPoint 所声称的命名曲线不在已核对参数的曲线表内，无法代入曲线方程判定该点是否合法"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G-group",
+   "密钥交换消息中 ECPoint 的点编码无法识别（首字节与长度不匹配 X9.62 的任一已定义编码），无法判定是否符合 GB/T 35276-2017 7.1 的未压缩点要求"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "peer-point-validation",
+   "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "cke-c1",
+   "ECC ClientKeyExchange 的 SM2 密文坐标无法取出，C1 是否在曲线上不可判定"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "kx-group",
+   "无法从 ServerKeyExchange 判定密钥交换群"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "cert-path",
+   "证书路径上的签名无任何验签后端能判定（签名算法不在支持范围内），路径是否成立不可判定"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "G-group",
+   "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "cert-crypto",
+   "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "name-binding",
+   "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "pms-check",
+   "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "spki-encoding",
+   "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论"
+  ],
+  [
+   "p01_pki_chain_ok",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p02_pki_revoked_crl",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p03_pki_revoked_after_capture",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p04_pki_issuer_not_ca",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p04_pki_issuer_not_ca",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "p05_pki_pathlen_exceeded",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p05_pki_pathlen_exceeded",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "p06_pki_unknown_critical",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p07_pki_name_constraints",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p07_pki_name_constraints",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "p08_pki_untrusted_root",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p08_pki_untrusted_root",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ],
+  [
+   "p09_pki_ocsp_staple_revoked",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p10_pki_crl_stale",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p10_pki_crl_stale",
+   "revocation",
+   "给出吊销结论的 CRL 或 OCSP 响应已过有效期（nextUpdate 早于查询时刻），结论可能已过时"
+  ],
+  [
+   "p11_pki_crl_forged",
+   "chain-validation",
+   "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验"
+  ],
+  [
+   "p11_pki_crl_forged",
+   "revocation",
+   "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立"
+  ]
+ ],
+ "not_applicable": [
+  [
+   "b06_anon_dh",
+   "C-group",
+   "匿名密钥交换套件按定义不发送证书"
+  ]
+ ],
+ "global_finding": [
+  [
+   "X01",
+   "7ccf672f16e074ab",
+   "10.0.0.51",
+   "b20_shared_cert_host1"
+  ],
+  [
+   "X01",
+   "7ccf672f16e074ab",
+   "10.0.0.52",
+   "b21_shared_cert_host2"
+  ],
+  [
+   "X02",
+   "CN=CIB PKI Intermediate,O=CryptoImpl-Bench TEST ONLY,C=CN",
+   "1ed9ccd770f898e7",
+   "p01_pki_chain_ok"
+  ],
+  [
+   "X02",
+   "CN=CIB PKI Intermediate,O=CryptoImpl-Bench TEST ONLY,C=CN",
+   "252b61c2a36791c6",
+   "p11_pki_crl_forged"
+  ],
+  [
+   "X02",
+   "CN=CIB PKI Intermediate,O=CryptoImpl-Bench TEST ONLY,C=CN",
+   "4bbebd1c88fa2509",
+   "p10_pki_crl_stale"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "04a873193438f2f6",
+   "b08_static_rsa_kx"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "0bd3d14a1ab09cb3",
+   "b22_identity_cert_a"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "1afe637c7130ba51",
+   "b19_rng_reuse_b"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "224ed311bb52b2bf",
+   "b03_tls10_legacy"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "224ed311bb52b2bf",
+   "gm15_tlcp_masquerade"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "35a0d131ccfe09bb",
+   "b23_identity_cert_b"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "594215674e80c0ee",
+   "b25_cert_ku_correct"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "61c9647eef92ab8c",
+   "b04_tls11_legacy"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "66002b4e5f4bd12d",
+   "b09_downgrade_sentinel"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "70161c2ba1f0dee6",
+   "b07_cbc_sha1"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "7ccf672f16e074ab",
+   "b20_shared_cert_host1"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "7ccf672f16e074ab",
+   "b21_shared_cert_host2"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "911c297c04639eee",
+   "b17_client_offers_null"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "ae85a73c2c7da7aa",
+   "b18_rng_reuse_a"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "c7fbb6988579e1d9",
+   "b05_null_cipher"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "ce0f523bddf35380",
+   "b16_version_rollback"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "b02_baseline_tls12"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "b26_client_offers_deflate"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "b27_client_offers_weak_group"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "b28_server_negotiates_deflate"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "b32_no_ems"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "b33_scsv_no_ri"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "b34_ri_ext_no_ri"
+  ],
+  [
+   "X02",
+   "CN=CryptoImpl-Bench Demo Root CA,O=CryptoImpl-Bench Demo,C=CN",
+   "f846c1b5662b0b79",
+   "gm14_profile_confusion"
+  ],
+  [
+   "X02",
+   "CN=gs04 GM Root CA,O=CryptoImpl-Bench GM Demo,C=CN",
+   "2dd876df6d57d958",
+   "gs04_cert_not_sm2"
+  ],
+  [
+   "X02",
+   "CN=gs07 GM Root CA,O=CryptoImpl-Bench GM Demo,C=CN",
+   "e376112c3392caf5",
+   "gs07_cert_sigalg_mismatch"
+  ],
+  [
+   "X02",
+   "CN=gs08 GM Root CA,O=CryptoImpl-Bench GM Demo,C=CN",
+   "85777330cbb348dc",
+   "gs08_cert_point_anomaly"
+  ],
+  [
+   "X02",
+   "CN=gs08b GM Root CA,O=CryptoImpl-Bench GM Demo,C=CN",
+   "64952c3142a1d1e8",
+   "gs08b_cert_point_compressed"
+  ],
+  [
+   "X02",
+   "CN=gs11 GM Root CA,O=CryptoImpl-Bench GM Demo,C=CN",
+   "652674033aca8b66",
+   "gs11_cert_point_off_curve"
+  ],
+  [
+   "X02",
+   "CN=gs13 GM Root CA,O=CryptoImpl-Bench GM Demo,C=CN",
+   "2bf4380fbf9bf5fb",
+   "gs13_cert_sign_rsa"
+  ],
+  [
+   "X03",
+   "819306116383A53BF29EC3CB3397EBA7D738B6388122E154C4ABBBEC2793518C",
+   "b18_rng_reuse_a",
+   "b19_rng_reuse_b"
+  ],
+  [
+   "X03",
+   "819306116383A53BF29EC3CB3397EBA7D738B6388122E154C4ABBBEC2793518C",
+   "b19_rng_reuse_b",
+   "b18_rng_reuse_a"
+  ],
+  [
+   "X04",
+   "alt.example.com",
+   "0bd3d14a1ab09cb3",
+   "b22_identity_cert_a"
+  ],
+  [
+   "X04",
+   "alt.example.com",
+   "35a0d131ccfe09bb",
+   "b23_identity_cert_b"
+  ],
+  [
+   "X05",
+   "95C0D7EF6E6107D7E53F757304BB48260737B8E5632E86D311AFAA48EAF9495B",
+   "b18_rng_reuse_a",
+   "b19_rng_reuse_b"
+  ],
+  [
+   "X05",
+   "95C0D7EF6E6107D7E53F757304BB48260737B8E5632E86D311AFAA48EAF9495B",
+   "b19_rng_reuse_b",
+   "b18_rng_reuse_a"
+  ]
+ ],
+ "confirmed": [
+  [
+   "b02_baseline_tls12",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b02_baseline_tls12",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b03_tls10_legacy",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b04_tls11_legacy",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b05_null_cipher",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b05_null_cipher",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b06_anon_dh",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b07_cbc_sha1",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b07_cbc_sha1",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b08_static_rsa_kx",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b08_static_rsa_kx",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b09_downgrade_sentinel",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b09_downgrade_sentinel",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b10_cert_sha1",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b10_cert_sha1",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b11_cert_rsa1024",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b11_cert_rsa1024",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b12_cert_expired",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b13_cert_selfsigned_nosan",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b14_cert_longlife",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b14_cert_longlife",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b15_cert_overbroad_wildcard",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b15_cert_overbroad_wildcard",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b16_version_rollback",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b16_version_rollback",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b17_client_offers_null",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b17_client_offers_null",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b18_rng_reuse_a",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b18_rng_reuse_a",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b19_rng_reuse_b",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b19_rng_reuse_b",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b20_shared_cert_host1",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b20_shared_cert_host1",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b21_shared_cert_host2",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b21_shared_cert_host2",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b22_identity_cert_a",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b22_identity_cert_a",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b23_identity_cert_b",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b23_identity_cert_b",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b24_cert_ku_mismatch",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b24_cert_ku_mismatch",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b25_cert_ku_correct",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b25_cert_ku_correct",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b26_client_offers_deflate",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b26_client_offers_deflate",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b27_client_offers_weak_group",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b27_client_offers_weak_group",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b28_server_negotiates_deflate",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b28_server_negotiates_deflate",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b29_cert_ecdsa_p192",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b29_cert_ecdsa_p192",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b30_cert_not_yet_valid",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b31_cert_wildcard_private",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b31_cert_wildcard_private",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b32_no_ems",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b32_no_ems",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b33_scsv_no_ri",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b33_scsv_no_ri",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b34_ri_ext_no_ri",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b34_ri_ext_no_ri",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b35_cert_leaf_ca_true",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b35_cert_leaf_ca_true",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "b36_cert_partial_wildcard",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "b36_cert_partial_wildcard",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "cve02_gnutls3614_ticket_ok",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm02_gotlcp_ecdhe_gcm",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm10_t850p2_ecdhe_gcm",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm14_profile_confusion",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm14_profile_confusion",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "gm15_tlcp_masquerade",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm22_t840_ecdhe_gcm",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm27_point_compressed_cke",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm28_point_hybrid_ske",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm29_gotlcp_ecdhe_bare",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm34_point_off_curve_ske",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm35_ske_foreign_curve",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm36_point_unrecognized_ske",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm37_ske_sig_tampered",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm38_cv_sig_tampered",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G11",
+   "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G12",
+   "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G19",
+   "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G20",
+   "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm39_ske_sig_der_padded",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G26",
+   "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G27",
+   "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G23",
+   "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G24",
+   "CertificateVerify 签名已用客户端签名证书公钥独立验签通过"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G25",
+   "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G21",
+   "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "G03",
+   "遵循标准：服务端证书消息含签名证书与加密证书各一张"
+  ],
+  [
+   "p01_pki_chain_ok",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "p01_pki_chain_ok",
+   "C16",
+   "终端实体证书吊销状态为未吊销（来源已验签）"
+  ],
+  [
+   "p01_pki_chain_ok",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p02_pki_revoked_crl",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "p02_pki_revoked_crl",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p03_pki_revoked_after_capture",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "p03_pki_revoked_after_capture",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p04_pki_issuer_not_ca",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p05_pki_pathlen_exceeded",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p06_pki_unknown_critical",
+   "C16",
+   "终端实体证书吊销状态为未吊销（来源已验签）"
+  ],
+  [
+   "p06_pki_unknown_critical",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p07_pki_name_constraints",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p08_pki_untrusted_root",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p09_pki_ocsp_staple_revoked",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "p09_pki_ocsp_staple_revoked",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p10_pki_crl_stale",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "p10_pki_crl_stale",
+   "C16",
+   "终端实体证书吊销状态为未吊销（来源已验签）"
+  ],
+  [
+   "p10_pki_crl_stale",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ],
+  [
+   "p11_pki_crl_forged",
+   "C14",
+   "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）"
+  ],
+  [
+   "p11_pki_crl_forged",
+   "D15",
+   "会话票据不能被全零密钥通过完整性校验"
+  ]
+ ],
+ "weakness": [
+  [
+   "gm01_t850p2_ecc_gcm",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G15",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm03_t850p2_ecc_cbc",
+   "G16",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm18_t850p2_ecdhe_cbc",
+   "G16",
+   "0xE011",
+   "ECDHE_SM4_CBC_SM3"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G15",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm19_t840_ecc_cbc",
+   "G16",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm20_t840_ecc_gcm",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gm21_t840_ecdhe_cbc",
+   "G16",
+   "0xE011",
+   "ECDHE_SM4_CBC_SM3"
+  ],
+  [
+   "gm30_gotlcp_ecdhe_cbc_bare",
+   "G16",
+   "0xE011",
+   "ECDHE_SM4_CBC_SM3"
+  ],
+  [
+   "gm31_gotlcp_ecc_gcm",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G15",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm32_gotlcp_ecc_cbc",
+   "G16",
+   "0xE013",
+   "ECC_SM4_CBC_SM3"
+  ],
+  [
+   "gm33_tlcp_missing_enc_cert",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gm40_ecc_cke_c1_off_curve",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gm41_ecc_cke_c1c2c3_order",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gm42_ecc_cke_x_not_integer",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs01_tlcp_cert_baseline",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs02_cert_role_swap",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs03_cert_key_reuse",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs04_cert_not_sm2",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs05_cert_sig_not_sm2",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs06_spki_algorithm_oid",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs07_cert_sigalg_mismatch",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs08_cert_point_anomaly",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs08b_cert_point_compressed",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs09_cert_no_keyusage",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs10_profile_gate_load_bearing",
+   "G15",
+   "0xE059",
+   "RSA_SM4_GCM_SM3"
+  ],
+  [
+   "gs11_cert_point_off_curve",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs12_cert_sent_twice",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ],
+  [
+   "gs13_cert_sign_rsa",
+   "G15",
+   "0xE053",
+   "ECC_SM4_GCM_SM3"
+  ]
+ ]
+}

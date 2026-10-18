@@ -1,0 +1,146 @@
+diff -ruN tlcp.orig/common.go tlcp/common.go
+--- tlcp.orig/common.go	2026-09-28 12:03:57.571439824 -0400
++++ tlcp/common.go	2026-09-29 00:08:32.331199963 -0400
+@@ -467,6 +467,13 @@
+ 	// 若需要在服务端识别并且使用该参数，请实现 GetCertificate 与 GetKECertificate 方法，
+ 	// 从 ClientHelloInfo 中获取扩展字段，然后根据扩展字段选择合适的证书。
+ 	TrustedCAIndications []TrustedAuthority
++
++	// KeyLogWriter 【可选】用于写入 TLS 密钥材料，格式为 NSS Key Log Format（draft-ietf-tls-keylogfile）
++	// 每行格式为：CLIENT_RANDOM <client_random_hex> <master_secret_hex>
++	// 该文件可被 Wireshark 用于解密 TLCP 流量。
++	//
++	// 注意：KeyLogWriter 应当仅在调试或测试环境中使用，生产环境中不应启用。
++	KeyLogWriter io.Writer
+ }
+ 
+ // Clone 复制一个新的连接配置对象
+@@ -729,3 +736,44 @@
+ func (e *CertificateVerificationError) Unwrap() error {
+ 	return e.Err
+ }
++
++// writeKeyLog 将 TLS 密钥材料写入 KeyLogWriter（如果已配置）
++// 格式为 NSS Key Log Format：CLIENT_RANDOM <client_random_hex> <master_secret_hex>
++func (c *Conn) writeKeyLog(clientRandom, masterSecret []byte) error {
++	if c.config.KeyLogWriter == nil {
++		return nil
++	}
++
++	// 确保长度正确
++	if len(clientRandom) != 32 || len(masterSecret) != 48 {
++		return fmt.Errorf("tlcp: invalid keylog parameters (client_random=%d, master_secret=%d)",
++			len(clientRandom), len(masterSecret))
++	}
++
++	// 格式化为十六进制字符串
++	line := fmt.Sprintf("CLIENT_RANDOM %x %x\n",
++		clientRandom, masterSecret)
++
++	// 写入（注意：KeyLogWriter 应该是线程安全的）
++	_, err := c.config.KeyLogWriter.Write([]byte(line))
++	return err
++}
++
++// writeClientSecrets [keylog 补丁] 客户端侧额外导出，供离线独立推导核对：
++//
++//	PMS_CLIENT_RANDOM <client_random> <pre_master_secret(48)>        —— NSS 标准标签
++//	TLCP_SM2KX_CLIENT_EPHEMERAL <client_random> <r_B(32)>            —— 自定义标签，仅 ECDHE
++//
++// 标签在 NSS 格式里未知时按惯例被忽略（Wireshark 即如此），不影响 CLIENT_RANDOM 行的使用。
++func (c *Conn) writeClientSecrets(clientRandom, pms, eph []byte) error {
++	if c.config.KeyLogWriter == nil || len(pms) == 0 {
++		return nil
++	}
++	line := fmt.Sprintf("PMS_CLIENT_RANDOM %x %x\n", clientRandom, pms)
++	if len(eph) == 32 {
++		line += fmt.Sprintf("TLCP_SM2KX_CLIENT_EPHEMERAL %x %x\n", clientRandom, eph)
++	}
++	_, err := c.config.KeyLogWriter.Write([]byte(line))
++	return err
++}
++
+diff -ruN tlcp.orig/handshake_client.go tlcp/handshake_client.go
+--- tlcp.orig/handshake_client.go	2026-09-28 12:03:57.571627504 -0400
++++ tlcp/handshake_client.go	2026-09-29 00:08:32.315359964 -0400
+@@ -42,6 +42,9 @@
+ 	authCert         *Certificate        // 客户端认证密钥对
+ 	encCert          *Certificate        // 客户端加密证书
+ 	peerCertificates []*x509.Certificate // 服务端证书，依次为签名证书、加密证书
++	// [keylog 补丁] 仅在 Config.KeyLogWriter 非空时填充，握手结束写入 keylog 后置零
++	klPreMaster []byte // 预主密钥副本
++	klEphemeral []byte // ECDHE：本端（响应方 B）临时私钥 r_B 的 32 字节标量
+ }
+ 
+ func (c *Conn) makeClientHello() (*clientHelloMsg, error) {
+@@ -298,6 +301,18 @@
+ 
+ 	atomic.StoreUint32(&c.handshakeStatus, 1)
+ 
++	// 写入 keylog（在清零 masterSecret 之前）
++	if err := c.writeKeyLog(hs.hello.random, hs.masterSecret); err != nil {
++		return err
++	}
++	// [keylog 补丁] 客户端侧额外导出 PMS 与 ECDHE 临时私钥（会话恢复时两者为空，不写）
++	if err := c.writeClientSecrets(hs.hello.random, hs.klPreMaster, hs.klEphemeral); err != nil {
++		return err
++	}
++	setZero(hs.klPreMaster)
++	setZero(hs.klEphemeral)
++	hs.klPreMaster, hs.klEphemeral = nil, nil
++
+ 	// 握手成功，对主密钥进行置零，握手重用时主密钥从会话中获取
+ 	setZero(hs.masterSecret)
+ 	hs.masterSecret = nil
+@@ -430,6 +445,16 @@
+ 		_ = c.sendAlert(alertInternalError)
+ 		return err
+ 	}
++	if c.config.KeyLogWriter != nil {
++		// [keylog 补丁] PMS 马上会被置零，先留副本；ECDHE 再取临时私钥。
++		// 只有内置 sm2ke 能取到 r_B；用户自带 SM2KeyAgreement（如密码机）时取不到，就不写该行。
++		hs.klPreMaster = append([]byte(nil), preMasterSecret...)
++		if ka, ok := keyAgreement.(*sm2ECDHEKeyAgreement); ok {
++			if ke, ok := ka.ke.(*sm2ke); ok && ke.respEPrv != nil {
++				hs.klEphemeral = ke.respEPrv.Bytes()
++			}
++		}
++	}
+ 	if ckx != nil {
+ 		if _, err = c.writeHandshakeRecord(ckx, &hs.finishedHash); err != nil {
+ 			return err
+diff -ruN tlcp.orig/handshake_server.go tlcp/handshake_server.go
+--- tlcp.orig/handshake_server.go	2026-09-28 12:03:57.572097117 -0400
++++ tlcp/handshake_server.go	2026-09-28 12:03:57.584719930 -0400
+@@ -115,6 +115,11 @@
+ 	}
+ 	atomic.StoreUint32(&c.handshakeStatus, 1)
+ 
++	// 写入 keylog（在清零 masterSecret 之前）
++	if err := c.writeKeyLog(hs.clientHello.random, hs.masterSecret); err != nil {
++		return err
++	}
++
+ 	// 握手成功，对主密钥置零，握手重用基于会话缓存中的主密钥
+ 	setZero(hs.masterSecret)
+ 	hs.masterSecret = nil
+diff -ruN tlcp.orig/key_schedule.go tlcp/key_schedule.go
+--- tlcp.orig/key_schedule.go	2026-09-28 12:03:57.572307078 -0400
++++ tlcp/key_schedule.go	2026-09-29 00:08:32.323279963 -0400
+@@ -35,6 +35,9 @@
+ 	keyLen int              // only used by sponsor/server side
+ 	uid    []byte           // only used by sponsor/server side
+ 	ePrv   *ecdh.PrivateKey // only used by sponsor/server side
++	// [keylog 补丁] 响应方（TLCP 客户端）的临时私钥 r_B。原实现用完即丢；
++	// 仅当 Config.KeyLogWriter 非空时由握手代码读出写入 keylog，供离线独立推导 PMS。
++	respEPrv *ecdh.PrivateKey
+ }
+ 
+ func newSM2KeyKE(rd io.Reader, prv *ecdh.PrivateKey) *sm2ke {
+@@ -95,5 +98,6 @@
+ 		return nil, nil, err
+ 	}
+ 
++	s.respEPrv = ePrv // [keylog 补丁] 留给 keylog 导出
+ 	return ePrv.PublicKey(), sharedKey, nil
+ }

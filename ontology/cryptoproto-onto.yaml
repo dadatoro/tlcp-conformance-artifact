@@ -1,0 +1,1903 @@
+# =====================================================================
+#  CryptoProto-Onto v3.1 —— 密码协议实现缺陷检测领域本体
+#
+#  这份文件不是文档，是 **可执行的契约**：
+#    * 抽取层发出的每一条事实，其关系名、元数、参数值域都必须在此声明；
+#    * 规则层引用的每一个谓词，同样必须在此声明；
+#    * 每条规则必须能解析到 spec_clauses.yaml 中真实存在的规范条款。
+#  任一条不满足，系统在加载期直接报错 —— 本体与实现不允许各说各话。
+#
+#  同时它也是 KG 的 schema：每个谓词声明了如何映射为图中的节点与边，
+#  以及导出 Soufflé 时的 .decl 类型。一份声明，三处消费。
+#
+#  v3.0（2026-09-23）两处变化：
+#    * 增加协议剖面（ProtocolProfile）作为一等概念。剖面决定条款集、
+#      报文语法与规则适用域——同一个套件属性在 GB/T 38636-2020 与
+#      RFC 9325 下的规范含义并不相同，不做隔离就会产生结构性假阳性。
+#    * 参数层的每个参数增加 `tier`，区分 registered（IANA 登记）/
+#      normative（标准规范表或实现侧镜像）/ derived（确定性推导）。
+#      原先笼统称作"注册表"的东西里，只有码点→标识符一层名副其实。
+#
+#  v3.1（2026-09-23，A-P1 证书层）三处变化：
+#    * 新增 cert_eku / cert_eku_ext / cert_der_unparsable / cert_key_anomaly
+#      四个谓词，以及 cert_enc_usage（2026-09-29 作为孤儿视图删除）/ cert_eku_server_ok 两个中间视图与
+#      sm2_cert_branch / kx_requires_ku / tls_server_eku 三条策略表。
+#    * **谓词 ID 与类 ID 的唯一性现在是加载期门禁。** v3.0 新增的 20 个谓词
+#      从 R23 起编号，与既有谓词全线撞号却无人察觉——ID 是谓词在论文、
+#      KG schema 图与条款矩阵里的对外标识，撞号会让同一个编号指向两个
+#      东西，而三处消费方各自解析、谁都不报错。已重编为 R48–R67。
+#    * YAML 改用拒绝重复键的加载器。PyYAML 默认对重复键取最后一个，
+#      spec_clauses.yaml 里 RFC5280#4.1.1.2 就这样被覆盖了很久。
+#
+#  v3.4（2026-09-28，B-1/K 组验签预言机接入第一期）：
+#    * 新增 cert_sig_oracle（R78）与 OracleVerdict 枚举、新 kind: oracle。
+#      叶证书签名的外部预言机判定（Tongsuo/GmSSL/openHiTLS），携带 SM2
+#      签名者 ID 假设，不可与 kind: computed 混为一谈——后者是对已观测
+#      字节的本地确定性计算，不依赖任何无法证实的假设。
+#
+#  v3.5（2026-09-28 当天第二次改动）：
+#    * cert_sig_oracle 加 idx 字段。第一版只验链里下标 0（签名证书）的
+#      签名，漏了加密证书——用户当面问起"双证书验证"才发现。改为对链里
+#      每一张非 CA 证书各自独立验，idx 字段用来区分是哪一张的判定结果。
+#    * 新增 cert_sig_bad_session（D17），G22 的 confirmed 分支需要一个
+#      会话级否定前提——理由与 cert_point_bad_session（D16）完全一致：
+#      confirmed 没有 subject 字段，"证书链签名已通过验证"是整条链级别
+#      的宣称，签名证书与加密证书任一张真正 invalid 都不能再这么说。
+# =====================================================================
+
+namespace: "https://cryptoimpl-bench.org/onto#"
+version: "3.5"
+
+# ---------------------------------------------------------------- 实体类
+classes:
+  Session:
+    id: E01
+    label: TLS 会话
+    note: 一次完整的 TCP 连接内的 TLS 握手，以样本/流标识
+  Endpoint:
+    id: E02
+    label: 网络端点
+    note: ip:port，用于区分"同一证书部署在几台主机上"
+  ProtocolVersion:
+    id: E03
+    label: 协议版本
+  CipherSuite:
+    id: E04
+    label: 密码套件
+  NamedGroup:
+    id: E05
+    label: 密钥交换群
+  Extension:
+    id: E06
+    label: TLS 扩展
+  Certificate:
+    id: E07
+    label: X.509 证书
+    note: 以 DER 的 SHA-256 前 16 位十六进制为标识，天然跨会话可关联
+  Issuer:
+    id: E08
+    label: 签发者
+    note: 证书 issuer 的 RFC4514 DN；用于计算弱 CA 的波及面
+  DnsName:
+    id: E09
+    label: DNS 名称
+    note: SAN 条目或 SNI 主机名
+  RandomValue:
+    id: E10
+    label: 随机值
+    note: ClientHello/ServerHello.random。跨会话重复即随机源失效
+  Finding:
+    id: E11
+    label: 检出结论
+  CrossSessionFinding:
+    id: E12
+    label: 跨会话结论
+    note: 单会话规则在原理上无法得出的结论，KG 的不可替代之处
+  Rule:
+    id: E13
+    label: 判定规则
+  SpecClause:
+    id: E14
+    label: 规范条款
+    note: 结论溯源的锚点。RFC / CA-B BR 的具体条款
+  PolicyThreshold:
+    id: E15
+    label: 策略阈值
+    note: 合规基线参数，与规则逻辑解耦
+  ObservabilityGap:
+    id: E16
+    label: 可观测性缺口
+    note: 不可判定与不适用的载体
+
+  # ---- v3.0 新增：协议剖面与国密扩展 ----
+  ProtocolProfile:
+    id: E17
+    label: 协议剖面
+    note: |
+      一次会话所归属的规范集合（tls / tlcp / tlcp_ext / tls13_sm / unknown）。
+      剖面决定条款集、报文语法与规则适用域，必须由结构证据判定；
+      不能仅因出现 SM2/SM3/SM4 就归入 TLCP——RFC 8998 剖面同样全用 SM 算法。
+  CertificateRole:
+    id: E18
+    label: 证书角色
+    note: |
+      TLCP 双证书体系中的签名证书与加密证书。角色由 Certificate 消息内的
+      索引确定，与链序（leaf/chain）是两个正交维度。
+  KeyExchangeBranch:
+    id: E19
+    label: 密钥交换分支
+    note: ECC / ECDHE / IBC / IBSDH / RSA。GB/T 38636-2020 对不同分支规定了
+          不同的证书要求与消息结构，规则必须带分支前提
+  SignatureScheme:
+    id: E20
+    label: 签名方案
+    note: TLS SignatureScheme 封闭集条目，如 sm2sig_sm3 (0x0708)
+  KeyUsageBit:
+    id: E21
+    label: 密钥用途位
+    note: X.509 KeyUsage 扩展的单个比特位，用于签名/加密证书的角色绑定校验
+  AlgorithmOID:
+    id: E22
+    label: 算法对象标识符
+    note: 以点分十进制表示的 OID。判定"是否真国密证书"必须看 OID 而非算法名，
+          因为同一算法在不同库中名称不一
+  HandshakeMessage:
+    id: E23
+    label: 握手消息
+    note: ClientKeyExchange / ServerKeyExchange 等消息实例，承载线上结构检查的证据锚点
+  SpkiEncoding:
+    id: E24
+    label: 公钥信息编码形式
+    note: SubjectPublicKeyInfo 中 AlgorithmIdentifier 的编码形式，
+          区分 GM/T 0015 要求的 id-ecPublicKey 形式与 SM2-OID 形式
+  EkuPurpose:
+    id: E25
+    label: 扩展密钥用途
+    note: ExtendedKeyUsage 中的单个用途。刻意用类而非枚举——EKU 的 OID 空间
+          是开放的，各行业都在其下注册自有用途，用枚举必然在遇到未知 OID 时
+          把合法证书判成值域越界
+
+# ---------------------------------------------------------------- 值域枚举
+enums:
+  ObservedAspect: [client_hello, server_hello, certificate_chain, kx_group,
+                   protocol_profile, server_key_exchange, client_key_exchange,
+                   cert_roles, signature_schemes]
+  YesNo: ["yes", "no"]   # 必须加引号：YAML 会把裸 yes/no 解析成布尔值
+  Side: [client, server]
+  CertRole: [leaf, chain]
+  TimeStatus: [valid, expired, not_yet_valid]
+  NameVerdict: [match, mismatch, cn_fallback]
+  WildcardScope: [crosses_public_suffix, private_namespace, normal]
+  Flag01: [0, 1]
+  # ---- 2026-09-29 证书路径与吊销 ----
+  PathStatus: [valid, invalid, no_path, undetermined]
+  RevocationStatus: [good, revoked_at_capture, revoked_after_capture, undetermined]
+  HopVerdict: [valid, invalid, undetermined]
+  PathProblem: [expired, not_yet_valid, issuer_not_ca, issuer_no_keycertsign, pathlen_exceeded,
+                unknown_critical_extension, name_constraints_not_permitted, name_constraints_excluded,
+                signature_invalid]
+  AccessVia: [url_map, network, skipped]
+  OkFail: [ok, fail]
+
+  # ---- v3.0 新增 ----
+  ProtocolProfileId: [tls, tlcp, tlcp_ext, tls13_sm, unknown]
+  ProfileFamily: [tls, tlcp, unknown]
+  TlcpCertRole: [sign, enc, chain, unknown]
+  SpkiForm: [ec_named_curve, algorithm_oid, other]
+  CkeLayout: [u16_prefixed, bare, unparsable]
+  # 线上 ECPoint 的点编码形式（X9.62 §4.4.2）。取值域必须与
+  # `tlsparse.classify_ec_point()` 的返回值**逐字对应**——A-P2 的教训是
+  # 抽取层发了本体没声明的取值，8 份样本全部卡在加载期门禁。
+  EcPointEncoding: [uncompressed, compressed, hybrid, unrecognized]
+  # 点的**数学**有效性，与上面的编码形式正交：同一个点可以
+  # 『编码合规但不在曲线上』（改掉 X 一个比特即是），也可以
+  # 『编码不合规但确实是曲线上的点』（压缩点就是如此）。
+  # 合成一个枚举会让这两种情形无法分别表达，故必须分开。
+  # 取值必须与 eccurve.py 的返回值逐字对应。
+  PointValidity: [on_curve, off_curve, undecidable]
+  # 点出现在哪条密钥交换消息里。两个槽位独立判定：服务端与客户端
+  # 可能由不同代码路径编码，实测中确实出现过一侧合规一侧不合规。
+  KxPointSlot: [server_key_exchange, client_key_exchange]
+  # 握手签名所在消息（hs_sig，R88）
+  HsSigSlot: [server_key_exchange, certificate_verify]
+  HsSigVerdict: [valid, invalid, undecidable]
+  # 握手签名值的编码结构（hs_sig_struct，R89）。ber_long_length 合法但非 DER，只记录不判违规
+  SigStructure: [der, ber_long_length, bad]
+  # ECC CKE 中 SM2 密文 C1 是否在曲线上（cke_sm2cipher，R90）
+  C1Validity: [on_curve, off_curve, unreadable]
+  KuBit: [digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment,
+          keyAgreement, keyCertSign, cRLSign, encipherOnly, decipherOnly]
+  # 验签预言机的判定结果。取值必须与 `cryptoimpl/oracle/base.py` 的
+  # `Verdict` 枚举逐字对应——两边各自维护一份会重演 EcPointEncoding
+  # 那次教训（抽取层发了本体没声明的取值，样本全部卡在加载期门禁）。
+  OracleVerdict: [valid, invalid, indeterminate, unavailable]
+  # 会话票据保护密钥核验（R87）。取值必须与 cryptoimpl/tlsticket.py 的 zero_key_verdict 逐字对应
+  TicketKeyVerdict: [zero_key_confirmed, not_zero_key, unknown_format]
+
+# ---------------------------------------------------------------- 谓词
+#  kind:  observed  直接读自字节
+#         computed  标准规定的确定性算法结果（预言机输出，本身即证据）
+#         registry  注册表导入（IANA / OpenSSL），不经语言模型
+#         dimension 维度表
+#         policy    合规基线阈值，定义在 rules.dl 中
+#         derived   规则推导所得
+#         oracle    外部密码库通过网络/子进程给出的判定，携带外部假设
+#                   （见结果的 caveat 字段），需要调用方显式注册后端才会
+#                   产生；与 computed 的区别是 computed 是对**已观测字节**
+#                   的本地确定性计算（不依赖任何外部假设），oracle 则依赖
+#                   一个无法从流量本身证实的假设（此处是 SM2 签名者 ID），
+#                   两者的 SR 分级因此不同，不能混为一谈
+#  evidence: required 必须带字节级证据 / optional / none
+#  graph:  如何映射为 KG。subject 为主语参数下标；
+#          edge  = {pred, object: 参数下标}    → 产生一条边
+#          props = {参数下标: 属性名}           → 写为主语节点的属性
+predicates:
+
+  # ---- 会话与抓包 -------------------------------------------------
+  session:
+    id: R00
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: 会话实体本身
+
+  capture_time:
+    id: R01
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: epoch, datatype: int}
+      - {name: source, datatype: string}
+    graph: {subject: 0, props: {1: captureTime, 2: captureTimeSource}}
+    doc: 采集时刻及其来源。证书时效判定以采集时刻为基准，不用分析时刻
+
+  server_endpoint:
+    id: R02
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: ip, class: Endpoint}
+      - {name: port, datatype: int}
+    graph: {subject: 0, edge: {pred: servedBy, object: 1}}
+    doc: 服务端端点，跨会话关联的锚之一
+
+  observed:
+    id: R03
+    kind: observed
+    encodes_absence: conditional
+    absence_when: {arg: status, values: ["no"]}
+    absence_note: >-
+      status=no 断言该侧面未能观测到。这是本体中最基础的缺失编码，U 组规
+      则正向消费它来产出 undetermined。status=yes 必须以『真的解析成功』
+      为条件，不得由『没报错』推出。
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: aspect, enum: ObservedAspect}
+      - {name: status, enum: YesNo}
+    graph: {subject: 0}
+    doc: 可观测性声明。"看不见"必须显式发出，不得沉默
+
+  # ---- 版本与套件 -------------------------------------------------
+  num_label:
+    id: R47
+    kind: dimension
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: value, datatype: int}
+      - {name: label, datatype: string}
+    graph: {}
+    doc: |
+      数值到其字符串形式的维度表。结论的 detail 字段是 symbol，
+      而阈值比较必须在 number 上做，两者需要一次显式转换。
+      Datalog 没有内建的 to_string（Soufflé 有，但我们的求值器没有），
+      用维度表连接是标准做法，好处是 **两个引擎跑的规则文本完全一致**，
+      不需要为某个引擎另写一份规则。
+
+  version_rank:
+    id: R04
+    kind: dimension
+    encodes_absence: false
+    evidence: none
+    args: [{name: version, class: ProtocolVersion}, {name: rank, datatype: int}]
+    graph: {subject: 0, props: {1: rank}}
+    doc: 版本序关系维度表
+
+  offered_max_version:
+    id: R05
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: version, class: ProtocolVersion}
+      - {name: rank, datatype: int}
+    graph: {subject: 0, edge: {pred: offersMaxVersion, object: 1}}
+    doc: 客户端提供的最高版本（证据须指向真正支撑结论的那两个字节）
+
+  negotiated_version:
+    id: R06
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: version, class: ProtocolVersion}
+      - {name: rank, datatype: int}
+    graph: {subject: 0, edge: {pred: negotiatedVersion, object: 1}}
+    doc: 实际协商版本（须按 RFC 8446 §4.2.1 校验后采信）
+
+  offered_suite:
+    id: R07
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: code, class: CipherSuite, tier: observed}
+      # iana_name 不是从字节读来的，是拿 code 去参数封闭集里查的
+      - {name: iana_name, datatype: string, tier: registered}
+    graph: {subject: 0, edge: {pred: offersSuite, object: 1}}
+    doc: ClientHello 提供的套件
+
+  negotiated_suite:
+    id: R08
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: code, class: CipherSuite, tier: observed}
+      - {name: iana_name, datatype: string, tier: registered}
+    graph: {subject: 0, edge: {pred: negotiatedSuite, object: 1}}
+    doc: ServerHello 协商的套件
+
+  suite:
+    id: R09
+    kind: closed_set
+    encodes_absence: false
+    evidence: none
+    # 一条谓词里同时含三种来源，所以 tier 必须声明在参数级而不是谓词级。
+    # aead/pfs/anon 是 D02/D03/D04/D06/D12 的判定依据，而它们是推导值——
+    # IANA 从未发布过 Kx/Au/Enc/Mac 分解，更没说过某个套件"没有前向保密"。
+    args:
+      - {name: code, class: CipherSuite, tier: registered}
+      - {name: iana_name, datatype: string, tier: registered}
+      - {name: kx, datatype: string, tier: normative}
+      - {name: au, datatype: string, tier: normative}
+      - {name: enc_algo, datatype: string, tier: normative}
+      - {name: enc_bits, datatype: int, tier: normative}
+      - {name: enc_mode, datatype: string, tier: derived}
+      - {name: mac, datatype: string, tier: normative}
+      - {name: aead, enum: Flag01, tier: derived}
+      - {name: pfs, enum: Flag01, tier: derived}
+      - {name: anon, enum: Flag01, tier: derived}
+    graph:
+      subject: 0
+      props: {1: ianaName, 2: kx, 3: au, 4: encAlgo, 5: encBits,
+              6: encMode, 7: mac, 8: aead, 9: pfs, 10: anonymous}
+    doc: 套件属性表，来自 openssl ciphers -V -stdname（IANA 注册表的实现侧镜像）
+
+  offered_group:
+    id: R10
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: group, class: NamedGroup, tier: registered}
+      # bits 是 NIST SP 800-57 的安全强度折算值，IANA 不发布该列；
+      # D08 正是拿它比阈值，故必须标明来源等级
+      - {name: bits, datatype: int, tier: derived}
+    graph: {subject: 0, edge: {pred: offersGroup, object: 1}}
+    doc: 客户端提供的命名群
+
+  negotiated_group:
+    id: R11
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: group, class: NamedGroup, tier: registered}
+      # bits 是 NIST SP 800-57 的安全强度折算值，IANA 不发布该列；
+      # D08 正是拿它比阈值，故必须标明来源等级
+      - {name: bits, datatype: int, tier: derived}
+    graph: {subject: 0, edge: {pred: negotiatedGroup, object: 1}}
+    doc: 协商的密钥交换群（须按套件 kx 分派解析，否则 DHE 弱参数不可见）
+
+  compression_offered:
+    id: R12
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}, {name: method, datatype: int}]
+    graph: {subject: 0}
+    doc: 客户端提供的压缩方法
+
+  compression_negotiated:
+    id: R13
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: sid, class: Session}, {name: method, datatype: int}]
+    graph: {subject: 0, props: {1: compressionMethod}}
+    doc: 协商的压缩方法
+
+  # ---- 扩展 -------------------------------------------------------
+  ext_present:
+    id: R14
+    kind: observed
+    encodes_absence: false
+    evidence: optional
+    args:
+      - {name: sid, class: Session}
+      - {name: side, enum: Side}
+      - {name: ext, class: Extension}
+    graph: {subject: 0, edge: {pred: hasExtension, object: 2}}
+    doc: 观测到的扩展
+
+  ext_absent:
+    id: R15
+    kind: computed
+    encodes_absence: true
+    absence_note: >-
+      闭世界结论：抽取层确认该 Hello 已完整观测、其中没有此扩展。『没有
+      』这个否定在抽取层完成，引擎只看到一条正向事实，Soufflé 的分层分析
+      看不见它。其合法性双重依赖：ext_list_incomplete 未发出，且当前剖面
+      确实定义了该扩展。
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: side, enum: Side}
+      - {name: ext, class: Extension}
+    graph: {subject: 0}
+    doc: 闭世界结论：该 Hello 已完整观测且其中没有此扩展
+
+  ext_list_incomplete:
+    id: R16
+    kind: observed
+    encodes_absence: false
+    absence_note: >-
+      这是对扩展块长度不自洽的**积极观测**（声明长度与实际字节数不符），
+      不是『扩展缺失』。作用恰好相反：它一旦发出，就禁止对该 Hello 下 ex
+      t_absent 的闭世界结论。
+    evidence: none
+    args: [{name: sid, class: Session}, {name: side, enum: Side}]
+    graph: {subject: 0}
+    doc: 扩展块长度不自洽，不得据此下"扩展缺失"的闭世界结论
+
+  sni:
+    id: R17
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: sid, class: Session}, {name: host, class: DnsName}]
+    graph: {subject: 0, edge: {pred: requestedName, object: 1}}
+    doc: 客户端请求的主机名（身份标识，跨会话关联的锚之一）
+
+  # ---- 随机值（跨会话复用检测的基础）-------------------------------
+  client_random:
+    id: R18
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: sid, class: Session}, {name: hex, class: RandomValue}]
+    graph: {subject: 0, edge: {pred: clientRandom, object: 1}}
+    doc: ClientHello.random 全 32 字节。跨会话重复即客户端随机源失效
+
+  server_random:
+    id: R19
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: sid, class: Session}, {name: hex, class: RandomValue}]
+    graph: {subject: 0, edge: {pred: serverRandom, object: 1}}
+    doc: ServerHello.random 全 32 字节
+
+  server_random_suffix:
+    id: R20
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: sid, class: Session}, {name: hex, datatype: string}]
+    graph: {subject: 0, props: {1: serverRandomSuffix}}
+    doc: ServerHello.random 末 8 字节，用于比对降级哨兵
+
+  downgrade_sentinel:
+    id: R21
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args: [{name: sid, class: Session}, {name: version, class: ProtocolVersion}]
+    graph: {subject: 0, props: {1: downgradeSentinel}}
+    doc: RFC 8446 §4.1.3 降级哨兵比对结果
+
+  # ---- 证书 -------------------------------------------------------
+  cert:
+    id: R22
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: index, datatype: int}
+      - {name: fp, class: Certificate}
+      - {name: role, enum: CertRole}
+    graph: {subject: 0, edge: {pred: presentsCertificate, object: 2}}
+    doc: 会话中出示的证书及其在链中的位置
+
+  cert_sig_hash:
+    id: R23
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: hash, datatype: string}]
+    graph: {subject: 0, props: {1: signatureHash}}
+    doc: 证书签名摘要算法
+
+  cert_pubkey:
+    id: R24
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: key_type, datatype: string}
+      - {name: bits, datatype: int}
+    graph: {subject: 0, props: {1: keyType, 2: keyBits}}
+    doc: 证书公钥类型与强度
+
+  cert_time_status:
+    id: R25
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: status, enum: TimeStatus}]
+    graph: {subject: 0, props: {1: timeStatus}}
+    doc: 以采集时刻为基准的时效判定
+
+  cert_validity_days:
+    id: R26
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: days, datatype: int}]
+    graph: {subject: 0, props: {1: validityDays}}
+    doc: 有效期天数（向上取整）
+
+  cert_not_before_epoch:
+    id: R27
+    kind: observed
+    encodes_absence: false
+    absence_note: >-
+      notBefore 是 X.509 字段名，`not` 是字段名的一部分，与缺失语义无关
+      。
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: epoch, datatype: int}]
+    graph: {subject: 0, props: {1: notBefore}}
+    doc: 签发时点。有效期上限是它的分段函数，故必须入事实
+
+  cert_self_issued:
+    id: R28
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: flag, enum: Flag01}]
+    graph: {subject: 0, props: {1: selfIssued}}
+    doc: issuer == subject。注意这是 self-issued，未验签，不等于 self-signed
+
+  cert_ca_flag:
+    id: R29
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: flag, enum: Flag01}]
+    graph: {subject: 0, props: {1: basicConstraintsCA}}
+    doc: basicConstraints 的 CA 标志
+
+  cert_cn:
+    id: R30
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: cn, datatype: string}]
+    graph: {subject: 0, props: {1: commonName}}
+    doc: Subject CN
+
+  cert_issuer:
+    id: R31
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: issuer_dn, class: Issuer}]
+    graph: {subject: 0, edge: {pred: issuedBy, object: 1}}
+    doc: 签发者 DN。弱 CA 的波及面靠它计算
+
+  cert_san_ext:
+    id: R32
+    kind: observed
+    encodes_absence: conditional
+    absence_when: {arg: flag, values: [0]}
+    absence_note: >-
+      flag=0 断言证书没有 subjectAltName 扩展。『没有扩展』与『有扩展但
+      无 dNSName 条目』是两回事，后者表现为 cert_san 的空集，不能互相替
+      代。
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: flag, enum: Flag01}]
+    graph: {subject: 0, props: {1: hasSANExtension}}
+    doc: 是否含 subjectAltName 扩展
+
+  cert_san:
+    id: R33
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: dns, class: DnsName}]
+    graph: {subject: 0, edge: {pred: coversName, object: 1}}
+    doc: SAN 中的 dNSName 条目
+
+  cert_san_ip:
+    id: R34
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: ip, datatype: string}]
+    graph: {subject: 0}
+    doc: SAN 中的 iPAddress 条目
+
+  cert_wildcard_scope:
+    id: R35
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: pattern, datatype: string}
+      - {name: scope, enum: WildcardScope}
+    graph: {subject: 0}
+    doc: 通配符覆盖面判定（判据是通配符右侧是否恰为公共后缀）
+
+  cert_name_syntax_invalid:
+    id: R36
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: name, datatype: string}
+      - {name: reason, datatype: string}
+    graph: {subject: 0}
+    doc: RFC 9525 §6.3 通配符语法违规（与"覆盖过宽"是两类问题）
+
+  name_match:
+    id: R37
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: fp, class: Certificate}
+      - {name: verdict, enum: NameVerdict}
+      - {name: matched, datatype: string}
+    graph: {subject: 0}
+    doc: RFC 9525 名称匹配算法的输出（预言机结果，本身即证据）
+
+  cert_unparsable:
+    id: R38
+    kind: observed
+    encodes_absence: false
+    absence_note: >-
+      断言证书字节存在但解析失败，是一次**已发生的失败事件**，不是『没有
+      证书』。三者必须分开：没有证书 = cert_not_applicable；有证书但看不
+      见 = observed(...,'no')；有字节但解不开 = 本谓词。
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: index, datatype: int}
+      - {name: reason, datatype: string}
+    graph: {subject: 0}
+    doc: 证书存在但解析失败 —— 必须区别于"没有证书"
+
+  cert_not_applicable:
+    id: R39
+    kind: computed
+    encodes_absence: true
+    absence_note: >-
+      断言该会话概念上没有证书可判定（如匿名套件本就不发证书）。与 undet
+      ermined（证书存在但观测不到）必须分开——前者是对象不存在，后者是证
+      据不足，混用会把『不适用』读成『合规』。
+    evidence: none
+    args: [{name: sid, class: Session}, {name: reason, datatype: string}]
+    graph: {subject: 0}
+    doc: 概念上不适用（如匿名套件本就不发证书），区别于不可判定
+
+  # ---- 抓包质量与协议违规 ------------------------------------------
+  capture_truncated:
+    id: R40
+    kind: observed
+    encodes_absence: false
+    absence_note: >-
+      截断帧数的积极计数（快照长度不足）。它与 stream_gap 同类，是对观测
+      完整性的积极陈述，据此产出的是 undetermined 而非缺失结论。
+    evidence: none
+    args: [{name: sid, class: Session}, {name: frames, datatype: int}]
+    graph: {subject: 0}
+    doc: 快照长度截断的帧数（-1 表示记录层声明长度超出流长度）
+
+  stream_gap:
+    id: R41
+    kind: observed
+    encodes_absence: false
+    absence_note: >-
+      TCP 流空洞的积极观测（序列号不连续）。同 capture_truncated。
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: side, enum: Side}
+      - {name: offset, datatype: int}
+      - {name: bytes, datatype: int}
+    graph: {subject: 0}
+    doc: TCP 流空洞
+
+  multiple_streams:
+    id: R42
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}, {name: count, datatype: int}]
+    graph: {subject: 0}
+    doc: pcap 含多条 TCP 流，仅分析其一
+
+  malformed:
+    id: R43
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: where, datatype: string}
+      - {name: detail, datatype: string}
+    graph: {subject: 0}
+    doc: 结构异常
+
+  protocol_violation:
+    id: R44
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: clause_key, datatype: string}
+      - {name: detail, datatype: string}
+    graph: {subject: 0}
+    doc: 违反规范强制要求；这类违规本身可被用于规避检测
+
+  handshake_alert:
+    id: R45
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: side, enum: Side}
+      - {name: description, datatype: string}
+    graph: {subject: 0, props: {2: alert}}
+    doc: 明文阶段的 Alert
+
+  hello_retry_request:
+    id: R46
+    kind: observed
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: 观测到 HelloRetryRequest（其 key_share 是请求的群而非协商结果）
+
+  # ---- 策略阈值（定义在 rules.dl）----------------------------------
+  weak_sig_hash:
+    id: P01
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: hash, datatype: string}]
+    graph: {subject: 0}
+    doc: 废止的签名摘要清单
+  min_rsa_bits:
+    id: P02
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: bits, datatype: int}]
+    graph: {subject: 0}
+    doc: RSA 模长下限
+  min_ecdsa_bits:
+    id: P03
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: bits, datatype: int}]
+    graph: {subject: 0}
+    doc: ECDSA 曲线强度下限
+  min_version_rank:
+    id: P04
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: rank, datatype: int}]
+    graph: {subject: 0}
+    doc: 允许的最低协商版本
+  min_group_bits:
+    id: P05
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: bits, datatype: int}]
+    graph: {subject: 0}
+    doc: 密钥交换群安全强度下限
+  validity_limit:
+    id: P06
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: from_epoch, datatype: int}
+      - {name: to_epoch, datatype: int}
+      - {name: max_days, datatype: int}
+    graph: {subject: 0}
+    doc: 证书有效期上限是 notBefore 的分段函数（CA/B BR SC-081v3）
+
+  # ---- 推导结论 ----------------------------------------------------
+  finding:
+    id: D01
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: rule, class: Rule}
+      - {name: subject, datatype: string}
+      - {name: detail, datatype: string}
+    graph: {subject: 0}
+    doc: 单会话检出结论
+
+  undetermined:
+    id: D02
+    kind: derived
+    encodes_absence: true
+    absence_note: >-
+      断言缺少判定所需的观测。编码的是证据缺失而非对象缺失。由规则派生，
+      否定路径对引擎可见。禁止用 `not undetermined(...)` 反推『已判定且
+      合规』。
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: scope, datatype: string}
+      - {name: reason, datatype: string}
+    graph: {subject: 0}
+    doc: 不可判定 —— 与 finding 同等重要的输出
+
+  confirmed:
+    id: D10
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: rule, class: Rule}
+      - {name: reason, datatype: string}
+    graph: {subject: 0}
+    doc: 阴性结论（合规基线）—— 与 finding 对称的输出，记录样本通过的规则验证
+
+  weakness:
+    id: D14
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: rule, class: Rule}
+      - {name: subject, datatype: string}
+      - {name: detail, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      **合规但安全属性弱**（compliant-but-weak）—— 与 finding 并列的第三类
+      结论，元数刻意与 finding 完全相同，但语义正交，绝不可合并。
+
+      存在理由：ECC_SM4_* 与 SM4_CBC_* 都是 GB/T 38636-2020 表 2 **明定的
+      合法套件**，协商到它们不构成任何规范违规。把"无前向安全性"写成
+      finding 会造成三处失真：① 污染检出率的分母（ground truth 标注的是
+      注入的缺陷，而这类属性是部署的自由选择）；② 与"指向标准、不指向
+      厂商"的表述纪律冲突——它会把一个合法配置说成违规；③ 让读者无法
+      区分"该部署违反了标准"与"该部署合规但安全性不足"。
+
+      这两件事是**两个正交的轴**：一个部署可以 100% 合规且毫无前向安全性。
+      测量必须分两张表呈现，分母也必须分开计。
+
+      与 U 组（undetermined / not_applicable）的区别同样是本质的：U 组说的是
+      "这件事我判不了"，本谓词说的是"我判了，判定结果是合规，但该配置的
+      安全属性弱"。前者是观测能力的边界，后者是一个确定的判定结论。
+
+  not_applicable:
+    id: D03
+    kind: derived
+    encodes_absence: true
+    absence_note: >-
+      断言判定对象概念上不成立。由规则派生，否定路径对引擎可见，因此不构
+      成隐藏否定；标 true 是为了让消费方知道它承载的是缺失语义。
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: scope, datatype: string}
+      - {name: reason, datatype: string}
+    graph: {subject: 0}
+    doc: 不适用（概念上不成立，非观测能力不足）
+
+  # ---- 跨会话推导（全局图上求值，单会话规则原理上做不到）------------
+  cert_at_endpoint:
+    id: D04
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: fp, class: Certificate}
+      - {name: ip, class: Endpoint}
+      - {name: sid, class: Session}
+    graph: {subject: 0}
+    doc: 证书出现在哪个端点的哪个会话上
+
+  weak_cert:
+    id: D05
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: fp, class: Certificate}, {name: rule, class: Rule}]
+    graph: {subject: 0}
+    doc: 已被某条证书类规则判定为有缺陷的证书
+
+  point_encoding_noncompliant:
+    id: D12
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: enc, enum: EcPointEncoding}]
+    graph: {}
+    doc: |
+      国密剖面下不合规的点编码取值集合（compressed / hybrid）。
+      写成谓词而不是在规则里逐个列举，是为了让 G19 的 finding 与
+      confirmed 两侧共用同一份定义——否则改动一侧而漏改另一侧时，
+      会出现"既 finding 又 confirmed"的自相矛盾结论。
+      **unrecognized 刻意不在此集合内**：那是判不了（U22），
+      不是判为违规。
+
+  ec_point_bad_session:
+    id: D15
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: |
+      本会话的密钥交换消息中存在任一不在曲线上的 ECPoint。
+      仅用作 G20 阴性规则的否定前提，理由与 point_encoding_bad_session
+      完全相同：SKE 与 CKE 是两个独立槽位，逐槽位点亮 confirmed 会让
+      "一侧合法、另一侧离开曲线"的会话同时产出 finding 与 confirmed。
+
+  cert_point_bad_session:
+    id: D16
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: |
+      本会话出示的证书中存在任一公钥点不在曲线上。用作 G21 阴性规则的
+      否定前提——TLCP 一次握手出示双证书，逐证书点亮 confirmed 会让
+      "签名证书合法、加密证书非法"的会话同时产出两类互斥结论。
+
+  cert_path_bad_session:
+    id: D18
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: 本会话里存在任一终端实体证书的路径结论不是 valid。C14 confirmed 分支的会话级否定守卫。
+  cert_revocation_open_session:
+    id: D19
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: 本会话里存在任一终端实体证书的吊销结论不是 good。C16 confirmed 分支的会话级否定守卫。
+  sig_struct_bad_session:
+    id: D20
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: |
+      本会话任一握手签名槽位（SKE / CV）的 hs_sig_struct 为 bad。用作 G25 confirmed 的
+      会话级否定守卫，理由同 ec_point_bad_session：两槽位独立，逐槽位点亮阴性结论会让
+      "一侧坏一侧好"的会话同时产出 finding 与 confirmed。
+
+  sig_struct_ok:
+    id: P15
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: structure, datatype: string}]
+    graph: {subject: 0}
+    doc: |
+      hs_sig_struct 中视为合规的取值：der 与 ber_long_length。后者 BER 合法、DER 不合法，
+      GB/T 35276 §7.3 未规定编码规则，故不判违规——这条政策把"不判"写成显式事实，
+      而不是让它隐含在规则里没人看见。
+
+  cert_sig_bad_session:
+    id: D17
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: |
+      本会话里存在任一证书（按 `cert_sig_oracle` 的 `idx` 区分）被判定为
+      **真正 invalid**——即该 idx 下没有任何后端给出 valid（valid 优先级
+      高于 invalid，理由见 G22 的规则注释）。用作 G22 confirmed 分支的
+      否定前提：`confirmed` 谓词没有 subject 字段可精确到某一张证书，
+      "证书链签名已通过验证"是整条链级别的宣称，签名证书与加密证书
+      任一张真正 invalid 都不能再声称这句话——否则"签名证书签名坏了、
+      加密证书是好的"这种会话会同时产出 G22 finding 与 G22 confirmed，
+      与 cert_point_bad_session 是同一类理由。
+
+  point_encoding_bad_session:
+    id: D13
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: |
+      本会话的密钥交换消息中存在任一非未压缩点（含 unrecognized）。
+      仅用作 G19 阴性规则的否定前提：SKE 与 CKE 是两个独立槽位，
+      若逐槽位点亮 confirmed，一侧合规另一侧不合规的会话会同时产出
+      finding 与 confirmed。会话级否定保证二者互斥。
+
+  identity_cert:
+    id: D07
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: ip, class: Endpoint}
+      - {name: host, class: DnsName}
+      - {name: fp, class: Certificate}
+      - {name: sid, class: Session}
+    graph: {subject: 2}
+    doc: 某个服务身份（端点 + 主机名）在某次会话中由哪张证书承载
+
+  global_finding:
+    id: D06
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: rule, class: Rule}
+      - {name: key, datatype: string}
+      - {name: detail, datatype: string}
+      - {name: sid, class: Session}
+    graph: {subject: 3}
+    doc: |
+      跨会话结论。按 (rule, key) 聚合，每个参与会话一条事实。
+      这类结论是 KG 的不可替代之处：单会话规则在原理上无法得出。
+
+  # =================================================================
+  #  v3.0 新增谓词 R23–R42 —— 协议剖面与国密扩展
+  #
+  #  分三组：剖面与分支（R23-R27）、证书角色与 SM2 属性（R28-R34）、
+  #  握手消息结构与签名方案（R35-R42）。
+  #  P0 阶段只实际发出 R23-R26 与 R42；其余为 P1/P2 的契约，先立后用——
+  #  本体是规格，声明在先才能让实现层的偏差在加载期就暴露。
+  # =================================================================
+
+  protocol_profile:
+    id: R48
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: profile, enum: ProtocolProfileId}
+      - {name: basis, datatype: string}
+    graph: {subject: 0, edge: {pred: hasProfile, object: 1}}
+    doc: |
+      会话所属协议剖面。basis 记录判定依据（版本字节/套件码点/扩展存在性），
+      证据指向支撑判定的那几个字节。信号冲突时不发本事实，只发 profile_conflict。
+
+  profile_family:
+    id: R49
+    kind: dimension
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: profile, enum: ProtocolProfileId}
+      - {name: family, enum: ProfileFamily}
+    graph: {subject: 0}
+    doc: 剖面到规范族的维度表。规则用它做适用域门控，避免逐剖面枚举
+
+  profile_conflict:
+    id: R50
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: detail, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      剖面判定信号相互矛盾（记录层版本/Hello 版本/套件剖面归属不一致）。
+      发出本事实时不得同时发 protocol_profile——否则注入 2 字节伪造版本
+      就能把会话挪进更宽松的剖面，从而逃出 D 组的适用域。
+
+  suite_profile:
+    id: R51
+    kind: closed_set
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: code, class: CipherSuite, tier: registered}
+      - {name: profile, enum: ProtocolProfileId, tier: normative}
+    graph: {subject: 0, props: {1: suiteProfile}}
+    doc: |
+      套件码点所属剖面。TLS 与 RFC 8998 侧为 IANA 登记条目；TLCP 侧的
+      0xE0xx 落在 IANA 未分配区间（0xE004-0xE0FF Unassigned），由
+      GB/T 38636-2020 表 2 规定，并非注册条目。
+
+  kx_branch:
+    id: R52
+    # ⚠ 曾误标为 derived。本体里 derived 的含义是"**规则**推导所得"，
+    #    而本关系是抽取层从协商套件的 kx 字段确定性计算出来的，属 computed。
+    #    这个错标一度让 Soufflé 导出把它当成规则产物而不写 .facts，
+    #    于是 G07/G08 在 Soufflé 侧集体失去前提、少报 4 条 finding
+    #    ——两个引擎"结果不一致"，根因却在本体标注。已加门禁守住。
+    kind: computed
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: branch, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      从协商套件的 kx 字段派生的密钥交换分支。刻意用 string 而非枚举：
+      该值直接取自 suite/11 的 kx，TLS 剖面下会出现 ECDHE/RSA/any 等
+      不属于 TLCP 分支集的取值，用枚举会在跨剖面复用时越界。
+
+  tlcp_cert_role:
+    id: R53
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: fp, class: Certificate}
+      - {name: role, enum: TlcpCertRole}
+    graph: {subject: 1, edge: {pred: certRole, object: 2}}
+    doc: |
+      TLCP Certificate 消息中的证书角色：第一张签名证书、第二张加密证书。
+      角色由位置确定；该证书实际的 KeyUsage 是否与角色匹配由规则判定。
+
+  cert_key_oid:
+    id: R54
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: alg_oid, class: AlgorithmOID}
+      - {name: param_oid, class: AlgorithmOID}
+    graph: {subject: 0, props: {1: spkiAlgOid, 2: spkiParamOid}}
+    doc: SubjectPublicKeyInfo 的 AlgorithmIdentifier 两个 OID。
+         判定是否真国密证书必须看曲线参数 OID，不能看算法名
+
+  cert_sig_oid:
+    id: R55
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: outer_oid, class: AlgorithmOID}
+      - {name: tbs_oid, class: AlgorithmOID}
+    graph: {subject: 0, props: {1: sigAlgOid, 2: tbsSigAlgOid}}
+    doc: 外层 signatureAlgorithm 与 tbsCertificate.signature 的 OID。
+         RFC 5280 §4.1.1.2 要求两者相同
+
+  cert_spki_form:
+    id: R56
+    kind: computed
+    encodes_absence: conditional
+    absence_when: {arg: form, values: ["other"]}
+    absence_note: >-
+      form=other 表示 SPKI 不属于已识别的两种形式，是『未能归类』而非一
+      种积极的编码形式。据此下结论前须确认不是解析器覆盖不全。
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: form, enum: SpkiForm}
+    graph: {subject: 0, props: {1: spkiForm}}
+    doc: |
+      SPKI 编码形式。ec_named_curve = {id-ecPublicKey, sm2p256v1}（GM/T 0015 要求）；
+      algorithm_oid = {sm2, sm2}（OpenSSL 3.x 的实际输出）。
+
+  cert_spki_hash:
+    id: R57
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: h, datatype: string}
+    graph: {subject: 0, props: {1: spkiHash}}
+    doc: SubjectPublicKeyInfo 字节串的 SHA-256 前 16 位，
+         用于判定签名证书与加密证书是否复用同一密钥对
+
+  cert_key_usage_ext:
+    id: R58
+    kind: observed
+    encodes_absence: conditional
+    absence_when: {arg: flag, values: [0]}
+    absence_note: >-
+      flag=0 断言证书没有 KeyUsage 扩展。它是对『某用途位未置位』下闭世
+      界结论的前置守卫——扩展不存在时该结论不成立。C12 曾在整个基准上从未
+      开火，正是因为既有证书全无此扩展。
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: flag, enum: Flag01}
+    graph: {subject: 0, props: {1: hasKeyUsage}}
+    doc: KeyUsage 扩展是否存在。不存在时不能对"某用途位未置位"下闭世界结论
+
+  cert_key_usage:
+    id: R59
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: bit, enum: KuBit}
+    graph: {subject: 0, edge: {pred: keyUsage, object: 1}}
+    doc: KeyUsage 扩展中已置位的用途位，逐位发出
+
+  ske_curve:
+    id: R60
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: curve_type, datatype: int}
+      - {name: group_code, datatype: string}
+    graph: {subject: 0}
+    doc: TLCP ECDHE 分支 ServerKeyExchange 的 ECParameters。
+         curve_type 应为 3（named_curve），group_code 应为 0x0029（curveSM2）
+
+  ske_signature:
+    id: R61
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: encoding, datatype: string}
+      - {name: siglen, datatype: int}
+    graph: {subject: 0}
+    doc: |
+      ServerKeyExchange 中签名值的线上编码形式与长度。SM2 签名应为
+      ASN.1 SEQUENCE{INTEGER r, INTEGER s}；此处只做结构检查，验签属 T2。
+
+  cke_layout:
+    id: R62
+    kind: computed
+    encodes_absence: conditional
+    absence_when: {arg: layout, values: ["bare", "unparsable"]}
+    absence_note: >-
+      layout=bare 断言线上缺少 GB/T 38636-2020 §6.4.5.8 要求的 u16 长度
+      前缀。G11（Tongsuo Issue #838）正向消费该取值，因此 G11 的语法否定
+      深度为 0，但它语义上依赖一个由抽取层解析分支做出的否定——这正是 SR 
+      机械计算的盲区。layout=unparsable 断言未能解析出结构，属观测能力不
+      足，不得据此下合规结论。
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: branch, datatype: string}
+      - {name: layout, enum: CkeLayout}
+    graph: {subject: 0}
+    doc: |
+      ClientKeyExchange 密钥交换参数的线上封装形式。GB/T 38636-2020
+      §6.4.5.8 规定 ECDHE 分支为 opaque ClientECDHEParams<1..2^16-1>，
+      即带 2 字节向量长度前缀的变长向量。
+
+  tlcp_ske_curve:
+    id: R72
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: group_name, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      TLCP ServerKeyExchange 的命名曲线（ECDHE/IBSDH 分支）。
+      GB/T 38636-2020 §6.4.5.4 要求此处为 curveSM2 (0x0029)。
+
+  tlcp_cke_curve:
+    id: R73
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: group_name, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      TLCP ClientKeyExchange 的命名曲线（ECDHE/IBSDH 分支）。
+      用于与 SKE 的曲线交叉核对，确保客户端没有单方改群。
+
+  tlcp_ske_point_len:
+    id: R74
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: point_len, datatype: int}
+    graph: {subject: 0}
+    doc: |
+      TLCP ServerKeyExchange 的 ECPoint 长度前缀（ECDHE 分支）。
+      SM2 曲线上未压缩点应为 65 字节（0x04 + 32 字节 x + 32 字节 y）。
+      此字段作为结构完整性的旁证。
+
+  ec_point_validity:
+    id: R76
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: slot, enum: KxPointSlot}
+      - {name: validity, enum: PointValidity}
+    graph: {subject: 0}
+    doc: |
+      TLCP 密钥交换消息（SKE/CKE）中 ECPoint 是否满足其**声称的命名曲线**
+      的曲线方程 y² = x³ + ax + b (mod p)，由 `eccurve.validate_point()`
+      对已观测字节做确定性计算得出。
+
+      **与 `tlcp_point_encoding` 是两个正交属性，不可互相替代。**
+      此前只有编码形式判定，于是 G19 给出『编码合规』时并未验证点的
+      数学有效性——改掉 X 的一个比特，编码形式分毫不变，点却已离开曲线，
+      而判据会给它绿灯。这是典型的"检查器保证了它没检查过的事"。
+
+      曲线取自线上**实际写着的**命名曲线字段，不因剖面是 TLCP 就套用
+      sm2p256v1：判据必须跟着字节走。曲线参数不在已核对的曲线表内时
+      一律 `undecidable`，由 U23 声明，**绝不判为违规**。
+
+      ⚠ 本谓词判的是"我们看见的这串字节是不是合法点"，**不是**
+      "对端有没有校验它收到的点"。后者发生在对端本地，pcap 里没有任何
+      字节能证实或证伪，属结构性不可观测（见 U24）。
+
+  cert_point_validity:
+    id: R77
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: validity, enum: PointValidity}
+    graph: {subject: 0}
+    doc: |
+      证书 SubjectPublicKeyInfo 里静态公钥点的曲线方程判定，与
+      `ec_point_validity` 共用 `eccurve.validate_point()` 的同一份实现。
+
+      与 `cert_key_anomaly`（编码形式异常）严格分工：后者说"没按
+      GM/T 0015 要求的形式编码"，本谓词说"这串字节根本不是那条曲线上的点"。
+      一份改了 X 一个比特的证书，`cert_key_anomaly` **为空**。
+
+      **无条件发出（含 undecidable）**，不像 `cert_key_anomaly` 那样
+      "有异常才发"：G21 的阴性子句需要 `on_curve` 这个积极事实才能点亮，
+      只在异常时发会让阴性规则永远等不到前提，从而变成死代码。
+
+  # ================================================================ 2026-09-29 证书路径与吊销
+  # 由 cryptoimpl/pki/ 产出（sigverify / pathval / revocation）。kind: oracle——它们是确定性
+  # 密码计算与外部数据源（CA 发布的 CRL / OCSP）的结果，不是从报文字节直接读出的字段。
+  cert_path_status:
+    id: R79
+    kind: oracle
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: fp, class: Certificate}
+      - {name: status, enum: PathStatus}
+      - {name: detail, datatype: string}
+    graph: {subject: 1}
+    doc: |
+      终端实体证书到检查方提供的信任锚的路径验证结论（RFC 5280 §6.1 的明示子集，
+      见 cryptoimpl/pki/pathval.py）。时刻取**采集时刻**。no_path 在未配置信任锚时恒成立，
+      是否构成缺陷由规则结合 trust_anchors_configured 判定。
+  trust_anchors_configured:
+    id: R80
+    kind: oracle
+    encodes_absence: true
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: flag, enum: Flag01}
+    absence_note: |
+      flag=0 编码的是"检查方未提供任何信任锚"这一缺失，由 pathval 在加载锚目录后判定
+      （目录不存在或为空即 0）。消费方可正向使用：flag=0 时 no_path 不能判为缺陷，只能判不可判定。
+    doc: 本次分析是否配置了信任锚。
+  cert_path_problem:
+    id: R81
+    kind: oracle
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: fp, class: Certificate}
+      - {name: code, enum: PathProblem}
+      - {name: detail, datatype: string}
+    graph: {subject: 1}
+    doc: 路径校验的单项违反（每项一条）。detail 带涉事证书指纹。
+  cert_sig_hop:
+    id: R82
+    kind: oracle
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: child, datatype: string}
+      - {name: issuer, datatype: string}
+      - {name: verdict, enum: HopVerdict}
+      - {name: by_backend, datatype: string}
+      - {name: sm2_signer_id, datatype: string}
+    doc: |
+      路径构建中尝试过的每一跳（子证书指纹 → 候选签发者指纹）的多后端验签结果。
+      sm2_signer_id 为 gmt0009_default / empty / 空串（非 SM2）。empty 表示签发方用了空 ID
+      （stock OpenSSL 3.0.2 如此，2026-09-29 实测），只作为事实记录，不作检测点。
+  sig_backend_disagreement:
+    id: R83
+    kind: oracle
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: child, datatype: string}
+      - {name: issuer, datatype: string}
+    doc: 同一跳验签，后端之间 valid 与 invalid 并存（排除 SM2 空 ID 情形）——某个实现有问题的直接证据。
+  cert_revocation:
+    id: R84
+    kind: oracle
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: fp, class: Certificate}
+      - {name: status, enum: RevocationStatus}
+      - {name: detail, datatype: string}
+    graph: {subject: 1}
+    doc: |
+      吊销状态（OCSP stapling / CRL / OCSP 合并，见 cryptoimpl/pki/revocation.py）。
+      只采信验签通过的 CRL 与 OCSP 响应。revoked_after_capture：查询时已吊销但吊销时间晚于采集时刻。
+  cert_revocation_stale:
+    id: R85
+    kind: oracle
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: fp, class: Certificate}
+    doc: 给出结论的 CRL 已过 nextUpdate。
+  revocation_access:
+    id: R86
+    kind: oracle
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: sid, class: Session}
+      - {name: url, datatype: string}
+      - {name: via, enum: AccessVia}
+      - {name: result, enum: OkFail}
+    doc: 吊销查询的访问留痕：只会是证书 CDP / AIA 里写明的 CA 端点。
+
+  hs_sig:
+    id: R88
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: slot, enum: HsSigSlot}
+      - {name: verdict, enum: HsSigVerdict}
+    graph: {subject: 0}
+    doc: |
+      TLCP 握手签名（ServerKeyExchange 的 signed_params、CertificateVerify）的 SM2 验签结果，
+      由 cryptoimpl/hssig.py 调用自写验签（tools/msverify/sm2sig.py，过 GB/T 32918.2 附录 A
+      示例，门禁 T24）对已观测字节计算得出。签名原文按 GB/T 38636 §6.4.5.4 / §6.4.5.9 拼接，
+      签名者 ID 取 GB/T 35276 第 10 章默认值（线上不传 ID）。
+      valid 不依赖 ID 假设（假设错了算不出通过）；invalid 依赖它（对端可能有"特殊约定"）。
+      undecidable：签名证书或签名值取不出、ECC 缺加密证书、握手消息不全。
+      对应袁波 2025 表 1 第 1、4 行（现行密评"用签名验证工具对签名消息进行验证"）。
+
+  hs_sig_struct:
+    id: R89
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: slot, enum: HsSigSlot}
+      - {name: structure, enum: SigStructure}
+    graph: {subject: 0}
+    doc: |
+      TLCP 握手签名值是否符合 GB/T 35276—2017 §7.3 SM2Signature ::= SEQUENCE{R INTEGER, S INTEGER}，
+      由 cryptoimpl/hssig.py:sig_structure() 严格读 TLV 判定：INTEGER 须满足 X.690 §8.3.2 最小编码、
+      非负，R、S ∈ [1, n−1]（GB/T 32918.2 §7.1 B1/B2 取值域）。**与 hs_sig 正交**：结构坏而签名
+      验得过（例如 INTEGER 带冗余 0x00）、结构好而签名验不过，两种都会出现。判据只看字节，
+      不依赖签名者 ID 假设。§7.3 未规定编码规则（DER/BER），故 ber_long_length 不判违规。
+      对应袁波 2025 §2"当无法获取签名原文时，可以分析签名消息 SIG 是否为 r‖s 数据结构"。
+
+  cke_sm2cipher:
+    id: R90
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: structure, enum: SigStructure}
+      - {name: c1, enum: C1Validity}
+    graph: {subject: 0}
+    doc: |
+      ECC 分支 ClientKeyExchange 中 SM2 密文的被动检查（cryptoimpl/hssig.py:sm2cipher_check），
+      **不需要任何私钥**。structure：GB/T 35276 §7.2 SM2Cipher 四字段的个数/类型/顺序、HASH 32 字节、
+      INTEGER 最小编码、CipherText 长度 = 预主密钥 48 字节（GB/T 38636 §6.4.5.8）；取值域借用
+      SigStructure（der / ber_long_length / bad）。c1：(x, y) 代入 sm2p256v1 曲线方程——GB/T 32918.4
+      §7.1 B1 规定接收方做的那一步，这里由检查方先对线上字节做一遍；unreadable 表示坐标取不出。
+      袁波 2025 表 1 第 2 行现行方法"判断密文消息是否符合 C1‖C3‖C2 的加密数据结构"即 structure；
+      c1 是现行方法未列的部分。每会话至多一条（CKE 取首条后 break）。
+
+  session_ticket_key:
+    id: R87
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: verdict, enum: TicketKeyVerdict}
+      - {name: fmt, datatype: string}
+      - {name: detail, datatype: string}
+    graph: {subject: 0, props: {1: ticketKeyVerdict}}
+    doc: |
+      TLS 1.2 NewSessionTicket（服务端 CCS 之前，明文）中票据能否被全零密钥通过完整性校验。
+      对已观测字节的确定性计算（cryptoimpl/tlsticket.py），不依赖任何外部假设；
+      zero_key_confirmed 偶然成立的概率 ≤ 2^-160。unknown_format 表示票据结构不属已知格式，
+      只能判不可判定，不能当作"不是零密钥"。计划 A：CVE-2020-13777 对照（2026-10-02）。
+
+  cert_sig_oracle:
+    id: R78
+    kind: oracle
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: idx, datatype: int}
+      - {name: backend, datatype: string}
+      - {name: verdict, enum: OracleVerdict}
+      - {name: assumed_id, datatype: string}
+      - {name: caveat, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      链上第 `idx` 张证书（与 `cert(sid, idx, fp, role)` 同一下标，2026-09-28
+      当天第二次改动新增了这个字段——第一版只查过 `idx=0` 即签名证书，
+      漏了加密证书，见下方"覆盖范围"）的签名是否能被外部密码库
+      （Tongsuo/GmSSL/openHiTLS，经 SSH 调用真实 CLI，见
+      `cryptoimpl/oracle/`）验证通过。
+
+      **覆盖范围**：对链里每一张**非 CA**（`cert_ca_flag` 为假）的证书，
+      各自独立地在链的其余证书里按 `subject == 该证书.issuer` 找签发者，
+      找到就各自验一次。TLCP Certificate 消息按位置放的是 [签名证书,
+      加密证书]（GB/T 38636-2020 §6.4.5.3）两张**兄弟证书**，互相谁也
+      不签谁，因此两者的签发者若存在也必然是链里**另一张**证书，不是
+      彼此——只有额外带了 CA 自己证书的链（本项目 gs 系列合成样本）才有
+      可验对象。**真实 TLCP 握手通常只发 [签名证书, 加密证书] 两张、不带
+      CA 上线**，此时两张证书都找不到签发者，本谓词完全不产生事实——
+      这不是缺陷，是"信任链本来就没在这次握手里完整出现"的诚实反映；
+      要覆盖这种常态，需要调用方从外部提供信任锚（对齐 ATC 侧 M5
+      `verify_against_trust_anchors()` 的做法），是本谓词范围之外的
+      后续工作。
+
+      **`invalid` 不是"签名被伪造"的证据。** SM2 验签需要签名者标识 ID
+      （GB/T 32918.2 的 Z 值输入），X.509 无字段携带它，本预言机只能假设
+      RFC 8998 §3.2.1 / GM/T 0009-2012 的建议值
+      "1234567812345678"——`invalid` 同样可能只是签发方用了别的 ID。
+      `valid` 判定不受此假设影响，可信。`assumed_id`/`caveat` 为空字符串
+      表示不涉及该假设（例如非 SM2 签名算法）。
+
+      默认不产生任何事实：只有调用方显式注册过至少一个后端
+      （`cryptoimpl/oracle/registry.py`），这条谓词才会出现——"分析侧零
+      外部依赖"对不启用预言机的用户完全不受影响。与 U15（完全不可判定）
+      不是替代关系而是并存：U15 讲"没有任何依据"，本谓词讲"在一个
+      写明的假设下有判定，把假设讲清楚"。见
+      `docs/oracle-integration-design.md`。
+
+  tlcp_point_encoding:
+    id: R75
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: slot, enum: KxPointSlot}
+      - {name: enc, enum: EcPointEncoding}
+    graph: {subject: 0}
+    doc: |
+      TLCP 密钥交换消息（SKE/CKE）中 ECPoint 的**点编码形式**，按 X9.62 §4.4.2
+      的首字节与长度判定：0x04+65B=未压缩，0x02/0x03+33B=压缩，
+      0x06/0x07+65B=混合，其余=unrecognized。
+
+      与 `tlcp_ske_point_len` 的关系：后者只记长度、且**无任何规则消费**
+      （A-P2 复核时登记的"发了没人用"的事实之一）。本谓词是它的判定化替代，
+      由 G19 / U22 / V13 消费。两者并存是刻意的——长度是证据，编码是判据。
+
+      两个槽位分开发：SKE 与 CKE 在实现里常走不同代码路径
+      （Tongsuo 就是两个独立函数），一侧合规另一侧不合规完全可能。
+
+  sig_scheme_offered:
+    id: R63
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: side, enum: Side}
+      - {name: scheme, class: SignatureScheme}
+    graph: {subject: 0, edge: {pred: offersSigScheme, object: 2}}
+    doc: signature_algorithms 扩展中提供的签名方案。
+         RFC 8998 §3.3.1.1 的 MUST 检查需要它
+
+  key_share_group:
+    id: R64
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: side, enum: Side}
+      - {name: group, class: NamedGroup}
+    graph: {subject: 0}
+    doc: key_share 扩展中出现的群。RFC 8998 §3.3.1.1 要求客户端
+         key_share 必须包含 curveSM2
+
+  sig_scheme:
+    id: R65
+    kind: closed_set
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: code, class: SignatureScheme, tier: registered}
+      - {name: name, datatype: string, tier: registered}
+      - {name: hash, datatype: string, tier: derived}
+      - {name: sig, datatype: string, tier: derived}
+    graph: {subject: 0, props: {1: schemeName, 2: schemeHash, 3: schemeSig}}
+    doc: SignatureScheme 封闭集。码点与名称来自 IANA 与 RFC 8998 §4；
+         hash/sig 两列是由名称约定拆分得到的派生值，IANA 不发布该分解
+
+  min_sm2_bits:
+    id: R66
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: bits, datatype: int}]
+    graph: {subject: 0}
+    doc: SM2 公钥长度下限。curveSM2 是固定 256 位素域曲线，
+         出现其他长度即意味着不是 curveSM2
+
+  required_sig_scheme:
+    id: R67
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: profile, enum: ProtocolProfileId}
+      - {name: scheme, class: SignatureScheme}
+    graph: {subject: 0}
+    doc: 剖面强制要求提供的签名方案。RFC 8998 §3.3.1.1：
+         tls13_sm 剖面下 sm2sig_sm3 MUST 出现在 signature_algorithms 中
+
+  # ---- v3.1（A-P1 证书层）新增 ----
+
+  cert_eku_ext:
+    id: R68
+    kind: observed
+    encodes_absence: conditional
+    absence_when: {arg: flag, values: [0]}
+    absence_note: >-
+      flag=0 断言证书没有 ExtendedKeyUsage 扩展。同 cert_key_usage_ext，
+      是 C13 的前置守卫。
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: flag, enum: Flag01}]
+    graph: {subject: 0, props: {1: hasEKU}}
+    doc: ExtendedKeyUsage 扩展是否存在。与 cert_key_usage_ext 同理——
+         扩展缺席时不能对"某用途未授予"下闭世界结论
+
+  cert_eku:
+    id: R69
+    kind: observed
+    encodes_absence: false
+    evidence: required
+    args: [{name: fp, class: Certificate}, {name: usage, class: EkuPurpose}]
+    graph: {subject: 0, edge: {pred: extKeyUsage, object: 1}}
+    doc: ExtendedKeyUsage 中的单个用途，逐条发出。已知 OID 映射为名称，
+         未知 OID 原样保留点分形式——不认识的用途不该被悄悄丢掉
+
+  cert_der_unparsable:
+    id: R70
+    kind: observed
+    encodes_absence: false
+    absence_note: >-
+      证书能被 cryptography 加载、却过不了自写的 DER 结构解析——这是两个
+      解析器结果不一致的积极观测，不是缺失。
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: fp, class: Certificate}
+      - {name: reason, datatype: string}
+    graph: {subject: 1}
+    doc: |
+      证书能被 cryptography 加载，却过不了自写的 DER 结构解析。
+      这不是"解析失败"的同义词，而是**两个解析器对同一段字节理解不一致**——
+      这种分歧本身即是信息（解析器差异型缺陷的信号），必须发出来而非静默跳过。
+
+  cert_key_anomaly:
+    id: R71
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: detail, datatype: string}
+    graph: {subject: 0}
+    doc: 公钥点的结构异常（长度、首字节不符合未压缩点编码）。
+         抽取层只陈述异常，是否构成缺陷由 G17 判定
+
+  sm2_cert_branch:
+    id: P07
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: branch, datatype: string}]
+    graph: {subject: 0}
+    doc: TLCP 中要求端实体证书为 SM2 证书的密钥交换分支。
+         IBC/IBSDH 走 SM9 标识密码，不在此列——列进去会对合规的
+         SM9 会话报出"公钥不是 SM2"的假阳性
+
+  tlcp_dual_cert_branch:
+    id: P14
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: branch, datatype: string}]
+    graph: {subject: 0}
+    doc: |
+      GB/T 38636-2020 §6.4.5.3 要求服务端发送签名证书 + 加密证书两张的
+      密钥交换分支：**RSA / ECC / ECDHE 三者**。
+
+      **刻意不复用 `sm2_cert_branch`**（只含 ECC/ECDHE）：那张表服务于 G07
+      的"端实体公钥须为 SM2"判据，与本表的适用域**不是同一件事**——
+      RSA 分支不要求 SM2 公钥，却同样要求双证书。A-X 核对原文时推翻的正是
+      "双证书只约束 ECC/ECDHE"这一原假设。两表合一会在 RSA 分支上漏报 G03。
+
+      IBC/IBSDH 不在此列：该分支 Certificate 消息的内容是服务端标识与
+      IBC 公共参数，根本不是证书，套用双证书要求属范畴错误。
+
+  kx_requires_ku:
+    id: P08
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: kx, datatype: string}
+      - {name: pfs, enum: Flag01}
+      - {name: bit, enum: KuBit}
+    graph: {subject: 0}
+    doc: |
+      RFC 5246 §7.4.2 的"密钥交换算法 → 证书必须允许的用途"对照表。
+      第二维是 pfs：参数封闭集的 kx 字段来自 OpenSSL 的 Kx 列，
+      ECDHE_RSA 与 ECDH_RSA 在那里同为 `ECDH`，而前者要 digitalSignature、
+      后者要 keyAgreement，必须再用 pfs 把临时/固定两支分开。
+      ⚠ pfs 是 derived 层字段（见 params.json 的 _derivations），
+      故本表的适用分支带一层推导，这一点在 rule_meta 的 spec 中写明。
+
+  tls_server_eku:
+    id: P09
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: usage, class: EkuPurpose}]
+    graph: {subject: 0}
+    doc: 可满足"TLS 服务端认证"用途的 ExtendedKeyUsage 取值。
+         含 anyExtendedKeyUsage——RFC 5280 §4.2.1.12 明确它表示不限制用途
+
+  cert_eku_server_ok:
+    id: D09
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: fp, class: Certificate}]
+    graph: {subject: 0}
+    doc: 中间视图：证书的 EKU 中至少有一项可用于 TLS 服务端认证。
+         与 cert_enc_usage 同理，把"存在性"提成视图，否定才能作用在整体上
+
+  # ---- v3.2（A-X 标准原文核对后）新增：GM/T 0015 表 C.3/C.4 的逐位规定 ----
+
+  sign_cert_forbidden_ku:
+    id: P10
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: bit, enum: KuBit}
+      - {name: message, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      GM/T 0015-2023 表 C.3 规定终端实体**签名**证书中取值必须为 0 的用途位，
+      连同该位被置时的完整结论文本。
+      刻意不含 decipherOnly：2012 版规定为 0，2023 版改为"—"（未规定），
+      无规范依据的位不判。
+      带文本是因为 Datalog 没有字符串拼接——只输出裸位名的话，
+      结论消息会变成孤零零的 "dataEncipherment"，报告上等于没说。
+
+  enc_cert_required_ku:
+    id: P11
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: bit, enum: KuBit}
+      - {name: message, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      GM/T 0015-2023 表 C.4 规定终端实体**加密**证书必须置 1 的用途位，
+      连同缺位时的完整结论文本。共三位：keyEncipherment / dataEncipherment /
+      keyAgreement，**三位全置**而非"任一"——标准不按密钥交换分支区分。
+
+  enc_cert_forbidden_ku:
+    id: P12
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args:
+      - {name: bit, enum: KuBit}
+      - {name: message, datatype: string}
+    graph: {subject: 0}
+    doc: |
+      GM/T 0015-2023 表 C.4 规定终端实体加密证书中取值必须为 0 的用途位，
+      连同该位被置时的完整结论文本。
+
+  terminal_cert_role:
+    id: P13
+    kind: policy
+    encodes_absence: false
+    evidence: none
+    args: [{name: role, enum: TlcpCertRole}]
+    graph: {subject: 0}
+    doc: 承担终端实体职责的 TLCP 证书角色（sign / enc）。
+         链证书不在其列，"必须的扩展"一类要求只落在终端实体证书上

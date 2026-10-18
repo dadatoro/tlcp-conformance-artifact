@@ -1,0 +1,3 @@
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,keyEncipherment,dataEncipherment,keyAgreement
+subjectAltName=DNS:tlcp-srv.t840_ecc_cbc.test

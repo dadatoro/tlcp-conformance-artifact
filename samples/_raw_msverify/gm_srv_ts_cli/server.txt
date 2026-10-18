@@ -1,0 +1,24 @@
+/home/user/gmssl/src/GmSSL-3.1.1/src/pem.c:88:pem_read():
+Connection Established!
+
+/home/user/gmssl/src/GmSSL-3.1.1/src/tls.c:1664:tls_send():
+tls_send failed
+/home/user/msverify/gm_srv_port.c:157:main():
+[+] Opening keylog file: server_keylog.txt
+[+] Initializing TLCP server context
+[+] Loading certificates and keys
+    Chain file: tlcp_chain.pem
+    Sign key: SM2_sign_key.pem
+    Enc key: SM2_enc_key.pem
+[+] Setting keylog callback
+[+] Creating server socket
+[+] Binding to 0.0.0.0:15105
+[+] Listening on port 15105
+[+] Waiting for client connection...
+[+] Client connected from 127.0.0.1:34078
+[+] Starting TLCP handshake
+[+] TLCP handshake completed successfully
+[+] Waiting for data from client...
+[+] Received 0 bytes from client
+[+] Echoing data back to client
+[+] Keylog file closed: server_keylog.txt

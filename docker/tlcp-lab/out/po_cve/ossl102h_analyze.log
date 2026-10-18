@@ -1,0 +1,9 @@
+pcap 中匹配 server_port=15731 的流：50；keylog 行数：50
+未在 keylog 中找到对应 master_secret 的流：0
+outcome 分布：{'responded': 50}
+Alert (level,desc) 分布：{('fatal', 'bad_record_mac'): 50}
+self_check_mac_ok 为 False 的连接数（若非 0 需要排查解密管线）：0
+真值分组：填充合法 0 次 → {}
+          填充非法 50 次 → {'alert:fatal/bad_record_mac': 50}
+第一级 §6.3.3.4.3 条款符合性：conformant
+第二级 填充合法/非法可区分性：inconclusive

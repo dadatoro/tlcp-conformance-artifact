@@ -1,0 +1,356 @@
+% =====================================================================
+%  CryptoImpl-Bench 规则集 v0.2（演示版）
+%  P 组：协议结构违规   D 组：降级与版本合规   C 组：证书与信任链
+%  U 组：不可判定与不适用（显式声明能力边界）
+%
+%  设计纪律
+%  --------
+%  1) 每条 finding 规则的判定只依赖 **可观测字节事实** 与 **确定性计算结果**，
+%     不依赖任何 LLM 抽取的知识 —— 即可靠性等级 SR-1。
+%  2) 不写对不完整知识的否定。凡是"看不见"，由抽取层显式发
+%     observed(S, X, "no") / cert_unparsable / capture_truncated 等事实，
+%     规则以正面前提为条件，于是不可观测自然落为 undetermined，
+%     而不是被误判为阴性。
+%  3) 阈值与废止清单作为 **策略事实** 写在本文件顶部，与规则逻辑解耦：
+%     换一套合规基线（等保 / 商密 / CA-B BR）只需替换策略事实。
+%  4) 引擎在加载期做元数一致性、安全性与分层性检查，发现问题即报错，
+%     绝不静默失效 —— 静默失效的规则等于不存在的规则。
+%  5) 结论的 detail 字段是 symbol，阈值比较则必须在 number 上做。
+%     数值要进结论时一律经 num_label 维度表转换，而不是直接放进去 ——
+%     这样同一份规则文本在自研引擎和 Soufflé（强类型）上都能跑。
+% =====================================================================
+
+% ---------------------------------------------------------- 策略事实（可替换）
+weak_sig_hash("SHA1").
+weak_sig_hash("MD5").
+weak_sig_hash("MD2").
+
+min_rsa_bits(2048).
+min_ecdsa_bits(224).
+min_version_rank(303).          % 允许的最低协商版本 = TLS1.2
+min_group_bits(112).            % 安全强度下限（位），非域长度
+
+% CA/B BR 证书有效期上限是 notBefore 的分段函数（Ballot SC-081v3）：
+% 2026-03-15 起 200 天，2027-03-15 起 100 天，2029-03-15 起 47 天。
+% 写成区间事实而非单个常量，才能随时间正确演进。
+validity_limit(0,          1773532800, 398).
+validity_limit(1773532800, 1805068800, 200).
+validity_limit(1805068800, 1868227200, 100).
+validity_limit(1868227200, 4102444800, 47).
+
+% ======================================================================
+%  P 组 —— 协议结构违规（这类违规本身就是攻击面：可用于规避检测）
+% ======================================================================
+
+%@ P01
+finding(S, "P01", K, V) :- protocol_violation(S, K, V).
+
+% ======================================================================
+%  D 组 —— 降级与版本合规
+% ======================================================================
+
+%@ D01
+finding(S, "D01", "-", V) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_version(S, V, R), min_version_rank(M), R < M, R > 0.
+
+%@ D02
+finding(S, "D02", C, N) :-
+    negotiated_suite(S, C, N), suite(C, N, _, _, "None", _, _, _, _, _, _).
+
+%@ D02b
+finding(S, "D02", C, N) :-
+    negotiated_suite(S, C, N), suite(C, N, _, _, _, 0, "NONE", _, _, _, _).
+
+%@ D03
+finding(S, "D03", C, N) :-
+    negotiated_suite(S, C, N), suite(C, N, _, _, _, _, _, _, _, _, 1).
+
+%@ D04
+finding(S, "D04", C, N) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_suite(S, C, N), suite(C, N, _, _, _, _, _, _, 0, _, _).
+
+%@ D05
+finding(S, "D05", "-", V) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    downgrade_sentinel(S, V).
+
+%@ D06
+finding(S, "D06", C, N) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_suite(S, C, N), suite(C, N, _, _, _, _, _, _, _, 0, _).
+
+%@ D07
+finding(S, "D07", VO, VN) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    offered_max_version(S, VO, RO), negotiated_version(S, VN, RN), RN < RO.
+
+%@ D08
+finding(S, "D08", G, L) :-
+    negotiated_group(S, G, B), min_group_bits(M), B < M, B > 0, num_label(B, L).
+
+% 客户端在 supported_groups 扩展中提供弱群，即使最终未协商也是配置缺陷。
+% 逻辑与 D08 相同（低于安全强度下限），但主语从"协商结果"变为"客户端提供"。
+% 策略表 group_strength 在 params/groups.json 中定义，安全强度下限在 min_group_bits。
+%@ D13
+finding(S, "D13", G, L) :-
+    offered_group(S, G, B), min_group_bits(M), B < M, B > 0, num_label(B, L).
+
+%@ D09
+finding(S, "D09", "client", "extended_master_secret") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_version(S, _, R), R < 304, R > 300,
+    ext_absent(S, "client", "extended_master_secret").
+
+%@ D09b
+finding(S, "D09", "server", "extended_master_secret") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_version(S, _, R), R < 304, R > 300,
+    ext_present(S, "client", "extended_master_secret"),
+    ext_absent(S, "server", "extended_master_secret").
+
+%@ D10
+finding(S, "D10", "-", L) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    compression_negotiated(S, M), M != 0, num_label(M, L).
+
+% 客户端在 ClientHello 的 compression_methods 中提供压缩方法（0x00 除外）。
+% RFC 3749 DEFLATE 已被 RFC 7525 §3.3 废止，RFC 8947 明文禁止 TLS 1.3 下压缩。
+% 即使最终协商为 null (0x00)，客户端提供本身就是配置过时的信号。
+%@ D14
+finding(S, "D14", "-", L) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    compression_offered(S, M), M != 0, num_label(M, L).
+
+% RFC 5077 §5.2：票据 MUST 有强加密与完整性保护。全零密钥能通过 MAC 校验 = 无保护。
+% 三个分支各对应 R87 的一个取值；unknown_format 只能判不可判定，不得当作合规。
+%@ D15
+finding(S, "D15", F, D) :-
+    session_ticket_key(S, "zero_key_confirmed", F, D).
+
+%@ D15
+confirmed(S, "D15", "会话票据不能被全零密钥通过完整性校验") :-
+    session_ticket_key(S, "not_zero_key", _, _).
+
+%@ D15
+undetermined(S, "D15", "会话票据结构不属已知格式，无法核验其保护密钥") :-
+    session_ticket_key(S, "unknown_format", _, _).
+
+% RFC 5746 §3.6：服务端只在客户端指示（扩展或 SCSV）时才回应该扩展。
+% 客户端没指示就把责任归给服务端是错的，因此必须先确认客户端指示存在。
+%@ D11
+finding(S, "D11", "-", "renegotiation_info") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_version(S, _, R), R < 304,
+    ext_present(S, "client", "renegotiation_info"),
+    ext_absent(S, "server", "renegotiation_info").
+
+%@ D11b
+finding(S, "D11", "-", "renegotiation_info") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_version(S, _, R), R < 304,
+    ext_present(S, "client", "renegotiation_info_scsv"),
+    ext_absent(S, "server", "renegotiation_info").
+
+% 客户端侧策略过宽：提供了 NULL 加密或匿名套件（即便本次未协商到，
+% 也说明客户端允许协商到它们，遇到恶意服务端就会落入）
+%@ D12
+finding(S, "D12", C, N) :-
+    offered_suite(S, C, N), suite(C, N, _, _, "None", _, _, _, _, _, _).
+
+%@ D12b
+finding(S, "D12", C, N) :-
+    offered_suite(S, C, N), suite(C, N, _, _, _, _, _, _, _, _, 1).
+
+% ======================================================================
+%  C 组 —— 证书与信任链
+%  C01/C02/C03 覆盖链上所有证书（中间 CA 的弱签名同样致命）；
+%  C05–C10 是终端实体语义，仅对 leaf 判定。
+% ======================================================================
+
+%@ C01
+finding(S, "C01", F, H) :-
+    cert(S, _, F, _), cert_sig_hash(F, H), weak_sig_hash(H).
+
+%@ C02
+finding(S, "C02", F, L) :-
+    cert(S, _, F, _), cert_pubkey(F, "RSA", B), min_rsa_bits(M), B < M,
+    num_label(B, L).
+
+%@ C02b
+finding(S, "C02", F, L) :-
+    cert(S, _, F, _), cert_pubkey(F, "ECDSA", B), min_ecdsa_bits(M), B < M,
+    num_label(B, L).
+
+%@ C03
+finding(S, "C03", F, "expired") :-
+    cert(S, _, F, _), cert_time_status(F, "expired").
+
+%@ C03b
+finding(S, "C03", F, "not_yet_valid") :-
+    cert(S, _, F, _), cert_time_status(F, "not_yet_valid").
+
+%@ C04
+finding(S, "C04", F, "self_issued") :-
+    cert(S, _, F, "leaf"), cert_self_issued(F, 1).
+
+% 缺少 SAN 之所以是问题，前提是存在"要匹配的服务身份"。TLCP(GB/T 38636-2020)
+% 握手不携带 SNI，此时 RFC 9525 的整个前提不成立，由 U13 声明为不可判定。
+%@ C05
+finding(S, "C05", F, "no_san") :-
+    cert(S, _, F, "leaf"), cert_san_ext(F, 0), sni(S, _).
+
+%@ C06
+finding(S, "C06", F, L) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    cert(S, _, F, "leaf"), cert_validity_days(F, D),
+    cert_not_before_epoch(F, NB),
+    validity_limit(A, B, M), NB >= A, NB < B, D > M, num_label(D, L).
+
+%@ C07
+finding(S, "C07", F, P) :-
+    cert(S, _, F, _), cert_wildcard_scope(F, P, "crosses_public_suffix").
+
+%@ C07b
+finding(S, "C07", F, P) :-
+    cert(S, _, F, _), cert_wildcard_scope(F, P, "private_namespace").
+
+%@ C08
+finding(S, "C08", F, X) :- name_match(S, F, "mismatch", X).
+
+%@ C09
+finding(S, "C09", F, X) :- name_match(S, F, "cn_fallback", X).
+
+%@ C10
+finding(S, "C10", F, "ca_true_on_leaf") :-
+    cert(S, _, F, "leaf"), cert_ca_flag(F, 1).
+
+%@ C11
+finding(S, "C11", F, P) :-
+    cert(S, _, F, _), cert_name_syntax_invalid(F, P, _).
+
+% ----------------------------------------------------------------------
+%  C12 / C13 —— keyUsage 与 extKeyUsage 校验（分册 A 的 flaw_03）
+%
+%  两条都只在 TLS 族上判定：RFC 5246 §7.4.2 的对照表是按 TLS 的密钥交换
+%  算法列的，国密侧的对应要求由 G04/G05 按 GB/T 38636 的双证书体系单独判。
+%  同一件事在两套规范下的判据不同，合并成一条规则必然要在某一侧失真。
+% ----------------------------------------------------------------------
+
+% RFC 5246 §7.4.2 的对照表。第二维是 pfs，用来把参数封闭集里同为 `ECDH`
+% 的 ECDHE_RSA（临时，要 digitalSignature）与 ECDH_RSA（固定，要 keyAgreement）
+% 分开——OpenSSL 的 Kx 列不区分这两支。
+% ⚠ pfs 属 derived 层（见 params.json 的 _derivations），本表的分支选择
+%   因此带一层推导，这一点在 rule_meta 的 spec 里写明，不藏在代码里。
+%   代价是真实的：封闭集里曾有三条 ECDHE_/DHE_ 套件的 pfs 被手工写成 false，
+%   本表会据此要求 ECDHE_RSA 证书置 keyAgreement——一个数据错误直接变成
+%   证书层的错误结论。T13 现已加断言守住这件事。
+% ⚠ 覆盖面就是 RFC 5246 §7.4.2 那张表，不多不少：RSA / RSA_PSK / DHE_* /
+%   ECDHE_* / DH_* / ECDH_*。封闭集里的 PSK、DHEPSK、ECDHEPSK、SRP 与
+%   TLS 1.3 的 `any` **不在表内**，C12 对它们不判定——这是适用域之外，
+%   不是漏报。硬凑进来就得自己发明依据，那比不判更糟。
+kx_requires_ku("RSA",    0, "keyEncipherment").
+kx_requires_ku("RSAPSK", 0, "keyEncipherment").
+kx_requires_ku("ECDH",   1, "digitalSignature").
+kx_requires_ku("DH",     1, "digitalSignature").
+kx_requires_ku("ECDH",   0, "keyAgreement").
+kx_requires_ku("DH",     0, "keyAgreement").
+
+% 能满足"TLS 服务端认证"的 EKU 取值。anyExtendedKeyUsage 在列，
+% 因为 RFC 5280 §4.2.1.12 明确它表示"不限制用途"。
+tls_server_eku("serverAuth").
+tls_server_eku("anyExtendedKeyUsage").
+
+% C12 叶证书的 KeyUsage 与本次协商的密钥交换用途不符。
+% 三个必要前提缺一不可：剖面是 TLS 族（对照表的适用域）、确实协商出了
+% 套件（否则没有"本次用途"可言）、KeyUsage 扩展确实存在（原文的三条
+% 要求都以 "if the key usage extension is present" 为条件）。
+%@ C12
+finding(S, "C12", F, B) :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    negotiated_suite(S, C, _), suite(C, _, KX, _, _, _, _, _, _, PFS, _),
+    kx_requires_ku(KX, PFS, B),
+    cert(S, _, F, "leaf"), cert_key_usage_ext(F, 1),
+    !cert_key_usage(F, B).
+
+% C13 叶证书含 EKU 扩展，但其中没有任何可用于 TLS 服务端认证的用途。
+% 注意前提是"扩展存在"：EKU 缺席意味着用途不受限，那是合规的，
+% 对它报违规就是把"没声明"读成了"声明了不允许"。
+%@ C13
+finding(S, "C13", F, "extKeyUsage 不含 serverAuth") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    cert(S, _, F, "leaf"), cert_eku_ext(F, 1),
+    !cert_eku_server_ok(F).
+
+%@ V07
+cert_eku_server_ok(F) :- cert_eku(F, U), tls_server_eku(U).
+
+% ======================================================================
+%  U 组 —— 不可判定 / 不适用 / 常驻能力声明
+%  这一组不是补充，而是与 finding 同等重要的输出：
+%  一份不声明边界的"未见异常"是有害的。
+% ======================================================================
+
+%@ U01
+undetermined(S, "C-group", "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）") :-
+    observed(S, "certificate_chain", "no"), !cert_not_applicable(S, _),
+    !cert_unparsable(S, _, _).
+
+%@ U02
+undetermined(S, "D-group", "ServerHello 未观测到，无法判定协商结果") :-
+    observed(S, "server_hello", "no").
+
+%@ U03
+undetermined(S, "C-group", "证书存在但解析失败，证书类规则一律不下阴性结论") :-
+    cert_unparsable(S, _, _).
+
+%@ U04
+undetermined(S, "all", "抓包被快照长度截断，字节流不完整") :-
+    capture_truncated(S, _).
+
+%@ U05
+undetermined(S, "all", "TCP 流存在空洞（丢包或未捕获），重组结果不完整") :-
+    stream_gap(S, _, _, _).
+
+%@ U06
+undetermined(S, "ext-absence", "扩展块长度不自洽，无法判定某扩展是否缺失") :-
+    ext_list_incomplete(S, _).
+
+%@ U07
+undetermined(S, "all", "pcap 含多条 TCP 流，本次只分析其中一条") :-
+    multiple_streams(S, _).
+
+%@ U08
+undetermined(S, "kx-group", "无法从 ServerKeyExchange 判定密钥交换群") :-
+    observed(S, "kx_group", "no").
+
+% 常驻声明：本演示只做单证书属性检查，不做路径验证 / 验签 / 吊销查询 /
+% nameConstraints 校验。不写出来，"未见异常"就会被读成"证书链没问题"。
+%
+% ⚠ 2026-09-23：keyUsage / EKU 校验已由 C12 / C13（TLS 族）与 G04 / G05
+%   （国密族）实现，但**只是部分覆盖**，因此这里写的是"仅在…范围内"
+%   而不是整条删除。一度删干净过，那是低报了边界：C12 的适用域是
+%   RFC 5246 §7.4.2 那张表（PSK / SRP / TLS 1.3 的 `any` 都在表外），
+%   C13 也只判"EKU 里有没有 serverAuth"，不判用途与 keyUsage 的相容性。
+%   边界声明宁可说得保守，不可说得比实际能力大。
+%@ U09
+undetermined(S, "chain-validation",
+  "证书路径验证（RFC 5280 §6.1 子集）、多后端验签、吊销查询（OCSP stapling / CRL / OCSP）已由 PKI 组承担；以下仍不做：证书策略树（§6.1.3 d–f、policyMappings、inhibitAnyPolicy）、nameConstraints 的非 dNSName 形式、AIA caIssuers 联网补链。SM2 验签的签名者 ID 只尝试 1234567812345678 与空 ID。keyUsage/EKU 仅在 RFC 5246 7.4.2 列出的密钥交换分支与 serverAuth 用途范围内校验") :-
+    observed(S, "certificate_chain", "yes").
+
+%@ U10
+not_applicable(S, "C-group", R) :- cert_not_applicable(S, R).
+
+%@ U11
+undetermined(S, "all", "流量结构异常，部分内容未能解析") :- malformed(S, _, _).
+
+% 两个解析器对同一段字节理解不一致时，必须显式落为不可判定。
+% `cryptography` 能加载、自写 DER 解析拒绝的证书，其 SPKI 形式、两处签名
+% 算法 OID、KeyUsage 置位集合全都取不到，于是 G04–G10 / G17 / C12 / C13
+% **一条都不会触发**——如果不在这里声明，这种"全线沉默"会被读成"没问题"。
+% 此前该事实发出后无人消费，等于白发。
+%@ U18
+undetermined(S, "cert-der",
+  "证书能被通用 X.509 库加载，但自写 DER 解析拒绝了它；两个解析器对同一段字节理解不一致，依赖 DER 细节的证书规则一律不下结论") :-
+    cert_der_unparsable(S, _, _).

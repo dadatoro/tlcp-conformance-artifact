@@ -1,0 +1,137 @@
+# tlcp-lab：TLCP 被测服务端 + 检查方 harness
+#
+# 由 build_lab.sh 驱动：docker version → build 被测镜像 → build harness → up。
+# 不要直接 `docker compose build`：harness 的 FROM 引用被测镜像，compose 并行构建时顺序无保证。
+#
+# 网络：
+#   lab   internal，被测端与 harness 在这里互通；被测端没有外网、也不对宿主机暴露任何端口
+#   mgmt  只有 harness 接入，用来发布 SSH 端口
+# 端口：被测配置各用独立端口，pcap 按 server_port 拆流不会串（与 Kali 上 run_multi_impl.sh 相同的沿用号）
+name: tlcp-lab
+
+x-target: &target
+  init: true
+  restart: "no"
+  networks: [lab]
+  read_only: true
+  tmpfs: [/tmp]
+  logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+  depends_on:
+    pki-init: {condition: service_completed_successfully}
+  volumes:
+    - pki:/pki:ro
+
+services:
+  pki-init:
+    image: tlcp-lab/tongsuo:8.4.0
+    entrypoint: ["/bin/sh", "/gen_pki.sh"]
+    networks: [lab]
+    volumes:
+      - pki:/pki
+      - ./pki/gen_pki.sh:/gen_pki.sh:ro
+
+  ts840-ecc:
+    <<: *target
+    image: tlcp-lab/tongsuo:8.4.0
+    environment: {MODE: ecc, PORT: "15621"}
+  ts840-ecdhe:
+    <<: *target
+    image: tlcp-lab/tongsuo:8.4.0
+    environment: {MODE: ecdhe, PORT: "15631"}
+  ts850-ecc:
+    <<: *target
+    image: tlcp-lab/tongsuo:8.5.0-pre2
+    environment: {MODE: ecc, PORT: "15641"}
+  gotlcp-ecdhe:
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: pristine, MODE: ecdhe, PORT: "15651"}
+  gotlcp-ecc:
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: pristine, MODE: ecc, PORT: "15661"}
+  gotlcp-faulty-ecc:           # 阳性对照：填充错报 decryption_failed
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: faulty, MODE: ecc, PORT: "15671"}
+  gotlcp-lax-ecc:              # 阳性对照（POODLE-TLS 类）：只看填充长度字节、不看填充内容（harness/po_craft.sh）
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: lax, MODE: ecc, PORT: "15721"}
+  # ---- C₁ 匹配对（harness/c1.sh）：两侧除"C₁ 校验在不在"外完全相同，都带 ASN.1 解析补丁 ----
+  # 解析补丁不能打进 gotlcp-ecc：它是被测对象，"原版收不下 2 阶点密文"本身就是结论。
+  gotlcp-nlen-ecc:             # C₁ 校验仍在
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: nlen, MODE: ecc, PORT: "15701"}
+  gotlcp-nocheck-ecc:          # C₁ 校验去掉
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: nocheck, MODE: ecc, PORT: "15711"}
+  openhitls-ecc:
+    <<: *target
+    image: tlcp-lab/openhitls:93c13fa
+    environment: {PORT: "15681"}
+  gmssl-ecc:                   # 自建 PKI（GmSSL 私钥格式），写独立卷，所以不能 read_only
+    <<: *target
+    image: tlcp-lab/gmssl:3.1.1
+    read_only: false
+    environment: {PORT: "15691"}
+    volumes:
+      - pki-gmssl:/pki-gmssl
+  # 计划 A：旧版 OpenSSL 历史 CVE 对照对（TLS 1.2，非 TLCP）。RSA 证书在容器 /tmp 现签。
+  # pull_policy: never —— 镜像只能本地构建；缺镜像时直接报错，绝不去 Docker Hub 拉同名镜像
+  ossl102g-tls:                # CVE-2016-2107 受影响
+    <<: *target
+    image: tlcp-lab/openssl-legacy:1.0.2g
+    pull_policy: never
+    environment: {PORT: "15721", CIPHER: "AES128-SHA"}
+  ossl102h-tls:                # CVE-2016-2107 修复
+    <<: *target
+    image: tlcp-lab/openssl-legacy:1.0.2h
+    pull_policy: never
+    environment: {PORT: "15731", CIPHER: "AES128-SHA"}
+  gnutls3613-tls:              # CVE-2020-13777 受影响（首轮票据用全零密钥）
+    <<: *target
+    image: tlcp-lab/gnutls-legacy:3.6.13
+    pull_policy: never
+    environment: {PORT: "15741"}
+  gnutls3614-tls:              # CVE-2020-13777 修复
+    <<: *target
+    image: tlcp-lab/gnutls-legacy:3.6.14
+    pull_policy: never
+    environment: {PORT: "15751"}
+
+  harness:
+    image: tlcp-lab/harness:latest
+    init: true
+    hostname: harness
+    networks: [lab, mgmt]
+    cap_add: [NET_RAW, NET_ADMIN]     # dumpcap 抓包；不给 privileged，不挂 docker.sock
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+    depends_on:
+      pki-init: {condition: service_completed_successfully}
+      # 命名卷的初始属主取自"第一个挂载它的容器"的镜像路径：必须让 gmssl 先挂 pki-gmssl（其镜像里 /pki-gmssl 归 uid 10001），
+      # 否则 harness（python 镜像，无此目录）先挂会把卷初始化成 root 属主，gmssl 写不进 PKI
+      gmssl-ecc: {condition: service_started}
+    ports:
+      # 默认只绑回环。沙箱要从 $LAB_HOST 连进来时，LAB_SSH_BIND=$LAB_HOST ./build_lab.sh 并配防火墙
+      - "${LAB_SSH_BIND:-127.0.0.1}:${LAB_SSH_PORT:-2222}:22"
+    volumes:
+      - ../..:/repo:ro                            # cryptoimpl-demo 代码，只读
+      - ./out:/out                                # 判定 JSON / 摘要，写回项目目录
+      - ${LAB_PUBKEY:-./checker.pub}:/run/secrets/checker.pub:ro
+      - hostkeys:/etc/ssh/keys
+      - work:/work                                # pcap / keylog 大文件放命名卷（9p 慢）
+      - pki:/pki:ro
+      - pki-gmssl:/pki-gmssl:ro
+
+networks:
+  lab:  {internal: true}
+  mgmt: {}
+
+volumes:
+  pki: {}
+  pki-gmssl: {}
+  hostkeys: {}
+  work: {}

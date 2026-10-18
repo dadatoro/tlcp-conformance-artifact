@@ -1,0 +1,22 @@
+--- /tmp/n.go	2026-09-29 14:26:04.488909367 +0800
++++ /tmp/f.go	2026-09-29 14:26:04.604909361 +0800
+@@ -1,3 +1,4 @@
++// CRYPTOIMPL-FAULT-INJECTED: padding oracle positive control
+ // Copyright (c) 2022 QuanGuanyu
+ // gotlcp is licensed under Mulan PSL v2.
+ // You can use this software according to the terms and conditions of the Mulan PSL v2.
+@@ -385,8 +386,12 @@
+ 		// bad MAC from bad padding can lead to an attack.
+ 		//
+ 		// See also the logic at the end of extractPadding.
+-		macAndPaddingGood := subtle.ConstantTimeCompare(localMAC, remoteMAC) & int(paddingGood)
+-		if macAndPaddingGood != 1 {
++		// [CRYPTOIMPL POSITIVE CONTROL] 故意违反 GB/T 38636 §6.3.3.4.3：
++		// 填充错误与 MAC 错误报不同的 Alert，构成可区分的填充预言机。
++		if paddingGood != 255 {
++			return nil, 0, alertDecryptionFailed
++		}
++		if subtle.ConstantTimeCompare(localMAC, remoteMAC) != 1 {
+ 			return nil, 0, alertBadRecordMAC
+ 		}
+ 

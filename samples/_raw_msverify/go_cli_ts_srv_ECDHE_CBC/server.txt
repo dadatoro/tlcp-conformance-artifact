@@ -1,0 +1,23 @@
+verify depth is 2, must return a certificate
+Could not open file or uri for loadingUsing default temp DH parameters
+ACCEPT
+depth=1 C = CN, CN = cca
+verify return:1
+depth=0 C = CN, CN = cenc.test
+verify return:1
+depth=1 C = CN, CN = cca
+verify return:1
+depth=0 C = CN, CN = csign.test
+verify return:1
+   1 items in the session cache
+   0 client connects (SSL_connect())
+   0 client renegotiates (SSL_connect())
+   0 client connects that finished
+   1 server accepts (SSL_accept())
+   0 server renegotiates (SSL_accept())
+   1 server accepts that finished
+   0 session cache hits
+   0 session cache misses
+   0 session cache timeouts
+   0 callback cache hits
+   0 cache full overflows (128 allowed)

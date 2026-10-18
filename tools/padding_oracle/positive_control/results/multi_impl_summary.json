@@ -1,0 +1,74 @@
+[
+  {
+    "config": "ts840_ecc",
+    "n_bad": 1994,
+    "dev": 0,
+    "ub95": 0.0018482795199727953,
+    "level1": "conformant",
+    "n_ok": 6,
+    "ok_resp": {
+      "alert:fatal/bad_record_mac": 6
+    },
+    "level2": "indistinguishable"
+  },
+  {
+    "config": "ts840_ecdhe",
+    "n_bad": 1996,
+    "dev": 0,
+    "ub95": 0.0018464292473179267,
+    "level1": "conformant",
+    "n_ok": 4,
+    "ok_resp": {
+      "alert:fatal/bad_record_mac": 4
+    },
+    "level2": "indistinguishable"
+  },
+  {
+    "config": "ts850_ecc",
+    "n_bad": 1990,
+    "dev": 0,
+    "ub95": 0.0018519912123643456,
+    "level1": "conformant",
+    "n_ok": 10,
+    "ok_resp": {
+      "alert:fatal/bad_record_mac": 10
+    },
+    "level2": "indistinguishable"
+  },
+  {
+    "config": "normal",
+    "n_bad": 1985,
+    "dev": 0,
+    "ub95": 0.0018566518443473568,
+    "level1": "conformant",
+    "n_ok": 15,
+    "ok_resp": {
+      "alert:fatal/bad_record_mac": 15
+    },
+    "level2": "indistinguishable"
+  },
+  {
+    "config": "go_ecdhe",
+    "n_bad": 1995,
+    "dev": 0,
+    "ub95": 0.0018473539203466283,
+    "level1": "conformant",
+    "n_ok": 5,
+    "ok_resp": {
+      "alert:fatal/bad_record_mac": 5
+    },
+    "level2": "indistinguishable"
+  },
+  {
+    "config": "faulty",
+    "n_bad": 1992,
+    "dev": 1992,
+    "ub95": 1.0,
+    "level1": "violation",
+    "n_ok": 8,
+    "ok_resp": {
+      "alert:fatal/bad_record_mac": 8
+    },
+    "level2": "distinguishable"
+  }
+]

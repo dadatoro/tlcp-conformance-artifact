@@ -1,0 +1,10 @@
+
+=== 流 #0  172.28.0.17:44832 → 172.28.0.9:15691  [ECC_SM4_CBC_SM3]
+  [INFO] S0         握手概况
+                  cipher_suite = 0xE013 ECC_SM4_CBC_SM3
+                  client_random = 6ac29b453ecd50b3ff7ba4a64507e6c73005da70c7d97f647ba1a930c431869c
+  [FAIL] S1         私钥与证书链匹配（TLCP：第 0 张签名证书、第 1 张加密证书） —— 没有私钥与加密证书（链中第 1 张）的公钥匹配
+                  keys = [{'key': 'senc.key', 'matches_cert_index': None}]
+  结论：DERIVATION_FAILED —— 给了私钥但推导链中途失败（见上方 FAIL），且无 keylog 可检验
+
+汇总：1 条流，0 条通过闭环验证

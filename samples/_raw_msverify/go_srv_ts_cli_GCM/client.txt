@@ -1,0 +1,74 @@
+Can't use SSL_get_servername
+depth=0 C = CN, CN = senc.test
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 C = CN, CN = senc.test
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 C = CN, CN = senc.test
+verify return:1
+depth=0 C = CN, CN = ssign.test
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 C = CN, CN = ssign.test
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 C = CN, CN = ssign.test
+verify return:1
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:C = CN, CN = ssign.test
+   i:C = CN, CN = sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 28 17:19:12 2026 GMT; NotAfter: Dec 31 17:19:12 2028 GMT
+ 1 s:C = CN, CN = senc.test
+   i:C = CN, CN = sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 28 17:19:12 2026 GMT; NotAfter: Dec 31 17:19:12 2028 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBnzCCAUWgAwIBAgIUDwwUAa4aCh3JlMeXHR55C4eczD0wCgYIKoEcz1UBg3Uw
+GzELMAkGA1UEBhMCQ04xDDAKBgNVBAMMA3NjYTAeFw0yNjA5MjgxNzE5MTJaFw0y
+ODEyMzExNzE5MTJaMCIxCzAJBgNVBAYTAkNOMRMwEQYDVQQDDApzc2lnbi50ZXN0
+MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1idpIJKcBPYdZR+KIV+frXJ9Ryji
+JvKcy9jyoNnhGRIKtiRl8rbqPGP6I0PX277HeoqoGBAlDhZi/GUYDxdsVqNgMF4w
+DAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBsAwHQYDVR0OBBYEFANcJz3UjMYX
+gGnhkcJJCrsQbQWTMB8GA1UdIwQYMBaAFJdOBm4+h90ACYirOdFloYjjlD5bMAoG
+CCqBHM9VAYN1A0gAMEUCIQCmLsxFTwWdOUwntbcT6ss+JghAKFCFcU5fSinn88+B
+CAIgB9v89WmWG1e/oHDmpAcOMiPWnMB02XlaAI2JzNFKG2c=
+-----END CERTIFICATE-----
+subject=C = CN, CN = ssign.test
+issuer=C = CN, CN = sca
+---
+No client certificate CA names sent
+Peer signing digest: SM3
+Peer signature type: SM2
+---
+SSL handshake has read 1077 bytes and written 275 bytes
+Verification error: unable to verify the first certificate
+---
+New, NTLSv1.1, Cipher is ECC-SM2-SM4-GCM-SM3
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : NTLSv1.1
+    Cipher    : ECC-SM2-SM4-GCM-SM3
+    Session-ID: 74A5CF68DA7C6E7941B863838C9F0812477095FFA36120D0B44B6C108857F60D
+    Session-ID-ctx: 
+    Master-Key: F85962F4797ED96FF2307C5D3C55290CE7CD3E40157B811BA1A34B72FCE034B8973D91019BF380ADCE5CC19D9026C5D8
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1790615955
+    Timeout   : 7200 (sec)
+    Verify return code: 21 (unable to verify the first certificate)
+    Extended master secret: no
+    QUIC: no
+---
+GET / HTTP/1.0
+closed

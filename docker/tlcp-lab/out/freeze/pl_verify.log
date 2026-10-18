@@ -1,0 +1,317 @@
+CryptoImpl-Bench 自检门禁
+==============================================================================
+
+T1 证书字段交叉验证（对照 openssl x509）
+  [PASS] b10_cert_sha1 签名摘要/公钥长度/SAN 与 openssl 一致 — sig=SHA1 bits=2048 san=['demo.example.com', 'www.demo.example.com']
+  [PASS] b11_cert_rsa1024 签名摘要/公钥长度/SAN 与 openssl 一致 — sig=SHA256 bits=1024 san=['demo.example.com', 'www.demo.example.com']
+  [PASS] b12_cert_expired 签名摘要/公钥长度/SAN 与 openssl 一致 — sig=SHA256 bits=2048 san=['demo.example.com', 'www.demo.example.com']
+  [PASS] b15_cert_overbroad_wildcard 签名摘要/公钥长度/SAN 与 openssl 一致 — sig=SHA256 bits=2048 san=['*.com']
+
+T2 抗规避：注入 supported_versions 伪装 TLS 1.3（RFC 8446 §4.2.1）
+  [PASS] 注入后仍判定为 TLS1.0（不采信非法扩展） — 判定=TLS1.0
+  [PASS] 注入后 D01 仍然命中（高危告警未被抹掉） — 命中=['D01', 'D04', 'P01']
+  [PASS] 注入行为本身被报为 P01 协议违规
+  [PASS] 基线告警未丢失 — 基线=['D01', 'D04']
+
+T3 证书解析失败不得被当成阴性
+  [PASS] 证书损坏时不给出"干净"结论 — findings=0 undetermined=1
+  [PASS] 明确判为不可判定 — 证书存在但解析失败，证书类规则一律不下阴性结论
+
+T4 快照截断不得被当成阴性
+  [PASS] 截断被显式判为不可判定 — 证书链不可观测（TLS 1.3 握手加密，或未发送 Certificat; ServerHello 未观测到，无法判定协商结果; TCP 流存在空洞（丢包或未捕获），重组结果不完整; 协议剖面不可判定：版本、套件与扩展信号不足或相互矛盾，不按任一剖面的条款; 抓包被快照长度截断，字节流不完整; 流量结构异常，部分内容未能解析
+
+T5 乱序帧按序列号正确重组
+  [PASS] 乱序后结论与基线一致 — 基线=['D01', 'D04'] 乱序后=['D01', 'D04']
+
+T6 跨记录边界的字节偏移仍然准确
+  [PASS] 拆分记录后协商版本/套件判定不变 — TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  [PASS] 证据偏移回读的字节 == 真实套件值 — 回读=c030 期望=c030
+
+T7 畸形输入模糊测试（400 次随机变异）
+  [PASS] 无未捕获异常（400 次变异） — 0 次异常：[]
+
+T8 可复现性
+  [PASS] 两次分析结论与证明树逐字节一致
+
+T9 本体门禁（未声明关系 / 元数不符 / 值域越界）
+  [PASS] 未声明的关系 被拦截 — 关系 `cert_sighash` 未在本体中声明。未声明的关系无法进入 KG，也无法导出 Souffl
+  [PASS] 元数不符 被拦截 — 关系 `cert_sig_hash` 元数不符：本体声明 2，实得 1
+  [PASS] 枚举值域越界 被拦截 — 关系 `observed` 第 2 参数 `status` 取值 'maybe' 不在值域 YesNo=
+  [PASS] 数值参数给了字符串 被拦截 — 关系 `cert_validity_days` 第 1 参数 `days` 应为数值，实得 'many'
+  [PASS] 合法事实正常放行
+  [PASS] 全部规则均绑定到真实条款（共 71 条被引用）
+  [PASS] 规则标注全部归类（判定 79 / 合规但弱 2 / 边界 34 / 视图 29）
+  [PASS] 边界声明与中间视图均不带严重度 — 14 条非告警子句均为空
+  [PASS] 标注与规则头不一致能被检出 — 故意改坏 %@D01→%@D99，检出 1 处
+
+T10 跨会话推理（知识图谱独有能力）
+  [PASS] X03 检出 ClientHello.random 跨会话重复 — 涉及会话=['b18_rng_reuse_a', 'b19_rng_reuse_b']
+  [PASS] X03 恰好只涉及注入的那一对会话
+  [PASS] X01 检出同一证书部署在多个端点 — 涉及会话=['b20_shared_cert_host1', 'b21_shared_cert_host2']
+  [PASS] X04 检出同一身份由不同证书提供
+  [PASS] 改掉一个字节后 X03 随之消失（结论确实来自字节比对） — 改动后仍命中=['X01', 'X02', 'X04', 'X05']
+
+T11 Soufflé 导出自洽性
+  [PASS] 推导出的关系未被声明为 .input（否则比对变成自我确认） — 既是 .input 又被推导：[]
+  [PASS] 抽取层发出的关系均未被标为 kind: derived — 错标为 derived：[]（会让 Soufflé 侧收不到这些事实）
+  [PASS] 导出的 .decl 元数与 .facts 列数一致 — · 双引擎完全一致，详情写入 out/souffle/compare_summary.json
+
+T12 剖面隔离与抗规避
+  [PASS] 既有 36 个 TLS 样本全部判为 tls 剖面 — ['tls']
+  [PASS] G 组规则未在任何既有 TLS 样本上命中
+  [PASS] TLS 族专属规则未在 14 个 TLCP 样本上命中 — {}
+  [PASS] TLCP 样本未被误判为『扩展块长度不自洽』（不适用 ≠ 不可判定） — []
+  [PASS] gm15：伪造 legacy_version=0x0101 冒充 TLCP 后，D01 仍然命中 — 检出=['D01', 'D04', 'G01']
+  [PASS] gm15：同时报出剖面结构违规 G01
+  [PASS] gm15：版本回落到记录层的 TLS1.0，而非采信被篡改的字段 — negotiated_version=TLS1.0
+  [PASS] gm14：TLS 版本 + TLCP 套件的剖面混淆被 G01 检出
+  [PASS] expected_absent 断言全部守住（984 项） — 被违反 0 项
+
+T13 参数封闭集来源分级
+  [PASS] params.json 声明了 _tier 与 _derivations
+  [PASS] 每个字段都声明了 tier — 未声明：[]
+  [PASS] 每条 derived 字段都有对应的推导规则 — 缺规则：[]
+  [PASS] VERSION_RANK 未被『好心补全』加入 TLCP1.1 — 详见 facts.py 中该表上方的注释与方案 §2.2 SH-1
+  [PASS] 参数封闭集含 12 条 TLCP 套件且标明非 IANA 注册条目
+  [PASS] pfs 取值与 IANA 名中的 ECDHE_/DHE_ 标识自洽 — 不自洽：[]
+  [PASS] C12 的 kx_requires_ku 覆盖 RFC 5246 §7.4.2 表中的 RSA / RSA_PSK / DH / ECDH — 表内=['DH', 'ECDH', 'RSA', 'RSAPSK']
+
+T14 SM2 证书字段与偏移交叉验证（对照 openssl asn1parse / x509）
+  [PASS] 发现 14 个合成 TLCP 证书样本 — ['gs01_tlcp_cert_baseline', 'gs02_cert_role_swap', 'gs03_cert_key_reuse']
+  [PASS] 42 张证书的三处 OID 偏移与 openssl asn1parse 逐一对齐
+  [PASS] 三处 OID 的取值与 openssl 一致
+  [PASS] 公钥位长 / 点长 / KeyUsage 置位集合与 openssl x509 一致
+  [PASS] 我们判『点不在曲线上』的证书，openssl 也加载不出公钥（独立实现的交叉确认，非剖面偏好） — 1 张一致：['gs11_cert_point_off_curve#0']
+  [PASS] 点结构异常的证书 openssl 亦无法渲染公钥（方向一致，仅作旁证） — 本批无此类证书
+  [PASS] 每张证书的 SPKI 编码形式判定与 openssl 独立读出的 OID 对一致
+  [PASS] 基准同时覆盖 ec_named_curve 与 algorithm_oid 两种 SPKI 编码 — {'ec_named_curve': 37, 'other': 3, 'algorithm_oid': 2}
+
+T15 证书层结论的单点扰动敏感性
+  [PASS] gs01 基线上证书层规则一条都不命中 — 检出=[]
+  [PASS] 翻转一个比特后 KeyUsage 解析结果恰好少了 digitalSignature — ['digitalSignature', 'nonRepudiation'] → ['nonRepudiation']
+  [PASS] 扰动后 G04 精确出现，且除签名失效带来的 C15 外未连带出现其它证书层结论 — 新增=['C15', 'G04']
+  [PASS] gs06：SPKI 为 algorithm_oid 形式的证书不产生任何结论（G10 已按原文撤销） — 检出=[] 形式=['algorithm_oid', 'algorithm_oid', 'ec_named_curve']
+  [PASS] gs06：编码形式仍作为事实保留，且 U19 声明了标准在此二义 — 边界=['G-group', 'cert-crypto', 'chain-validation', 'name-binding', 'pms-check', 'revocation', 'spki-encoding']
+  [PASS] TLCP 剖面下 idx0/idx1 均为 leaf、idx2 为 chain（加密证书不再逃检） — ['leaf', 'leaf', 'chain']
+  [PASS] TLS 剖面下仍为 idx0=leaf、其余 chain（角色赋值未被改错） — ['leaf']
+  [PASS] gs09：证书无 KeyUsage 扩展时 G04/G05 保持沉默（闭世界前提生效） — leaf ku_ext=[False, False] 检出=['G18']
+  [PASS] b24：KeyUsage 与协商用途不符 → C12 命中；EKU 无 serverAuth → C13 命中 — 检出=['C12', 'C13']
+  [PASS] b25：同样带 KeyUsage/EKU 但置位正确 → C12/C13 均不命中 — 检出=[]
+
+T16 TLCP 握手层规则（G11/G12/V11/V12/U20）
+  [PASS] 真实 Tongsuo 采集已入册并被流水线分析（8 份） — ECDHE=['gm10_t850p2_ecdhe_gcm', 'gm18_t850p2_ecdhe_cbc', 'gm21_t840_ecdhe_cbc', 'gm22_t840_ecdhe_gcm'] ECC=['gm01_t850p2_ecc_gcm', 'gm03_t850p2_ecc_cbc', 'gm19_t840_ecc_cbc', 'gm20_t840_ecc_gcm']
+  [PASS] G11 在 4 份真实 ECDHE 采集上全部命中（无注入、无合成） — 命中=['gm10_t850p2_ecdhe_gcm', 'gm18_t850p2_ecdhe_cbc', 'gm21_t840_ecdhe_cbc', 'gm22_t840_ecdhe_gcm']
+  [PASS] G11 的字节证据精确落在 69 字节裸 CKE 上（客户端方向、0300 29 开头） — {'gm10_t850p2_ecdhe_gcm': [(3427, 69, '0300294104ef')], 'gm18_t850p2_ecdhe_cbc': [(3430, 69, '030029410410')], 'gm21_t840_ecdhe_cbc': [(3407, 69, '030029410404')], 'gm22_t840_ecdhe_gcm': [(3408, 69, '030029410467')]}
+  [PASS] ECC 分支确实发出 cke_layout=u16_prefixed（故『V11 未确认』非空集恒真） — {'gm01_t850p2_ecc_gcm': [['gm01_t850p2_ecc_gcm', 'ECC', 'u16_prefixed']], 'gm03_t850p2_ecc_cbc': [['gm03_t850p2_ecc_cbc', 'ECC', 'u16_prefixed']]}
+  [PASS] ECC 分支上 V11/V12 均不确认（守卫载荷：SM2Cipher 不是 ClientECDHEParams） — {'gm01_t850p2_ecc_gcm': [], 'gm03_t850p2_ecc_cbc': [], 'gm19_t840_ecc_cbc': [], 'gm20_t840_ecc_gcm': []}
+  [PASS] G03 的阳性样本 gm33（裁掉加密证书）已入册
+  [PASS] gm33 确实只剩一张终端证书（裁剪生效，非规则误判） — tlcp_cert_role=[['gm33_tlcp_missing_enc_cert', '63e02f0bc51cf049', 'sign']]
+  [PASS] gm33 上 G03 命中 — 检出=['G03']
+  [PASS] gm33 上 G03 的阴性规则不开火（finding 与 confirmed 互斥） — confirmed=['C14', 'G21', 'G25', 'G26', 'G27']
+  [PASS] 源样本 gm01 上 G03 不命中、阴性规则点亮（判据方向两侧都验过） — gm01 findings=[] confirmed=['C14', 'G03', 'G21', 'G23', 'G25', 'G26', 'G27']
+  [PASS] G03 适用域为 RSA/ECC/ECDHE 三分支，且不含 IBC/IBSDH（范畴错误） — 策略表=['ECC', 'ECDHE', 'RSA']
+  [PASS] expected_confirmed 全部点亮（72 项） — 缺失 0 项
+  [PASS] expected_confirmed_absent 全部守住（68 项） — 被违反 0 项
+  [PASS] 插回 2 字节前缀后 G11 消失（结论来自字节，不是文件名） — 检出=['G24']
+  [PASS] 插回 2 字节前缀后 V11 点亮（阴性规则可达，不是死代码） — confirmed=['C14', 'G03', 'G11', 'G12', 'G19', 'G20', 'G21', 'G23', 'G25']
+  [PASS] 改掉命名曲线后 G12 命中（判据方向已验证，不只有阴性） — 检出=['G11', 'G12', 'G23', 'G24']
+  [PASS] 改掉命名曲线后 V12 熄灭 — confirmed=['C14', 'G03', 'G19', 'G21', 'G25']
+  [PASS] SKE 点首字节 04→06 后 G19 命中（混合点编码） — 检出=['G19', 'G23', 'G24']
+  [PASS] 同一改动下 G19 的阴性规则熄灭（finding 与 confirmed 互斥） — confirmed=['C14', 'G03', 'G11', 'G12', 'G20', 'G21', 'G25']
+  [PASS] 改点编码不影响 G11/G12（注入的影响面没有外溢） — 检出=['G19', 'G23', 'G24']
+  [PASS] CKE 换成压缩点后 G19 命中（压缩点编码） — 检出=['G19', 'G24']
+  [PASS] 压缩点注入未破坏 CKE 的向量结构（G11 仍给阴性，未掉进 U20） — confirmed=['C14', 'G03', 'G11', 'G12', 'G20', 'G21', 'G23', 'G25']
+  [PASS] CKE 结构被破坏后 U20 声明不可判定，且 G11 不再下阳性结论 — 检出=['G24']
+  [PASS] 阴性规则覆盖：15 条全部有样本点亮（登记缺口已清零） — 未点亮=['G22']（登记缺口=['G22']）
+  [PASS] V11 的阴性基线样本 gm02（gotlcp）已入册
+  [PASS] gm02 的 CKE 是 71 字节合规编码（含 `00 45` 向量前缀，逐字节核对） — cke_layout=[['gm02_gotlcp_ecdhe_gcm', 'ECDHE', 'u16_prefixed']]
+  [PASS] gm02 上 G11/G12 均给出阴性结论，且无任何 finding — confirmed=['C14', 'G03', 'G11', 'G12', 'G19', 'G20', 'G21', 'G23', 'G24', 'G25'] findings=[]
+  [PASS] G11 的第二实现阳性样本 gm29（gotlcp 默认开关）已入册
+  [PASS] gm29 的 CKE 是 69 字节裸结构（逐字节核对，与 Tongsuo 同形） — `10 00 00 45 | 03 00 29 41` 于文件偏移 2877
+  [PASS] gm29 上 G11 命中（同一实现改一个开关即翻转，非实现间差异） — 检出=['G11']
+  [PASS] gm02 与 gm29 使用完全相同的证书（对照实验的控制变量成立） — gm02=['bf330cc8b7e367aa', 'd0dbc4b06e17011a'] gm29=['bf330cc8b7e367aa', 'd0dbc4b06e17011a']
+  [PASS] gm02 与 gm29 的 Hello 随机数互异（不会自造 X03/X05） — 重复值=[]
+  [PASS] 阳性规则覆盖：64 条中 63 条有样本命中，未覆盖集合与已登记缺口一致（1 条） — 新增未覆盖=[]，已补齐=[]
+  [PASS] 每个被否定的谓词都有产出路径（共 21 个否定前提） — **无人产出、否定恒真**：[]
+  [PASS] 『有实现但基准无样本触发』的否定前提与登记一致（3 个） — 新增=[]，已补样本=[]
+
+T17 缺失语义标注与隐藏否定
+  [PASS] 全部 124 个谓词均已声明 encodes_absence（true 5 / conditional 6）
+  [PASS] 每个编码缺失的谓词都写明了缺失内容与判定者
+  [PASS] 谓词漏声明 encodes_absence 被拦截 — 谓词 `session` 未声明 `encodes_absence`。   每个谓词都必须回答：这条事实为真时，
+  [PASS] encodes_absence 取值非法 被拦截 — 谓词 `session` 的 encodes_absence='probably' 非法，只能是 ['condi
+  [PASS] conditional 缺 absence_when 被拦截 — 缺失语义门禁未通过：   - cke_layout: encodes_absence=conditional 必
+  [PASS] absence_when 取值脱离参数值域 被拦截 — 缺失语义门禁未通过：   - cke_layout: absence_when.values 中 ['bare_
+  [PASS] absence_when 指向不存在的参数 被拦截 — 缺失语义门禁未通过：   - cke_layout: absence_when.arg=`no_such_arg
+  [PASS] 编码缺失却未写 absence_note 被拦截 — 缺失语义门禁未通过：   - ext_absent: 声明了编码缺失，必须用 absence_note 写明「编
+  [PASS] 名字暗示缺失、判 false 又不说理由 被拦截 — 缺失语义门禁未通过：   - cert_unparsable: 名字里的 ['unparsable'] 暗示缺失
+  [PASS] 非 conditional 残留 absence_when 被拦截 — 缺失语义门禁未通过：   - session: encodes_absence=false 却残留 absenc
+  [PASS] 隐藏否定盘点产出：198 条规则，语法否定 27 条，隐藏否定 17 条
+  [PASS] G11 被识别为含隐藏否定（可见深度 0，实际依赖抽取层否定） — cke_layout(S, _, "bare")
+  [PASS] G11 的 confirmed 子句存在（阴性对照）
+  [PASS] 消费 u16_prefixed 的 confirmed 子句未被误计为隐藏否定
+  [PASS] 盘点结果对标注敏感（ext_absent 改标后相关规则退出名单） — 退出：['D09', 'D09b', 'D11', 'D11b']
+
+[T18] 合规但弱（compliant-but-weak）语义隔离
+  [PASS] expected_weakness 全部点亮（30 项） — 缺失=[]
+  [PASS] 无计划外的 weakness 结论（新增即需登记，不得悄悄扩大） — 计划外=[]
+  [PASS] weakness 类规则集合可从元数据推出（['G15', 'G16']）
+  [PASS] weakness 类结论不出现在 findings 中（分母隔离） — 泄漏=[]
+  [PASS] ground truth 未把合规但弱写进 expected_rules（检出率分母干净） — 误登记=[]
+  [PASS] 检出率分母独立重算一致（tp=106 = 标注缺陷总数 106，其中 weakness 类 0 条） — tp=106 fn=0 extra=0 独立重算=106 混入的 weakness=0
+  [PASS] 逐样本的命中集/期望集中均无 weakness 类规则（总数之外再验构成） — 混入样本=[]
+  [PASS] 每一条命中都已在 ground truth 中登记（标注外命中 0 条） — 未登记=[]
+  [PASS] gm14_profile_confusion：G15/G16 被剖面门控挡住（剖面判为 tls 的 ECC_SM4_CBC 会话） — weakness=[]
+  [PASS] gm12_rfc8998_sm4gcm：G15/G16 被剖面门控挡住（RFC 8998（family=tls）） — weakness=[]
+  [PASS] G15 的敏感性基线样本 gm01（ECC_SM4_GCM_SM3 = 0xE053）已入册
+  [PASS] gm01 基线：G15 点亮、G16 不点（ECC + GCM） — weakness=['G15']
+  [PASS] 套件码点改为 0xE051（ECDHE_SM4_GCM）后 G15 随之熄灭 — weakness=[]
+  [PASS] 套件码点改为 0xE013（ECC_SM4_CBC）后 G15 保持、G16 随之点亮 — weakness=['G15', 'G16']
+  [PASS] 摘掉 G15 的 class=weak 标记后加载期门禁拦截（类别一致性非摆设） — 结论类别不一致：规则头为 weakness 但元数据未标 class=weak 的=['G15']；元数据标了 class=weak 但规则头是 finding 的=[]
+  [PASS] 注释中引用的规则编号全部存在或已登记撤销（扫 792 行注释含行尾注释，已知 128 个记号，撤销册 4 条） — 不存在的编号={}
+  [PASS] weakness 已投影进知识图谱（30 个节点 / 30 条结论）
+  [PASS] weakness 未被混进 Finding 节点类（图上『数缺陷』的查询不会多算） — 混入=[]
+
+[T19] ECPoint 曲线方程判定与编码判据的正交性
+  [PASS] eccurve 自检通过（1 条曲线：基点在线、翻位离线、越界拒收、压缩点可判、未知曲线不判）
+  [PASS] sm2p256v1：n 素（Miller-Rabin 独立验证）、ord(G)=n、且 2n 越过 Hasse 上界并且 n 落在 Hasse 区间内 ⇒ 余因子 h=1（表里声明 h=1） — n素=True ord(G)=n:True 2n>上界:True n在区间内:True
+  [PASS] sm2p256v1：把 n 换成 2n 时 h=1 的论证**不成立**（论证本身有鉴别力）
+  [PASS] 余因子 h≠1 的曲线不会声称点落在素数阶子群内（当前表内无此曲线，断言空转但必须在） — 违反=[]
+  [PASS] G20 的阳性样本 gm34（编码合规、点不在曲线上）已入册
+  [PASS] gm34：G20 命中（点不满足曲线方程） — 检出=['G20']
+  [PASS] gm34：**G19 仍给出『编码合规』的阴性结论** —— 这是旧判据放绿灯的可执行证据，也是两条规则正交的直接证明 — confirmed=['C14', 'G03', 'G11', 'G12', 'G19', 'G21', 'G23', 'G24', 'G25']
+  [PASS] gm34：点编码事实仍为 uncompressed（注入确实没碰编码形式） — 点编码=[['gm34_point_off_curve_ske', 'server_key_exchange', 'uncompressed'], ['gm34_point_off_curve_ske', 'client_key_exchange', 'uncompressed']]
+  [PASS] gm34：G20 的阴性规则不开火（finding 与 confirmed 互斥） — confirmed=['C14', 'G03', 'G11', 'G12', 'G19', 'G21', 'G23', 'G24', 'G25']
+  [PASS] 把那一个比特翻回去后 G20 熄灭（结论跟着字节走） — 检出=['G23', 'G24']
+  [PASS] 翻回去后 G20 的阴性结论点亮（阴性规则可达，不是死代码） — confirmed=['C14', 'G03', 'G11', 'G12', 'G19', 'G20', 'G21', 'G25']
+  [PASS] G21 的阳性样本 gs11（证书公钥点不在曲线上）已入册
+  [PASS] gs11：G21 命中（证书公钥点不满足曲线方程） — 检出=['C15', 'G21']
+  [PASS] gs11：**G17 沉默** —— 编码判据没被触发，证明 G21 报的不是 G17 已经能报的东西 — 检出=['C15', 'G21']
+  [PASS] gs11：没有任何 cert_key_anomaly 事实（编码形式分毫未变） — anomaly=[]
+  [PASS] gs11：G21 的阴性规则不开火（同一会话不得既判非法又判合规） — confirmed=['G03']
+  [PASS] G20 的规则体只消费 off_curve（undecidable 不会被判成违规） — 实际消费=['off_curve']
+  [PASS] 曲线表外的曲线一律判 undecidable（不按『大概也是 256 位素域曲线』去套）
+  [PASS] 坐标越界（x ≥ p）判 off_curve，而不是被取模悄悄接受
+  [PASS] 凡观测到 ECPoint 的会话都声明了『不判对端是否校验』（U24，15 个会话） — 有点无声明=[]，无点却声明=[]
+  [PASS] 不存在 lacks_*/missing_* 形态的点校验谓词（伪正向谓词）
+  [PASS] 不存在『既声明判不了、又给出「均已验算」阴性结论』的会话 — 自相矛盾=[]
+  [PASS] U 组边界声明覆盖：32 条可静态匹配，17 条有常驻样本点亮，未点亮集合与登记一致（15 条；另 1 条理由非字面量['U10'] 无法静态匹配） — 新增未点亮=[]，已补样本=[]
+  [PASS] U23 的载荷样本 gm35（曲线表外的命名曲线）已入册
+  [PASS] gm35：U23 开火（说得出『这条曲线的参数我们没有，判不了』）
+  [PASS] gm35：G12 命中（『这条曲线不该用』与『判不了』是两件事，都该说） — 检出=['G12']
+  [PASS] gm35：G20 的阴性结论**不**点亮（一个槽位判不了就不得声称均已验算） — confirmed=['C14', 'G03', 'G11', 'G19', 'G21', 'G23', 'G24', 'G25']
+
+[T20] 汽车工具映射矩阵同步性
+  [PASS] T20 漏项：新增规则必须同时登记其在汽车工具下的定位
+  [PASS] T20 孤项：映射中不得留有指向已删规则的死条目
+  [PASS] T20 指纹漂移：规则判据改动后必须重新裁定汽车工具下的定位
+  [PASS] T20 取值失效：条款号、承载与枚举取值不得笔误
+  [PASS] T20：映射条目数与在册规则数一致 — 映射 64，规则 64
+  [PASS] T20：53 条规则的判据指纹互不相同（指纹具备区分力） — 唯一指纹 64 / 64
+  [PASS] T20：每条在册规则都至少归集到一条 .dl 子句 — 无子句：[]
+  [PASS] T20：G11 归集到 4 条子句（含无标注的兄弟子句） — 实际 4 条
+  [PASS] T20：G12 归集到 4 条子句（含无标注的兄弟子句） — 实际 4 条
+  [PASS] T20：G19 归集到 6 条子句（含无标注的兄弟子句） — 实际 6 条
+  [PASS] T20：支撑度分布之和等于在册规则数 — {'部分支撑': 43, '直接支撑': 2, '无条款依据': 9, '证据输入': 10}
+  [PASS] T20：迁移动作分布之和等于在册规则数 — {'adapt': 25, 'reuse': 20, 'blocked': 10, 'out_of_scope': 9}
+
+[T21] U15/G22 证书签名验签预言机
+  [PASS] 默认不注册预言机时，gv01 上不产生 cert_sig_oracle 事实 — cert_sig_oracle 事实数=0
+  [PASS] 默认不注册预言机时，gv01 上 U15（cert-crypto）正常触发 — undetermined=['G-group', 'cert-crypto', 'name-binding', 'pms-check', 'revocation', 'spki-encoding']
+  [PASS] 默认不注册预言机时，G22 不产出任何结论 — findings=[]，confirmed=['C14', 'G03', 'G21']
+  [PASS] T21：未配置 CRYPTOIMPL_ORACLE_*_HOST，真实预言机断言本轮跳过，不计入失败
+
+[T22] 填充预言机工具集门禁
+  [PASS] padding_oracle 工具集门禁 7/7 项通过
+
+[T23] master_secret 独立推导验证器（msverify）
+  [PASS] msverify 实验室路径（服务端私钥）正例 11 个全部闭环通过，至少 11 个 — returncode=0，无输出
+  [PASS] msverify 现场路径（我方客户端秘密，含 ECDHE）正例 8 个全部闭环通过，至少 8 个
+  [PASS] msverify 变异 26 种全部被判为未通过，至少 26 种
+
+[T24] 纯 Python SM3/SM4 后端（去 OpenSSL 共模）
+  [PASS] T24 附录 A：6 项，至少 6 项
+  [PASS] T24 KAT 变红：20 项，至少 20 项
+  [PASS] T24 复算链上无直接 OpenSSL：2 项，至少 2 项
+  [PASS] T24 纯后端门禁整体通过
+  [PASS] T24 cross 模式：msverify 全部正例与变异在纯/OpenSSL 双后端下逐次一致
+
+[T25] 上电自检与错误状态
+  [PASS] T25 上电自检项『SM3』在正常环境下通过
+  [PASS] T25 上电自检项『曲线方程』在正常环境下通过
+  [PASS] T25 上电自检项『推理引擎分层否定』在正常环境下通过
+  [PASS] T25 上电自检项『判据库加载』在正常环境下通过
+  [PASS] T25 变异：推理引擎失效（run 为空操作）时引擎 KAT 变红
+  [PASS] T25 判据库指纹可复算（两次计算一致）
+  [PASS] T25 判据库指纹覆盖 8 个判据文件
+  [PASS] T25 变异：判据文件追加一行注释，指纹即变
+  [PASS] T25 同一判据在 CRLF 与 LF 检出下指纹相同（跨平台重算可成立）
+  [PASS] T25 变异复原后指纹回到原值
+  [PASS] T25 错误状态：指纹与凭证不符时 run_demo 退出码为 2
+  [PASS] T25 错误状态：不输出任何检测结论、不改写报告
+  [PASS] T25 错误状态：凭证被撤销时 run_demo 同样退出码为 2
+  [PASS] T25 --allow-uncalibrated 越不过 KAT 失败（硬失败不可越过）
+  [PASS] T25 全量规则自检通过（64 条规则 × 96 会话，63 条有常驻阳性样本）
+  [PASS] T25 全量规则自检：规则 G23 静默失效 → 变红，且 --allow-uncalibrated 越不过 — fn=1
+  [PASS] T25 全量规则自检：删掉 G22 的'无常驻阳性'登记 → 报'规则无阳性样本且未登记' — 规则无阳性样本且未登记=['G22']
+  [PASS] T25 篡改 ground truth：全量规则自检报多报，且基准指纹随之偏离凭证 — extra=1；规则无阳性样本且未登记=['G23']
+
+[T26] 判据变异得分（冻结结果）
+  [PASS] T26 变异全集完整：992 个，崩溃 0
+  [PASS] T26 K1 门禁变异得分 66.5% ≥ 下限 64.2%
+  [PASS] T26 K2 含回归比对 72.6% ≥ 下限 70.5%
+
+[T27] 证书路径验证 / 签名验签 / 吊销查询
+  [PASS] T27 [SIG] 6 项通过，至少 6 项
+  [PASS] T27 [NET] 5 项通过，至少 5 项
+  [PASS] T27 [MUT] 5 项通过，至少 5 项
+  [PASS] T27 [BND] 2 项通过，至少 2 项
+
+[T28] 互斥性证明的函数依赖前提
+  [PASS] T28 cke_layout（G11 的前提）在 25 条事实上成立
+  [PASS] T28 session_ticket_key（D15 的前提）在 47 条事实上成立
+  [PASS] T28 tlcp_ske_curve（G12 的前提）在 15 条事实上成立
+  [PASS] T28 hs_sig（G23 的前提）在 45 条事实上成立
+  [PASS] T28 hs_sig（G24 的前提）在 45 条事实上成立
+  [PASS] T28 cke_sm2cipher（G26 的前提）在 10 条事实上成立
+  [PASS] T28 cke_sm2cipher（G27 的前提）在 10 条事实上成立
+  [PASS] T28 验签预言机恒 unavailable：G22 不出结论、由 U32 声明不可判定（Z3 完备性反例的回归）
+  [PASS] T28 包含依赖 cert_sig_oracle⊆cert（完备性证明前提）在 2 条事实上成立
+  [PASS] T28 自变异：注入违反前提的 cke_layout 事实，被查出
+
+[T29] 握手签名与 SM2 密文判据的剖面守卫
+  [PASS] T29 TLS 会话注入 invalid/bad/off_curve：G23–G27 一条都不开火（剖面守卫）
+  [PASS] T29 TLS 会话注入 undecidable/unreadable：U30/U31 不声明（剖面守卫）
+  [PASS] T29 TLS 会话注入 valid/der/on_curve：G23–G27 不给 confirmed（剖面守卫）
+  [PASS] T29 签名长度用非最短长格式（ber_long_length）：G25 判合规，不判违规（§7.3 未规定 DER） — finding=[] confirmed=['G23', 'G24', 'G25']
+
+[T30] 第三方抓包审计核对器
+  [PASS] T30 核对器不 import 检查工具的任何模块（零共享代码）
+  [PASS] T30 如实：真实 ECC 握手对'正常 C₁'声明判一致
+  [PASS] T30 夹带：C₁ 在曲线外而清单声明正常 → 报'未声明' — ['[连接 1 participatory] 声明了但抓包中没有与之一致的连接：C₁ 为 offcurve，声明 on_curve', '[未声明] 发往 10.0.2.31:14509 的连接（t=1790355515.617）：套件 ECC_SM4_GCM_SM3，C₁ offcurve，CCS 后客户端 ApplicationData 1 条']
+  [PASS] T30 漏报：清单少一条 → 报'未声明'连接
+  [PASS] T30 虚报：声明的连接在抓包里找不到 → 报'声明了但抓包中没有'
+  [PASS] T30 改单：清单任一字段改动，规范化摘要随之改变
+
+T31 双引擎逐元组一致
+  [PASS] T31：六个输出关系逐元组一致 — identical=True，关系数 6
+  [PASS] T31：无任何关系存在单边元组 — {}
+  [PASS] T31：比对所依据的判据指纹与当前判据一致 — 比对时 7bdab1b6，当前 7bdab1b6
+  [PASS] T31：比对所依据的基准指纹与当前基准一致 — 比对时 00c722da，当前 00c722da
+
+T32 证据声明强制 + 涉事证书定位
+  [PASS] T32：存在 evidence: required 的谓词 — 64 个
+  [PASS] T32：证据缺失 → 拒载 — cert/4
+  [PASS] T32：帧号为 -1 → 拒载 — cert/4
+  [PASS] T32：长度为 0 → 拒载 — cert/4
+  [PASS] T32：合法证据 → 放行 — cert/4
+  [PASS] T32：protocol_profile=unknown 无证据 → 放行（豁免）
+  [PASS] T32：protocol_profile=tlcp 无证据 → 拒载
+  [PASS] T32：p04 的 issuer_not_ca 证据指向链上第 1 张（中间证书） — 证书链第 1 张（DER），issuer_not_ca 的涉事证书
+  [PASS] T32：代码指纹可复算且覆盖判据 I–III 工具 — 85ae1ca23c0d20aa…，72 个文件
+  [PASS] T32：代码指纹相符 → 校准通过 — operational
+  [PASS] T32：代码指纹不符 → 判未校准 — uncalibrated
+
+==============================================================================
+通过 247 项，失败 0 项
+自检凭证：已签发，判据库指纹 7bdab1b6cadd0bbd…

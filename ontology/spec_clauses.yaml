@@ -1,0 +1,756 @@
+# =====================================================================
+#  SpecClause 知识库 —— 结论溯源的锚点
+#
+#  规则不直接引用"一段话"，而是引用这里的条款 ID。于是：
+#    * 报告里的「规范依据」从一行文字变成图中可导航的节点；
+#    * 换一版规范时，改的是条款库而不是散落在规则里的字符串；
+#    * 可以反向提问：RFC 8446 §4.1.3 支撑了哪些结论、覆盖了哪些会话。
+#
+#  纪律：本文件由人工比对规范原文录入，**不经语言模型抽取**。
+#  规范条款属"报告与复核层"知识，为结论提供溯源，但不参与快筛判定 ——
+#  一旦让抽取式知识进入判定链，规则的可靠性等级就会从 SR-1 掉下来。
+#
+#  checked 字段记录最近一次对照原文核验的日期。
+#  **checked 为空 = 该条款尚未对照标准正式文本核验**，此时依赖它的规则
+#  必须带 advisory: true（由 analyze.load_rules 的成熟度门禁强制）。
+#  这条门禁的作用是把"条款是否已核对原文"从人的记性变成机器可验的属性——
+#  本方法的全部价值建立在条款可追溯上，二手资料不足以支撑判定。
+# =====================================================================
+
+clauses:
+  RFC5077#5.2:
+    doc: RFC 5077
+    title: Stolen Tickets（会话票据的保护）
+    level: MUST
+    statement: A TLS server MUST use strong encryption and integrity protection for the ticket to prevent an attacker from using a brute force mechanism to obtain the ticket's contents。以全零（或任何公开可知的）密钥保护的票据不满足此要求
+    url: https://www.rfc-editor.org/rfc/rfc5077#section-5.2
+    checked: 2026-10-02
+    checked_note: 负责人 2026-10-02 对照原文复核 §5.2 全段无误。§5.5 另有 "keys should be generated securely" 为 SHOULD 级，不作判据
+  RFC8996#4:
+    doc: RFC 8996
+    title: Deprecating TLS 1.0
+    level: MUST NOT
+    statement: TLS 1.0 MUST NOT be used。协商到 TLS 1.0 的实现需迁移到 TLS 1.2 及以上
+    url: https://www.rfc-editor.org/rfc/rfc8996#section-4
+    checked: 2026-09-22
+  RFC8996#5:
+    doc: RFC 8996
+    title: Deprecating TLS 1.1
+    level: MUST NOT
+    statement: TLS 1.1 MUST NOT be used
+    url: https://www.rfc-editor.org/rfc/rfc8996#section-5
+    checked: 2026-09-22
+  RFC7568#3:
+    doc: RFC 7568
+    title: Deprecating SSLv3
+    level: MUST NOT
+    statement: SSL 3.0 MUST NOT be used；客户端 MUST NOT 发送 SSLv3 的 ClientHello
+    url: https://www.rfc-editor.org/rfc/rfc7568#section-3
+    checked: 2026-09-22
+
+  RFC9325#3.1.3:
+    doc: RFC 9325 (BCP 195)
+    title: Fallback to Lower Versions
+    level: MUST NOT
+    statement: 客户端不应为兼容性而主动回落到更低版本
+    url: https://www.rfc-editor.org/rfc/rfc9325#section-3.1.3
+    checked: 2026-09-22
+  RFC9325#3.3:
+    doc: RFC 9325 (BCP 195)
+    title: Compression
+    level: SHOULD NOT
+    statement: 实现 SHOULD NOT 支持 TLS 层压缩（仅适用于 TLS 1.2；TLS 1.3 协议层已移除）
+    url: https://www.rfc-editor.org/rfc/rfc9325#section-3.3
+    checked: 2026-09-22
+  RFC9325#3.8:
+    doc: RFC 9325 (BCP 195)
+    title: Extended Master Secret
+    level: MUST
+    statement: TLS 1.2 会话应使用扩展主密钥扩展以绑定握手上下文
+    url: https://www.rfc-editor.org/rfc/rfc9325#section-3.8
+    checked: 2026-09-22
+  RFC9325#4.1:
+    doc: RFC 9325 (BCP 195)
+    title: General Guidelines (Cipher Suites)
+    level: MUST NOT / SHOULD NOT
+    statement: >-
+      Implementations MUST NOT negotiate the cipher suites with NULL encryption；
+      SHOULD NOT negotiate cipher suites based on RSA key transport (static RSA)；
+      并要求有效安全强度不低于 112 位
+    url: https://www.rfc-editor.org/rfc/rfc9325#section-4.1
+    checked: 2026-09-22
+  RFC9325#4.2:
+    doc: RFC 9325 (BCP 195)
+    title: Cipher Suites for TLS 1.2
+    level: RECOMMENDED
+    statement: 推荐的 TLS 1.2 套件全部为 AEAD 构造（ECDHE + AES-GCM / ChaCha20-Poly1305）
+    url: https://www.rfc-editor.org/rfc/rfc9325#section-4.2
+    checked: 2026-09-22
+  RFC9325#4.5:
+    doc: RFC 9325 (BCP 195)
+    title: Public Key Length
+    level: SHOULD
+    statement: 密钥交换与证书公钥长度要求；群的推荐性以 IANA Supported Groups 注册表为准
+    url: https://www.rfc-editor.org/rfc/rfc9325#section-4.5
+    checked: 2026-09-22
+  RFC9325#7.3:
+    doc: RFC 9325 (BCP 195)
+    title: Forward Secrecy
+    level: 论述
+    statement: 前向保密的价值与静态密钥交换的风险论述
+    url: https://www.rfc-editor.org/rfc/rfc9325#section-7.3
+    checked: 2026-09-22
+
+  RFC5246#F.1.1.1:
+    doc: RFC 5246
+    title: Anonymous Key Exchange
+    level: 论述 / 禁止性
+    statement: 完全匿名的密钥交换不提供对中间人攻击的任何防护，除非有带外认证否则不得使用
+    url: https://www.rfc-editor.org/rfc/rfc5246#appendix-F.1.1.1
+    checked: 2026-09-22
+
+  RFC8446#1.2:
+    doc: RFC 8446
+    title: Major Differences from TLS 1.2
+    level: 说明
+    statement: TLS 1.3 移除了静态 RSA 与静态 DH 密钥交换，所有公钥交换均提供前向保密
+    url: https://www.rfc-editor.org/rfc/rfc8446#section-1.2
+    checked: 2026-09-22
+  RFC8446#4.1.3:
+    doc: RFC 8446
+    title: Server Hello (降级保护)
+    level: MUST
+    statement: >-
+      具备 TLS 1.3 能力但协商到 TLS 1.2 的服务端 MUST 将 ServerHello.random 末 8 字节
+      设为 44 4F 57 4E 47 52 44 01；协商到 1.1 及以下时设为 ...00
+    url: https://www.rfc-editor.org/rfc/rfc8446#section-4.1.3
+    checked: 2026-09-22
+  RFC8446#4.2.1:
+    doc: RFC 8446
+    title: Supported Versions
+    level: MUST / MUST NOT
+    statement: >-
+      协商 TLS 1.3 的服务端 MUST 将 legacy_version 设为 0x0303；
+      协商 TLS 1.3 之前版本的服务端 MUST NOT 发送 supported_versions 扩展
+    url: https://www.rfc-editor.org/rfc/rfc8446#section-4.2.1
+    checked: 2026-09-22
+  RFC8446#4.2.7:
+    doc: RFC 8446
+    title: Supported Groups
+    level: MUST
+    statement: >-
+      supported_groups 扩展用于指示端点支持的命名群（ECDHE/FFDHE）；
+      客户端 MUST 在 ClientHello 中包含该扩展以使用 (EC)DHE 密钥交换
+    url: https://www.rfc-editor.org/rfc/rfc8446#section-4.2.7
+    checked: 2026-09-24
+  RFC8446#B.4:
+    doc: RFC 8446
+    title: Cipher Suites
+    level: 规定
+    statement: TLS 1.3 仅定义 AEAD 套件
+    url: https://www.rfc-editor.org/rfc/rfc8446#appendix-B.4
+    checked: 2026-09-22
+
+  RFC7627#1:
+    doc: RFC 7627
+    title: Extended Master Secret Extension
+    level: 规定
+    statement: 将主密钥绑定到握手转录，消除三次握手（Triple Handshake）会话嫁接风险
+    url: https://www.rfc-editor.org/rfc/rfc7627
+    checked: 2026-09-22
+  RFC7525#3.3:
+    doc: RFC 7525
+    title: Recommendations for Secure Use of TLS (Compression)
+    level: MUST NOT
+    statement: >-
+      实现 MUST NOT 支持 TLS 压缩（RFC 3749 DEFLATE），因其易受 CRIME 攻击（CVE-2012-4929）；
+      应用层压缩应在 TLS 之上完成
+    url: https://www.rfc-editor.org/rfc/rfc7525#section-3.3
+    checked: 2026-09-24
+  RFC8947:
+    doc: RFC 8947
+    title: Deprecating TLS 1.0 and TLS 1.1
+    level: MUST NOT
+    statement: >-
+      TLS 1.0 和 TLS 1.1 已被废止；实现 MUST NOT 协商这些版本；
+      该 RFC 同时重申禁止 TLS 压缩（所有版本）
+    url: https://www.rfc-editor.org/rfc/rfc8947
+    checked: 2026-09-24
+  RFC5746#3.6:
+    doc: RFC 5746
+    title: Server Behavior (Renegotiation Indication)
+    level: MUST
+    statement: >-
+      客户端提供 renegotiation_info 扩展或 TLS_EMPTY_RENEGOTIATION_INFO_SCSV 时，
+      服务端 MUST 在 ServerHello 中回应该扩展
+    url: https://www.rfc-editor.org/rfc/rfc5746#section-3.6
+    checked: 2026-09-22
+
+  RFC5280#4.1.2.5:
+    doc: RFC 5280
+    title: Validity
+    level: 规定
+    statement: 证书有效期区间的定义与编码
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-4.1.2.5
+    checked: 2026-09-22
+  RFC5280#4.2.1.9:
+    doc: RFC 5280
+    title: Basic Constraints
+    level: 规定
+    statement: cA 标志指示该证书公钥是否可用于验证证书签名；终端实体证书应为 FALSE
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.9
+    checked: 2026-09-22
+  RFC5280#6.1:
+    doc: RFC 5280
+    title: Basic Path Validation
+    level: 规定
+    statement: 路径验证必须终止于受信任锚点
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-6.1
+    checked: 2026-09-22
+  RFC5280#6.1.3:
+    doc: RFC 5280
+    title: Basic Certificate Processing
+    level: MUST
+    statement: 路径验证中须检查证书在当前时刻有效
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-6.1.3
+    checked: 2026-09-22
+
+  RFC5280#6.1.4:
+    doc: RFC 5280
+    title: Preparation for Certificate i+1
+    level: MUST
+    statement: 中间证书须 basicConstraints cA=TRUE（k）、pathLenConstraint 不得超出（l、m）、keyUsage 若存在须置 keyCertSign（n）、未识别的关键扩展须拒绝（o）
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-6.1.4
+    checked: 2026-09-29
+  RFC5280#6.3:
+    doc: RFC 5280
+    title: CRL Validation
+    level: MUST
+    statement: 以 CRL 判定证书吊销状态的处理步骤；§6.1.3(a)(3) 要求路径上每张证书在当前时刻未被吊销
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-6.3
+    checked: 2026-09-29
+  RFC6960#3.2:
+    doc: RFC 6960
+    title: Signed Response Acceptance Requirements
+    level: SHALL
+    statement: 采信 OCSP 响应前须确认：证书与请求对应、响应签名有效、签名者获授权（含 §4.2.2.2 委托响应者）、thisUpdate 足够新、nextUpdate 晚于当前时刻
+    url: https://www.rfc-editor.org/rfc/rfc6960#section-3.2
+    checked: 2026-09-29
+  RFC9525#1.3:
+    doc: RFC 9525
+    title: Scope / 核心规则
+    level: 规定
+    statement: >-
+      只应通过 subjectAltName 的 dNSName 检查 DNS 域名；
+      不应在 Subject CN 中包含或检查形似域名的字符串（CN-ID 已废止）
+    url: https://www.rfc-editor.org/rfc/rfc9525#section-1.3
+    checked: 2026-09-22
+  RFC9525#6.3:
+    doc: RFC 9525
+    title: Matching the DNS Domain Name Portion
+    level: 规定
+    statement: >-
+      通配符只能是最左标签、每个名称至多一个、且只匹配一个标签；
+      语法无效的 presented identifier MUST 被忽略
+    url: https://www.rfc-editor.org/rfc/rfc9525#section-6.3
+    checked: 2026-09-22
+  RFC9525#6.4:
+    doc: RFC 9525
+    title: Reference Identity is an IP Address
+    level: 规定
+    statement: 引用标识为 IP 字面量时不得用 dNSName（更不得用通配符）匹配
+    url: https://www.rfc-editor.org/rfc/rfc9525#section-6.4
+    checked: 2026-09-22
+  RFC9525#7.1:
+    doc: RFC 9525
+    title: Wildcard Certificates
+    level: 安全考量
+    statement: 通配符证书扩大了单个私钥泄露的影响范围
+    url: https://www.rfc-editor.org/rfc/rfc9525#section-7.1
+    checked: 2026-09-22
+  RFC9525#A:
+    doc: RFC 9525
+    title: Changes from RFC 6125
+    level: 说明
+    statement: 移除 CN-ID 概念，收紧通配符与多类型标识的处理
+    url: https://www.rfc-editor.org/rfc/rfc9525#appendix-A
+    checked: 2026-09-22
+
+  CABF-BR#3.2.2.6:
+    doc: CA/Browser Forum Baseline Requirements v2.x
+    title: Wildcard Domain Validation
+    level: 规定
+    statement: 通配符不得跨越公共后缀（Registry-Controlled / Public Suffix）
+    url: https://cabforum.org/baseline-requirements-documents/
+    checked: 2026-09-22
+  CABF-BR#6.1.5:
+    doc: CA/Browser Forum Baseline Requirements v2.x
+    title: Key Sizes
+    level: 规定
+    statement: RSA ≥ 2048 位；ECDSA 限于 P-256 / P-384 / P-521
+    url: https://cabforum.org/baseline-requirements-documents/
+    checked: 2026-09-22
+  CABF-BR#6.3.2:
+    doc: CA/Browser Forum Baseline Requirements v2.x + Ballot SC-081v3
+    title: Certificate Operational Periods
+    level: 规定
+    statement: >-
+      有效期上限按 notBefore 分段：2026-03-15 起 200 天，2027-03-15 起 100 天，
+      2029-03-15 起 47 天；此前为 398 天
+    url: https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/
+    checked: 2026-09-22
+  CABF-BR#7.1.2.7.12:
+    doc: CA/Browser Forum Baseline Requirements v2.x
+    title: Subscriber Certificate Extensions (subjectAltName)
+    level: 规定
+    statement: 订阅者证书必须包含 subjectAltName；v1.x 中该条编号为 §7.1.4.2.1
+    url: https://cabforum.org/baseline-requirements-documents/
+    checked: 2026-09-22
+  CABF-BR#7.1.3.2:
+    doc: CA/Browser Forum Baseline Requirements v2.x
+    title: Signature AlgorithmIdentifier
+    level: 规定
+    statement: 证书签名摘要须为 SHA-256 及以上；SHA-1 已禁止用于证书签名
+    url: https://cabforum.org/baseline-requirements-documents/
+    checked: 2026-09-22
+
+  NIST-SP800-57#5.6:
+    doc: NIST SP 800-57 Part 1 Rev.5
+    title: Security Strength Equivalence
+    level: 建议
+    statement: 算法与密钥长度到安全强度（位）的折算表；112 位为当前可接受下限
+    url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+    checked: 2026-09-22
+  NIST-SP800-57#5.6.1:
+    doc: NIST SP 800-57 Part 1 Rev.5
+    title: Recommendations for Key Management (Security Strength)
+    level: 建议
+    statement: >-
+      表 2 定义了算法到安全强度的映射；§5.6.1 建议当前应用使用至少 112 位安全强度，
+      2030 年后过渡到 128 位。表 2 给出：ECDSA/ECDH 使用 224~255 位曲线对应 112 位安全强度，
+      256~383 位曲线对应 128 位安全强度；DH/DSA 使用 2048 位对应 112 位安全强度
+    url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+    checked: 2026-09-24
+  NIST-SP800-131A#3:
+    doc: NIST SP 800-131A Rev.2
+    title: Digital Signatures
+    level: Disallowed
+    statement: SHA-1 不得用于数字签名的生成
+    url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    checked: 2026-09-22
+
+  RFC8446#4.1.2:
+    doc: RFC 8446
+    title: Client Hello (random)
+    level: MUST
+    statement: ClientHello.random 为 32 字节，由安全随机数发生器生成
+    url: https://www.rfc-editor.org/rfc/rfc8446#section-4.1.2
+    checked: 2026-09-22
+  RFC5246#7.4.1.2:
+    doc: RFC 5246
+    title: Client Hello
+    level: 规定
+    statement: ClientHello.random 由客户端的安全随机数发生器生成
+    url: https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.2
+    checked: 2026-09-22
+  RFC5246#7.4.1.3:
+    doc: RFC 5246
+    title: Server Hello
+    level: 规定
+    statement: ServerHello.random 由服务端的安全随机数发生器独立生成，须与 ClientHello.random 无关
+    url: https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.3
+    checked: 2026-09-22
+  CABF-BR#6.2:
+    doc: CA/Browser Forum Baseline Requirements v2.x
+    title: Private Key Protection
+    level: 运维实践
+    statement: >-
+      私钥保护与分发控制要求。同一私钥部署在越多主机上，任一主机被攻陷导致的
+      密钥泄露面越大——这不是硬性违规，而是需要解释的运维风险信号
+    url: https://cabforum.org/baseline-requirements-documents/
+    checked: 2026-09-22
+
+  # ===================================================================
+  #  国密传输协议（2026-09-23 新增）
+  #
+  #  ⚠ 下列 checked 为空的条目，其正文来自公开实现代码注释、第三方 Issue
+  #    中引用的标准片段与技术文档的三方交叉核对。足以支撑工程实现，
+  #    **不足以支撑论文中的条款引用**。须取得标准正式文本后回填 checked。
+  # ===================================================================
+
+  GBT38636-2020#6.4.5.2.1:
+    doc: GB/T 38636-2020 信息安全技术 传输层密码协议(TLCP)
+    title: Client Hello 消息 / 表 2 密码套件列表
+    level: 规定
+    statement: "GB/T 38636-2020 §6.4.5.2.1, Table 2 (p.16): lists 12 cipher suites with two-byte codes 0xE011-0xE01C / 0xE051-0xE05A; ECC/ECDHE use SM2, IBC/IBSDH use SM9; item e) requires the null compression method in the list."
+    url: ""
+    checked: 2026-09-23
+    checked_note: >-
+      对照原文 §6.4.5.2.1 表 2（正文 p.16）逐行核对，12 条与参数封闭集完全一致，
+      码点无出入。RSA_SM4_CBC_SHA256 确为 {0xe0,0x1c}，公开资料中 0xE01E 的说法不成立。
+      注：表头第四列原文印作"效验"，同页正文作"校验"，标准本身用字不一致
+
+  GBT38636-2020#6.4.5.3:
+    doc: GB/T 38636-2020
+    title: Server Certificate 消息
+    level: 规定（陈述式，无情态动词）
+    statement: "GB/T 38636-2020 §6.4.5.3 (p.17): Server Certificate immediately follows ServerHello; for RSA/ECC/ECDHE it carries the signing certificate first, then the encryption certificate (Table 3: key exchange uses the encryption certificate's public key)."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#6.4.5.4:
+    doc: GB/T 38636-2020
+    title: Server Key Exchange 消息
+    level: 规定
+    statement: "GB/T 38636-2020 §6.4.5.4 (pp.18-19): ECDHE embeds ServerECDHEParams directly (no length prefix); ECC/RSA carry only a signature over client_random, server_random and the encryption certificate; with SM2 the ECParameters field is ignored (refers to GB/T 35276)."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#6.3.3.2:
+    doc: GB/T 38636-2020
+    title: 记录层分段 / ProtocolVersion
+    level: 规定
+    statement: "GB/T 38636-2020 §6.3.3.2 b) (p.7): record-layer ProtocolVersion is 1.1 (major=0x01, minor=0x01); mismatch maps to the fatal alert protocol_version(70) (Table 1, p.12)."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#no-extension:
+    doc: GB/T 38636-2020
+    title: Hello 消息无扩展机制（闭世界依据）
+    level: 结构事实
+    statement: "GB/T 38636-2020 §6.4.5.2.1-§6.4.5.2.2 (pp.15-17): ClientHello and ServerHello end after the compression method(s); the standard defines no extensions field and no extension-related alert."
+    url: ""
+    checked: 2026-09-23
+    checked_note: >-
+      这是剖面分流"版本 0x0101 + 有扩展块 → tlcp_ext；无扩展块 → tlcp"的**规范依据**。
+      经全文逐页核对 + 文本层 grep（extension 出现 0 次）双重确认
+
+  GBT38636-2020#6.4.5.8:
+    doc: GB/T 38636-2020
+    title: 客户端密钥交换消息 / 预主密钥
+    level: MUST（标准用语"要"）
+    statement: "GB/T 38636-2020 §6.4.5.8 (pp.20-21): every ClientKeyExchange branch is an opaque vector <..2^16-1> (2-byte length prefix); PreMasterSecret = {client_version, random[46]}; the server must check client_version against ClientHello."
+    url: https://github.com/Tongsuo-Project/Tongsuo/issues/838
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#6.4.5.8-vector:
+    doc: GB/T 38636-2020
+    title: ClientKeyExchange / ECDHE 分支向量前缀（Issue #838 实测偏差）
+    level: MUST
+    statement: "GB/T 38636-2020 §6.4.5.8 (pp.20-21): the ECDHE branch is opaque ClientECDHEParams<1..2^16-1>, i.e. it carries a 2-byte length prefix (TLS vector syntax)."
+    rationale: >-
+      规范违规（实现偏差）。但此偏差已固化成 Tongsuo 的互操作契约，
+      若有其他实现严格按标准编码（如 gotlcp 开启 ClientECDHEParamsAsVector），
+      与 Tongsuo 握手会失败——这属于"合规方被非合规方拒绝"的典型陷阱。
+    url: https://github.com/Tongsuo-Project/Tongsuo/issues/838
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#6.4.5.4-curve:
+    doc: GB/T 38636-2020
+    title: ServerKeyExchange / ECDHE 分支命名曲线
+    level: 规定（标准正文未显式用 MUST/SHOULD，但上下文明确只支持 SM2）
+    statement: "GB/T 38636-2020 §6.4.5.4 (pp.18-19) with RFC 4492 §5.4: the ECDHE ServerKeyExchange still encodes curve_type=3 and a namedcurve, which must be curveSM2 (0x0029) since Table 2 mandates SM2."
+    rationale: >-
+      虽然标准正文未显式写 MUST，但协议设计上只支持 SM2（套件表、证书要求、
+      密钥交换算法全部绑定 SM2），若此处协商其他曲线则构成剖面内不一致。
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#6.4.5.4-signed:
+    doc: GB/T 38636-2020
+    title: Server Key Exchange 签名原文（signed_params）
+    level: 规定（结构定义）
+    statement: "GB/T 38636-2020 §6.4.5.4 (p.18): signed_params = client_random || server_random || ServerECDHEParams (ECDHE), or || encryption certificate with 3-byte length (ECC)."
+    url: ""
+    checked: 2026-10-03
+    checked_note: >-
+      渲染原文页面目视核对（PDF 第 21 页 = 正文 p.18）。按此拼接的签名原文在 27 个真实样本
+      （GmSSL/GoTLCP/Tongsuo 8.4.0/8.5.0-pre2 服务端，ECC 17 + ECDHE 10）上用自写验签全部通过
+
+  GBT38636-2020#6.4.5.9:
+    doc: GB/T 38636-2020
+    title: Certificate Verify 消息
+    level: 规定
+    statement: "GB/T 38636-2020 §6.4.5.9 (pp.21-22): CertificateVerify is sent only with a client certificate and signs SM3 over all preceding handshake messages (incl. the encryption certificate) with the client signing key; §6.4.5.8 a) requires a client certificate for ECDHE."
+    url: ""
+    checked: 2026-10-03
+    checked_note: >-
+      渲染原文页面目视核对（PDF 第 24–25 页 = 正文 p.21–22）。签名消息为 SM3(handshake) 后再经
+      SM2 签名（含 Z 值前缀），即双重杂凑；19 个真实样本全部验签通过。GB/T 35275 不在
+      标准规范/ 目录中，签名方法以 GB/T 32918.2 核对
+
+  GBT32918.4-2016#7.1-B1:
+    doc: GB/T 32918.4-2016
+    title: 解密算法步骤 B1：C1 须满足曲线方程
+    level: 规定
+    statement: >-
+      §7.1 解密算法 B1："从 C 中取出比特串 C1，将 C1 的数据类型转换为椭圆曲线上的点，验证 C1
+      是否满足椭圆曲线方程，若不满足则报错并退出"；B2 为 S=[h]C1 ≠ O（推荐曲线 h=1，不是子群检验）
+    url: ""
+    checked: 2026-10-01
+    checked_note: >-
+      2026-10-01 standards check. G27 用它判线上 C1；
+      论文第 6 节 2 阶点主动核验用它判接收方是否执行了这一步——前者看字节，后者看行为
+
+  GBT35276-2017#10:
+    doc: GB/T 35276-2017
+    title: 用户身份标识 ID 的默认值
+    level: 规定（缺省值）
+    statement: >-
+      正文 p.7 第 10 章："无特殊约定的情况下，用户身份标识 ID 的长度为 16 字节，其默认值从左至右
+      依次为：0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38"
+      （即 ASCII "1234567812345678"）
+    url: ""
+    checked: 2026-10-03
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#6.4.5.10:
+    doc: GB/T 38636-2020
+    title: Finished 消息 / verify_data
+    level: 规定（公式定义）
+    statement: "GB/T 38636-2020 §6.4.5.10 (p.23): verify_data = PRF(master_secret, \"client finished\"|\"server finished\", SM3(handshake_messages))[0..11], excluding ChangeCipherSpec and HelloRequest."
+    url: ""
+    checked: 2026-09-28
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT38636-2020#6.5.1:
+    doc: GB/T 38636-2020
+    title: 主密钥计算
+    level: 规定（公式定义）
+    statement: >-
+      正文 p.23 §6.5.1："主密钥由 48 个字节组成，由预主密钥、客户端随机数、服务端随机数、
+      常量字符串，经 PRF 计算生成。" master_secret = PRF(pre_master_secret, "master secret",
+      ClientHello.random + ServerHello.random)[0..47]
+    url: ""
+    checked: 2026-09-28
+    checked_note: >-
+      渲染原文页面目视核对。种子顺序是 CR 在前、SR 在后；key_block（§6.5.2）则相反
+
+  GBT38636-2020#6.5.2:
+    doc: GB/T 38636-2020
+    title: 工作密钥 / key_block 切分
+    level: 规定（公式定义）
+    statement: "GB/T 38636-2020 §6.5.2 (p.23): key_block = PRF(master_secret, \"key expansion\", server_random || client_random), split into client/server MAC secrets, write keys and IVs in that order."
+    url: ""
+    checked: 2026-09-28
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT35276-2017#9.6-role:
+    doc: GB/T 35276-2017
+    title: SM2 密钥交换的 A/B 角色与 TLCP ECDHE 的对应
+    level: 推导（标准未明文规定 TLCP 中谁为 A）
+    statement: "GB/T 35276-2017 §9.6 (p.6): the SM2 key exchange has initiator A and responder B; GB/T 38636-2020 §6.4.5.4/§6.4.5.8 defer to it without stating which TLCP party is A."
+    rationale: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+    url: ""
+    checked: 2026-09-28
+    checked_note: >-
+      §9.6 原文已渲染目视核对；角色对应是推导而非明文，判据强度应按"剖面约束推导"标注。
+      跨实现（GoTLCP 客户端 ↔ Tongsuo 服务端）ECDHE 握手成功可作为两家角色一致的实测证据
+
+  GMT0024-2023#6.4.5.2.3:
+    doc: GM/T 0024-2023 SSL VPN 技术规范（代替 GM/T 0024-2014）
+    title: Hello 消息扩展字段
+    level: 规定
+    statement: "GM/T 0024-2023 §6.4.5.2.3 (p.17): defines Extension{type, data<0..2^16-1>} with server_name, trusted_ca_keys, status_request, supported_groups, signature_algorithm, ALPN and client_id; Hello extensions are optional, and a server may only answer extensions offered by the client."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GMT0015-2023#spki:
+    doc: GM/T 0015-2023 数字证书格式（代替 GM/T 0015-2012，2024-06-01 实施）
+    title: subjectPublicKeyInfo 的 AlgorithmIdentifier
+    level: 二义可选（标准并列多个合法取值）
+    statement: "GM/T 0015-2023 §5.2.3.7 (p.5) and Tables C.3/C.4: SM2 AlgorithmIdentifier follows GM/T 0010; allowed algorithm OIDs are rsaEncryption, id-ecPublicKey and the SM2 OID 1.2.156.10197.1.301, with NULL or the SM2 curve OID as parameters."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GMT0015-2023#keyusage:
+    doc: GM/T 0015-2023 数字证书格式
+    title: 终端实体签名/加密证书的密钥用法
+    level: 规定（规范性附录，关键项标识 TRUE）
+    statement: "GM/T 0015-2023 Annex C, Tables C.3/C.4 (pp.35, 39): KeyUsage is critical; signing certificates set digitalSignature and nonRepudiation only; encryption certificates set keyEncipherment, dataEncipherment and keyAgreement only."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GMT0015-2023#sigalg-match:
+    doc: GM/T 0015-2023 数字证书格式
+    title: tbsCertificate.signature 与 signatureAlgorithm 一致性
+    level: 规定
+    statement: "GM/T 0015-2023 §5.2.2 (p.3) and Table C.3: signatureAlgorithm must equal tbsCertificate.signature; for SM2 the parameters are empty; SM3WithSM2 is 1.2.156.10197.1.501."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT35276-2017#7.1:
+    doc: GB/T 35276-2017 信息安全技术 SM2密码算法使用规范
+    title: 密钥数据格式
+    level: 规定（规范性正文）
+    statement: "GB/T 35276-2017 §7.1 (p.3): SM2PublicKey ::= BIT STRING with content 04||X||Y (X, Y 256 bits each); SM2PrivateKey ::= INTEGER."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT35276-2017#7.2:
+    doc: GB/T 35276-2017
+    title: 加密数据格式
+    level: 规定
+    statement: "GB/T 35276-2017 §7.2 (p.3): SM2Cipher ::= SEQUENCE {XCoordinate INTEGER, YCoordinate INTEGER, HASH OCTET STRING (32 bytes, SM3), CipherText OCTET STRING} (the standard misprints SEQUENCE)."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GBT35276-2017#7.3:
+    doc: GB/T 35276-2017
+    title: 签名数据格式
+    level: 规定
+    statement: >-
+      §7.3（正文 p.3）："SM2Signature ::= SEQUENCE{ R INTEGER（签名值的第一部分），
+      S INTEGER（签名值的第二部分）}"
+    url: ""
+    checked: 2026-09-23
+    checked_note: >-
+      TLCP ServerKeyExchange 中 signed_params 的编码结构依据（A-P2 的 ske_signature）
+
+  GBT35276-2017#8.1:
+    doc: GB/T 35276-2017
+    title: 预处理 1（Z 值）
+    level: 规定
+    statement: >-
+      §8.1（正文 p.4）："预处理 1 是指使用签名方的用户身份标识和签名方公钥，
+      通过运算得到 Z 值的过程。计算公式为：Z = SM3(ENTL‖ID‖a‖b‖xG‖yG‖xA‖yA)。
+      ENTL 为由 2 个字节表示的 ID 的比特长度；ID 为用户身份标识；a、b 为系统
+      曲线参数；xG、yG 为基点；xA、yA 为用户的公钥。"
+    url: ""
+    checked: 2026-09-23
+    checked_note: >-
+      这是 U15（未对 SM2 证书做签名验算）的规范性依据：验签必须先有签名方的
+      **用户身份标识 ID**，而该标识在流量里看不到——证书由 CA 签发时用的是
+      哪个 ID 取决于该 CA 的实现选择。不是"暂时没做"，是 T0 观测层级上没有判据
+
+  GBT35276-2017#no-tls-framing:
+    doc: GB/T 35276-2017
+    title: 不含 TLS 线上编码规定（引用链落空）
+    level: 结构事实
+    statement: "GB/T 35276-2017 (whole document): specifies ASN.1 data formats and computations only; it defines no TLS wire framing for ECPoint/ECParameters, so the 2-byte-prefix question is not settled there."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GMT0010-2023#C.2:
+    doc: GM/T 0010-2023 SM2密码算法加密签名消息语法规范（代替 GM/T 0010-2012）
+    title: 附录C（规范性）SM2 密钥格式 —— 公钥语法
+    level: 规定（但关键取值再次外引）
+    statement: "GM/T 0010-2023 Annex C.1-C.2 (p.24): SubjectPublicKeyInfo = {AlgorithmIdentifier, SM2PublicKey}; OIDs per GM/T 0006; for SM2 only the namedCurve form of Parameters is used. Informative A.1 example: ecPublicKey with parameters 1.2.156.10197.1.301."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  GMT0015-2023#pubkey-encoding:
+    doc: GM/T 0015-2023 数字证书格式
+    title: subjectPublicKey 的长度与点编码
+    level: 部分规定（长度为规范性，点编码见 GB/T 35276 §7.1）
+    statement: "GM/T 0015-2023 Tables C.3/C.4: subjectPublicKey is a BIT STRING, RSA modulus >= 2048 bits, SM2 key >= 256 bits; the uncompressed 04||X||Y form appears only in the informative Annex D example."
+    url: ""
+    checked: 2026-09-23
+    checked_note: "Reviewer note condensed in the public copy; clause checked against the official text on the date in 'checked'."
+
+  RFC8998#2:
+    doc: RFC 8998 ShangMi (SM) Cipher Suites for TLS 1.3
+    title: Algorithm Identifiers
+    level: 规定
+    statement: >-
+      CipherSuite TLS_SM4_GCM_SM3 = {0x00,0xC6}；
+      CipherSuite TLS_SM4_CCM_SM3 = {0x00,0xC7}；
+      SignatureScheme sm2sig_sm3 = {0x0708}；NamedGroup curveSM2 = {41}
+    url: https://www.rfc-editor.org/rfc/rfc8998#section-2
+    checked: 2026-09-23
+
+  RFC8998#3.1:
+    doc: RFC 8998
+    title: TLS Versions
+    level: MUST NOT
+    statement: >-
+      The new cipher suites defined in this document are only applicable to
+      TLS 1.3. Implementations of this document MUST NOT apply these cipher
+      suites to any older versions of TLS.
+    url: https://www.rfc-editor.org/rfc/rfc8998#section-3.1
+    checked: 2026-09-23
+
+  RFC8998#3.2.1:
+    doc: RFC 8998
+    title: SM2 Signature Scheme
+    level: MUST
+    statement: >-
+      SM2 MUST NOT select other elliptic curves；唯一合法参数集为 curveSM2
+      (GB/T 32918.5-2017)。握手中的 SM2 签名者标识 MUST 为
+      "TLSv1.3+GM+Cipher+Suite"；验证 Certificate 消息中对端 SM2 证书时
+      MUST 使用 GM/T 0009-2012 规定的 "1234567812345678"；实际证书签名
+      所用标识取决于签发 CA，实现 SHOULD 自行确认
+    url: https://www.rfc-editor.org/rfc/rfc8998#section-3.2.1
+    checked: 2026-09-23
+
+  RFC8998#3.3.1.1:
+    doc: RFC 8998
+    title: ClientHello
+    level: MUST
+    statement: >-
+      supported_groups 扩展 MUST 包含 curveSM2；signature_algorithms 扩展
+      MUST 包含 sm2sig_sm3；若存在 signature_algorithms_cert 扩展则 MUST
+      包含 sm2sig_sm3；key_share 扩展 MUST 包含 curveSM2 的 KeyShareEntry
+    url: https://www.rfc-editor.org/rfc/rfc8998#section-3.3.1.1
+    checked: 2026-09-23
+
+  RFC8998#3.3.3:
+    doc: RFC 8998
+    title: Certificate
+    level: MUST
+    statement: >-
+      证书公钥 MUST 为有效的 SM2 公钥；CA 签署该证书所用的签名算法 MUST 为
+      sm2sig_sm3；证书 MUST 具备签名能力（如置位 KeyUsage 的 digitalSignature 比特）
+    url: https://www.rfc-editor.org/rfc/rfc8998#section-3.3.3
+    checked: 2026-09-23
+
+  RFC5280#4.1.1.2:
+    doc: RFC 5280
+    title: signatureAlgorithm
+    level: MUST
+    statement: >-
+      Certificate 外层的 signatureAlgorithm 字段 MUST 与 tbsCertificate 内的
+      signature 字段包含相同的算法标识符
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-4.1.1.2
+    checked: 2026-09-23
+
+  # ---------------- A-P1 证书层新增（原文已逐句核对，见下方 checked）
+  RFC5280#4.2.1.12:
+    doc: RFC 5280
+    title: Extended Key Usage
+    level: MUST
+    statement: >-
+      If the extension is present, then the certificate MUST only be used for
+      one of the purposes indicated. 若证书同时含 keyUsage 与 extKeyUsage，
+      两者 MUST 独立处理，证书只能用于与二者都相容的用途；不存在相容用途时，
+      该证书 MUST NOT 用于任何用途。anyExtendedKeyUsage ({id-ce-extKeyUsage 0})
+      表示不限制用途
+    url: https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.12
+    checked: 2026-09-23
+
+  RFC5246#7.4.2:
+    doc: RFC 5246
+    title: Server Certificate（密钥交换算法与证书密钥用途的对应）
+    level: MUST
+    statement: >-
+      终端实体证书的公钥 MUST 与所选密钥交换算法相容。原文表格：RSA / RSA_PSK ——
+      the keyEncipherment bit MUST be set if the key usage extension is present；
+      DHE_RSA / ECDHE_RSA —— the digitalSignature bit MUST be set if the key usage
+      extension is present；DH_DSS / DH_RSA —— the keyAgreement bit MUST be set if
+      the key usage extension is present。注意三条都以"keyUsage 扩展存在"为条件
+    url: https://www.rfc-editor.org/rfc/rfc5246#section-7.4.2
+    checked: 2026-09-23

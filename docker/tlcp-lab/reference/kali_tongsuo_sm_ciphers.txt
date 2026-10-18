@@ -1,0 +1,22 @@
+== 8.4.0
+ECC-SM2-SM4-CBC-SM3            NTLSv1.1 Kx=SM2      Au=SM2   Enc=SM4(128)               Mac=SM3 
+ECC-SM2-SM4-GCM-SM3            NTLSv1.1 Kx=SM2      Au=SM2   Enc=SM4-GCM(128)           Mac=AEAD
+ECDHE-SM2-SM4-CBC-SM3          NTLSv1.1 Kx=SM2DHE   Au=SM2   Enc=SM4(128)               Mac=SM3 
+ECDHE-SM2-SM4-GCM-SM3          NTLSv1.1 Kx=SM2DHE   Au=SM2   Enc=SM4-GCM(128)           Mac=AEAD
+RSA-SM4-CBC-SHA256             NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4(128)               Mac=SHA256
+RSA-SM4-CBC-SM3                NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4(128)               Mac=SM3 
+RSA-SM4-GCM-SHA256             NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4-GCM(128)           Mac=AEAD
+RSA-SM4-GCM-SM3                NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4-GCM(128)           Mac=AEAD
+TLS_SM4_CCM_SM3                TLSv1.3 Kx=any      Au=any   Enc=SM4-CCM(128)           Mac=AEAD
+TLS_SM4_GCM_SM3                TLSv1.3 Kx=any      Au=any   Enc=SM4-GCM(128)           Mac=AEAD
+== 8.5.0-pre2
+ECC-SM2-SM4-CBC-SM3            NTLSv1.1 Kx=SM2      Au=SM2   Enc=SM4(128)               Mac=SM3 
+ECC-SM2-SM4-GCM-SM3            NTLSv1.1 Kx=SM2      Au=SM2   Enc=SM4-GCM(128)           Mac=AEAD
+ECDHE-SM2-SM4-CBC-SM3          NTLSv1.1 Kx=SM2DHE   Au=SM2   Enc=SM4(128)               Mac=SM3 
+ECDHE-SM2-SM4-GCM-SM3          NTLSv1.1 Kx=SM2DHE   Au=SM2   Enc=SM4-GCM(128)           Mac=AEAD
+RSA-SM4-CBC-SHA256             NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4(128)               Mac=SHA256
+RSA-SM4-CBC-SM3                NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4(128)               Mac=SM3 
+RSA-SM4-GCM-SHA256             NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4-GCM(128)           Mac=AEAD
+RSA-SM4-GCM-SM3                NTLSv1.1 Kx=RSA      Au=RSA   Enc=SM4-GCM(128)           Mac=AEAD
+TLS_SM4_CCM_SM3                TLSv1.3 Kx=any      Au=any   Enc=SM4-CCM(128)           Mac=AEAD
+TLS_SM4_GCM_SM3                TLSv1.3 Kx=any      Au=any   Enc=SM4-GCM(128)           Mac=AEAD

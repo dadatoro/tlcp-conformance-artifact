@@ -1,0 +1,330 @@
+{
+ "criteria_fingerprint": "2fa89716eafd7da8710b05b30149b626c936adf1b8227b110f7c0d7305f8c171",
+ "frozen_at": "2026-10-02T19:09:46+0000",
+ "benchmark": {
+  "sessions": 90,
+  "by_provenance": {
+   "real_handshake": 57,
+   "injection/derived": 23,
+   "synthetic_handshake": 10
+  },
+  "profiles": {
+   "tls": 49,
+   "tls（信号冲突，按多数判定）": 1,
+   "tls（信号冲突，版本回落到记录层）": 1,
+   "tlcp": 14,
+   "tlcp_ext": 19,
+   "tls13_sm": 5,
+   "tls（注入后版本回落，剖面随之改变——这正是本样本要验证的）": 1
+  }
+ },
+ "criteria": {
+  "rules": 59,
+  "rule_clauses": 138,
+  "ontology_classes": 25,
+  "ontology_predicates": 119,
+  "clause_library": 76,
+  "clauses_referenced_by_rules": 65
+ },
+ "detection": {
+  "findings": 132,
+  "weaknesses": 27,
+  "confirmed": 213,
+  "undetermined": 261,
+  "global_findings": 12,
+  "global_raw": 41,
+  "labelled_tp": 100,
+  "fn": 0,
+  "out_of_label": 0,
+  "recall": 1.0,
+  "absent_ok": 836,
+  "confirmed_ok": 48,
+  "confirmed_absent_ok": 52,
+  "rules_fired": 58,
+  "rules_total": 59,
+  "rules_never_fired": [
+   "G22"
+  ]
+ },
+ "knowledge_graph": {
+  "nodes": 932,
+  "edges": 3860,
+  "by_class": {
+   "RandomValue": 177,
+   "Finding": 119,
+   "Certificate": 106,
+   "CipherSuite": 100,
+   "Session": 90,
+   "SpecClause": 64,
+   "Endpoint": 58,
+   "Rule": 58,
+   "Issuer": 34,
+   "SignatureScheme": 31,
+   "Weakness": 27,
+   "DnsName": 21,
+   "Extension": 13,
+   "NamedGroup": 13,
+   "CrossSessionFinding": 12,
+   "ProtocolVersion": 7,
+   "EkuPurpose": 2
+  },
+  "by_predicate": {
+   "offersSigScheme": 1170,
+   "hasExtension": 526,
+   "offersSuite": 358,
+   "offersGroup": 263,
+   "byRule": 158,
+   "presentsCertificate": 139,
+   "detectedIn": 119,
+   "concerns": 113,
+   "groundedIn": 109,
+   "issuedBy": 105,
+   "servedBy": 90,
+   "offersMaxVersion": 90,
+   "clientRandom": 90,
+   "negotiatedVersion": 90,
+   "negotiatedSuite": 90,
+   "serverRandom": 90,
+   "coversName": 72,
+   "negotiatedGroup": 66,
+   "requestedName": 49,
+   "spansSession": 41,
+   "observedIn": 27,
+   "extKeyUsage": 5
+  }
+ },
+ "self_check": {
+  "gates_passed": 208,
+  "gates_failed": 0,
+  "certificate_valid": true
+ },
+ "mutation": {
+  "fresh": true,
+  "mutants": 897,
+  "crash": 0,
+  "k1": 0.6444,
+  "k2": 0.7068,
+  "killed_load": 153,
+  "killed_score": 354,
+  "killed_gate": 71,
+  "killed_regress": 56,
+  "survived": 263,
+  "unexercised_rule_clauses": 13,
+  "unexercised": [
+   "D02",
+   "D02b",
+   "G07b",
+   "G07d",
+   "G17b",
+   "L504",
+   "L517",
+   "L541",
+   "L553",
+   "L602",
+   "L659",
+   "L669",
+   "L694"
+  ]
+ },
+ "dual_engine": {
+  "identical": true,
+  "tuples": {
+   "finding": 132,
+   "undetermined": 343,
+   "not_applicable": 1,
+   "global_finding": 41,
+   "confirmed": 213,
+   "weakness": 27
+  },
+  "fresh": true
+ },
+ "padding_oracle": [
+  {
+   "config": "ts840_ecc",
+   "n_bad": 1994,
+   "dev": 0,
+   "ub95": 0.0018482795199727953,
+   "level1": "conformant",
+   "n_ok": 6,
+   "ok_resp": {
+    "alert:fatal/bad_record_mac": 6
+   },
+   "level2": "indistinguishable"
+  },
+  {
+   "config": "ts840_ecdhe",
+   "n_bad": 1996,
+   "dev": 0,
+   "ub95": 0.0018464292473179267,
+   "level1": "conformant",
+   "n_ok": 4,
+   "ok_resp": {
+    "alert:fatal/bad_record_mac": 4
+   },
+   "level2": "indistinguishable"
+  },
+  {
+   "config": "ts850_ecc",
+   "n_bad": 1990,
+   "dev": 0,
+   "ub95": 0.0018519912123643456,
+   "level1": "conformant",
+   "n_ok": 10,
+   "ok_resp": {
+    "alert:fatal/bad_record_mac": 10
+   },
+   "level2": "indistinguishable"
+  },
+  {
+   "config": "normal",
+   "n_bad": 1985,
+   "dev": 0,
+   "ub95": 0.0018566518443473568,
+   "level1": "conformant",
+   "n_ok": 15,
+   "ok_resp": {
+    "alert:fatal/bad_record_mac": 15
+   },
+   "level2": "indistinguishable"
+  },
+  {
+   "config": "go_ecdhe",
+   "n_bad": 1995,
+   "dev": 0,
+   "ub95": 0.0018473539203466283,
+   "level1": "conformant",
+   "n_ok": 5,
+   "ok_resp": {
+    "alert:fatal/bad_record_mac": 5
+   },
+   "level2": "indistinguishable"
+  },
+  {
+   "config": "faulty",
+   "n_bad": 1992,
+   "dev": 1992,
+   "ub95": 1.0,
+   "level1": "violation",
+   "n_ok": 8,
+   "ok_resp": {
+    "alert:fatal/bad_record_mac": 8
+   },
+   "level2": "distinguishable"
+  }
+ ],
+ "ablation": {
+  "baseline_sessions": 90,
+  "fresh": true,
+  "A1_kg_lost_rules": [
+   "X01",
+   "X03",
+   "X04",
+   "X05"
+  ],
+  "A1_kg_single_session_capable": [
+   "X02"
+  ],
+  "A2_onto_injections": 99,
+  "A2_gate_on": {
+   "blocked": 80,
+   "no_effect": 5,
+   "caught_by_labels": 7,
+   "silent": 7
+  },
+  "A2_gate_off": {
+   "caught_by_labels": 83,
+   "no_effect": 5,
+   "blocked": 4,
+   "silent": 7
+  },
+  "A2_silent_even_with_gate": [
+   [
+    "cert_key_anomaly",
+    "domain"
+   ],
+   [
+    "cert_path_status",
+    "domain"
+   ],
+   [
+    "cert_revocation",
+    "domain"
+   ],
+   [
+    "cert_spki_hash",
+    "domain"
+   ],
+   [
+    "client_random",
+    "domain"
+   ],
+   [
+    "downgrade_sentinel",
+    "domain"
+   ],
+   [
+    "session_ticket_key",
+    "domain"
+   ]
+  ],
+  "A3_false_clean_if_binary": 24,
+  "A3_of_which_cert_group": 3,
+  "A3_clean_with_trivalent": 1,
+  "A4_bugs": [
+   {
+    "bug": "neg_ignored",
+    "labels_catch": true,
+    "souffle_catch": true,
+    "outcome": null
+   },
+   {
+    "bug": "neg_inverted",
+    "labels_catch": true,
+    "souffle_catch": true,
+    "outcome": null
+   },
+   {
+    "bug": "no_stratify",
+    "labels_catch": true,
+    "souffle_catch": true,
+    "outcome": null
+   },
+   {
+    "bug": "one_iteration",
+    "labels_catch": false,
+    "souffle_catch": false,
+    "outcome": null
+   },
+   {
+    "bug": "join_unchecked",
+    "labels_catch": null,
+    "souffle_catch": null,
+    "outcome": "nonterminating"
+   },
+   {
+    "bug": "lt_as_le",
+    "labels_catch": true,
+    "souffle_catch": true,
+    "outcome": null
+   },
+   {
+    "bug": "head_swap",
+    "labels_catch": true,
+    "souffle_catch": true,
+    "outcome": null
+   },
+   {
+    "bug": "undet_dropped",
+    "labels_catch": false,
+    "souffle_catch": true,
+    "outcome": null
+   }
+  ]
+ },
+ "performance": {
+  "runs": 10,
+  "warmup": 1,
+  "disk": "local (/tmp copy)",
+  "end_to_end_ms": {
+   "mean": 772.8,
+   "st

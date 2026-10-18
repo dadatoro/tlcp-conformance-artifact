@@ -1,0 +1,105 @@
++ test -x /home/user/opt/tongsuo-8.4.0/bin/openssl
++ /home/user/opt/tongsuo-8.4.0/bin/openssl version
+Tongsuo: Tongsuo 8.4.0 (Library: Tongsuo 8.4.0)
+OpenSSL 3.0.3 3 May 2022 (Library: OpenSSL 3.0.3 3 May 2022)
++ P=/home/user/tlcp_out/t840_ecc_gcm/pki
++ REQ_CNF=/home/user/tlcp_out/t840_ecc_gcm/pki/req.cnf
++ printf '[req]\ndistinguished_name=dn\nprompt=no\n[dn]\nC=CN\n[v3_ca]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\n'
++ KU_SIGN=digitalSignature,nonRepudiation
++ KU_ENC=keyEncipherment,dataEncipherment,keyAgreement
++ mkca sca
++ gen_sm2_key /home/user/tlcp_out/t840_ecc_gcm/pki/sca.key
++ /home/user/opt/tongsuo-8.4.0/bin/openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:SM2 -out /home/user/tlcp_out/t840_ecc_gcm/pki/sca.key
++ /home/user/opt/tongsuo-8.4.0/bin/openssl req -x509 -new -key /home/user/tlcp_out/t840_ecc_gcm/pki/sca.key -sm3 -days 3650 -subj '/C=CN/O=CryptoImpl-Bench A-P2/CN=t840_ecc_gcm sca TLCP Root CA' -config /home/user/tlcp_out/t840_ecc_gcm/pki/req.cnf -extensions v3_ca -out /home/user/tlcp_out/t840_ecc_gcm/pki/sca.crt
++ mkleaf ssign sca digitalSignature,nonRepudiation tlcp-srv.t840_ecc_gcm.test
++ local n=ssign ca=sca ku=digitalSignature,nonRepudiation cn=tlcp-srv.t840_ecc_gcm.test
++ gen_sm2_key /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.key
++ /home/user/opt/tongsuo-8.4.0/bin/openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:SM2 -out /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.key
++ /home/user/opt/tongsuo-8.4.0/bin/openssl req -new -key /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.key -sm3 -config /home/user/tlcp_out/t840_ecc_gcm/pki/req.cnf -subj '/C=CN/O=CryptoImpl-Bench A-P2/CN=tlcp-srv.t840_ecc_gcm.test' -out /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.csr
++ printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,%s\nsubjectAltName=DNS:%s\n' digitalSignature,nonRepudiation tlcp-srv.t840_ecc_gcm.test
++ /home/user/opt/tongsuo-8.4.0/bin/openssl x509 -req -in /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.csr -CA /home/user/tlcp_out/t840_ecc_gcm/pki/sca.crt -CAkey /home/user/tlcp_out/t840_ecc_gcm/pki/sca.key -CAcreateserial -days 825 -sm3 -extfile /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.ext -out /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.crt
+Certificate request self-signature ok
+subject=C = CN, O = CryptoImpl-Bench A-P2, CN = tlcp-srv.t840_ecc_gcm.test
++ mkleaf senc sca keyEncipherment,dataEncipherment,keyAgreement tlcp-srv.t840_ecc_gcm.test
++ local n=senc ca=sca ku=keyEncipherment,dataEncipherment,keyAgreement cn=tlcp-srv.t840_ecc_gcm.test
++ gen_sm2_key /home/user/tlcp_out/t840_ecc_gcm/pki/senc.key
++ /home/user/opt/tongsuo-8.4.0/bin/openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:SM2 -out /home/user/tlcp_out/t840_ecc_gcm/pki/senc.key
++ /home/user/opt/tongsuo-8.4.0/bin/openssl req -new -key /home/user/tlcp_out/t840_ecc_gcm/pki/senc.key -sm3 -config /home/user/tlcp_out/t840_ecc_gcm/pki/req.cnf -subj '/C=CN/O=CryptoImpl-Bench A-P2/CN=tlcp-srv.t840_ecc_gcm.test' -out /home/user/tlcp_out/t840_ecc_gcm/pki/senc.csr
++ printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,%s\nsubjectAltName=DNS:%s\n' keyEncipherment,dataEncipherment,keyAgreement tlcp-srv.t840_ecc_gcm.test
++ /home/user/opt/tongsuo-8.4.0/bin/openssl x509 -req -in /home/user/tlcp_out/t840_ecc_gcm/pki/senc.csr -CA /home/user/tlcp_out/t840_ecc_gcm/pki/sca.crt -CAkey /home/user/tlcp_out/t840_ecc_gcm/pki/sca.key -CAcreateserial -days 825 -sm3 -extfile /home/user/tlcp_out/t840_ecc_gcm/pki/senc.ext -out /home/user/tlcp_out/t840_ecc_gcm/pki/senc.crt
+Certificate request self-signature ok
+subject=C = CN, O = CryptoImpl-Bench A-P2, CN = tlcp-srv.t840_ecc_gcm.test
++ CLIENT_ARGS=()
++ SERVER_ARGS=()
++ '[' 0 = 1 ']'
++ dumpcap -i lo -P -q -w /home/user/tlcp_out/t840_ecc_gcm/t840_ecc_gcm.pcap -f 'tcp port 14506'
++ DUMP=425397
++ sleep 2
+dumpcap: '-P' is deprecated; use '-F pcap' to set the output format to pcap.
+Capturing on 'Loopback: lo'
+File: /home/user/tlcp_out/t840_ecc_gcm/t840_ecc_gcm.pcap
++ SRV=425415
++ sleep 2
++ /home/user/opt/tongsuo-8.4.0/bin/openssl s_server -enable_ntls -accept 14506 -naccept 1 -www -sign_cert /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.crt -sign_key /home/user/tlcp_out/t840_ecc_gcm/pki/ssign.key -enc_cert /home/user/tlcp_out/t840_ecc_gcm/pki/senc.crt -enc_key /home/user/tlcp_out/t840_ecc_gcm/pki/senc.key -msg -debug -state
++ echo 'GET / HTTP/1.0'
++ timeout 25 /home/user/opt/tongsuo-8.4.0/bin/openssl s_client -enable_ntls -ntls -connect 127.0.0.1:14506 -cipher ECC-SM2-SM4-GCM-SM3 -CAfile /home/user/tlcp_out/t840_ecc_gcm/pki/sca.crt -msg -debug -state
++ RC=0
++ sleep 2
++ kill 425415
++ wait 425415
++ sleep 1
++ kill 425397
++ wait 425397
+Packets captured: 18
+Packets received/dropped on interface 'Loopback: lo': 18/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)
++ echo CLIENT_RC=0
+CLIENT_RC=0
++ echo '=== 协商结果 ==='
+=== 协商结果 ===
++ grep -m6 -E '^New,|Cipher    is|Protocol  :|verify return' /home/user/tlcp_out/t840_ecc_gcm/client.txt
+verify return:1
+verify return:1
+verify return:1
+verify return:1
+New, NTLSv1.1, Cipher is ECC-SM2-SM4-GCM-SM3
+    Protocol  : NTLSv1.1
++ echo '=== 握手报文序列（客户端视角） ==='
+=== 握手报文序列（客户端视角） ===
++ grep -E '^(>>>|<<<)' /home/user/tlcp_out/t840_ecc_gcm/client.txt
++ head -40
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 0035]
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0030]
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0478]
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 004d]
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0004]
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 00a2]
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+>>> Not TLS data or unknown version (version=257, content_type=20) [length 0001]
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 0010]
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 00aa]
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0010]
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+>>> Not TLS data or unknown version (version=257, content_type=21) [length 0002]
++ ls -la /home/user/tlcp_out/t840_ecc_gcm
+total 112
+drwxrwxr-x 3 user user  4096 Sep 23 06:10 .
+drwxrwxr-x 8 user user  4096 Sep 23 06:10 ..
+-rw-rw-r-- 1 user user  7374 Sep 23 06:10 capture.log
+-rw-rw-r-- 1 user user 42588 Sep 23 06:10 client.txt
+drwxrwxr-x 2 user user  4096 Sep 23 06:10 pki
+-rw-rw-r-- 1 user user 38638 Sep 23 06:10 server.txt
+-rw------- 1 user user  7691 Sep 23 06:10 t840_ecc_gcm.pcap
++ echo 'CAPTURE_DONE t840_ecc_gcm rc=0'
+CAPTURE_DONE t840_ecc_gcm rc=0

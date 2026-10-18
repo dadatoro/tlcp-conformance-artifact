@@ -1,0 +1,2689 @@
+{
+  "_global": {
+    "description": "跨会话（全局知识图谱）预期命中",
+    "expected_rules": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ]
+  },
+  "_provenance": {
+    "method": "openssl s_server / s_client 真实握手，经本地记录代理落盘为 pcap；证书由本脚本按需真实签发",
+    "openssl": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+    "python": "3.10.12",
+    "cryptography": "50.0.1",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "generated_at": "2026-09-23T01:27:50+08:00",
+    "note": "非公开语料，非现网抓包。样本与被测代码同源，因此检出率只说明规则按设计意图工作，不能当作泛化性能指标。"
+  },
+  "b01_baseline_tls13": {
+    "description": "TLS 1.3 + ECDHE + 合规证书（阴性样本）",
+    "expected_rules": [],
+    "server_ip": "10.0.0.21",
+    "sni": "demo.example.com",
+    "capture_bytes": 2454,
+    "status": "ok"
+  },
+  "b02_baseline_tls12": {
+    "description": "TLS 1.2 + ECDHE + AES-GCM + 合规证书（阴性样本）",
+    "expected_rules": [],
+    "server_ip": "10.0.0.22",
+    "sni": "demo.example.com",
+    "capture_bytes": 1967,
+    "status": "ok"
+  },
+  "b03_tls10_legacy": {
+    "description": "服务端仍开放 TLS 1.0（RFC 8996 已废止）",
+    "expected_rules": [
+      "D01",
+      "D04"
+    ],
+    "server_ip": "10.0.0.23",
+    "sni": "demo.example.com",
+    "capture_bytes": 2008,
+    "status": "ok"
+  },
+  "b04_tls11_legacy": {
+    "description": "服务端仍开放 TLS 1.1（RFC 8996 已废止）",
+    "expected_rules": [
+      "D01",
+      "D04"
+    ],
+    "server_ip": "10.0.0.24",
+    "sni": "demo.example.com",
+    "capture_bytes": 2031,
+    "status": "ok"
+  },
+  "b05_null_cipher": {
+    "description": "协商出 NULL 加密套件——应用数据明文传输",
+    "expected_rules": [
+      "D02",
+      "D04",
+      "D06",
+      "D12"
+    ],
+    "server_ip": "10.0.0.25",
+    "sni": "demo.example.com",
+    "capture_bytes": 1897,
+    "status": "ok"
+  },
+  "b06_anon_dh": {
+    "description": "协商出匿名 DH（无服务端身份认证，可中间人）",
+    "expected_rules": [
+      "D03",
+      "D04",
+      "D08",
+      "D12"
+    ],
+    "server_ip": "10.0.0.26",
+    "sni": "demo.example.com",
+    "capture_bytes": 1092,
+    "status": "ok"
+  },
+  "b07_cbc_sha1": {
+    "description": "TLS 1.2 用 CBC+SHA-1 非 AEAD 套件",
+    "expected_rules": [
+      "D04"
+    ],
+    "server_ip": "10.0.0.27",
+    "sni": "demo.example.com",
+    "capture_bytes": 2085,
+    "status": "ok"
+  },
+  "b08_static_rsa_kx": {
+    "description": "静态 RSA 密钥交换，无前向保密",
+    "expected_rules": [
+      "D04",
+      "D06"
+    ],
+    "server_ip": "10.0.0.28",
+    "sni": "demo.example.com",
+    "capture_bytes": 2021,
+    "status": "ok"
+  },
+  "b09_downgrade_sentinel": {
+    "description": "服务端支持 TLS 1.3 却协商到 1.2，写入降级哨兵",
+    "expected_rules": [
+      "D05"
+    ],
+    "server_ip": "10.0.0.29",
+    "sni": "demo.example.com",
+    "capture_bytes": 2019,
+    "status": "ok"
+  },
+  "b10_cert_sha1": {
+    "description": "服务端证书使用 SHA-1 签名（CA/B BR 已禁止）",
+    "expected_rules": [
+      "C01"
+    ],
+    "server_ip": "10.0.0.30",
+    "sni": "demo.example.com",
+    "capture_bytes": 2127,
+    "status": "ok"
+  },
+  "b11_cert_rsa1024": {
+    "description": "服务端证书 RSA 模长 1024 位，低于 2048 位下限",
+    "expected_rules": [
+      "C02"
+    ],
+    "server_ip": "10.0.0.31",
+    "sni": "demo.example.com",
+    "capture_bytes": 1713,
+    "status": "ok"
+  },
+  "b12_cert_expired": {
+    "description": "服务端证书已过期",
+    "expected_rules": [
+      "C03",
+      "C14"
+    ],
+    "server_ip": "10.0.0.32",
+    "sni": "demo.example.com",
+    "capture_bytes": 1973,
+    "status": "ok"
+  },
+  "b13_cert_selfsigned_nosan": {
+    "description": "自签发证书且无 SAN 扩展（仅 CN）",
+    "expected_rules": [
+      "C04",
+      "C05",
+      "C09",
+      "C15"
+    ],
+    "server_ip": "10.0.0.33",
+    "sni": "demo.example.com",
+    "capture_bytes": 1781,
+    "status": "ok"
+  },
+  "b14_cert_longlife": {
+    "description": "证书有效期 10 年，远超当期签发上限",
+    "expected_rules": [
+      "C06"
+    ],
+    "server_ip": "10.0.0.34",
+    "sni": "demo.example.com",
+    "capture_bytes": 1973,
+    "status": "ok"
+  },
+  "b15_cert_overbroad_wildcard": {
+    "description": "过宽通配符证书 *.com",
+    "expected_rules": [
+      "C07",
+      "C08"
+    ],
+    "server_ip": "10.0.0.35",
+    "sni": "demo.example.com",
+    "capture_bytes": 1929,
+    "status": "ok"
+  },
+  "b16_version_rollback": {
+    "description": "客户端提供 TLS 1.3，服务端无 1.3 能力导致版本回落",
+    "expected_rules": [
+      "D07"
+    ],
+    "server_ip": "10.0.0.36",
+    "sni": "demo.example.com",
+    "capture_bytes": 2124,
+    "status": "ok"
+  },
+  "b17_client_offers_null": {
+    "description": "客户端套件列表过宽：同时提供 NULL 与匿名套件",
+    "expected_rules": [
+      "D12"
+    ],
+    "server_ip": "10.0.0.37",
+    "sni": "demo.example.com",
+    "capture_bytes": 2149,
+    "status": "ok"
+  },
+  "b18_rng_reuse_a": {
+    "description": "随机源失效场景 A（与 B 构成一对，见 X03/X05）",
+    "expected_rules": [],
+    "server_ip": "10.0.0.41",
+    "sni": "demo.example.com",
+    "capture_bytes": 1967,
+    "status": "ok"
+  },
+  "b19_rng_reuse_b": {
+    "description": "随机源失效场景 B：random 与 A 逐字节相同（字节级注入）",
+    "expected_rules": [],
+    "server_ip": "10.0.0.42",
+    "sni": "demo.example.com",
+    "capture_bytes": 1967,
+    "status": "ok",
+    "injection": "字节级注入：ClientHello.random 与 ServerHello.random 被替换为 b18_rng_reuse_a 的同名字段。正常 OpenSSL 造不出重复随机值，此类样本只能人工构造，故单独标注。"
+  },
+  "b20_shared_cert_host1": {
+    "description": "同一证书部署在主机 1（与 b21 构成一对，见 X01）",
+    "expected_rules": [],
+    "server_ip": "10.0.0.51",
+    "sni": "a.example.com",
+    "capture_bytes": 1936,
+    "status": "ok"
+  },
+  "b21_shared_cert_host2": {
+    "description": "同一证书部署在主机 2",
+    "expected_rules": [],
+    "server_ip": "10.0.0.52",
+    "sni": "b.example.com",
+    "capture_bytes": 1936,
+    "status": "ok"
+  },
+  "b22_identity_cert_a": {
+    "description": "同一身份的证书 A（与 b23 同端点同主机名，见 X04）",
+    "expected_rules": [],
+    "server_ip": "10.0.0.61",
+    "sni": "alt.example.com",
+    "capture_bytes": 1942,
+    "status": "ok"
+  },
+  "b23_identity_cert_b": {
+    "description": "同一身份却换了另一张证书 B",
+    "expected_rules": [],
+    "server_ip": "10.0.0.61",
+    "sni": "alt.example.com",
+    "capture_bytes": 1942,
+    "status": "ok"
+  },
+  "gm14_profile_confusion": {
+    "description": "剖面混淆：TLS 1.2 的 ServerHello 协商 GB/T 38636-2020 的 TLCP 套件 0xE013",
+    "expected_rules": [
+      "G01",
+      "G02",
+      "D04",
+      "D06"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "D01",
+      "D09",
+      "D11",
+      "G15",
+      "G16"
+    ],
+    "profile": "tls（信号冲突，按多数判定）",
+    "server_ip": "10.0.0.22",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "injection": "字节级注入：把 b02_baseline_tls12 的 ServerHello.cipher_suite 改为 0xE013。版本字节说 TLS、套件说 TLCP，两套握手语义不可混用；正常实现造不出这种报文。",
+    "note": "三路信号 2:1 判为 tls 族，故 D 组仍然适用：被注入的 TLCP 套件 aead=0、pfs=0，D04/D06 命中是正确的；客户端从未提供该套件，G02 命中。expected_absent 验证剖面门控没有把 TLS 会话误判成国密会话。",
+    "expected_weakness": []
+  },
+  "gm15_tlcp_masquerade": {
+    "description": "抗规避：TLS 1.0 会话把 ServerHello.legacy_version 改为 0x0101 冒充 TLCP，企图逃出 D 组适用域",
+    "expected_rules": [
+      "D01",
+      "G01",
+      "D04"
+    ],
+    "expected_absent": [
+      "D06",
+      "C05",
+      "C06",
+      "G13",
+      "G14"
+    ],
+    "profile": "tls（信号冲突，版本回落到记录层）",
+    "server_ip": "10.0.0.23",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "injection": "字节级注入：把 b03_tls10_legacy 的 ServerHello.legacy_version 改为 0x0101。**关键断言是 D01 仍然命中**——剖面是新引入的适用域边界，边界就是新的攻击面。与 T2 对 supported_versions 注入的处理同一设计动机。",
+    "note": "**本样本的关键断言是 D01 仍然命中。** 伪造的 legacy_version=0x0101 不予采信，版本回落到记录层的 0x0301，证据偏移指向记录头而非被篡改的 Hello 字段。D04 来自源样本 b03 本身（CBC 套件），不是注入引入的。"
+  },
+  "gs01_tlcp_cert_baseline": {
+    "description": "TLCP ECC_SM4_GCM_SM3 + 合规双证书（签名/加密分离、SM2、id-ecPublicKey 形式 SPKI）——证书层阴性样本",
+    "expected_rules": [],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.11",
+    "capture_bytes": 1657,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "本样本的价值全在 expected_absent：证书层 8 条规则一条都不该命中。阴性样本守不住，阳性样本的 100% 检出率就没有意义。"
+  },
+  "gs02_cert_role_swap": {
+    "description": "签名证书与加密证书在 Certificate 消息中的位置互换",
+    "expected_rules": [
+      "G04",
+      "G05"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.12",
+    "capture_bytes": 1655,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "两张证书本身都合规，缺陷在于用途与位置不相称。这正是必须按位置定角色的理由：若改用 KeyUsage 反推角色，这个样本会被判为完全正常。"
+  },
+  "gs03_cert_key_reuse": {
+    "description": "签名证书与加密证书使用同一把 SM2 密钥对（密钥用途分离失效）",
+    "expected_rules": [
+      "G06"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.13",
+    "capture_bytes": 1658,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "两张证书的 KeyUsage 各自正确，G04/G05 都不该命中；缺陷只在 SubjectPublicKeyInfo 字节相同。"
+  },
+  "gs04_cert_not_sm2": {
+    "description": "位置 0 的签名证书为 P-256/ECDSA 证书，而非 SM2 证书",
+    "expected_rules": [
+      "G07"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.14",
+    "capture_bytes": 1657,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "**G08 在此不该命中**：证书仍由国密 CA 以 SM2-with-SM3 签发，被换掉的只有公钥。与 gs05（公钥是 SM2、签名算法不是）恰好互为镜像，两个样本合起来证明 G07 与 G08 的判据真的独立——任一条误把另一条的证据当成自己的，这一对里必有一个翻车。"
+  },
+  "gs05_cert_sig_not_sm2": {
+    "description": "证书公钥为 SM2，但 CA 以 ecdsa-with-SHA256 签发",
+    "expected_rules": [
+      "G08"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.15",
+    "capture_bytes": 1659,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "与 gs04 配对：那里公钥与签名算法都不是国密，这里只有签名算法不是。G07 在此**不该**命中——两条规则的判据必须真的独立，否则一处出错会连带另一处误报。"
+  },
+  "gs06_spki_algorithm_oid": {
+    "description": "SPKI 的 algorithm 位写成 SM2 曲线 OID 而非 id-ecPublicKey（GM/T 0015-2012 编码偏差）",
+    "expected_rules": [],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G17",
+      "G18"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.16",
+    "capture_bytes": 1661,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "**本样本的含义在核对原文后反转了。** 原先它是 G10（SPKI 编码偏差）的阳性样本；但 GM/T 0015-2023 的规范性附录把 id-ecPublicKey 与 SM2 OID **并列为合法取值**（2012 版正文更是未替换的占位符、两个附录互相矛盾），G10 因此整条撤销。现在它是一个阴性样本，证明两种 SPKI 编码都不该被判违规——留着它正是为了防止将来有人凭直觉把这条判据加回来。编码形式仍作为事实入图谱，由 U19 声明为标准二义、不判定。"
+  },
+  "gs07_cert_sigalg_mismatch": {
+    "description": "证书外层 signatureAlgorithm 与 tbsCertificate.signature 的算法标识不一致",
+    "expected_rules": [
+      "G09",
+      "G08"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.17",
+    "capture_bytes": 1657,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "injection": "字节级注入：翻转签名证书**外层** signatureAlgorithm OID 的末字节一个比特。正常签发工具造不出这种证书；只改外层是刻意的——tbs 内那一份受签名保护，可被篡改的恰恰是外层。",
+    "note": "G08 与 G09 都命中，且指向同一张证书的同一处字节：G09 说的是『外层与内层不一致』，G08 说的是『外层那一份不是国密算法』。"
+  },
+  "gs08_cert_point_anomaly": {
+    "description": "SM2 公钥点的首字节不是 0x04（未压缩点标识）",
+    "expected_rules": [
+      "C15",
+      "G17"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.18",
+    "capture_bytes": 1657,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "injection": "字节级注入：把签名证书公钥点的首字节由 0x04 改为 0x06，长度不变。定长替换是刻意的——改长度会牵动外层全部 TLV，那就不是注入一个缺陷而是造了一份新报文。",
+    "note": "位长仍折算为 256，故 G17b（位长不符）不命中，只有 G17（点结构异常）命中。两条子规则的证据来源不同：一个是字节结构，一个是位长折算。\nC15：证书公钥字节被注入改写后，CA 对原 TBS 的签名自然不再成立——链上这一跳验签失败，到不了信任锚。这是注入的真实后果，不是新缺陷；2026-09-29 引入路径验证后补此断言。"
+  },
+  "_provenance_synthetic": {
+    "applies_to": [
+      "gs01_tlcp_cert_baseline",
+      "gs02_cert_role_swap",
+      "gs03_cert_key_reuse",
+      "gs04_cert_not_sm2",
+      "gs05_cert_sig_not_sm2",
+      "gs06_spki_algorithm_oid",
+      "gs07_cert_sigalg_mismatch",
+      "gs08_cert_point_anomaly",
+      "gs08b_cert_point_compressed",
+      "gs09_cert_no_keyusage",
+      "gs10_profile_gate_load_bearing",
+      "gs11_cert_point_off_curve"
+    ],
+    "method": "synthetic_handshake：握手报文按 GB/T 38636-2020 §6.4.5 的线上语法手工拼装；证书由 stock OpenSSL 以真实 SM2 密钥签发",
+    "why": "TLCP 真实握手依赖 Tongsuo（A-P2）。证书层规则只依赖 Certificate 消息内的 DER 字节，与握手的密码学过程无关，故先以合成报文打通。",
+    "limits": "这批样本不能用于支持任何关于 TLCP 握手实现的结论，也不参与「对独立第三方实现的外部有效性」论证。A-P2 拿到真实握手后应予取代，合成版降级为回归夹具。",
+    "openssl": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+    "cert_issuer_tool": "stock OpenSSL（每个样本各自签发独立 CA 与证书，避免 X01/X02 被基准自身构造触发）",
+    "spki_encoding": "gs01–gs05/gs07/gs08 为 {id-ecPublicKey, sm2p256v1}；gs06 为 {sm2, sm2}（G10 的阳性样本）",
+    "generated_at": "2026-09-26T08:11:34+0800"
+  },
+  "b24_cert_ku_mismatch": {
+    "description": "叶证书 KeyUsage 只置 keyEncipherment、EKU 只有 clientAuth，而本次协商 ECDHE-RSA（RFC 5246 §7.4.2 要求 digitalSignature）",
+    "expected_rules": [
+      "C12",
+      "C13"
+    ],
+    "expected_absent": [
+      "G04",
+      "G05",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.90",
+    "sni": "demo.example.com",
+    "capture_bytes": 2004,
+    "status": "ok",
+    "note": "本样本存在的理由是给 C12/C13 提供证据。既有 23 个样本的叶证书全无 KeyUsage/EKU 扩展，两条规则的闭世界前提永远不成立，等于没有测试覆盖。"
+  },
+  "b25_cert_ku_correct": {
+    "description": "叶证书同样带 KeyUsage 与 EKU，但置位与用途相符（阴性对照）",
+    "expected_rules": [],
+    "expected_absent": [
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.91",
+    "sni": "demo.example.com",
+    "capture_bytes": 2004,
+    "status": "ok",
+    "note": "本样本存在的理由是给 C12/C13 提供证据。既有 23 个样本的叶证书全无 KeyUsage/EKU 扩展，两条规则的闭世界前提永远不成立，等于没有测试覆盖。"
+  },
+  "gs09_cert_no_keyusage": {
+    "description": "TLCP 双证书均不带 KeyUsage 扩展——G04/G05 的闭世界前提不成立而沉默，缺席本身由 G18 接住",
+    "expected_rules": [
+      "G18"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.19",
+    "capture_bytes": 1625,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "一个样本同时验证两件事。**其一**：G04/G05 都以 `cert_key_usage_ext(F,1)` 为闭世界前提，扩展缺席时它们必须沉默——没有这个样本，把那句前提整句删掉也不会有门禁失败。**其二**：缺席这件事不能就此溜走。RFC 5280 下缺席意味着『用途不受限』、不构成违规，但 GM/T 0015 把 KeyUsage 列在『必须的扩展』段下，国密剖面下缺席即违规 —— 由 G18 接住。前提照旧成立，只是不再有事实从缝里漏掉。"
+  },
+  "gs10_profile_gate_load_bearing": {
+    "description": "TLCP RSA_SM4_GCM_SM3（kx 恰为 RSA）+ 证书仅置 digitalSignature、EKU 仅 clientAuth——C12/C13 的剖面门控若失效必然开火",
+    "expected_rules": [],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.20",
+    "capture_bytes": 1678,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "本样本的全部价值在 expected_absent 里的 C12 与 C13。RFC 5246 §7.4.2 的对照表适用域是 TLS，GB/T 38636-2020 对RSA 分支的证书要求另有规定（待 A-X 核对原文）；把 TLS 的表套到国密会话上是适用域的范畴错误。"
+  },
+  "gm01_t850p2_ecc_gcm": {
+    "description": "真实 Tongsuo 8.5.0-pre2 TLCP 握手：ECC_SM4_GCM_SM3（0xE053）。ECC 分支的 ClientKeyExchange 为合规的 2 字节前缀 + SM2Cipher DER（`00 9c|30 81 99…`），与同次采集的 ECDHE 分支形成对照",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G03"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14502",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "**本样本的全部价值在 expected_absent 与 expected_confirmed_absent。**ECC 分支的 CKE 确实带 u16 前缀，但它封装的是 SM2Cipher DER，与 ECDHE 的 ClientECDHEParams 是**不同结构**；抽取层却把两者都记为 `cke_layout=u16_prefixed`。因此一旦 V11 的 `kx_branch(S,\"ECDHE\")` 守卫被删掉，ECC 会话就会被判为「符合 §6.4.5.8 向量语法」——一个字面为真、语义错误的阴性结论。这条断言就是那道守卫的载荷测试。另：U17（#839 预主密钥 client_version 校验，属 T2）只在 ECC 分支声明，本样本是它的观测点。",
+    "expected_weakness": [
+      "G15"
+    ]
+  },
+  "gm03_t850p2_ecc_cbc": {
+    "description": "真实 Tongsuo 8.5.0-pre2 TLCP 握手：ECC_SM4_CBC_SM3（0xE013）。ECC 分支的 ClientKeyExchange 为合规的 2 字节前缀 + SM2Cipher DER（`00 9c|30 81 99…`），与同次采集的 ECDHE 分支形成对照",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G03"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14501",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "**本样本的全部价值在 expected_absent 与 expected_confirmed_absent。**ECC 分支的 CKE 确实带 u16 前缀，但它封装的是 SM2Cipher DER，与 ECDHE 的 ClientECDHEParams 是**不同结构**；抽取层却把两者都记为 `cke_layout=u16_prefixed`。因此一旦 V11 的 `kx_branch(S,\"ECDHE\")` 守卫被删掉，ECC 会话就会被判为「符合 §6.4.5.8 向量语法」——一个字面为真、语义错误的阴性结论。这条断言就是那道守卫的载荷测试。另：U17（#839 预主密钥 client_version 校验，属 T2）只在 ECC 分支声明，本样本是它的观测点。",
+    "expected_weakness": [
+      "G15",
+      "G16"
+    ]
+  },
+  "gm10_t850p2_ecdhe_gcm": {
+    "description": "真实 Tongsuo 8.5.0-pre2 TLCP 握手：ECDHE_SM4_GCM_SM3（0xE051）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+    "expected_rules": [
+      "G11"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G12"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14504",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "本样本是全基准里**唯一不依赖注入也不依赖合成**的规范违规阳性，是外部有效性论证的支点。`expected_confirmed` 里的 G12 同样关键：它证明 SKE 曲线判据的前提链真的走通并判为合规，而不是因前提不成立而沉默。`expected_confirmed_absent` 的 G11 则钉住阴性规则 V11 不得在阳性样本上开火。",
+    "expected_weakness": []
+  },
+  "gm18_t850p2_ecdhe_cbc": {
+    "description": "真实 Tongsuo 8.5.0-pre2 TLCP 握手：ECDHE_SM4_CBC_SM3（0xE011）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+    "expected_rules": [
+      "G11"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G12"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14503",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "本样本是全基准里**唯一不依赖注入也不依赖合成**的规范违规阳性，是外部有效性论证的支点。`expected_confirmed` 里的 G12 同样关键：它证明 SKE 曲线判据的前提链真的走通并判为合规，而不是因前提不成立而沉默。`expected_confirmed_absent` 的 G11 则钉住阴性规则 V11 不得在阳性样本上开火。",
+    "expected_weakness": [
+      "G16"
+    ]
+  },
+  "gm19_t840_ecc_cbc": {
+    "description": "真实 Tongsuo 8.4.0 TLCP 握手：ECC_SM4_CBC_SM3（0xE013）。ECC 分支的 ClientKeyExchange 为合规的 2 字节前缀 + SM2Cipher DER（`00 9c|30 81 99…`），与同次采集的 ECDHE 分支形成对照",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G03"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14505",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "**本样本的全部价值在 expected_absent 与 expected_confirmed_absent。**ECC 分支的 CKE 确实带 u16 前缀，但它封装的是 SM2Cipher DER，与 ECDHE 的 ClientECDHEParams 是**不同结构**；抽取层却把两者都记为 `cke_layout=u16_prefixed`。因此一旦 V11 的 `kx_branch(S,\"ECDHE\")` 守卫被删掉，ECC 会话就会被判为「符合 §6.4.5.8 向量语法」——一个字面为真、语义错误的阴性结论。这条断言就是那道守卫的载荷测试。另：U17（#839 预主密钥 client_version 校验，属 T2）只在 ECC 分支声明，本样本是它的观测点。",
+    "expected_weakness": [
+      "G15",
+      "G16"
+    ]
+  },
+  "gm20_t840_ecc_gcm": {
+    "description": "真实 Tongsuo 8.4.0 TLCP 握手：ECC_SM4_GCM_SM3（0xE053）。ECC 分支的 ClientKeyExchange 为合规的 2 字节前缀 + SM2Cipher DER（`00 9c|30 81 99…`），与同次采集的 ECDHE 分支形成对照",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G03"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14506",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "**本样本的全部价值在 expected_absent 与 expected_confirmed_absent。**ECC 分支的 CKE 确实带 u16 前缀，但它封装的是 SM2Cipher DER，与 ECDHE 的 ClientECDHEParams 是**不同结构**；抽取层却把两者都记为 `cke_layout=u16_prefixed`。因此一旦 V11 的 `kx_branch(S,\"ECDHE\")` 守卫被删掉，ECC 会话就会被判为「符合 §6.4.5.8 向量语法」——一个字面为真、语义错误的阴性结论。这条断言就是那道守卫的载荷测试。另：U17（#839 预主密钥 client_version 校验，属 T2）只在 ECC 分支声明，本样本是它的观测点。",
+    "expected_weakness": [
+      "G15"
+    ]
+  },
+  "gm21_t840_ecdhe_cbc": {
+    "description": "真实 Tongsuo 8.4.0 TLCP 握手：ECDHE_SM4_CBC_SM3（0xE011）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+    "expected_rules": [
+      "G11"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G12"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14507",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "本样本是全基准里**唯一不依赖注入也不依赖合成**的规范违规阳性，是外部有效性论证的支点。`expected_confirmed` 里的 G12 同样关键：它证明 SKE 曲线判据的前提链真的走通并判为合规，而不是因前提不成立而沉默。`expected_confirmed_absent` 的 G11 则钉住阴性规则 V11 不得在阳性样本上开火。",
+    "expected_weakness": [
+      "G16"
+    ]
+  },
+  "gm22_t840_ecdhe_gcm": {
+    "description": "真实 Tongsuo 8.4.0 TLCP 握手：ECDHE_SM4_GCM_SM3（0xE051）。ECDHE 分支的 ClientKeyExchange 缺 GB/T 38636-2020 §6.4.5.8 规定的 2 字节向量长度前缀（69 字节裸结构 `03 00 29|41|<65>`，合规应为 71 字节 `00 45|03 00 29|41|<65>`）——Tongsuo Issue #838，**无任何注入即复现**",
+    "expected_rules": [
+      "G11"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G12"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14508",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "本样本是全基准里**唯一不依赖注入也不依赖合成**的规范违规阳性，是外部有效性论证的支点。`expected_confirmed` 里的 G12 同样关键：它证明 SKE 曲线判据的前提链真的走通并判为合规，而不是因前提不成立而沉默。`expected_confirmed_absent` 的 G11 则钉住阴性规则 V11 不得在阳性样本上开火。",
+    "expected_weakness": []
+  },
+  "_provenance_real_tlcp": {
+    "applies_to": [
+      "gm01_t850p2_ecc_gcm",
+      "gm03_t850p2_ecc_cbc",
+      "gm10_t850p2_ecdhe_gcm",
+      "gm18_t850p2_ecdhe_cbc",
+      "gm19_t840_ecc_cbc",
+      "gm20_t840_ecc_gcm",
+      "gm21_t840_ecdhe_cbc",
+      "gm22_t840_ecdhe_gcm"
+    ],
+    "method": "在 Kali 上自行编译 Tongsuo 8.4.0 与 8.5.0-pre2（configure 时打 rpath，不污染系统 OpenSSL），以 `s_server -www -ntls` / `s_client -ntls` 对打，`dumpcap -i lo -P` 落 classic pcap。每次采集各自签发独立 PKI。",
+    "matrix": "2 个 Tongsuo 版本 × {ECC, ECDHE} × {SM4-CBC, SM4-GCM} = 8 份，全部握手成功",
+    "why_two_versions": "8.4.0 是 stable、8.5.0-pre2 是 Issue #838 的报告版本。两版同时缺向量前缀，证明这不是 pre 版回归，而是长期固化行为；源码层已确证 master 亦未修。",
+    "negative_baseline_gap": "**ECDHE 分支不存在同源合规基线**：Tongsuo 三个版本的 ECDHE 都缺前缀，且其服务端会拒收合规的 71 字节编码（`tls_process_cke_sm2dhe_ntls()` 末尾断言 `PACKET_remaining(pkt)!=0`），故合规客户端与 Tongsuo 服务端不能互通。真实合规字节只能由 gotlcp 的 `ClientECDHEParamsAsVector=true` 产出，尚未采集——因此 V11 目前在全基准上无任何样本点亮，此事已由门禁显式记录为已知缺口，不得当作『阴性基线已具备』。",
+    "limits": "非现网抓包，客户端与服务端同为 Tongsuo，故 G11 证明的是「该实现的发送端编码偏离标准」，不能推广为「所有 TLCP 实现如此」；gotlcp 的旁证另行论述。",
+    "generated_at": "2026-09-23"
+  },
+  "gm02_gotlcp_ecdhe_gcm": {
+    "description": "gotlcp（gitee.com/Trisia/gotlcp）以 ClientECDHEParamsAsVector=true 产出的 TLCP ECDHE_SM4_GCM_SM3（0xE051）握手——ClientKeyExchange 为 GB/T 38636-2020 §6.4.5.8 规定的 **71 字节合规编码** `00 45|03 00 29|41|<65>`。**这是 G11 的真实（非合成）阴性基线**",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "**本样本存在的唯一理由是 V11。** 在它入册之前，V11（G11 的阴性规则）在全基准 45 个样本上一次都没点亮过——Tongsuo 三个版本的 ECDHE 都缺前缀，而且它的服务端会 拒收合规的 71 字节编码，所以 Tongsuo 侧根本产不出合规样本。阴性规则没有样本点亮，等于它是死代码也看不出来（把前提写错、事实没发出，表现都是『没开火』）。\n**阴性基线来自第三方实现，这不是缺点而是优点**：G11 的阳性来自 Tongsuo、阴性来自 gotlcp，两个独立实现，直接削弱了『样本与被测代码同源』这一外部有效性弱点。\n`expected_absent` 里特别列入 C03：合成 pcap 时若把时间戳归一到固定基准，会让 2026 年签发的证书变成 not_yet_valid，凭空注入一个有效期缺陷——已踩过一次，故保留真实录制时刻并把该断言钉在这里。",
+    "expected_weakness": []
+  },
+  "_provenance_gotlcp": {
+    "applies_to": [
+      "gm02_gotlcp_ecdhe_gcm",
+      "gm29_gotlcp_ecdhe_bare",
+      "gm30_gotlcp_ecdhe_cbc_bare",
+      "gm31_gotlcp_ecc_gcm",
+      "gm32_gotlcp_ecc_cbc"
+    ],
+    "implementation": "gitee.com/Trisia/gotlcp v1.5.0（tag commit 5a46238a，h1:Q5ZCrSRqjVv+65/ekNDU0NVNPSWVSdNlko47U7Xbfl4=，与 docker/tlcp-lab/versions.lock 同一源码），采集侧工具链 Go 1.25.1",
+    "method": "gotlcp 客户端与 gotlcp 服务端在本机 TCP 上真实协商（双向身份认证，ECDHE 分支按 GB/T 38636-2020 §6.4.5.8 要求客户端也出证书）；客户端 Config 显式置 ClientECDHEParamsAsVector=true。握手字节经**进程内 TCP 中继**逐段录制，再由 tools/gen_gotlcp_sample.py 用项目自己的 PcapWriter 合成 classic pcap。",
+    "honest_caveat": "⚠ 采集方式与 gm01–gm22 **不同**：那 8 份是 dumpcap 抓的真实链路包，本份是 `recording_relay`——应用层字节真实，但 TCP 分段边界是重放合成的。本沙箱的 tcpdump 无 cap_net_raw，抓不了包。若要与其余样本完全同构，应在可用 dumpcap 的机器上重采（复现脚本：tools/remote/gotlcp_probe.go）。",
+    "pki": "证书由 **gmsm 原生签发**（tools/remote/gotlcp_mkpki.go），而非 stock OpenSSL。原因是一项实测发现：stock OpenSSL 3.0.2 用 `-sm3` 为 SM2 密钥签发的证书，OpenSSL 自己 `verify` 通过，但 **gmsm 报 `x509: SM2 verification failure`**。KeyUsage 按 GM/T 0015-2023 表 C.3/C.4 置位（签名证书 digitalSignature+nonRepudiation；加密证书 keyEncipherment+dataEncipherment+keyAgreement）。",
+    "cke_bytes": "71 字节：00 45 | 03 00 29 | 41 | <65 字节未压缩点>（已逐字节核对）",
+    "raw": "samples/_raw_gotlcp/（录制 JSON + 本样本专用 PKI）",
+    "version_note": "2026-10-17 订正：原记『@ main（2026-09-24 取自 codeload）』。核对结果：tools/remote/measure/go.sum 解析到 v1.5.0，zip 哈希与 versions.lock 一致；上游 v1.5.0（2026-07-10）到 v1.6.0（2026-09-28）之间 main 只有一个文档提交（912b3a97，2026-07-14，仅改 README、doc 与 example/dtlcp），tlcp 包源码与 v1.5.0 相同。Go 版本不同是两套环境：样本采集在沙箱用 Go 1.25.1，主动判据的实验室镜像用 golang:1.25.0（go.mod 声明的版本），二者编译的是同一份 gotlcp 源码。",
+    "generated_at": "2026-09-24",
+    "as_vector_switch": "gm02 用 ClientECDHEParamsAsVector=true（71 字节合规），gm29 用 false（69 字节裸结构，**该值为 gotlcp 默认**）。两份同 PKI 同工具，差别仅在此开关，互为对照实验。gotlcp v1.5.0 / Go 1.25.1，2026-09-26 采集。",
+    "matrix": "2026-09-26 补齐第二套独立实现的采集矩阵：{ECDHE,ECC}×{GCM,CBC} 共 5 份（gm02 ECDHE-GCM 合规 / gm29 ECDHE-GCM 裸 / gm30 ECDHE-CBC 裸 / gm31 ECC-GCM / gm32 ECC-CBC）。全部复用 pki_gm02 与同一端点，故证书指纹相同、不产生 X01；随机数由 gotlcp 现场生成，互异。探针新增 -kx 开关（tools/remote/gotlcp_probe.go）。"
+  },
+  "gm12_rfc8998_sm4gcm": {
+    "description": "真实 Tongsuo 8.5.0-pre2 的 RFC 8998 握手：TLS 1.3 + TLS_SM4_GCM_SM3（0x00C6）+ curveSM2 群 + SM2 证书。RFC 8998 剖面的合规基线（阴性）",
+    "expected_rules": [],
+    "expected_confirmed": [],
+    "expected_absent": [
+      "C02",
+      "C03",
+      "C04",
+      "C07",
+      "C08",
+      "C09",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12"
+    ],
+    "profile": "tls13_sm",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "**TLS 1.3 的 Certificate 消息是加密的，所以 T0 观测看不到证书**——证书层规则在本剖面必然沉默，这是协议设计而非合规结论。抽取层为此留了一条记录（'TLS 1.3 握手加密，证书不可观测'），C 组落入不可判定而**不下阴性结论**。标注时切勿把'没有证书类结论'读成'证书合规'。\n本样本入册时立刻暴露了一个真缺陷：`key_share_group` 谓词被本体声明、被 G14c 当作否定前提消费，却**从来没有任何代码发出它**，于是 `!key_share_group(...)` 恒真，两份合规握手双双被误报 G14。已补 ClientHello key_share 解析（RFC 8446 §4.2.8 的外层向量结构与 ServerHello 侧不同，不能套用）。",
+    "expected_weakness": []
+  },
+  "gm23_rfc8998_sm4ccm": {
+    "description": "真实 Tongsuo 8.5.0-pre2 的 RFC 8998 握手：TLS 1.3 + **TLS_SM4_CCM_SM3**（0x00C7）。与 gm12 构成两个 RFC 8998 套件的对照",
+    "expected_rules": [],
+    "expected_confirmed": [],
+    "expected_absent": [
+      "C02",
+      "C03",
+      "C04",
+      "C07",
+      "C08",
+      "C09",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12"
+    ],
+    "profile": "tls13_sm",
+    "status": "ok",
+    "provenance": "real_capture_tongsuo",
+    "note": "RFC 8998 定义了两个套件，只采一个会让『套件封闭集里 0x00C7 那条记录』无样本佐证。两份的结论应完全同构，差别仅在 negotiated_suite。"
+  },
+  "gm13_rfc8998_no_sm2_group": {
+    "description": "字节注入：把 ClientHello supported_groups 里的 curveSM2(0x0029) 改成 secp256r1(0x0017)，违反 RFC 8998 §3.3.1.1（MUST 包含 curveSM2）",
+    "expected_rules": [
+      "G14"
+    ],
+    "expected_confirmed": [],
+    "expected_absent": [
+      "C02",
+      "C03",
+      "C04",
+      "C07",
+      "C08",
+      "C09",
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12"
+    ],
+    "profile": "tls13_sm",
+    "status": "ok",
+    "provenance": "injection_from_gm12",
+    "note": "**本样本与 gm24 成对存在，用来证明 G14 的两个变体各自独立生效。** 这里只改 supported_groups，key_share 仍是 curveSM2 → 预期**只有 supported_groups 变体命中**；若 G14c 也跟着开火，说明两个变体的前提被写串了。改动为 2 字节等长替换，不触碰任何长度字段。",
+    "injection": "以 gm12 为源，supported_groups 中 0x0029→0x0017；长度不变，不重算任何字段"
+  },
+  "gm24_rfc8998_keyshare_not_sm2": {
+    "description": "字节注入：把 ClientHello key_share 的 NamedGroup 从 curveSM2 改成 secp256r1，违反 RFC 8998 §3.3.1.1（key_share 必须含 curveSM2 的 KeyShareEntry）",
+    "expected_rules": [
+      "G14"
+    ],
+    "expected_confirmed": [],
+    "expected_absent": [
+      "C02",
+      "C03",
+      "C04",
+      "C07",
+      "C08",
+      "C09",
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12"
+    ],
+    "profile": "tls13_sm",
+    "status": "ok",
+    "provenance": "injection_from_gm12",
+    "note": "gm13 的对照样本：这里只改 key_share，supported_groups 仍是 curveSM2 → 预期**只有 key_share 变体命中**。secp256r1 与 curveSM2 的未压缩点同为 65 字节，故 key_exchange 长度字段无需改动，注入只引入这一个语义偏差。",
+    "injection": "以 gm12 为源，key_share 的 NamedGroup 0x0029→0x0017；长度不变"
+  },
+  "gm25_rfc8998_suite_on_tls12": {
+    "description": "字节注入：ServerHello 的 supported_versions 从 0x0304 改成 0x0303，而套件仍是 RFC 8998 的 0x00C6 —— 违反 RFC 8998 §3.1（MUST NOT 用于非 TLS 1.3）",
+    "expected_rules": [
+      "G13",
+      "P01",
+      "D07",
+      "D09"
+    ],
+    "expected_confirmed": [],
+    "expected_absent": [
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12"
+    ],
+    "profile": "tls（注入后版本回落，剖面随之改变——这正是本样本要验证的）",
+    "status": "ok",
+    "provenance": "injection_from_gm12",
+    "note": "**本样本验证 G13 刻意不依赖 protocol_profile 的设计。** 版本被改成 TLS 1.2 后剖面不再是 tls13_sm，G14 系列**必须一并熄灭**（已列入 expected_absent），而 G13 仍要命中——因为它的判据是『套件所属剖面』与『协商版本』直接比对，与剖面判定结果相互独立。即便剖面判错也不会漏掉这条。\n**P01/D07/D09 是这一处 2 字节改动的次生后果，不是另外注入的**，按口径列入 expected_rules 并在此说明：P01 = 协议混淆前置检查（ClientHello 提供 TLS 1.3 而 ServerHello 声称 TLS 1.2）；D07 = 客户端支持 TLS 1.3 却被降到 TLS 1.2；D09 = 既然按 TLS 1.2 解读，ServerHello 确实缺 extended_master_secret 与 renegotiation_info（TLS 1.3 的 ServerHello 本就不带这两个扩展）。三条在字节层面都成立。",
+    "injection": "以 gm12 为源，ServerHello supported_versions 0x0304→0x0303；长度不变"
+  },
+  "_provenance_rfc8998": {
+    "applies_to": [
+      "gm12_rfc8998_sm4gcm",
+      "gm23_rfc8998_sm4ccm"
+    ],
+    "derived_injections": [
+      "gm13_rfc8998_no_sm2_group",
+      "gm24_rfc8998_keyshare_not_sm2",
+      "gm25_rfc8998_suite_on_tls12",
+      "gm26_rfc8998_no_sm2sig"
+    ],
+    "method": "Kali 上自编的 Tongsuo 8.5.0-pre2，`s_server -www -tls1_3 -ciphersuites <TLS_SM4_GCM_SM3|TLS_SM4_CCM_SM3> -groups SM2` 对 `s_client` 同参数，`dumpcap -i lo -P` 落 classic pcap；每份各自签发独立 SM2 CA 与叶证书（Tongsuo 自签）。脚本：tools/remote/capture_rfc8998.sh；注入脚本：tools/gen_rfc8998_injections.py",
+    "pitfalls": "① 不能给 -enable_ntls/-ntls（那是 TLCP/NTLSv1.1）；② TLS 1.3 套件要用 -ciphersuites，写进 -cipher 会静默无效；③ 证书须为 SM2 且用 -sm3 签，否则协商不到 sm2sig_sm3",
+    "limits": "回环采集、自签 CA、客户端与服务端同为 Tongsuo。本组样本支持的结论是『该实现的 RFC 8998 线上编码符合/不符合 §3.1 与 §3.3.1.1』，不能推广为所有实现。",
+    "generated_at": "2026-09-24",
+    "reseed": "四份注入样本均按纪律重随机化 ClientHello/ServerHello.random（种子取样本名，可复现）。不做这一步会原样继承 gm12 的随机数，**X03/X05 被基准自身的构造方式点燃**，而且会让 T10 的单字节敏感性测试失效——第一版就是这样让 T10 变红的。"
+  },
+  "gm26_rfc8998_no_sm2sig": {
+    "description": "字节注入：把 ClientHello signature_algorithms 里的 sm2sig_sm3(0x0708) 改成 ecdsa_secp256r1_sha256(0x0403)，违反 RFC 8998 §3.3.1.1（signature_algorithms 必须含 sm2sig_sm3）",
+    "expected_rules": [
+      "G14"
+    ],
+    "expected_confirmed": [],
+    "expected_absent": [
+      "C02",
+      "C03",
+      "C04",
+      "C07",
+      "C08",
+      "C09",
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G17",
+      "G18"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12"
+    ],
+    "profile": "tls13_sm",
+    "status": "ok",
+    "provenance": "injection_from_gm12",
+    "injection": "以 gm12 为源，signature_algorithms 中 0x0708→0x0403；长度不变。并按纪律重随机化 Hello.random",
+    "note": "G14 三个变体的第三份阳性（与 gm13 的 supported_groups、gm24 的 key_share 并列），三者互为对照，证明三条判据各自独立生效。\n**这条规则此前是完全死的**：`sig_scheme_offered` 与 `observed(...,\"signature_schemes\")` 两个谓词都从无代码发出，G14b 因此整条静默——既不误报也永不命中，看起来最'正常'，实际 RFC 8998 §3.3.1.1 对签名算法的 MUST 一直没落地。由 T16 新增的『被否定的谓词必须有产出路径』门禁揪出。\n实测 Tongsuo 的 RFC 8998 ClientHello **确实提供 0x0708**，故合规基线 gm12/gm23 上 G14b 正确沉默，补上解析没有引入误报。"
+  },
+  "gs08b_cert_point_compressed": {
+    "description": "SM2 签名证书的公钥点采用 X9.62 压缩编码 02/03‖X（33 字节），而非 GB/T 35276-2017 §7.1 要求的未压缩 04‖X‖Y",
+    "expected_rules": [
+      "C15",
+      "G17"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G19"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.21",
+    "capture_bytes": 1631,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "injection": "结构级注入：把签名证书的公钥点由 65 字节未压缩点换成同一公钥的 33 字节压缩点，并同步修正 BIT STRING / SPKI / tbsCertificate / Certificate 四层的长度字段。产出的 DER **完全自洽**，openssl x509 能正常解析——这正是该样本的要害：靠『解析失败』发现不了它。",
+    "note": "与 gs08 互为一对，覆盖 `classify_key()` 的两条不同分支：gs08 是 65 字节 0x06 混合点（定长注入），gs08b 是 33 字节 02/03 压缩点（变长注入）。**补它的直接原因**是压缩点分支此前只有单测、没有端到端样本——代码在、逻辑对、门禁却不知道它存在。位长同样折算为 256，故 G17b 不命中。expected_absent 里的 G19 是刻意的：证书里的点编码与线上 ECPoint 的点编码是**两处独立的判据**，本样本只动了前者，G19 若在此开火说明两条规则的证据来源串了。\nC15：证书公钥字节被注入改写后，CA 对原 TBS 的签名自然不再成立——链上这一跳验签失败，到不了信任锚。这是注入的真实后果，不是新缺陷；2026-09-29 引入路径验证后补此断言。"
+  },
+  "gm27_point_compressed_cke": {
+    "description": "TLCP ECDHE ClientKeyExchange 的 ECPoint 采用 X9.62 压缩编码 02/03‖X（33 字节），而非 GB/T 35276-2017 §7.1 要求的未压缩 04‖X‖Y。**G19 在 CKE 槽位的阳性样本**",
+    "expected_rules": [
+      "G19"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12"
+    ],
+    "expected_confirmed_absent": [
+      "G19"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3742,
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "injection": "变长注入：ClientKeyExchange 的 65 字节未压缩点换成同一公钥的 33 字节压缩点（首字节按 Y 的奇偶取 02/03，因此是该公钥的**合法** X9.62 编码，不合规的只是『国密剖面要求未压缩』这一条），并同步修正 vec_len / point_len / 握手消息长度 / 记录长度。",
+    "note": "**派生自 gm02（gotlcp 真实录制），不是独立采集**，provenance 标 derived_injection。改点编码必须改字节，而 gotlcp 没有点格式开关（ClientECDHEParamsAsVector 只管向量前缀），要产出压缩点得改它的源码重编 Go——那样得到的也不是『某实现的真实行为』，而是我们自己改出来的行为，证据强度与在录制字节上注入**并无差别**，却多一份不可复现的私有补丁。\n**两处刻意处置**：① Hello 随机数按样本名重写（gen_point_encoding_samples.py 的 reseed()）——否则派生关系会把 X03/X05 点燃，这是 A-P3 踩过的坑；② **沿用 gm02 的 IP 与端口**，因为语义上就是同一台服务端的另一次握手，共用端点使 cert_at_endpoint 只有一个 IP，X01 不会被派生关系误报。\n**已知失效条件**：改了线上点就使 signed_params 签名、握手哈希不再匹配。本方法不验签（U15 已声明边界），但**将来接入验签预言机时这两份样本会失败**，届时必须重新生成，不能给预言机开后门。\nexpected_confirmed 仍列 G11/G12：本样本只动点编码，向量前缀与命名曲线都没碰，那两条阴性结论必须照常点亮——否则说明注入的影响面超出了预期。\nexpected_confirmed_absent 列 G19：阳性样本上 G19 的阴性规则**不得**同时开火。这条断言守的是 point_encoding_bad_session 那个会话级否定前提——若改成逐槽位点亮，SKE 合规、CKE 不合规的会话会同时产出 finding 与 confirmed。\nCKE 侧是**变长注入**：点由 65 字节缩到 33 字节，vec_len、point_len、握手消息长度、TLS 记录长度四处同步收缩 32。改完仍满足 parse_tlcp_cke() 的判据 A（vec_len==n-2 且 blob[5]==n-6），这是刻意的：若掉进 unparsable，接管的是 U20 而不是 G19，测的就不是点编码了。故 expected_confirmed 里 G11 仍在。"
+  },
+  "gm28_point_hybrid_ske": {
+    "description": "TLCP ECDHE ServerKeyExchange 的 ECPoint 采用 X9.62 混合编码 06‖X‖Y（65 字节），而非 GB/T 35276-2017 §7.1 要求的未压缩 04‖X‖Y。**G19 在 SKE 槽位的阳性样本**",
+    "expected_rules": [
+      "G19"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12"
+    ],
+    "expected_confirmed_absent": [
+      "G19"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3774,
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "injection": "定长注入：ServerKeyExchange 的 ECPoint 首字节由 0x04 改为 0x06（X9.62 混合编码），长度与其余字节不变，因此无需改动任何长度字段。",
+    "note": "**派生自 gm02（gotlcp 真实录制），不是独立采集**，provenance 标 derived_injection。改点编码必须改字节，而 gotlcp 没有点格式开关（ClientECDHEParamsAsVector 只管向量前缀），要产出压缩点得改它的源码重编 Go——那样得到的也不是『某实现的真实行为』，而是我们自己改出来的行为，证据强度与在录制字节上注入**并无差别**，却多一份不可复现的私有补丁。\n**两处刻意处置**：① Hello 随机数按样本名重写（gen_point_encoding_samples.py 的 reseed()）——否则派生关系会把 X03/X05 点燃，这是 A-P3 踩过的坑；② **沿用 gm02 的 IP 与端口**，因为语义上就是同一台服务端的另一次握手，共用端点使 cert_at_endpoint 只有一个 IP，X01 不会被派生关系误报。\n**已知失效条件**：改了线上点就使 signed_params 签名、握手哈希不再匹配。本方法不验签（U15 已声明边界），但**将来接入验签预言机时这两份样本会失败**，届时必须重新生成，不能给预言机开后门。\nexpected_confirmed 仍列 G11/G12：本样本只动点编码，向量前缀与命名曲线都没碰，那两条阴性结论必须照常点亮——否则说明注入的影响面超出了预期。\nexpected_confirmed_absent 列 G19：阳性样本上 G19 的阴性规则**不得**同时开火。这条断言守的是 point_encoding_bad_session 那个会话级否定前提——若改成逐槽位点亮，SKE 合规、CKE 不合规的会话会同时产出 finding 与 confirmed。\nSKE 侧是**定长注入**（只改首字节 04→06，长度不变），与证书侧 gs08 的注入方式同构。两个样本分列 SKE / CKE 两个槽位，是因为实现里这两处常走**不同代码路径**（Tongsuo 就是两个独立函数），一侧合规另一侧不合规完全可能——只测一侧就会把另一侧的漏检当成没问题。"
+  },
+  "gm29_gotlcp_ecdhe_bare": {
+    "description": "gotlcp（gitee.com/Trisia/gotlcp v1.5.0）以 **ClientECDHEParamsAsVector=false**（**其默认值**）产出的 TLCP ECDHE_SM4_GCM_SM3 握手——ClientKeyExchange 为 **69 字节裸结构** `03 00 29|41|<65>`，缺 GB/T 38636-2020 §6.4.5.8 的 2 字节向量前缀。**这是 G11 在第二个独立实现上的真实阳性**",
+    "expected_rules": [
+      "G11"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G12",
+      "G19"
+    ],
+    "expected_confirmed_absent": [
+      "G11"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3773,
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "**本样本把 G11 的论证从『一个实现的缺陷』升级为『两个独立实现的共同默认行为』。**\n此前 G11 的阳性只来自 Tongsuo（gm10/gm18/gm21/gm22），阴性来自 gotlcp（gm02）——读起来像『Tongsuo 错了、gotlcp 对了』。实际上 gotlcp 的 `ClientECDHEParamsAsVector` **默认为 false**，即默认也发 69 字节裸结构；gm02 那份合规字节是**显式把开关打开**才得到的。本样本与 gm02 出自同一份 PKI、同一个工具、同一次会话中的两次运行，**唯一差别就是那个开关**——因此它同时也是该开关的对照实验。\n线上实测：`-as-vector=false` → CKE body 69 字节 `03 00 29 41 04…`；`-as-vector=true` → 71 字节 `00 45 03 00 29 41 04…`。字节形态与 Tongsuo 三个版本完全一致。\n**端点复用是刻意的**：证书与 gm02 共用 `pki_gm02`，若给新 IP 会让 X01（同一证书多端点）被基准自身的构造方式点燃。随机数无需重写——这是全新握手，gotlcp 现场生成，已实测与 gm02 互异。\n`expected_confirmed` 的 G19 意义在于：**缺向量前缀与点编码是两处独立判据**，本样本前缀不合规而点编码合规，G19 必须照常给阴性，否则说明两条规则的证据来源串了。"
+  },
+  "gm30_gotlcp_ecdhe_cbc_bare": {
+    "description": "gotlcp ECDHE_SM4_CBC_SM3（0xE011），ClientECDHEParamsAsVector=false（默认）——69 字节裸 CKE。gm29 的 CBC 对应件",
+    "expected_rules": [
+      "G11"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G12",
+      "G19"
+    ],
+    "expected_confirmed_absent": [
+      "G11"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3980,
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "与 gm29（GCM）成对：证明 #838 形态**与对称套件无关**，只取决于密钥交换分支与那个开关。两份都由 gotlcp 默认配置产出，字节与 Tongsuo 三版同形。",
+    "expected_weakness": [
+      "G16"
+    ]
+  },
+  "gm31_gotlcp_ecc_gcm": {
+    "description": "gotlcp ECC_SM4_GCM_SM3（0xE053），CKE 为**合规**的 u16 前缀 + SM2Cipher DER（159 字节）",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G03"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3794,
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "**本样本的价值在 expected_confirmed_absent，不在检出。** gotlcp 的 ECC 分支 CKE 实测为**合规**形态（`00 9c|30 81 99…` = u16 前缀 + SM2Cipher DER），与 Tongsuo 的 ECC 分支一致。\n**这条观测本身是 #838 论证的关键一环**：两个独立实现都是『ECC 分支合规、ECDHE 分支缺前缀』——同一个 §6.4.5.8、同一份实现里一对一错，且**两家错在同一个分支**。这比『某实现有 bug』强得多，指向的是条款本身的可实现性缺陷（引用链在 GB/T 35276 处落空，该标准不含 TLS presentation language），而不是两家各自的疏忽。\n`expected_confirmed_absent` 列 G11/G12/G19 三条：它们都门控在 ECDHE/IBSDH 分支上，在 ECC 会话上必须保持沉默。守卫一旦被删，ECC 的 `cke_layout=u16_prefixed` 会被判成『符合 §6.4.5.8 向量语法』——**字面为真、语义错误**（封装的是 SM2Cipher DER，不是 ClientECDHEParams）。这是那道守卫的载荷测试，与 gm01 在 Tongsuo 侧的作用相同。",
+    "expected_weakness": [
+      "G15"
+    ]
+  },
+  "gm32_gotlcp_ecc_cbc": {
+    "description": "gotlcp ECC_SM4_CBC_SM3（0xE013），CKE 为**合规**的 u16 前缀 + SM2Cipher DER（158 字节）",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G03"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 4000,
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "**本样本的价值在 expected_confirmed_absent，不在检出。** gotlcp 的 ECC 分支 CKE 实测为**合规**形态（`00 9c|30 81 99…` = u16 前缀 + SM2Cipher DER），与 Tongsuo 的 ECC 分支一致。\n**这条观测本身是 #838 论证的关键一环**：两个独立实现都是『ECC 分支合规、ECDHE 分支缺前缀』——同一个 §6.4.5.8、同一份实现里一对一错，且**两家错在同一个分支**。这比『某实现有 bug』强得多，指向的是条款本身的可实现性缺陷（引用链在 GB/T 35276 处落空，该标准不含 TLS presentation language），而不是两家各自的疏忽。\n`expected_confirmed_absent` 列 G11/G12/G19 三条：它们都门控在 ECDHE/IBSDH 分支上，在 ECC 会话上必须保持沉默。守卫一旦被删，ECC 的 `cke_layout=u16_prefixed` 会被判成『符合 §6.4.5.8 向量语法』——**字面为真、语义错误**（封装的是 SM2Cipher DER，不是 ClientECDHEParams）。这是那道守卫的载荷测试，与 gm01 在 Tongsuo 侧的作用相同。",
+    "expected_weakness": [
+      "G15",
+      "G16"
+    ]
+  },
+  "gm33_tlcp_missing_enc_cert": {
+    "description": "TLCP ECC_SM4_GCM_SM3 服务端只发送签名证书，**缺加密证书**——GB/T 38636-2020 表 3 规定 RSA/ECC/ECDHE 分支应使用加密证书中的公钥，该证书不存在时此要求无法满足",
+    "expected_rules": [
+      "G03"
+    ],
+    "expected_confirmed": [],
+    "expected_confirmed_absent": [
+      "G03"
+    ],
+    "expected_absent": [
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "127.0.0.1:14502",
+    "capture_bytes": 7310,
+    "status": "ok",
+    "provenance": "derived_injection_from_gm01",
+    "injection": "结构级裁剪：从真实 Tongsuo 采集 gm01 的 Certificate 消息中删除第二张证书（加密证书），同步修正证书向量 u24 总长、握手消息 u24 长度与 TLS 记录 u16 长度；链证书保留。另按样本名重写 Hello 随机数。",
+    "note": "**为什么只能靠裁剪**：Tongsuo 与 gotlcp 的 TLCP 服务端都强制配置签名+加密两张证书，少一张根本起不来——『服务端只发一张证书』是**标准允许被违反、而现有实现不会违反**的情形，两个实现都产不出来。这正是注入样本不可替代的场景，与 #838 那种无注入即复现恰好互补。\n`expected_confirmed_absent` 列 G03：阳性样本上阴性规则不得同时开火。\n⚠ **已知连带影响**：ECC 分支的 CKE 里那份 SM2Cipher 是用原加密证书公钥加密的，而该证书已被删除。本方法不做密码学验算（U15 声明的边界），故当前判定不受影响；但**将来接入 crypto oracle 时这份样本会失败**，届时须重新构造样本，而不是放宽预言机。",
+    "expected_weakness": [
+      "G15"
+    ]
+  },
+  "b26_client_offers_deflate": {
+    "description": "客户端在 ClientHello 的 compression_methods 中提供 DEFLATE(0x01)",
+    "expected_rules": [
+      "D14"
+    ],
+    "expected_absent": [
+      "D10",
+      "D13"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.22",
+    "capture_bytes": 2901,
+    "status": "ok",
+    "provenance": "derived_injection_from_b02",
+    "injection": "定长注入：把 compression_methods 列表里的 null(0x00) 改为 DEFLATE(0x01)，列表长度不变。",
+    "note": "**协商结果仍为 null**，故 D10 不命中、只有 D14 ——这正是两条规则的分工：D10 判『实际启用了压缩』，D14 判『客户端还在提供压缩』。即便最终没启用，提供本身就是配置过时的信号（CRIME，CVE-2012-4929）。expected_absent 里的 D10 是这条分工的载荷测试：两条规则若共用同一个事实，本样本必然让 D10 一起误报。\n⚠ Hello 随机数已按样本名重写：派生样本原样继承源样本随机数会点燃 X03/X05，并让 T10 的单字节敏感性测试失效（A-P3 踩过）。"
+  },
+  "b27_client_offers_weak_group": {
+    "description": "客户端在 supported_groups 中提供 secp192r1（96 位，低于 112 位下限）",
+    "expected_rules": [
+      "D13"
+    ],
+    "expected_absent": [
+      "D10",
+      "D14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.22",
+    "capture_bytes": 2901,
+    "status": "ok",
+    "provenance": "derived_injection_from_b02",
+    "injection": "定长注入：把 supported_groups 扩展里的第一个群码点改为 0x0013(secp192r1)，扩展长度不变。",
+    "note": "只改一个码点、不动整张表是刻意的：要注入的是『客户端提供了一个弱群』，而非『客户端只提供弱群』——后者会连带改变协商结果，牵动 D08 等规则，就不是单一注入了。**协商群不变**，故 D08 不命中、只有 D13。\n⚠ Hello 随机数已按样本名重写：派生样本原样继承源样本随机数会点燃 X03/X05，并让 T10 的单字节敏感性测试失效（A-P3 踩过）。"
+  },
+  "b28_server_negotiates_deflate": {
+    "description": "服务端在 ServerHello 中协商启用 DEFLATE 压缩(0x01)",
+    "expected_rules": [
+      "D10"
+    ],
+    "expected_absent": [
+      "D13",
+      "D14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.22",
+    "capture_bytes": 2901,
+    "status": "ok",
+    "provenance": "derived_injection_from_b02",
+    "injection": "定长注入：把 ServerHello 的 compression_method 字节由 0x00 改为 0x01。",
+    "note": "与 b26 互补：这里压缩被**实际协商启用**，D10 命中。客户端侧未改，故 D14 不命中——再次验证两条规则的事实来源相互独立。\n⚠ Hello 随机数已按样本名重写：派生样本原样继承源样本随机数会点燃 X03/X05，并让 T10 的单字节敏感性测试失效（A-P3 踩过）。"
+  },
+  "gs11_cert_point_off_curve": {
+    "description": "SM2 签名证书的公钥点编码形式完全合规（04‖X‖Y，65 字节），但 (x, y) 不满足 sm2p256v1 的曲线方程 —— 该点不是合法 SM2 公钥",
+    "expected_rules": [
+      "C15",
+      "G21"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G17",
+      "G19",
+      "G20"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.24",
+    "capture_bytes": 1657,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "injection": "定长字节注入：把签名证书公钥点 X 分量最后一字节的最低位翻转。长度、首字节、四层 TLV 结构全部不变，DER 完全自洽，openssl x509 照常解析 —— **靠解析失败和编码判据都发现不了它**。",
+    "note": "expected_absent 里的 G17 是本样本最重要的一条断言：它断言**编码判据确实没有被触发**，从而证明 G21 报出的不是G17 已经能报的东西，两条规则判的是正交的属性。G20 也在 absent 里：证书里的点与线上 ECPoint 是两处独立判据，本样本只动了前者，G20 若在此开火说明证据来源串了。\nC15：证书公钥字节被注入改写后，CA 对原 TBS 的签名自然不再成立——链上这一跳验签失败，到不了信任锚。这是注入的真实后果，不是新缺陷；2026-09-29 引入路径验证后补此断言。"
+  },
+  "gm34_point_off_curve_ske": {
+    "description": "TLCP ECDHE ServerKeyExchange 的 ECPoint **编码形式完全合规**（04‖X‖Y，65 字节），但 X 分量被翻了一个比特，(x, y) 不满足 sm2p256v1 的曲线方程 —— 该点不在曲线上。**G20 的阳性样本，也是『旧判据会放绿灯』的实证**",
+    "expected_rules": [
+      "G20"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12",
+      "G19"
+    ],
+    "expected_confirmed_absent": [
+      "G20"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G19",
+      "G21"
+    ],
+    "expected_weakness": [],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "injection": "定长注入：ServerKeyExchange 的 ECPoint 的 X 分量最后一字节最低位翻转。首字节仍为 0x04、长度仍为 65，**编码形式分毫未变**，因此无需改动任何长度字段。生成时用 eccurve.validate_point() 复核确实已离开曲线，不靠概率论撑着。",
+    "note": "本样本的要害全在 expected_confirmed 里的 **G19**：它断言编码判据在这份样本上**照样给出『合规』的阴性结论**——也就是说，在 G20 出现之前，这份握手在本工具下一条告警都不出，还会被盖一个合规的章。这是那处静默失效的可执行证据，也是 G20 与 G19 判的是两个正交属性的直接证明。expected_absent 里的 G21 同理：证书侧的点没动，若开火说明两处判据串了。**派生自 gm02（gotlcp 真实录制），非独立采集**；与 gm27/gm28 共用端点与重写后的 Hello.random，不自造 X01/X03/X05。签名因此失效，接入验签预言机时必须重新生成而不是给预言机开后门。"
+  },
+  "gm35_ske_foreign_curve": {
+    "description": "TLCP ECDHE ServerKeyExchange 的命名曲线被改成曲线表外的 secp256r1(0x0017)。**U23 的唯一载荷样本**：点字节没动，但我们没有该曲线的参数，于是点合不合法**判不了**，只能如实声明",
+    "expected_rules": [
+      "G12"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11"
+    ],
+    "expected_confirmed_absent": [
+      "G20",
+      "G12"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21"
+    ],
+    "expected_weakness": [],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "injection": "定长注入：ServerKeyExchange 的 named_curve 由 0x0029(curveSM2) 改为 0x0017(secp256r1)。点字节与全部长度字段不变。",
+    "note": "两条结论说的是不同的事，都该出：**G12** 说『这条曲线不该在 TLCP 上用』，**U23** 说『这条曲线的参数我们没有，所以这个点合不合法我判不了』。expected_confirmed_absent 里的 **G20** 是本样本最要紧的一条断言：SKE 槽位判不了，就不得声称『ECPoint 均落在其声称的命名曲线上』——独立复核正是在这里抓到 `ec_point_bad_session` 漏收 undecidable，补 V14b/V15b 之前这份样本会同时输出『判不了』和『都验算过了』两句话。"
+  },
+  "b29_cert_ecdsa_p192": {
+    "description": "服务端 ECDSA 证书曲线为 P-192（96 位强度，低于 224 位下限）。TLS 1.2 要求客户端在 supported_groups 里列出证书曲线，故 D13（客户端提供弱群）同时成立，属真实后果；群偏好把 X25519 放前，避免协商到 P-192 而连带 D08",
+    "expected_rules": [
+      "C02",
+      "D13"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.92",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "target_clause": "C02b",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "capture_bytes": 1530
+  },
+  "b30_cert_not_yet_valid": {
+    "description": "服务端证书 notBefore 在 30 天后（尚未生效）",
+    "expected_rules": [
+      "C03",
+      "C14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.93",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "target_clause": "C03b",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "capture_bytes": 1956
+  },
+  "b31_cert_wildcard_private": {
+    "description": "通配符 *.corp：右侧为私有命名空间，覆盖整个内网域",
+    "expected_rules": [
+      "C07"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.94",
+    "sni": "app.corp",
+    "status": "ok",
+    "target_clause": "C07b",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "capture_bytes": 1928
+  },
+  "b32_no_ems": {
+    "description": "TLS 1.2 双方均未协商 extended_master_secret（由 b02 派生：两侧删除 EMS 扩展）",
+    "expected_rules": [
+      "D09"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.22",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "target_clause": "D09",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "injection": "由 b02_baseline_tls12 派生的单点注入；Hello.random 按样本 ID 为种子重写"
+  },
+  "b33_scsv_no_ri": {
+    "description": "客户端以 SCSV 表示支持安全重协商，服务端 ServerHello 不回 renegotiation_info（由 b02 派生：删除服务端 RI 扩展）",
+    "expected_rules": [
+      "D11"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.22",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "target_clause": "D11b",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "injection": "由 b02_baseline_tls12 派生的单点注入；Hello.random 按样本 ID 为种子重写"
+  },
+  "b34_ri_ext_no_ri": {
+    "description": "客户端以 renegotiation_info 扩展（空 renegotiated_connection）表示支持安全重协商，服务端不回（由 b02 派生：客户端 SCSV 换成 RI 扩展，删除服务端 RI）",
+    "expected_rules": [
+      "D11"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.22",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "target_clause": "D11",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "injection": "由 b02_baseline_tls12 派生的单点注入；Hello.random 按样本 ID 为种子重写"
+  },
+  "gm36_point_unrecognized_ske": {
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "description": "ServerKeyExchange 的 ECPoint 首字节为 0x05（X9.62 未定义编码），ClientKeyExchange 仍为合规 04‖X‖Y",
+    "expected_rules": [],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G19"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12"
+    ],
+    "expected_confirmed_absent": [
+      "G19"
+    ],
+    "injection": "定长注入：SKE 的 ECPoint 首字节 0x04→0x05，长度与其余字节不变。",
+    "target_clause": "L711（point_encoding_bad_session :- tlcp_point_encoding(S,_,\"unrecognized\")）",
+    "note": "为判据变异分析中整条删除无人发现的 L711 补的样本（2026-09-29）。一槽认不出、另一槽合规是它唯一起作用的情形：删掉 L711，G19 的阴性结论会被 CKE 单独撑起来——expected_confirmed_absent 的 G19 正是守这件事。派生自 gm02，沿用其端点与 reseed 纪律（见 gm28 的 note）。",
+    "capture_bytes": 2840
+  },
+  "gs12_cert_sent_twice": {
+    "description": "Certificate 消息里位置 0 与位置 1 是同一张签名证书（签名证书被当加密证书重发）",
+    "expected_rules": [
+      "G05",
+      "G06"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.25",
+    "capture_bytes": 1658,
+    "status": "ok",
+    "target_clause": "G06b",
+    "note": "G06b 的阳性样本：F1 == F2 的退化复用，G06 主子句因 F1 != F2 不命中，必须由 G06b 接住。位置 1 的证书只置签名用途位，按加密证书角色判必然缺 keyEncipherment 等——G05 同时成立，属真实后果。",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发"
+  },
+  "gs13_cert_sign_rsa": {
+    "description": "位置 0 的签名证书公钥为 RSA-2048（算法 OID 既非 id-ecPublicKey 也非 SM2）",
+    "expected_rules": [
+      "G07"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G05",
+      "G06",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.26",
+    "capture_bytes": 1856,
+    "status": "ok",
+    "target_clause": "G07c",
+    "note": "G07c 的阳性样本。此前 G07 只有主子句（id-ecPublicKey + 非 SM2 曲线，gs04）有样本，算法 OID 本身就不是 EC 的那一支从未被考到。CA 仍以 SM2-with-SM3 签发，故 G08 不该命中。",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发"
+  },
+  "b35_cert_leaf_ca_true": {
+    "description": "服务端叶证书 BasicConstraints 为 CA:TRUE（叶证书可再签发证书）",
+    "expected_rules": [
+      "C10"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.98",
+    "sni": "demo.example.com",
+    "status": "ok",
+    "target_clause": "C10",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "capture_bytes": 1959
+  },
+  "b36_cert_partial_wildcard": {
+    "description": "SAN 为部分通配 f*.example.com（RFC 9525 §6.3：语法无效，MUST be ignored）。该名称被忽略后证书对 SNI foo.example.com 无可用标识，C08 同时成立，属真实后果",
+    "expected_rules": [
+      "C08",
+      "C11"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.0.99",
+    "sni": "foo.example.com",
+    "status": "ok",
+    "target_clause": "C11",
+    "note": "为判据变异分析中整条删除无人发现的子句补的样本（2026-09-29）",
+    "capture_bytes": 1951
+  },
+  "p01_pki_chain_ok": {
+    "description": "合规三级链（根→中间→叶），CRL 已取得、未列入该证书",
+    "expected_rules": [],
+    "expected_absent": [
+      "C14",
+      "C15",
+      "C16",
+      "C17"
+    ],
+    "expected_confirmed": [
+      "C14",
+      "C16"
+    ],
+    "expected_confirmed_absent": [],
+    "profile": "tls",
+    "server_ip": "10.0.3.1",
+    "sni": "demo.example.com",
+    "capture_bytes": 2840,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p02_pki_revoked_crl": {
+    "description": "叶证书在采集前 2 天被中间 CA 的 CRL 吊销",
+    "expected_rules": [
+      "C16"
+    ],
+    "expected_absent": [
+      "C17"
+    ],
+    "expected_confirmed": [
+      "C14"
+    ],
+    "expected_confirmed_absent": [
+      "C16"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.2",
+    "sni": "demo.example.com",
+    "capture_bytes": 2843,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p03_pki_revoked_after_capture": {
+    "description": "叶证书被 CRL 吊销，但吊销时间在采集时刻之后（1 天后）",
+    "expected_rules": [
+      "C17"
+    ],
+    "expected_absent": [
+      "C16"
+    ],
+    "expected_confirmed": [
+      "C14"
+    ],
+    "expected_confirmed_absent": [
+      "C16"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.3",
+    "sni": "demo.example.com",
+    "capture_bytes": 2853,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p04_pki_issuer_not_ca": {
+    "description": "中间证书 basicConstraints cA=FALSE，却签发了服务端证书",
+    "expected_rules": [
+      "C14"
+    ],
+    "expected_absent": [],
+    "expected_confirmed": [],
+    "expected_confirmed_absent": [
+      "C14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.4",
+    "sni": "demo.example.com",
+    "capture_bytes": 2864,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p05_pki_pathlen_exceeded": {
+    "description": "中间 CA pathLenConstraint=0，其下又挂了一级中间 CA 再签叶证书",
+    "expected_rules": [
+      "C14"
+    ],
+    "expected_absent": [],
+    "expected_confirmed": [],
+    "expected_confirmed_absent": [
+      "C14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.5",
+    "sni": "demo.example.com",
+    "capture_bytes": 3799,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p06_pki_unknown_critical": {
+    "description": "叶证书带一个未识别的关键扩展（OID 1.3.6.1.4.1.55555.1.1，critical）",
+    "expected_rules": [
+      "C14"
+    ],
+    "expected_absent": [],
+    "expected_confirmed": [
+      "C16"
+    ],
+    "expected_confirmed_absent": [
+      "C14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.6",
+    "sni": "demo.example.com",
+    "capture_bytes": 2869,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p07_pki_name_constraints": {
+    "description": "中间 CA nameConstraints 只许 allowed.test，叶证书 SAN 为 outside.test",
+    "expected_rules": [
+      "C14"
+    ],
+    "expected_absent": [],
+    "expected_confirmed": [],
+    "expected_confirmed_absent": [
+      "C14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.7",
+    "sni": "www.outside.test",
+    "capture_bytes": 2918,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p08_pki_untrusted_root": {
+    "description": "整条链由一个不在信任锚里的根签发（链内给了中间证书，不给根）",
+    "expected_rules": [
+      "C15"
+    ],
+    "expected_absent": [],
+    "expected_confirmed": [],
+    "expected_confirmed_absent": [
+      "C14"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.8",
+    "sni": "demo.example.com",
+    "capture_bytes": 2876,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p09_pki_ocsp_staple_revoked": {
+    "description": "服务端在握手中附上的 OCSP 响应（stapling）宣告证书已吊销；CRL 未列入",
+    "expected_rules": [
+      "C16"
+    ],
+    "expected_absent": [],
+    "expected_confirmed": [
+      "C14"
+    ],
+    "expected_confirmed_absent": [
+      "C16"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.9",
+    "sni": "demo.example.com",
+    "capture_bytes": 3371,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p10_pki_crl_stale": {
+    "description": "CRL 已过 nextUpdate（3 天前到期），未列入该证书——结论照给但标可能过时",
+    "expected_rules": [],
+    "expected_absent": [
+      "C16",
+      "C17"
+    ],
+    "expected_confirmed": [
+      "C14",
+      "C16"
+    ],
+    "expected_confirmed_absent": [],
+    "profile": "tls",
+    "server_ip": "10.0.3.10",
+    "sni": "demo.example.com",
+    "capture_bytes": 2841,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。"
+  },
+  "p11_pki_crl_forged": {
+    "description": "一份伪造的 CRL：签发者名称写的是中间 CA，却由另一把密钥签名，并列入了该证书",
+    "expected_rules": [],
+    "expected_absent": [
+      "C16",
+      "C17"
+    ],
+    "expected_confirmed": [
+      "C14"
+    ],
+    "expected_confirmed_absent": [
+      "C16"
+    ],
+    "profile": "tls",
+    "server_ip": "10.0.3.11",
+    "sni": "demo.example.com",
+    "capture_bytes": 2842,
+    "status": "ok",
+    "note": "证书路径与吊销基准样本（2026-09-29）。真实 OpenSSL 握手，PKI 为自建 TEST ONLY 三级 RSA 链。验签不通过的 CRL 一律不采信：不得据此判吊销，也不得判未吊销——只能说吊销状态不可判定（U27）。"
+  },
+  "cve01_gnutls3613_ticket_zerokey": {
+    "profile": "tls",
+    "server_ip": "gnutls-legacy (tlcp-lab, 自建实验环境)",
+    "status": "ok",
+    "provenance": "real_capture_cve_control",
+    "note": "计划 A 历史 CVE 阳性对照（CVE-2020-13777）。未修改的上游 GnuTLS，TLS 1.2，检查方为 harness 里的 OpenSSL 3.5 s_client。C04/C15 是被测服务端每次启动现签自签名证书的必然结果（自签发；够不到检查方信任锚），与本对照无关，如实标注。",
+    "description": "真实 GnuTLS 3.6.13 TLS 1.2 握手：首次密钥轮换前签发的会话票据由全零密钥保护（CVE-2020-13777 受影响版本）",
+    "expected_rules": [
+      "C04",
+      "C15",
+      "D15"
+    ]
+  },
+  "cve02_gnutls3614_ticket_ok": {
+    "profile": "tls",
+    "server_ip": "gnutls-legacy (tlcp-lab, 自建实验环境)",
+    "status": "ok",
+    "provenance": "real_capture_cve_control",
+    "note": "计划 A 历史 CVE 阳性对照（CVE-2020-13777）。未修改的上游 GnuTLS，TLS 1.2，检查方为 harness 里的 OpenSSL 3.5 s_client。C04/C15 是被测服务端每次启动现签自签名证书的必然结果（自签发；够不到检查方信任锚），与本对照无关，如实标注。",
+    "description": "真实 GnuTLS 3.6.14 TLS 1.2 握手：同一构建方式、只差版本，票据不能被全零密钥通过完整性校验（CVE-2020-13777 已修复版本）",
+    "expected_rules": [
+      "C04",
+      "C15"
+    ],
+    "expected_confirmed": [
+      "D15"
+    ],
+    "expected_absent": [
+      "D15"
+    ]
+  },
+  "gm37_ske_sig_tampered": {
+    "description": "ServerKeyExchange 签名先按 GB/T 38636 §6.4.5.4 用服务端签名私钥正确重签、再翻 s 的最低 1 比特：DER 结构不变、点与曲线全合规，只有签名本身失效。**G23 的阳性样本**；CertificateVerify 签名正确（G24 confirmed），用于证明两条规则逐槽位独立",
+    "expected_rules": [
+      "G23"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12",
+      "G24"
+    ],
+    "expected_confirmed_absent": [
+      "G23"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G19",
+      "G20"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3742,
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "injection": "变长注入：ClientKeyExchange 的 65 字节未压缩点换成同一公钥的 33 字节压缩点（首字节按 Y 的奇偶取 02/03，因此是该公钥的**合法** X9.62 编码，不合规的只是『国密剖面要求未压缩』这一条），并同步修正 vec_len / point_len / 握手消息长度 / 记录长度。",
+    "note": "**派生自 gm02（gotlcp 真实录制），不是独立采集**，provenance 标 derived_injection。改点编码必须改字节，而 gotlcp 没有点格式开关（ClientECDHEParamsAsVector 只管向量前缀），要产出压缩点得改它的源码重编 Go——那样得到的也不是『某实现的真实行为』，而是我们自己改出来的行为，证据强度与在录制字节上注入**并无差别**，却多一份不可复现的私有补丁。\n**两处刻意处置**：① Hello 随机数按样本名重写（gen_point_encoding_samples.py 的 reseed()）——否则派生关系会把 X03/X05 点燃，这是 A-P3 踩过的坑；② **沿用 gm02 的 IP 与端口**，因为语义上就是同一台服务端的另一次握手，共用端点使 cert_at_endpoint 只有一个 IP，X01 不会被派生关系误报。\n**已知失效条件**：改了线上点就使 signed_params 签名、握手哈希不再匹配。本方法不验签（U15 已声明边界），但**将来接入验签预言机时这两份样本会失败**，届时必须重新生成，不能给预言机开后门。\nexpected_confirmed 仍列 G11/G12：本样本只动点编码，向量前缀与命名曲线都没碰，那两条阴性结论必须照常点亮——否则说明注入的影响面超出了预期。\nexpected_confirmed_absent 列 G19：阳性样本上 G19 的阴性规则**不得**同时开火。这条断言守的是 point_encoding_bad_session 那个会话级否定前提——若改成逐槽位点亮，SKE 合规、CKE 不合规的会话会同时产出 finding 与 confirmed。\nCKE 侧是**变长注入**：点由 65 字节缩到 33 字节，vec_len、point_len、握手消息长度、TLS 记录长度四处同步收缩 32。改完仍满足 parse_tlcp_cke() 的判据 A（vec_len==n-2 且 blob[5]==n-6），这是刻意的：若掉进 unparsable，接管的是 U20 而不是 G19，测的就不是点编码了。故 expected_confirmed 里 G11 仍在。"
+  },
+  "gm38_cv_sig_tampered": {
+    "description": "CertificateVerify 签名先按 GB/T 38636 §6.4.5.9 用客户端签名私钥正确重签、再翻 s 的最低 1 比特。**G24 的阳性样本**；ServerKeyExchange 签名正确（G23 confirmed）",
+    "expected_rules": [
+      "G24"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12",
+      "G23"
+    ],
+    "expected_confirmed_absent": [
+      "G24"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G19",
+      "G20"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3742,
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "injection": "变长注入：ClientKeyExchange 的 65 字节未压缩点换成同一公钥的 33 字节压缩点（首字节按 Y 的奇偶取 02/03，因此是该公钥的**合法** X9.62 编码，不合规的只是『国密剖面要求未压缩』这一条），并同步修正 vec_len / point_len / 握手消息长度 / 记录长度。",
+    "note": "**派生自 gm02（gotlcp 真实录制），不是独立采集**，provenance 标 derived_injection。改点编码必须改字节，而 gotlcp 没有点格式开关（ClientECDHEParamsAsVector 只管向量前缀），要产出压缩点得改它的源码重编 Go——那样得到的也不是『某实现的真实行为』，而是我们自己改出来的行为，证据强度与在录制字节上注入**并无差别**，却多一份不可复现的私有补丁。\n**两处刻意处置**：① Hello 随机数按样本名重写（gen_point_encoding_samples.py 的 reseed()）——否则派生关系会把 X03/X05 点燃，这是 A-P3 踩过的坑；② **沿用 gm02 的 IP 与端口**，因为语义上就是同一台服务端的另一次握手，共用端点使 cert_at_endpoint 只有一个 IP，X01 不会被派生关系误报。\n**已知失效条件**：改了线上点就使 signed_params 签名、握手哈希不再匹配。本方法不验签（U15 已声明边界），但**将来接入验签预言机时这两份样本会失败**，届时必须重新生成，不能给预言机开后门。\nexpected_confirmed 仍列 G11/G12：本样本只动点编码，向量前缀与命名曲线都没碰，那两条阴性结论必须照常点亮——否则说明注入的影响面超出了预期。\nexpected_confirmed_absent 列 G19：阳性样本上 G19 的阴性规则**不得**同时开火。这条断言守的是 point_encoding_bad_session 那个会话级否定前提——若改成逐槽位点亮，SKE 合规、CKE 不合规的会话会同时产出 finding 与 confirmed。\nCKE 侧是**变长注入**：点由 65 字节缩到 33 字节，vec_len、point_len、握手消息长度、TLS 记录长度四处同步收缩 32。改完仍满足 parse_tlcp_cke() 的判据 A（vec_len==n-2 且 blob[5]==n-6），这是刻意的：若掉进 unparsable，接管的是 U20 而不是 G19，测的就不是点编码了。故 expected_confirmed 里 G11 仍在。"
+  },
+  "gm39_ske_sig_der_padded": {
+    "description": "ServerKeyExchange 签名**数学上正确**（G23 confirmed），但 R 的 INTEGER 带冗余前导 0x00，违反 X.690 §8.3.2 最小编码，不符合 GB/T 35276 §7.3 的 SM2Signature 编码。**G25 的阳性样本**，同时证明结构判据与验签判据正交（宽松 DER 读取照常验过）",
+    "expected_rules": [
+      "G25"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G11",
+      "G12",
+      "G23",
+      "G24"
+    ],
+    "expected_confirmed_absent": [
+      "G25"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G23"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3742,
+    "status": "ok",
+    "provenance": "derived_injection_from_gm02",
+    "injection": "变长注入：ClientKeyExchange 的 65 字节未压缩点换成同一公钥的 33 字节压缩点（首字节按 Y 的奇偶取 02/03，因此是该公钥的**合法** X9.62 编码，不合规的只是『国密剖面要求未压缩』这一条），并同步修正 vec_len / point_len / 握手消息长度 / 记录长度。",
+    "note": "**派生自 gm02（gotlcp 真实录制），不是独立采集**，provenance 标 derived_injection。改点编码必须改字节，而 gotlcp 没有点格式开关（ClientECDHEParamsAsVector 只管向量前缀），要产出压缩点得改它的源码重编 Go——那样得到的也不是『某实现的真实行为』，而是我们自己改出来的行为，证据强度与在录制字节上注入**并无差别**，却多一份不可复现的私有补丁。\n**两处刻意处置**：① Hello 随机数按样本名重写（gen_point_encoding_samples.py 的 reseed()）——否则派生关系会把 X03/X05 点燃，这是 A-P3 踩过的坑；② **沿用 gm02 的 IP 与端口**，因为语义上就是同一台服务端的另一次握手，共用端点使 cert_at_endpoint 只有一个 IP，X01 不会被派生关系误报。\n**已知失效条件**：改了线上点就使 signed_params 签名、握手哈希不再匹配。本方法不验签（U15 已声明边界），但**将来接入验签预言机时这两份样本会失败**，届时必须重新生成，不能给预言机开后门。\nexpected_confirmed 仍列 G11/G12：本样本只动点编码，向量前缀与命名曲线都没碰，那两条阴性结论必须照常点亮——否则说明注入的影响面超出了预期。\nexpected_confirmed_absent 列 G19：阳性样本上 G19 的阴性规则**不得**同时开火。这条断言守的是 point_encoding_bad_session 那个会话级否定前提——若改成逐槽位点亮，SKE 合规、CKE 不合规的会话会同时产出 finding 与 confirmed。\nCKE 侧是**变长注入**：点由 65 字节缩到 33 字节，vec_len、point_len、握手消息长度、TLS 记录长度四处同步收缩 32。改完仍满足 parse_tlcp_cke() 的判据 A（vec_len==n-2 且 blob[5]==n-6），这是刻意的：若掉进 unparsable，接管的是 U20 而不是 G19，测的就不是点编码了。故 expected_confirmed 里 G11 仍在。"
+  },
+  "gm40_ecc_cke_c1_off_curve": {
+    "description": "由 gm31（gotlcp ECC_SM4_GCM_SM3）派生：ClientKeyExchange 的 SM2 密文 C1.x 末位翻 1 比特，长度与编码不变而 C1 离开 sm2p256v1。**G27 阳性样本**；SM2Cipher 结构仍合法（G26 confirmed）。SKE 已按 ECC 分支（含加密证书）重签",
+    "expected_rules": [
+      "G27"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G23",
+      "G25",
+      "G26"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19",
+      "G27"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G26"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3794,
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "**本样本的价值在 expected_confirmed_absent，不在检出。** gotlcp 的 ECC 分支 CKE 实测为**合规**形态（`00 9c|30 81 99…` = u16 前缀 + SM2Cipher DER），与 Tongsuo 的 ECC 分支一致。\n**这条观测本身是 #838 论证的关键一环**：两个独立实现都是『ECC 分支合规、ECDHE 分支缺前缀』——同一个 §6.4.5.8、同一份实现里一对一错，且**两家错在同一个分支**。这比『某实现有 bug』强得多，指向的是条款本身的可实现性缺陷（引用链在 GB/T 35276 处落空，该标准不含 TLS presentation language），而不是两家各自的疏忽。\n`expected_confirmed_absent` 列 G11/G12/G19 三条：它们都门控在 ECDHE/IBSDH 分支上，在 ECC 会话上必须保持沉默。守卫一旦被删，ECC 的 `cke_layout=u16_prefixed` 会被判成『符合 §6.4.5.8 向量语法』——**字面为真、语义错误**（封装的是 SM2Cipher DER，不是 ClientECDHEParams）。这是那道守卫的载荷测试，与 gm01 在 Tongsuo 侧的作用相同。",
+    "expected_weakness": [
+      "G15"
+    ]
+  },
+  "gm41_ecc_cke_c1c2c3_order": {
+    "description": "由 gm31 派生：SM2 密文的 HASH 与 CipherText 两项对调，成 GM/T 0003-2012 旧版 C1‖C2‖C3 顺序。**G26 阳性样本**；C1 仍在曲线上（G27 confirmed）",
+    "expected_rules": [
+      "G26"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G23",
+      "G25",
+      "G27"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19",
+      "G26"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G27"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3794,
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "**本样本的价值在 expected_confirmed_absent，不在检出。** gotlcp 的 ECC 分支 CKE 实测为**合规**形态（`00 9c|30 81 99…` = u16 前缀 + SM2Cipher DER），与 Tongsuo 的 ECC 分支一致。\n**这条观测本身是 #838 论证的关键一环**：两个独立实现都是『ECC 分支合规、ECDHE 分支缺前缀』——同一个 §6.4.5.8、同一份实现里一对一错，且**两家错在同一个分支**。这比『某实现有 bug』强得多，指向的是条款本身的可实现性缺陷（引用链在 GB/T 35276 处落空，该标准不含 TLS presentation language），而不是两家各自的疏忽。\n`expected_confirmed_absent` 列 G11/G12/G19 三条：它们都门控在 ECDHE/IBSDH 分支上，在 ECC 会话上必须保持沉默。守卫一旦被删，ECC 的 `cke_layout=u16_prefixed` 会被判成『符合 §6.4.5.8 向量语法』——**字面为真、语义错误**（封装的是 SM2Cipher DER，不是 ClientECDHEParams）。这是那道守卫的载荷测试，与 gm01 在 Tongsuo 侧的作用相同。",
+    "expected_weakness": [
+      "G15"
+    ]
+  },
+  "gm42_ecc_cke_x_not_integer": {
+    "description": "由 gm31 派生：SM2 密文的 XCoordinate 以 OCTET STRING（0x04）而非 INTEGER 出现。G26 判结构违规；C1 坐标无法按标准取出，**G27 既不判违规也不判合规**，由 U31 声明不可判定——三值语义的载荷样本，也是 U31 的唯一点亮样本",
+    "expected_rules": [
+      "G26"
+    ],
+    "expected_confirmed": [
+      "G03",
+      "G23",
+      "G25"
+    ],
+    "expected_confirmed_absent": [
+      "G11",
+      "G12",
+      "G19",
+      "G26",
+      "G27"
+    ],
+    "expected_absent": [
+      "C03",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "G01",
+      "G02",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G17",
+      "G18",
+      "G27"
+    ],
+    "profile": "tlcp_ext",
+    "server_ip": "10.0.2.31",
+    "capture_bytes": 3794,
+    "status": "ok",
+    "provenance": "real_capture_gotlcp_relay",
+    "note": "**本样本的价值在 expected_confirmed_absent，不在检出。** gotlcp 的 ECC 分支 CKE 实测为**合规**形态（`00 9c|30 81 99…` = u16 前缀 + SM2Cipher DER），与 Tongsuo 的 ECC 分支一致。\n**这条观测本身是 #838 论证的关键一环**：两个独立实现都是『ECC 分支合规、ECDHE 分支缺前缀』——同一个 §6.4.5.8、同一份实现里一对一错，且**两家错在同一个分支**。这比『某实现有 bug』强得多，指向的是条款本身的可实现性缺陷（引用链在 GB/T 35276 处落空，该标准不含 TLS presentation language），而不是两家各自的疏忽。\n`expected_confirmed_absent` 列 G11/G12/G19 三条：它们都门控在 ECDHE/IBSDH 分支上，在 ECC 会话上必须保持沉默。守卫一旦被删，ECC 的 `cke_layout=u16_prefixed` 会被判成『符合 §6.4.5.8 向量语法』——**字面为真、语义错误**（封装的是 SM2Cipher DER，不是 ClientECDHEParams）。这是那道守卫的载荷测试，与 gm01 在 Tongsuo 侧的作用相同。",
+    "expected_weakness": [
+      "G15"
+    ]
+  }
+}

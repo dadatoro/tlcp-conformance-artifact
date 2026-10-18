@@ -1,0 +1,21 @@
+# Test outputs
+gmssl_keylog.txt
+*.log
+
+# Compiled binaries
+test_server
+*.o
+*.so
+*.a
+
+# Certificate files
+*.pem
+*.crt
+*.key
+*.csr
+*.req
+
+# Backup files
+*.orig
+*.bak
+*~

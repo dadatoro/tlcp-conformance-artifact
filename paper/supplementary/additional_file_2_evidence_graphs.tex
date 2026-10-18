@@ -1,0 +1,257 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx,booktabs,pdflscape,hyperref,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[htt]{hyphenat}
+\sloppy
+\graphicspath{{assets/}}
+\input{assets/evidence_tables.tex}
+\title{Additional file 2:\\Evidence Graphs Generated from Checker Output}
+\author{Accompanies the manuscript\\ ``Evidence-grounded Conformance Checking of TLCP Implementations\\
+for On-site Cryptographic Inspection''\\
+submitted to \emph{Cybersecurity} (authors withheld for double-anonymous review)}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Scope and Generation}
+
+This additional file shows, for selected verdicts, the evidence graphs generated from the checker's own output, so that every
+predicate name and identifier in a figure is one that exists in the ontology. It covers four verdicts: C14 (certificate path, including the
+CVE-2026-57826 control chains), D15 (CVE-2020-13777 zero-key ticket), G11 (Tongsuo issue \#838, missing ECDHE vector prefix)
+and the two-level padding verdict. The first three are Datalog verdicts; the padding verdict is computed by a separate
+judge script and is not a Datalog proof (Section~\ref{sec:pad}).
+
+\paragraph{Pipeline.} Two scripts are in \texttt{evidence\_graphs/}:
+\begin{enumerate}
+\item \texttt{extract\_proofs.py} runs the unmodified \texttt{cryptoimpl.analyze.analyze\_pcap} on the benchmark sessions labelled
+  with C14, D15 or G11 in \texttt{samples/ground\_truth.json}, plus the contrast session \texttt{cve02\_gnutls3614\_ticket\_ok}.
+  Trust anchors are set exactly as \texttt{analyze\_dir} sets them (\texttt{samples/pki\_trust/}). It writes each verdict
+  together with its \texttt{proof} list (\texttt{analyze.py} builds this from \texttt{DatalogEngine.proof()}), the base facts of
+  the rule-body predicates with their byte evidence, and the rule clause text with \texttt{file:line}. All of this goes to
+  \texttt{proofs.json}. It also repeats the CVE-2026-57826 path check with the same call that
+  \texttt{tools/cve\_controls\_summary.py} uses.
+\item \texttt{gen\_evidence\_graphs.py} reads \texttt{proofs.json}, \texttt{rules/rule\_meta.json}, \texttt{ontology/spec\_clauses.yaml},
+  \texttt{ontology/cryptoproto-onto.yaml}, \texttt{cve\_controls/summary.json} and \texttt{po\_craft/\{summary,lax\_rand\_verdict\}.json},
+  and emits Graphviz \texttt{.dot}, PDF and SVG files, the tables in this file (\texttt{evidence\_tables.tex}) and a
+  self-contained \texttt{evidence\_graphs.html}. The script contains no facts. Its only editorial input is which session is
+  drawn for each rule.
+\end{enumerate}
+The rules, ontology and samples were not modified. No Docker, freezing or mutation run was performed.
+
+\paragraph{Fingerprint check.}
+Before analysing, \texttt{extract\_proofs.py} computes \texttt{selftest.criteria\_fingerprint()} and aborts if it differs from the
+frozen value in \texttt{docker/tlcp-lab/out/freeze/paper\_numbers.json}. The live digest was
+\texttt{7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749}, equal to the frozen one, so the proofs below come from the
+rule base behind the numbers in the main text. The generator repeats this check against \texttt{proofs.json}.
+Proofs were extracted on 2026-10-17 (UTC).
+
+\paragraph{Graph conventions.} Each proof graph comes from the flat \texttt{proof} list
+(\texttt{[\{depth, line, evidence\}]}): a line's parent is the closest earlier line at depth$-1$. The red node is the verdict
+atom. The blue node is the line \emph{``$\Leftarrow$ [rule] \textit{RID}''} (printed in Chinese; the format string is in
+\texttt{datalog.py}, \texttt{proof()}) shown with the matching rule clause from \texttt{rules/*.dl} and its \texttt{file:line}. White nodes
+are body atoms, tagged with their ontology id, \texttt{kind} and \texttt{encodes\_absence}. Yellow notes are the evidence records the
+extractor attached: direction, frame, file offset, stream offset, length, the first $\le$16 bytes of the span and the extractor
+label. Green nodes are the clauses bound in \texttt{rule\_meta.json}, resolved through \texttt{spec\_clauses.yaml}. None of the
+proofs needed trimming. Each has one derivation, depth $\le 2$, and the engine produced no truncation or multi-derivation notes.
+The figures use the checker's strings verbatim, some of which are Chinese; Table~\ref{tab:gloss} glosses them.
+
+\begin{table}[h]\centering\small
+\caption{English gloss of the Chinese strings that appear in the figures (translation by the authors).}\label{tab:gloss}
+\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}\toprule
+Where it appears & Gloss\\\midrule
+rule node, all graphs & ``derived by rule \textit{RID}''\\
+C14 title (rule\_meta) & certificate path validation failed\\
+C14 evidence label & certificate chain entry 0 (DER)\\
+D15 title (rule\_meta) & session ticket protected with an all-zero key\\
+D15 detail, \texttt{cve01} & hmac\_sha1 zero-key check passed; key\_name all-zero = True\\
+D15 detail, \texttt{cve02} & structure matches hmac\_sha1; zero-key check fails\\
+D15 confirmed reason & the session ticket does not pass the integrity check under the all-zero key\\
+G11 title (rule\_meta) & TLCP ECDHE ClientKeyExchange lacks the vector length prefix\\
+G11 \texttt{protocol\_profile} basis & version 0x0101, carries Hello extensions (extensions not defined in GB/T 38636-2020)\\
+G11 \texttt{kx\_branch} label & key-exchange branch of the negotiated suite (kx=ECDHE)\\
+G11 \texttt{cke\_layout} label & TLCP CKE structure (bare)\\
+GB/T 38636-2020 \S6.4.5.8 title / level & client key exchange message / pre-master secret; MUST (rendering of the standard's own modal verb)\\
+RFC 5077 \S5.2 title & Stolen Tickets (protection of session tickets)\\
+\bottomrule\end{tabular}
+\end{table}
+\section{C14: Certificate Path Validation}
+
+\paragraph{Sample and rule.} Session \texttt{p04\_pki\_issuer\_not\_ca}, labelled in \texttt{ground\_truth.json} with expected rule
+C14 only. It is an author-built PKI sample: an intermediate certificate with basicConstraints cA=FALSE issues the server
+certificate. Rule C14, \texttt{rules/pki.dl:21}:
+\texttt{finding(S,"C14",F,Code) :- cert\_path\_status(S,F,"invalid",\_), cert\_path\_problem(S,F,Code,\_).}
+Bound clauses (\texttt{rule\_meta.json}): \texttt{RFC5280\#6.1.3} (checked 2026-09-22) and \texttt{RFC5280\#6.1.4} (checked 2026-09-29).
+The \texttt{spec\_clauses.yaml} statement of \S6.1.4 lists item (k), the intermediate must have cA=TRUE, which is the item violated here.
+
+\paragraph{Reading guide (Fig.~\ref{fig:c14}).}
+The verdict is \texttt{finding(p04\_pki\_issuer\_not\_ca, C14, 7e3b974c4946ff5e, issuer\_not\_ca)}. Its two body atoms,
+\texttt{cert\_path\_status(\ldots, invalid, issuer\_not\_ca:5240433be227ed2f)} and \texttt{cert\_path\_problem(\ldots, issuer\_not\_ca, \ldots)},
+are both \texttt{kind=oracle} in the ontology (R79, R81). \texttt{facts.py} emits them from \texttt{cryptoimpl.pki.pathval.validate()},
+so the proof bottoms out at the path-validation oracle, not at a single wire field. The two atoms carry different evidence.
+\texttt{cert\_path\_status} points to the certificate that was validated, the leaf: server$\to$client, frame 5, file offset 626,
+length 979, beginning \texttt{308203cf\ldots} (chain entry 0). \texttt{cert\_path\_problem} points to the certificate the problem concerns,
+the intermediate \texttt{5240433be227ed2f}: frame 5, file offset 1608, length 919, beginning \texttt{30820393\ldots} (chain entry 1).
+(i) \emph{How the offending certificate is located.} Every problem string from \texttt{pathval.validate()} ends with the fingerprint of the
+certificate it concerns (for \texttt{unknown\_critical\_extension}, as \texttt{OID@fingerprint}; for \texttt{signature\_invalid}, the child of
+\texttt{child->issuer}). \texttt{facts.py} maps that fingerprint back to the chain in the handshake and attaches that certificate's DER span.
+When the certificate is not in the handshake (a trust anchor), or the problem names no certificate (\texttt{name\_constraints\_not\_permitted},
+which concerns the leaf's own SAN), the evidence stays on the leaf and its label says why. The trace still stops at the module boundary:
+it names the certificate, not the validation step that failed.
+(ii) The same proof shape covers all six C14 sessions in the benchmark (Table~\ref{tab:c14}). Only the problem code and offsets change.
+
+\begin{table}[h]\centering\scriptsize
+\caption{All benchmark sessions on which C14 fires (from \texttt{proofs.json}).}\label{tab:c14}
+\resizebox{\linewidth}{!}{\EGtableCfourteen}
+\end{table}
+
+\subsection{CVE-2026-57826 Control Chains}\label{sec:cve57826}
+The CVE-2026-57826 differential in the main text (Section~9.5) uses two certificate
+chains in \texttt{samples/\_raw\_cve57826/}. They are certificates, not a captured session, so no Datalog proof exists for them. The
+C14 verdict there comes from \texttt{pathval.validate()} called directly by \texttt{tools/cve\_controls\_summary.py}, the same function
+behind \texttt{cert\_path\_status}/\texttt{cert\_path\_problem}. Fig.~\ref{fig:cve} shows that call, repeated on 2026-10-05
+(certificates valid until 2026-11-01):
+\begin{itemize}
+\item v1 intermediate (\texttt{leaf.crt}+\texttt{inter.crt}): status \texttt{invalid}, problems \texttt{issuer\_not\_ca:8fb8ab11bf7e06dd}.
+\item v3 intermediate (\texttt{leaf3.crt}+\texttt{inter3.crt}): status \texttt{valid}, no problems.
+\end{itemize}
+Both recomputed statuses equal the \texttt{c14} values recorded in \texttt{cve\_controls/summary.json}. The other validator rows in the
+figure are \emph{recorded}, not recomputed here. The openHiTLS 0.3.2 and 0.3.3 results come from a host Docker run on 2026-10-02
+(\texttt{samples/\_raw\_cve57826/README.md}); 0.3.3 rejects the v1 chain with \texttt{0x04000026 HITLS\_X509\_ERR\_VFY\_INTERCA\_INVALID\_VERSION}.
+The OpenSSL 3 row is \texttt{cve\_controls\_summary.py}'s \texttt{openssl verify} result. The dashed edge in Fig.~\ref{fig:cve} means only
+that the v1 chain yields the same status and problem code that C14's body consumes in \texttt{p04}. It is not a derivation edge.
+\section{D15: Session Ticket under the All-Zero Key (CVE-2020-13777)}
+
+\paragraph{Sample and rule.} Session \texttt{cve01\_gnutls3613\_ticket\_zerokey}, a real TLS 1.2 handshake with unmodified GnuTLS
+3.6.13 (\texttt{ground\_truth.json}; provenance \texttt{real\_capture\_cve\_control}). Expected rules: C04, C15, D15, all of which fire. Rule
+D15, \texttt{rules/rules.dl:129}:
+\texttt{finding(S,"D15",F,D) :- session\_ticket\_key(S,"zero\_key\_confirmed",F,D).}
+Bound clause: \texttt{RFC5077\#5.2} (MUST; checked 2026-10-02).
+
+\paragraph{Reading guide (Fig.~\ref{fig:d15}).} The proof is one step. The single body atom
+\texttt{session\_ticket\_key(cve01\ldots, zero\_key\_confirmed, hmac\_sha1, \ldots)} is ontology predicate R87, \texttt{kind=computed}.
+\texttt{tlsticket.py} computes it deterministically from observed bytes: it recomputes the ticket's HMAC-SHA1 under the all-zero key (\texttt{hmac.new(b"", \ldots)}; HMAC zero-pads the key, so the empty
+key equals any all-zero key of up to block length) and compares
+it with the ticket's integrity value. The detail string records that the check passed and that \texttt{key\_name} is all zero. The
+evidence leaf is the NewSessionTicket ticket field: server$\to$client, frame 10, file offset 2440, length 390, first 16 bytes
+\texttt{00000000000000000000000000000000}, i.e.\ the zero \texttt{key\_name}.
+The right-hand cluster shows the fixed release, \texttt{cve02\_gnutls3614\_ticket\_ok}. The same span (frame 10, offset 2440, length 390)
+begins \texttt{02158545dcbcd1e4\ldots}, the fact is \texttt{not\_zero\_key}, and the \emph{confirmed} clause at \texttt{rules/rules.dl:133} applies.
+The checker attaches no proof list to confirmed verdicts. Its output records only rule, reason and title (\texttt{analyze.py}).
+The figure therefore shows the base fact that matches that clause's body, drawn from the extractor's fact list, and labels it as such.
+
+\begin{table}[h]\centering\scriptsize
+\caption{All benchmark sessions on which D15 fires.}\label{tab:d15}
+\resizebox{0.8\linewidth}{!}{\EGtableDfifteen}
+\end{table}
+
+\section{G11: ECDHE ClientKeyExchange without Vector Prefix (Tongsuo \#838)}
+
+\paragraph{Sample and rule.} Session \texttt{gm10\_t850p2\_ecdhe\_gcm}, a real Tongsuo 8.5.0-pre2 TLCP handshake with suite
+ECDHE\_SM4\_GCM\_SM3 (0xE051) and no injection (\texttt{ground\_truth.json}). 8.5.0-pre2 is the version in which issue \#838 was
+reported. The rule is G11. Its ECDHE clause, \texttt{rules/gm.dl:522}:
+\texttt{finding(S,"G11","cke\_layout","bare") :- protocol\_profile(S,P,\_), profile\_family(P,"tlcp"), kx\_branch(S,"ECDHE"), cke\_layout(S,\_,"bare").}
+The block's second clause (IBSDH branch) does not match this proof. The generator selects the clause whose constants all occur in the
+proof lines. Bound clause: \texttt{GBT38636-2020\#6.4.5.8} (checked 2026-09-23), \texttt{opaque ClientECDHEParams<1..2\^{}16-1>}, i.e.\ a
+two-byte length prefix.
+
+\paragraph{Reading guide (Fig.~\ref{fig:g11}).} The four body atoms resolve as follows.
+\begin{itemize}
+\item \texttt{protocol\_profile} = \texttt{tlcp\_ext} (R48), evidenced by the version bytes \texttt{0101} at frame 6, offset 599.
+\item \texttt{profile\_family(tlcp\_ext, tlcp)} (R49) is a \texttt{dimension} table with no byte evidence by design (ontology \texttt{evidence=none}).
+\item \texttt{kx\_branch = ECDHE} (R52), evidenced by suite bytes \texttt{e051} at frame 6, offset 634.
+\item \texttt{cke\_layout = bare} (R62) is the decisive leaf: client$\to$server, frame 8, file offset 3427, length 69, beginning
+\texttt{03 0029 41 04\ldots}, i.e.\ curve type, named curve, a one-byte point length 0x41 and the point. There is no leading two-byte vector length.
+\end{itemize}
+The ground-truth note gives the conformant form as 71 bytes, \texttt{00 45|03 00 29|41|<65>}. R62 is declared
+\texttt{encodes\_absence=conditional}: the value \texttt{bare} asserts that a prefix is absent. This is the hidden-negation case discussed
+in Section~4.2 of the main text. Table~\ref{tab:g11} lists all six G11 sessions: two Tongsuo releases, CBC and GCM suites, and two GoTLCP default-client
+captures. All show a 69-byte bare CKE.
+
+\begin{table}[h]\centering\scriptsize
+\caption{All benchmark sessions on which G11 fires. Evidence columns: profile basis; suite; CKE.}\label{tab:g11}
+\resizebox{\linewidth}{!}{\EGtableGeleven}
+\end{table}
+\section{Padding Check: Two-Level Verdict}\label{sec:pad}
+
+\paragraph{Not a Datalog proof.} This verdict does not come from the rule engine. \texttt{judge\_craft.py} computes the
+deterministic levels and \texttt{analyze\_batch.py} computes the random-probe levels. Fig.~\ref{fig:pad} therefore shows the
+judge's decision chain, not a proof tree.
+
+\paragraph{Decision chain.} For each endpoint, \texttt{po\_craft.sh} runs the six cases in \texttt{judge\_craft.CASES}
+(\texttt{none}, \texttt{mac}, \texttt{padcontent}, \texttt{padlen}, \texttt{padmac}, \texttt{maxpad}) $R=100$ times each. Every trial is
+reduced to a signature \texttt{resp/close}. In \texttt{gotlcp\_po\_craft\_client.go}, \texttt{close} is read only after an error response:
+\texttt{fin} means TCP EOF within 2\,s, and it is \texttt{n/a} when the response was data or a timeout. \texttt{alert:20} and
+\texttt{alert:21} are TLS alert descriptions 20 and 21 (\texttt{bad\_record\_mac}, \texttt{decryption\_failed}).
+The inspector client (built on GoTLCP) records an alert code only for a fatal-level alert, which it surfaces as a ``remote error'';
+a warning-level alert is dropped by the record layer and the trial ends as no response (\texttt{timeout}). An \texttt{alert:20} signature
+therefore implies a fatal \texttt{bad\_record\_mac}. A trial with no response is closed after the 2\,s observation window set by the harness
+(\texttt{-wait 2s}); the window is a rule of the harness, not of GB/T 38636.
+\begin{itemize}
+\item Level 1 (clause conformance, GB/T 38636-2020 \S6.3.3.4.3) is violated if any trial of a malformed case
+  (\texttt{judge\_craft.BAD}) is not \texttt{alert:20}.
+\item Level 2 asks whether the four malformed cases produced the same \emph{set} of observed signatures: \emph{indistinguishable}
+  if the sets are identical, \emph{distinguishable} otherwise. This is a statement about what was observed under the stated channel, cases
+  and repetitions, not a statistical claim of indistinguishability. In every measured configuration each case produced a single
+  signature in all 100 trials (Table~\ref{tab:pad}), so sets and frequencies coincide here.
+\item \texttt{none} must be accepted, or the endpoint is inconclusive. \texttt{maxpad} is recorded only.
+\end{itemize}
+The generator re-derives both levels from the distributions stored in \texttt{summary.json}, using \texttt{judge\_craft}'s constants and
+rule. All 9 endpoints match the stored values, and \texttt{gate\_failures} is empty. The 9 endpoints form 4 distinct signature groups,
+and each group is drawn once with all its members listed, so no endpoint is omitted (Table~\ref{tab:pad}).
+
+\paragraph{Reading guide (Fig.~\ref{fig:pad}).}
+\begin{itemize}
+\item \textbf{Strict group.} Six endpoints share one signature: stock GoTLCP ECC and ECDHE (\texttt{neg}), Tongsuo 8.4.0 ECC and ECDHE,
+  Tongsuo 8.5.0-pre2 ECC and openHiTLS. All four malformed cases give \texttt{alert:20/fin} $\times$100, so the result is conformant and indistinguishable.
+\item \textbf{\texttt{faulty}} gives \texttt{alert:21/fin} for the three padding cases, so it is a violation and distinguishable.
+\item \textbf{\texttt{lax}} accepts \texttt{padcontent} as data 100/100, so it is a violation and distinguishable.
+\item \textbf{GmSSL (\texttt{gmssl\_ecc})} gives \texttt{timeout/n/a} for all four malformed cases: no alert within the 2\,s observation
+  window set by the harness. A follow-up with the window extended to 10\,s (21 trials per case) and 30\,s (20 trials per case)
+  gave the same result in every trial (\texttt{docker/tlcp-lab/out/po\_gmssl\_window/}). This is a Level 1 violation within 30\,s
+  (the required \texttt{bad\_record\_mac} was not received); it does not show that no alert is ever sent. Level 2 is indistinguishable because all four signatures are the same, i.e.\ no difference
+  was observed in the measured response classes.
+\item \textbf{Random-probe branch, lax only} (\texttt{lax\_rand\_verdict.json}): \texttt{n\_pad\_bad}=100, all \texttt{alert:fatal/bad\_record\_mac},
+  and \texttt{n\_pad\_ok}=0. \texttt{analyze\_batch.verdict()} returns Level 1 \emph{conformant} and Level 2 \emph{inconclusive}, because the
+  padding-valid group is empty. The dotted red edge contrasts this with the deterministic Level 1 \emph{violation} on the same endpoint.
+\end{itemize}
+The random batch was run with $N = 100$: the analysis log matches 100 flows to 100 key-log lines. It is a separate rerun of the
+random-probe segment, written about 9.5 hours after the harness run whose \texttt{env.txt} records \texttt{N\_RAND=2000}; that harness
+gates on $n \ge 0.99\,N$, so the 100-sample file is not its output. Section~9.3 of the main text reports this 100-sample batch.
+
+\begin{table}[h]\centering\scriptsize
+\caption{Deterministic padding cases, all 9 endpoints (100 trials each; ``$\times n$'' shown only when $n\neq R$).}\label{tab:pad}
+\resizebox{\linewidth}{!}{\EGtablepad}
+\end{table}
+
+\section{Scope of the Evidence Links}
+\begin{enumerate}
+\item Only findings carry proof trees whose observed leaves point to byte offsets; confirmed verdicts carry no proof list (D15 contrast),
+  and \texttt{kind=dimension} predicates such as \texttt{profile\_family} carry no offset by design. Module-computed facts trace to the
+  certificate the problem concerns (the intermediate in p04 and p05), falling back to the leaf with a stated reason when that certificate is not in the handshake.
+\item The C14 result on the CVE-2026-57826 chains comes from a direct \texttt{pathval} call on the two chains, not from a Datalog
+  proof over a captured session (Section~\ref{sec:cve57826}).
+\end{enumerate}
+
+\begin{landscape}
+\begin{figure}\centering
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{eg_c14.pdf}
+\caption{C14 proof tree for \texttt{p04\_pki\_issuer\_not\_ca} (\texttt{eg\_c14.pdf}, generated from \texttt{proofs.json}).}\label{fig:c14}
+\vspace{4pt}
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{eg_c14_cve57826.pdf}
+\caption{CVE-2026-57826 control chains: \texttt{pathval} recomputed, other validators as recorded (\texttt{eg\_c14\_cve57826.pdf}).}\label{fig:cve}
+\end{figure}
+\begin{figure}\centering
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{eg_d15.pdf}
+\caption{D15 proof tree for \texttt{cve01\_gnutls3613\_ticket\_zerokey}, with the fixed release as contrast (\texttt{eg\_d15.pdf}).}\label{fig:d15}
+\vspace{4pt}
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{eg_g11.pdf}
+\caption{G11 proof tree for \texttt{gm10\_t850p2\_ecdhe\_gcm} (Tongsuo 8.5.0-pre2, issue \#838) (\texttt{eg\_g11.pdf}).}\label{fig:g11}
+\end{figure}
+\begin{figure}\centering
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{eg_padding.pdf}
+\caption{Padding-check decision chain from \texttt{judge\_craft.py} / \texttt{analyze\_batch.py} output, not a Datalog proof (\texttt{eg\_padding.pdf}).}\label{fig:pad}
+\end{figure}
+\end{landscape}
+\end{document}

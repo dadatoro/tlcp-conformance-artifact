@@ -1,0 +1,844 @@
+{
+  "_schema": {
+    "severity": "critical | high | medium | low",
+    "sr": "规则可靠性等级。SR-1 = 判定只依赖可观测字节事实与确定性计算，不含任何 LLM 抽取环节；SR-2/3/4 依次引入对齐、抽取、语义推断",
+    "spec": "判定所依据的规范条款，用于结论溯源",
+    "spec_baseline": "CA/Browser Forum Baseline Requirements v2.x（含 Ballot SC-081v3，2026-03-15 生效）；IETF RFC 以 rfc-editor.org 现行文本为准",
+    "citation_note": "章节号已逐条比对规范原文。BR 采用 v2.x 编号（v1.x 的 §7.1.4.2.1 在 v2.0.0 后重排为 §7.1.2.7.12）",
+    "class": "结论类别。缺省（不写）= violation，判定对象违反了所绑定的条款；「weak」= compliant-but-weak，判定对象**符合**条款但安全属性弱。两类的规则头分别是 finding 与 weakness，由加载期门禁钉住一致性；两类的分母永不相加——检出率只统计 violation 类。"
+  },
+  "P01": {
+    "title": "握手消息结构违反规范强制要求",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 8446 §4.2.1（supported_versions 与 legacy_version 的强制约束）",
+    "template": "检出协议结构违规（{subject}）：{detail}",
+    "impact": "结构违规本身即是攻击面。以 RFC 8446 §4.2.1 为例：若解析器无条件采信 ServerHello 的 supported_versions，注入 6 字节即可把一个 TLS 1.0 会话伪装成 TLS 1.3，从而抹掉「使用已废止版本」的高危告警，并把明文可见的证书链改判为「加密不可观测」。检测系统自身必须先校验这两条约束，再据此判定版本。",
+    "remediation": "核查生成该消息的实现或中间设备；若为流量改写，应视为在线篡改事件处置。",
+    "clauses": [
+      "RFC8446#4.2.1"
+    ]
+  },
+  "D01": {
+    "title": "协商到已废止的协议版本",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 8996 §4（TLS 1.0 MUST NOT be used）、§5（TLS 1.1 MUST NOT be used）；RFC 7568 §3（SSL 3.0 MUST NOT be used）",
+    "template": "会话协商版本为 {detail}，低于允许的最低版本 TLS 1.2",
+    "impact": "TLS 1.0/1.1 依赖 MD5/SHA-1 组合 PRF 与 CBC 隐式 IV，存在 BEAST、Lucky13 等已知攻击路径；主流合规基线（PCI-DSS、等保 2.0 三级及以上）已明确要求停用。",
+    "remediation": "在服务端配置中关闭 TLS 1.0/1.1（OpenSSL: MinProtocol=TLSv1.2），并确认负载均衡/网关等中间设备同步收敛。",
+    "clauses": [
+      "RFC8996#4",
+      "RFC8996#5",
+      "RFC7568#3"
+    ]
+  },
+  "D02": {
+    "title": "协商到 NULL 加密套件（应用数据明文传输）",
+    "severity": "critical",
+    "sr": "SR-1",
+    "spec": "RFC 9325 §4.1（\"Implementations MUST NOT negotiate the cipher suites with NULL encryption\"）",
+    "template": "协商套件 {detail} 的加密算法为 NULL，握手之后的应用数据不加密",
+    "impact": "握手完成但记录层不提供机密性，全部业务数据以明文经过网络，任何链路旁路即可读取。该缺陷常见于测试配置误上线。",
+    "remediation": "从密码套件列表中移除所有 eNULL/aNULL 套件（OpenSSL: `!eNULL:!aNULL`），并在上线前用握手探测做门禁。",
+    "clauses": [
+      "RFC9325#4.1"
+    ]
+  },
+  "D03": {
+    "title": "协商到匿名密钥交换（无服务端身份认证）",
+    "severity": "critical",
+    "sr": "SR-1",
+    "spec": "RFC 5246 附录 F.1.1.1（匿名密钥交换不提供对中间人的防护）；RFC 9325 §4.1（要求使用具备身份认证与前向保密的套件）",
+    "template": "协商套件 {detail} 不做服务端认证（Au=None）",
+    "impact": "服务端不出示证书，客户端无法验证对端身份，攻击者可直接实施中间人劫持，且流量在双方看来都是「正常加密」的。",
+    "remediation": "禁用全部 ADH/AECDH 匿名套件（OpenSSL: `!aNULL`），并强制服务端证书认证。",
+    "clauses": [
+      "RFC5246#F.1.1.1",
+      "RFC9325#4.1"
+    ]
+  },
+  "D04": {
+    "title": "协商到非 AEAD 套件",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9325 §4.2（TLS 1.2 的 RECOMMENDED 套件全部为 AEAD）；RFC 8446 §B.4（TLS 1.3 只保留 AEAD 套件）",
+    "template": "协商套件 {detail} 采用非 AEAD 构造（MAC-then-Encrypt / 流密码）",
+    "impact": "CBC 分组模式的 MAC-then-Encrypt 结构历史上反复出现填充预言类攻击（Lucky13、POODLE 变体），其安全性依赖恒定时间实现，难以在部署侧验证。",
+    "remediation": "仅保留 AES-GCM / ChaCha20-Poly1305 / AES-CCM 类 AEAD 套件。",
+    "clauses": [
+      "RFC9325#4.2",
+      "RFC8446#B.4"
+    ]
+  },
+  "D05": {
+    "title": "检出 TLS 降级保护哨兵",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 8446 §4.1.3（TLS 1.3 服务端协商较低版本时 MUST 在 ServerHello.random 末 8 字节写入降级标记）",
+    "template": "ServerHello.random 末 8 字节为 {detail} 降级哨兵，表明服务端具备更高版本能力但未启用",
+    "impact": "哨兵值本身是服务端「我支持更高版本但本次降到低版本」的自述。若降级并非策略所愿，即说明存在配置错误或被动降级攻击痕迹。",
+    "remediation": "核查服务端最高版本配置与中间设备（TLS 卸载、审计网关）是否强制降版，开启 TLS 1.3。",
+    "clauses": [
+      "RFC8446#4.1.3"
+    ]
+  },
+  "D06": {
+    "title": "密钥交换不具备前向保密",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9325 §4.1（\"SHOULD NOT negotiate cipher suites based on RSA key transport, a.k.a. static RSA\"）、§7.3（Forward Secrecy 论述）；RFC 8446 §1.2（TLS 1.3 移除静态 RSA 与静态 DH）",
+    "template": "协商套件 {detail} 使用静态密钥交换，不提供前向保密",
+    "impact": "服务端私钥一旦泄露，历史上全部被录制的会话均可离线解密。在「先抓取、后解密」（HNDL）威胁模型下风险尤为突出。",
+    "remediation": "只保留 ECDHE/DHE 套件，并优先协商 TLS 1.3。",
+    "clauses": [
+      "RFC9325#4.1",
+      "RFC9325#7.3",
+      "RFC8446#1.2"
+    ]
+  },
+  "D07": {
+    "title": "实际协商版本低于客户端所提供的最高版本",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9325 §3.1.3（Fallback to Lower Versions）；RFC 8446 §4.1.3",
+    "template": "客户端最高提供 {subject}，实际协商 {detail}",
+    "impact": "版本回落可能来自服务端配置滞后，也可能来自中间设备的强制降级。与 D05 同时命中时，可确认服务端具备高版本能力却未启用。",
+    "remediation": "启用 TLS 1.3；若必须保留 1.2，需确认这是显式策略而非中间设备行为。",
+    "clauses": [
+      "RFC9325#3.1.3",
+      "RFC8446#4.1.3"
+    ]
+  },
+  "D08": {
+    "title": "协商到强度不足的密钥交换群",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9325 §4.5（Public Key Length）；NIST SP 800-57 Part 1 Rev.5 的强度折算",
+    "template": "协商密钥交换群 {subject} 的安全强度约 {detail} 位，低于 112 位下限",
+    "impact": "密钥交换强度成为整条链路的短板，前向保密形同虚设。1024 位以下的 FFDHE 参数可被 Logjam 类预计算攻击攻破。",
+    "remediation": "限定 X25519 / secp256r1 / secp384r1 / ffdhe3072 及以上。",
+    "clauses": [
+      "RFC9325#4.5",
+      "NIST-SP800-57#5.6"
+    ]
+  },
+  "D09": {
+    "title": "未启用扩展主密钥（EMS）",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 7627（Extended Master Secret Extension）；RFC 9325 §3.8",
+    "template": "TLS 1.2 及以下会话的 {subject} 侧未提供/未回应 {detail} 扩展",
+    "impact": "缺少 EMS 时主密钥不绑定握手上下文，存在三次握手（Triple Handshake）会话嫁接风险。服务端不回应比客户端不提供更危险——后者至少还有拒绝连接的机会。",
+    "remediation": "客户端与服务端均开启 extended_master_secret；对不支持的旧客户端应拒绝而非降级。",
+    "clauses": [
+      "RFC7627#1",
+      "RFC9325#3.8"
+    ]
+  },
+  "D10": {
+    "title": "启用了 TLS 记录层压缩",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9325 §3.3（\"SHOULD NOT support compression\"，仅适用于 TLS 1.2；TLS 1.3 在协议层已移除压缩）",
+    "template": "ServerHello 协商压缩方法编号 {detail}（非 null）",
+    "impact": "记录层压缩使密文长度泄露明文冗余度，CRIME 攻击可据此逐字节恢复会话 Cookie 等秘密。",
+    "remediation": "关闭 TLS 压缩。",
+    "clauses": [
+      "RFC9325#3.3"
+    ]
+  },
+  "D11": {
+    "title": "客户端已指示安全重协商，服务端未回应",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 5746 §3.6（服务端在客户端提供 renegotiation_info 或 SCSV 时 MUST 回应该扩展）",
+    "template": "客户端已指示重协商能力，但 ServerHello 未回应 {detail} 扩展",
+    "impact": "缺失重协商指示时，攻击者可将自己的握手前缀拼接到受害者会话之前，实现请求注入。归责前必须先确认客户端确实做了指示——否则是错判。",
+    "remediation": "升级到支持 RFC 5746 的服务端实现，或直接禁用重协商。",
+    "clauses": [
+      "RFC5746#3.6"
+    ]
+  },
+  "D12": {
+    "title": "客户端策略过宽：提供了 NULL 或匿名套件",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9325 §4.1（MUST NOT negotiate NULL 加密）；RFC 5246 附录 F.1.1.1",
+    "template": "ClientHello 中提供了套件 {detail}",
+    "impact": "即便本次握手未协商到该套件，客户端「允许协商」本身就是风险：遇到被控服务端或中间设备时会直接落入明文/无认证通道。这类配置往往来自复制粘贴的兼容性设置。",
+    "remediation": "收紧客户端套件列表（`!eNULL:!aNULL:!EXPORT`），并在客户端侧固定最低安全级别。",
+    "clauses": [
+      "RFC9325#4.1",
+      "RFC5246#F.1.1.1"
+    ]
+  },
+  "C01": {
+    "title": "证书使用已废止的签名摘要算法",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "CA/Browser Forum BR §7.1.3.2（证书签名算法）；NIST SP 800-131A Rev.2（SHA-1 不得用于数字签名生成）；RFC 5280 §4.1.1.2",
+    "template": "证书的签名摘要算法为 {detail}",
+    "impact": "SHA-1 的抗碰撞性已被实际攻击攻破（SHAttered、chosen-prefix collision），攻击者有可能构造出与合法证书同签名的伪造证书。中间 CA 用 SHA-1 与叶证书用 SHA-1 同样致命，因此本规则覆盖整条链。",
+    "remediation": "重新签发使用 SHA-256 及以上摘要的证书，并检查签发 CA 的签名算法策略。",
+    "citation_caveat": "注意：RFC 9155 管的是 TLS 握手内的数字签名（signature_algorithms / CertificateVerify），其 §1 明确把「证书签名」的弃用推给 CA/Browser Forum。本规则判的是证书签名，故引 BR 而非 RFC 9155。",
+    "clauses": [
+      "CABF-BR#7.1.3.2",
+      "NIST-SP800-131A#3",
+      "RFC5280#4.1.1.2"
+    ]
+  },
+  "C02": {
+    "title": "证书公钥强度低于下限",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "CA/Browser Forum BR §6.1.5（Key Sizes）；NIST SP 800-57 Part 1 Rev.5",
+    "template": "证书公钥强度为 {detail} 位，低于下限（RSA ≥ 2048 位 / ECDSA ≥ 224 位）",
+    "impact": "1024 位 RSA 的实际安全强度约 80 位，已低于可接受门限，存在被分解的现实风险。",
+    "remediation": "重新签发 RSA ≥ 2048 位或改用 ECDSA P-256 及以上的证书。",
+    "clauses": [
+      "CABF-BR#6.1.5",
+      "NIST-SP800-57#5.6"
+    ]
+  },
+  "C03": {
+    "title": "证书不在有效期内",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §4.1.2.5（Validity）、§6.1.3(a)(2)（路径验证的时效检查）",
+    "template": "证书状态为 {detail}（以流量采集时刻为基准判定）",
+    "impact": "过期证书意味着证书生命周期管理失效；客户端要么中断业务，要么被迫忽略告警，后者会把「点掉证书警告」变成用户习惯。",
+    "remediation": "建立证书到期自动化续期与监控（ACME / 内部 CA 生命周期管理）。",
+    "clauses": [
+      "RFC5280#4.1.2.5",
+      "RFC5280#6.1.3"
+    ]
+  },
+  "C04": {
+    "title": "终端实体证书为自签发（self-issued）",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §6.1（路径验证需终止于受信任锚点）",
+    "template": "终端实体证书 {detail}：签发者与主体相同，无法构成到受信任根的路径",
+    "impact": "客户端无法基于既有信任锚点验证身份，通常只能靠「忽略证书错误」或「手工预置」来连通，等价于放弃了认证。",
+    "remediation": "改由受信任 CA（公网 CA 或企业内部 CA）签发，并把根证书纳入统一分发。",
+    "citation_caveat": "本规则比较的是 issuer == subject，即 self-issued；未做验签，故不断言 self-signed（交叉签名的根证书会是 self-issued 但非 self-signed）。",
+    "clauses": [
+      "RFC5280#6.1"
+    ]
+  },
+  "C05": {
+    "title": "证书缺少 SAN 扩展",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9525 §1.3（只应通过 subjectAltName 的 dNSName 检查域名）、§4.1；CA/Browser Forum BR §7.1.2.7.12（v1.x 编号为 §7.1.4.2.1）",
+    "template": "终端实体证书未包含 subjectAltName 扩展（{detail}）",
+    "impact": "现代客户端不再接受用 CN 做主机名匹配，缺少 SAN 的证书在新版浏览器与运行时中会直接失败。",
+    "remediation": "签发时把所有服务主机名写入 SAN（dNSName），CN 仅作展示用途。",
+    "clauses": [
+      "RFC9525#1.3",
+      "CABF-BR#7.1.2.7.12"
+    ]
+  },
+  "C06": {
+    "title": "证书有效期超出当期上限",
+    "severity": "low",
+    "sr": "SR-1",
+    "spec": "CA/Browser Forum BR §6.3.2 + Ballot SC-081v3：上限按 notBefore 分段——2026-03-15 起 200 天，2027-03-15 起 100 天，2029-03-15 起 47 天；此前为 398 天",
+    "template": "终端实体证书有效期为 {detail} 天，超出其签发时点适用的上限",
+    "impact": "长有效期放大了密钥泄露的暴露窗口，也削弱了吊销机制的实际效果。行业上限正在快速收紧，按单一常量（如 398 天）判定很快就会失效，因此阈值按 notBefore 分段。",
+    "remediation": "缩短签发周期并配套自动化续期（ACME）。",
+    "clauses": [
+      "CABF-BR#6.3.2"
+    ]
+  },
+  "C07": {
+    "title": "通配符证书覆盖范围过宽",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 9525 §6.3（通配符只匹配单个标签）、§7.1（通配符风险）；CA/Browser Forum BR §3.2.2.6（Wildcard Domain Validation，不得跨越公共后缀）",
+    "template": "证书含通配符名称 {detail}，其通配符右侧紧邻公共后缀或私有命名空间根",
+    "impact": "此类证书一旦泄露，可被用于冒充极大范围的域名。判据是「通配符右侧剩余部分是否恰好是一个公共后缀」，而不是简单数标签数——`*.co.uk`、`*.com.cn`、`*.github.io` 的标签数都是 2，按数标签会全部漏掉，而它们恰恰是最危险的一类。",
+    "remediation": "作废该证书，按最小覆盖原则重新签发具体主机名或单层通配符。",
+    "clauses": [
+      "RFC9525#6.3",
+      "RFC9525#7.1",
+      "CABF-BR#3.2.2.6"
+    ]
+  },
+  "C08": {
+    "title": "证书名称与 SNI 不匹配",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 9525 §6.3（DNS 域名匹配）、§6.4（引用标识为 IP 时不得用 dNSName 匹配）",
+    "template": "客户端请求的主机名 {detail} 不被证书中任何 SAN 条目匹配",
+    "impact": "名称不匹配意味着身份验证实际失败；若客户端仍继续通信，说明其校验逻辑被关闭或被绕过。",
+    "remediation": "核对证书 SAN 列表与实际服务主机名；排查客户端是否禁用了主机名校验。",
+    "clauses": [
+      "RFC9525#6.3",
+      "RFC9525#6.4"
+    ]
+  },
+  "C09": {
+    "title": "依赖已废止的 CN 回退匹配",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9525 §1.3（\"Do not include or check strings that look like domain names in the subject's Common Name\"）与附录 A（相对 RFC 6125 的变更）；历史依据 RFC 6125 §6.4.4",
+    "template": "主机名仅能通过 Subject CN（{detail}）匹配，SAN 中无对应条目",
+    "impact": "RFC 9525 已彻底移除 CN-ID 概念，该连接在客户端升级后会直接失败；同时 CN 匹配缺少明确语义，历史上多次被空字节注入等手法绕过。",
+    "remediation": "重新签发包含 SAN 的证书。",
+    "clauses": [
+      "RFC9525#1.3",
+      "RFC9525#A"
+    ]
+  },
+  "C10": {
+    "title": "终端实体证书被置为 CA",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §4.2.1.9（basicConstraints）",
+    "template": "终端实体证书的 basicConstraints 中 CA=TRUE（{detail}）",
+    "impact": "服务端持有的密钥同时具备签发能力，一旦服务被攻陷，攻击者可签发任意下级证书。",
+    "remediation": "为服务端证书设置 CA:FALSE，并按用途最小化 keyUsage/extendedKeyUsage。",
+    "clauses": [
+      "RFC5280#4.2.1.9"
+    ]
+  },
+  "C11": {
+    "title": "证书名称的通配符语法无效",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 9525 §6.3（通配符必须是最左标签且只能有一个；语法无效的 presented identifier MUST be ignored）",
+    "template": "证书名称 {detail} 的通配符语法不合规",
+    "impact": "语法无效的名称按规范必须被忽略，于是该条目实际不提供任何身份绑定；不同客户端对这类名称的处理并不一致，历史上曾被用于绕过主机名校验。这与「语法有效但覆盖过宽」是两类问题，需分别处置。",
+    "remediation": "重新签发：通配符只允许出现在最左标签、每个名称至多一个，且不使用裸 `*`。",
+    "clauses": [
+      "RFC9525#6.3"
+    ]
+  },
+  "X01": {
+    "title": "同一证书部署在多个服务端端点",
+    "severity": "medium",
+    "sr": "SR-1",
+    "scope": "cross_session",
+    "advisory": true,
+    "clauses": [
+      "CABF-BR#6.2",
+      "RFC9525#7.1"
+    ],
+    "template": "证书 {key} 出现在多个服务端端点：{detail}",
+    "impact": "同一私钥铺在越多主机上，任一主机被攻陷导致的泄露面越大，且吊销时需同步替换全部实例。这不是规范硬性违规，而是需要解释的运维风险信号——单会话分析在原理上看不到它，只有把多次会话合并进图谱才会显形。",
+    "remediation": "确认该证书的分发范围是否符合密钥管理策略；考虑按主机或服务签发独立证书，或将私钥收敛到统一的 TLS 卸载层。"
+  },
+  "X02": {
+    "title": "签发者波及面：同一 CA 下已出现不合规证书",
+    "severity": "medium",
+    "sr": "SR-1",
+    "scope": "cross_session",
+    "advisory": true,
+    "clauses": [
+      "RFC5280#6.1"
+    ],
+    "template": "签发者 {key} 已签发存在缺陷的证书，其名下另有证书在用：{detail}",
+    "impact": "签发流程一旦出现不合规产物（SHA-1 签名、弱模长、超期），同一 CA 下的其它证书具有同源风险，应连带复查而不是逐张等待告警。波及面必须在图上按签发者聚合才算得出来。",
+    "remediation": "复查该 CA 的签发策略与模板；清点其名下全部在用证书并制定统一替换计划。"
+  },
+  "X03": {
+    "title": "ClientHello.random 跨会话重复",
+    "severity": "critical",
+    "sr": "SR-1",
+    "scope": "cross_session",
+    "clauses": [
+      "RFC8446#4.1.2",
+      "RFC5246#7.4.1.2"
+    ],
+    "template": "多个会话的 ClientHello.random 完全相同（{key}）：{detail}",
+    "impact": "32 字节随机数在不同会话中逐字节重复，说明随机源失效——常见成因是虚拟机快照回滚、嵌入式设备熵池未初始化、或 RNG 被错误地以固定种子初始化。其后果不限于握手：同一随机源往往也用于生成密钥与 nonce，一旦重复，前向保密与会话隔离同时失效。",
+    "remediation": "排查该客户端的熵源与 RNG 初始化路径；虚拟化环境需确认快照恢复后重新播种；嵌入式设备需确认开机熵积累完成前不建立 TLS 连接。"
+  },
+  "X04": {
+    "title": "同一服务身份由不同证书提供",
+    "severity": "medium",
+    "sr": "SR-1",
+    "scope": "cross_session",
+    "advisory": true,
+    "clauses": [
+      "RFC5280#6.1"
+    ],
+    "template": "同一端点与主机名 {key} 在不同会话中出示了不同证书：{detail}",
+    "impact": "同一身份出现多张证书，良性成因是证书轮换或多节点配置不一致，恶性成因是中间人替换。二者在单次会话里无法区分，只有把同一身份的历次会话放在一起比对才会暴露。",
+    "remediation": "核对两张证书的签发者与有效期以判断是否为正常轮换；若时间上重叠且签发者不同，应按可疑替换事件处置。"
+  },
+  "X05": {
+    "title": "ServerHello.random 跨会话重复",
+    "severity": "critical",
+    "sr": "SR-1",
+    "scope": "cross_session",
+    "clauses": [
+      "RFC5246#7.4.1.3",
+      "RFC8446#4.1.3"
+    ],
+    "template": "多个会话的 ServerHello.random 完全相同（{key}）：{detail}",
+    "impact": "服务端随机源失效。相比客户端，服务端 RNG 重复的影响面更大——它同时参与密钥派生，且一台服务器对应大量会话。",
+    "remediation": "排查服务端熵源；确认密码加速卡或虚拟化平台未导致 RNG 退化。"
+  },
+  "G01": {
+    "title": "协议剖面信号相互矛盾",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "GB/T 38636-2020 §6.4.5.2.1（套件与剖面的对应）；RFC 8998 §3.1（套件仅适用于 TLS 1.3）",
+    "template": "{detail}",
+    "impact": "剖面决定了用哪一套规范条款判定该会话。信号矛盾意味着报文被伪造，或解析被诱导——最典型的利用方式是把 TLS 会话的版本字段改成 0x0101 冒充 TLCP，从而逃出 D 组规则的适用域。此时系统把剖面判为不可判定而非择一采信，所有带剖面前提的规则一并落空并显式报告，而不是悄悄换一套更宽松的判据。",
+    "remediation": "核对该会话的记录层版本、ServerHello 版本与协商套件三者是否自洽；若为中间设备改写所致，检查其协议转换配置。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.2.1",
+      "RFC8998#3.1"
+    ]
+  },
+  "G02": {
+    "title": "服务端协商了客户端未提供的密码套件",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 8446 §4.1.3（ServerHello 的 cipher_suite 必须取自 ClientHello 提供的集合）；GB/T 38636-2020 §6.4.5.2.1",
+    "template": "协商套件 {detail}（{subject}）不在客户端提供的套件列表内",
+    "impact": "服务端越过客户端的能力声明选定套件，轻则导致握手失败，重则意味着实现未按规范校验协商输入——同类缺陷在历史上被用于强制客户端接受未授权的算法。",
+    "remediation": "检查服务端套件选择逻辑是否以 ClientHello 的 cipher_suites 为候选集；若存在中间设备改写 ClientHello，需确认其行为。",
+    "clauses": [
+      "RFC8446#4.1.3",
+      "GBT38636-2020#6.4.5.2.1"
+    ]
+  },
+  "G13": {
+    "title": "RFC 8998 国密套件用于非 TLS 1.3 版本",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 8998 §3.1：The new cipher suites defined in this document are only applicable to TLS 1.3. Implementations MUST NOT apply these cipher suites to any older versions of TLS.",
+    "template": "协商套件 {subject} 属 RFC 8998 剖面，但协商版本为 {detail}",
+    "impact": "RFC 8998 的套件定义依赖 TLS 1.3 的密钥日程与 AEAD 记录保护。用在旧版本上，套件标识与实际使用的密码学构造不再对应，安全性无从推断；同时这也是剖面混用的信号。",
+    "remediation": "确认服务端仅在 TLS 1.3 下启用 TLS_SM4_GCM_SM3 / TLS_SM4_CCM_SM3；若需在 TLS 1.2 及以下使用国密算法，应改用 GB/T 38636-2020 的 TLCP 剖面。",
+    "clauses": [
+      "RFC8998#3.1",
+      "RFC8998#2"
+    ]
+  },
+  "G14": {
+    "title": "RFC 8998 剖面的 ClientHello 缺少强制项",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 8998 §3.3.1.1：supported_groups MUST 含 curveSM2；signature_algorithms MUST 含 sm2sig_sm3；key_share MUST 含 curveSM2 的 KeyShareEntry",
+    "template": "{detail}",
+    "impact": "缺少任一强制项意味着客户端并未真正按 RFC 8998 剖面协商。握手可能因回落到其它算法而成功，于是「使用了国密算法」的结论不成立——这正是仅凭套件名判断合规会出错的地方。",
+    "remediation": "检查客户端 TLS 配置是否同时启用了 curveSM2 群、sm2sig_sm3 签名方案，并为 curveSM2 预置 key_share。",
+    "clauses": [
+      "RFC8998#3.3.1.1",
+      "RFC8998#2"
+    ]
+  },
+  "G03": {
+    "title": "TLCP 服务端未发送双证书（缺加密证书）",
+    "severity": "high",
+    "sr": "SR-1（判据为 Certificate 消息内终端证书的角色槽位是否齐备，纯线上字节）。⚠ 判据来源需说明：§6.4.5.3 里『签名证书在前，加密证书在后。』是**无情态动词的陈述句**，本规则**刻意不挂在它上面**——拿陈述当规定会把 SR 建在流沙上。实际挂的是**表 3**：RSA/ECC/ECDHE 三分支均规定『**应**使用加密证书中的公钥』，这是带情态动词的要求，而加密证书不存在时该要求在物理上无法满足。故缺加密证书构成规范违规，且论证不依赖任何陈述句。",
+    "spec": "GB/T 38636-2020 §6.4.5.3：『当选中的密码套件使用 RSA 或 ECC 或 ECDHE 算法时，本消息的内容为服务端的签名证书和加密证书』；**表 3**：RSA/ECC/ECDHE 三分支均『应使用加密证书中的公钥』",
+    "template": "{detail}",
+    "impact": "TLCP 的双证书体系把签名与加密职责分到两张证书上，是该协议区别于 TLS 的核心设计。缺加密证书时，ECC 分支无处取密钥传输公钥、ECDHE 分支无处验服务端身份与协商参数的绑定，实现要么握手失败，要么**退而用签名证书的公钥兼做加密**——后者正是双证书体系要消除的密钥用途混用，且会让 GM/T 0015 表 C.3/C.4 的用途分离在协议层失去意义。",
+    "remediation": "按 GB/T 38636-2020 §6.4.5.3 在 Certificate 消息中依次发送签名证书与加密证书；两张证书须为不同密钥对，KeyUsage 分别按 GM/T 0015-2023 表 C.3 与表 C.4 置位。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.3"
+    ]
+  },
+  "G04": {
+    "title": "TLCP 签名证书的 KeyUsage 置位不符合 GM/T 0015",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "GM/T 0015-2023 表 C.3（规范性附录，关键项标识 TRUE）：终端实体签名证书 digitalSignature=1、nonRepudiation=1，keyEncipherment/dataEncipherment/keyAgreement/KeyCertSign/CRLSign/encipherOnly 均为 0；decipherOnly 在 2023 版未规定（2012 版为 0），故不纳入判定。GB/T 38636-2020 §6.4.5.3 确定该证书在 Certificate 消息中的位置",
+    "template": "{detail}",
+    "impact": "该证书被用于承载 ServerKeyExchange 的签名，而其 KeyUsage 与 GM/T 0015 对签名证书的逐位规定不符。缺 nonRepudiation 时不可否认性失去证书层面的声明；置了加密类用途位则意味着同一把密钥同时被授予签名与加密职责，双证书体系的密钥用途分离形同虚设。",
+    "remediation": "按 GM/T 0015-2023 表 C.3 签发：置 digitalSignature 与 nonRepudiation 两位，其余用途位清零，并把 KeyUsage 扩展标记为关键（critical）。",
+    "clauses": [
+      "GMT0015-2023#keyusage",
+      "GBT38636-2020#6.4.5.3"
+    ]
+  },
+  "G05": {
+    "title": "TLCP 加密证书的 KeyUsage 置位不符合 GM/T 0015",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "GM/T 0015-2023 表 C.4（规范性附录，关键项标识 TRUE）：终端实体加密证书 keyEncipherment=1、dataEncipherment=1、keyAgreement=1 **三位全置**，digitalSignature/nonRepudiation/KeyCertSign/CRLSign 均为 0。标准不按密钥交换分支区分，ECC 与 ECDHE 分支要求相同",
+    "template": "{detail}",
+    "impact": "加密证书承载预主密钥保护。三个用途位中缺任何一位，都意味着证书声明的用途覆盖不了它在握手中实际承担的职责——例如只置 keyEncipherment 的证书被用于 ECDHE 密钥协商。此前本规则写作『三者任一即可』，正是这类偏差的漏报来源。",
+    "remediation": "按 GM/T 0015-2023 表 C.4 签发：keyEncipherment、dataEncipherment、keyAgreement 三位全置，签名类用途位清零，KeyUsage 标记为关键。",
+    "clauses": [
+      "GMT0015-2023#keyusage",
+      "GBT38636-2020#6.4.5.3"
+    ]
+  },
+  "G06": {
+    "title": "签名证书与加密证书复用同一密钥对",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "GB/T 38636-2020 §6.4.5.3 的双证书体系以密钥用途分离为前提（表 3：RSA/ECC/ECDHE 三分支均『应使用加密证书中的公钥』）；GM/T 0015-2023 表 C.3/C.4 对两类证书规定了互斥的 KeyUsage 置位",
+    "template": "{detail}",
+    "impact": "双证书体系的意义就在于签名密钥与加密密钥分离：加密私钥通常需要托管以便审计与数据恢复，而签名私钥必须由持有者独占才能构成不可否认。两者复用一把密钥时，托管方同时获得了签名能力，不可否认性直接失效。",
+    "remediation": "为签名证书与加密证书分别生成密钥对，切勿用同一把 SM2 私钥签发两张证书，更不可把同一张证书填在 -sign_cert 与 -enc_cert 两处。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.3",
+      "GMT0015-2023#keyusage"
+    ]
+  },
+  "G07": {
+    "title": "国密剖面下端实体证书的公钥不是 SM2",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 8998 §3.3.3（TLS 1.3 国密剖面的证书公钥 MUST 为 SM2 公钥）；GM/T 0015-2023 规范性附录表 C.3/C.4 把 SM2 公钥的曲线参数 OID 定为 1.2.156.10197.1.301。⚠ 判据只看曲线/算法 OID 是否属于 SM2，**不判 algorithm 位用哪个 OID**——后者在 GM/T 0015 下二义，见 U19。GM/T 0010-2023 附录C C.1（规范性）另规定：SM2 公钥的 parameters『只使用 namedCurve 这一种表达方法』，显式 ECParameters 与 implicitlyCA NULL 均被排除——故只认 OID 形式的解析是正确的",
+    "template": "证书公钥的曲线/算法 OID 为 {detail}，不是 curveSM2(1.2.156.10197.1.301)",
+    "impact": "会话按国密套件协商，证书却不是 SM2 证书。判定依据必须是 OID 而不是算法名——OpenSSL 把曲线 OID 也显示成 \"sm2\"，`x509 -text` 的输出经 EVP 重新编码后与证书内真实字节可能不一致，仅看名称会把两种情形混为一谈。",
+    "remediation": "用 SM2 密钥对签发端实体证书；核对方式是直接对证书 DER 做 asn1parse，读 SubjectPublicKeyInfo 内的两个 OID，而非看 x509 -text 的 Public Key Algorithm 行。",
+    "clauses": [
+      "GMT0015-2023#spki",
+      "RFC8998#3.3.3",
+      "GMT0010-2023#C.2"
+    ]
+  },
+  "G08": {
+    "title": "国密剖面下端实体证书的签名算法不是 SM2-with-SM3",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 8998 §3.3.3（CA 签署该证书所用签名算法 MUST 为 sm2sig_sm3）；GM/T 0015-2023 规范性附录表 C.3 列出签名算法 OID 1.2.156.10197.1.501（标准中的名称为 SM3WithSM2Encryption）",
+    "template": "证书签名算法 OID 为 {detail}，不是 SM2-with-SM3(1.2.156.10197.1.501)",
+    "impact": "国密会话的信任根落在一条非国密的签名算法上，算法合规性在证书链这一环断裂。若签名算法本身还弱（如 SHA-1），整条链的强度由最弱的一环决定。",
+    "remediation": "由国密 CA 以 SM2-with-SM3 重新签发该证书。",
+    "clauses": [
+      "GMT0015-2023#sigalg-match",
+      "RFC8998#3.3.3"
+    ]
+  },
+  "G09": {
+    "title": "证书外层与 tbsCertificate 内的签名算法标识不一致",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §4.1.1.2：外层 signatureAlgorithm MUST 与 tbsCertificate.signature 含相同算法标识符。GM/T 0015-2023 §5.2.2 同义：『该域中 algorithm 标识的算法应与 tbsCertificate 域中 signature 标识的签名算法相同』，表 C.3 亦注明『必须与 signatureAlgorithm 域匹配』——两套规范互为印证",
+    "template": "外层 signatureAlgorithm 为 {detail}，与 tbsCertificate.signature 不一致",
+    "impact": "tbsCertificate 内的那一份在签名覆盖范围内、不可篡改，外层那一份不在。两者不一致意味着验签方读到的算法声明可能已被改写，是签名算法替换类攻击的直接信号。按 RFC 5280 §6.1.3 的路径校验，遇到不一致必须判定证书无效。",
+    "remediation": "重新签发证书；若为自研签发工具产出，检查其是否在两处独立写入算法标识而未做一致性校验。",
+    "clauses": [
+      "RFC5280#4.1.1.2",
+      "RFC5280#6.1.3",
+      "GMT0015-2023#sigalg-match"
+    ]
+  },
+  "G17": {
+    "title": "SM2 公钥的点编码或长度不符合规定",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "GB/T 35276-2017 §7.1（规范性正文）：『SM2PublicKey 为 BIT STRING 类型，内容为 04‖X‖Y，其中 X 和 Y 分别标识公钥的 x 分量和 y 分量，其长度各为 256 位。』GM/T 0015-2023 表 C.3/C.4 另规定『对 SM2 算法，公钥至少 256 位』。GB/T 38636 §6.4.5.4 与 GM/T 0015-2023 §5.2.3.7 均把 SM2 的相关格式外引至此",
+    "template": "{detail}",
+    "impact": "公钥点不是未压缩的 04‖X‖Y 形式，或分量长度不符。curveSM2 是固定 256 位素域曲线，不存在『更短的 SM2』；压缩点(02/03)与混合点(06/07)虽在 X9.62 下合法，但 GB/T 35276 明确规定 SM2 公钥内容为 04‖X‖Y。这类偏差会让按国标解析的对端读不出公钥，或读出与签发者意图不同的点。",
+    "remediation": "按 GB/T 35276-2017 §7.1 以未压缩形式编码公钥：BIT STRING 内容为 0x04 ‖ X(32 字节) ‖ Y(32 字节)。",
+    "clauses": [
+      "GBT35276-2017#7.1",
+      "GMT0015-2023#pubkey-encoding"
+    ]
+  },
+  "C12": {
+    "title": "叶证书的 KeyUsage 与本次协商的密钥交换用途不符",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 5246 §7.4.2 对照表：RSA/RSA_PSK 须置 keyEncipherment，DHE_RSA/ECDHE_RSA 须置 digitalSignature，DH_DSS/DH_RSA 须置 keyAgreement——三条均以 keyUsage 扩展存在为条件。⚠ 适用域就是该表本身：封闭集里的 PSK / DHE_PSK / ECDHE_PSK / SRP 与 TLS 1.3 的 `any` 分支**不在表内，本规则对它们不判定**（属适用域之外，不是漏报）。⚠ 临时与固定两支的区分用到参数封闭集的 pfs 字段（derived 层，见 params.json 的 _derivations），OpenSSL 的 Kx 列本身不区分；该字段一旦写错就会选错分支，T13 已加断言守住",
+    "template": "本次协商要求证书允许 {detail} 用途，但叶证书的 KeyUsage 未置该位",
+    "impact": "证书声明的用途与它在本次握手中实际承担的职责不符。严格实现会拒绝该证书，宽松实现会接受——同一份流量在不同对端上结果分歧，而分歧本身就削弱了\"握手成功即身份已验证\"这一前提。",
+    "remediation": "按服务端实际使用的密钥交换算法签发证书：静态 RSA 密钥传输置 keyEncipherment，ECDHE/DHE 置 digitalSignature。若一张证书要同时服务多种套件，需置齐对应的用途位。",
+    "clauses": [
+      "RFC5246#7.4.2",
+      "RFC5280#4.2.1.12"
+    ]
+  },
+  "C13": {
+    "title": "叶证书的 extKeyUsage 不含 TLS 服务端认证用途",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §4.2.1.12：扩展存在时证书 MUST 只用于其中指明的用途；anyExtendedKeyUsage 表示不限制。CA/Browser Forum BR 要求订阅者证书含 id-kp-serverAuth",
+    "template": "{detail}",
+    "impact": "证书被用于 TLS 服务端认证，而它的 EKU 并未授予该用途。主流浏览器会直接拒绝这类证书；部分库不校验 EKU 则会接受，于是一张签给代码签名或邮件保护的证书被拿来做服务端身份，用途隔离失效。注意 EKU 缺席不构成违规（缺席的语义是用途不受限），本条只在扩展确实存在时判定。",
+    "remediation": "签发服务端证书时在 extKeyUsage 中包含 serverAuth（1.3.6.1.5.5.7.3.1）。",
+    "clauses": [
+      "RFC5280#4.2.1.12",
+      "CABF-BR#7.1.2.7.12"
+    ]
+  },
+  "G18": {
+    "title": "国密终端实体证书缺少 KeyUsage 扩展",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "GM/T 0015-2023 表 C.3 / C.4 把 KeyUsage 列在『必须的扩展』段下，关键项标识为 TRUE；2023 版前言 j) 与表 A.3 亦明确 keyUsage 关键度为『关键』",
+    "template": "{detail}",
+    "impact": "RFC 5280 下 KeyUsage 缺席意味着『用途不受限』，本不构成违规；但 GM/T 0015 把它列为必须的扩展，国密剖面下缺席本身即不合规。更实际的后果是：缺少该扩展的证书无法在协议层区分签名用途与加密用途，双证书体系赖以成立的用途分离在证书层面没有任何声明可依。",
+    "remediation": "重新签发证书并按 GM/T 0015-2023 表 C.3 / C.4 置位 KeyUsage，标记为关键扩展。",
+    "clauses": [
+      "GMT0015-2023#keyusage"
+    ]
+  },
+  "G19": {
+    "title": "TLCP 密钥交换消息的 ECPoint 未采用未压缩点编码",
+    "severity": "medium",
+    "sr": "SR-2（判据本身只依赖线上字节的首字节与长度，这部分是 SR-1；降为 SR-2 的原因不在抽取而在**判据链**：GB/T 38636-2020 §6.4.5.4 把 SM2 密钥交换参数外引至 GB/T 35276-2017，而后者 §7.1 的『内容为 04‖X‖Y』其宿主是 ASN.1 的 BIT STRING，不是 TLS presentation language 的 ECPoint。把它套到线上点需要一步『同一公钥在两种载体下采用同一点编码』的跨载体外推，标准未明说。证书侧的 G17 没有这个缺口——那里的宿主就是 §7.1 说的那个 BIT STRING，属直接适用，故 G17 为 SR-1。补强论据（独立且更硬）：TLCP 无扩展机制，ec_point_formats 协商不存在，非未压缩编码无从协商，接收方没有任何协议手段得知——这使其构成确定的互操作断裂而非格式偏好。",
+    "spec": "GB/T 38636-2020 §6.4.5.4 a)：『服务端的密钥交换参数，当使用 SM2 算法时，交换的参数见 GB/T 35276，其中服务端的公钥不需要交换，客户端直接从服务端的加密证书中获取。』GB/T 35276-2017 §7.1（规范性正文）：『SM2PublicKey 为 BIT STRING 类型，内容为 04‖X‖Y。』另见 GB/T 35276-2017 通篇不含 TLS presentation language 定义（引用链缺口，见 sr 字段）",
+    "template": "{subject}：{detail}",
+    "impact": "TLCP 没有 ec_point_formats 扩展（GB/T 38636 与 GM/T 0024-2014 均无扩展机制），点编码无法协商。发送方单方面采用压缩或混合编码时，接收方若只按 04‖X‖Y 硬解，轻则握手失败，重则把 X 分量的前 32 字节误读为完整点。与 Tongsuo #838 同构：都是『发送方自行其是、接收方无从得知』的互操作断裂。注意本规则与 G17 判的是两处独立的点：G17 判证书 SPKI 里的静态公钥，G19 判线上 SKE/CKE 里的临时公钥，两条代码路径不同，可能一处合规一处不合规。",
+    "remediation": "TLCP 的 ECDHE/IBSDH 密钥交换参数一律按未压缩形式 04‖X‖Y 编码（SM2 下恒 65 字节）。若出于带宽考虑想用压缩点，在 TLCP 剖面下没有合法途径——该协议没有点格式协商机制。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.4",
+      "GBT35276-2017#7.1",
+      "GBT35276-2017#no-tls-framing"
+    ]
+  },
+  "G11": {
+    "title": "TLCP ECDHE ClientKeyExchange 缺少向量长度前缀",
+    "severity": "high",
+    "sr": "SR-1（判据只依赖 CKE 的线上字节长度与结构，无 LLM 环节）；但须注意：本条偏差的根因不止于实现方疏忽——Tongsuo 与 gotlcp 两个主流实现默认都不发该前缀，gotlcp 服务端两种长度都收，Tongsuo 服务端反而拒收合规的 71 字节编码。标准的引用链在 GB/T 35276 处落空（该标准通篇 ASN.1，不含 TLS presentation language），故这是标准自身可实现性缺陷与实现偏差的叠加。",
+    "spec": "GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节",
+    "template": "ClientKeyExchange 采用无前缀的裸编码（{detail}），不符合 §6.4.5.8 定义的向量语法",
+    "impact": "Tongsuo 8.4.0 / 8.5.0-pre2 在 ECDHE 分支直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少 u16 向量前缀。按标准实现的对端会在解析 CKE 时因长度前缀缺失而失败，导致互操作性问题。",
+    "remediation": "修正 ClientKeyExchange 的编码：在 ECDHE/IBSDH 分支的 point 数据前添加 u16 长度前缀，使其符合 GB/T 38636-2020 §6.4.5.8 的向量语法定义。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.8"
+    ]
+  },
+  "G12": {
+    "title": "TLCP ECDHE ServerKeyExchange 命名曲线非 curveSM2",
+    "severity": "medium",
+    "sr": "SR-2（曲线取自线上 ServerKeyExchange 实际写着的 2 个字节，读取与比较是确定性的，这部分是 SR-1；降为 SR-2 的原因在**判据链**：GB/T 38636-2020 §6.4.5.4 a) 只说 SM2 时『忽略』ECParameters，并未规定该字段的值，『应为 curveSM2』是由表 2 四个套件全部强制 SM2 推出的剖面约束，不是条款明文——与 G19 的跨载体外推同属一步标准未明说的推导。2026-10-17 由 SR-1 改定，与 gm.dl 注释一致）",
+    "spec": "GB/T 38636-2020 §6.4.5.4 与表 2：四个 TLCP 套件全部强制使用 SM2 算法，ServerKeyExchange 的 ECParameters.namedcurve 应为 curveSM2 (0x0029)",
+    "template": "ServerKeyExchange 协商曲线为 {detail}，与 TLCP 剖面的 SM2 强制要求不符",
+    "impact": "TLCP 协议设计上只支持 SM2（套件表、证书要求、密钥交换算法全部绑定 SM2）。若 ServerKeyExchange 中协商其他曲线，构成剖面内不一致。",
+    "remediation": "确保 TLCP 握手中 ServerKeyExchange 的 namedcurve 字段固定为 curveSM2 (0x0029)，与协议剖面保持一致。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.4"
+    ]
+  },
+  "D13": {
+    "title": "客户端提供强度不足的密钥交换群",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "NIST SP 800-57 Part 1 Rev.5 §5.6.1（安全强度建议）；RFC 8446 §4.2.7（supported_groups 扩展）",
+    "template": "客户端在 supported_groups 中提供弱群 {subject}（安全强度 {detail} 位）",
+    "impact": "即使最终未协商弱群，客户端提供本身就暴露了配置过时或遗留兼容性策略。攻击者可诱导降级或在其他会话中利用该弱群。",
+    "remediation": "从客户端配置中移除低于 112 位安全强度的椭圆曲线群（如 secp160r1、sect163r1）和 DH 群（如 ffdhe2048 以下）。",
+    "clauses": [
+      "NIST-SP800-57#5.6.1",
+      "RFC8446#4.2.7"
+    ],
+    "citation_caveat": "",
+    "advisory": false
+  },
+  "D14": {
+    "title": "客户端提供已废止的压缩方法",
+    "severity": "low",
+    "sr": "SR-1",
+    "spec": "RFC 7525 §3.3（禁止 DEFLATE）；RFC 8446 §4.1.2（TLS 1.3 移除压缩）；RFC 8947（明文禁止压缩）",
+    "template": "客户端在 compression_methods 中提供压缩方法 {detail}",
+    "impact": "TLS 压缩已因 CRIME 攻击（CVE-2012-4929）被全面废止。即使最终协商为 null，客户端提供本身就是配置过时的信号，暗示可能存在其他遗留漏洞。",
+    "remediation": "从客户端配置中移除所有非 null (0x00) 的压缩方法。现代 TLS 库默认已禁用，检查是否有显式启用的遗留配置。",
+    "clauses": [
+      "RFC7525#3.3",
+      "RFC8446#4.1.2",
+      "RFC8947"
+    ],
+    "citation_caveat": "",
+    "advisory": false
+  },
+  "G15": {
+    "title": "TLCP 会话协商到无前向安全性的密码套件",
+    "class": "weak",
+    "severity": "medium",
+    "sr": "SR-1（判据只有两项可观测事实：ServerHello 里协商到的套件码点，以及该码点在套件封闭集中的 pfs 位。无否定字面量，无 LLM 抽取，无跨规范外推。pfs 位本身是 derived tier，其推导规则在 params 的 _derivations 中登记：静态密钥传输类的密钥交换置 0，临时密钥协商类置 1。）",
+    "spec": "GB/T 38636-2020 §6.4.5.2.1 表 2（密码套件列表，逐行核对）与 §6.4.5.8（客户端密钥交换消息：ECC 分支由客户端用服务端加密证书中的 SM2 公钥加密预主密钥）。⚠ 本规则**不是**违规判定：表 2 明确定义了 ECC_SM4_CBC_SM3 / ECC_SM4_GCM_SM3 / RSA_SM4_* 等套件，协商到它们完全符合标准。本条断言的是该合法配置的一项安全属性。",
+    "template": "{subject}：协商套件 {detail} 不提供前向安全性",
+    "impact": "会话密钥的机密性完全依赖服务端加密证书对应的长期 SM2 私钥（RSA 分支同理）。该私钥一旦泄露——设备退役未清密钥、密钥备份外泄、密码机被攻破、或未来算力与算法进展——攻击者只要此前录下过流量，即可离线解密全部历史会话，且这一过程不需要与任何一方交互、不留下任何可观测痕迹。TLCP 的 ECDHE 分支（0xE011 / 0xE051）不存在此问题。⚠ 这是一项**风险属性**而非漏洞：不构成规范违规，也不意味着该部署当前存在可被利用的缺陷。",
+    "remediation": "在服务端套件偏好中把 ECDHE_SM4_GCM_SM3(0xE051) 与 ECDHE_SM4_CBC_SM3(0xE011) 排在 ECC_* 之前。注意 TLCP 的套件选择权在服务端，客户端无法强制。若因终端兼容性必须保留 ECC_* 分支，则加密证书私钥的生命周期管理（轮换周期、退役销毁、备份介质）需按「泄露即全量历史流量泄露」的后果定级。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.2.1",
+      "GBT38636-2020#6.4.5.8"
+    ]
+  },
+  "G16": {
+    "title": "TLCP 会话协商到 CBC 分组模式套件（非 AEAD）",
+    "class": "weak",
+    "severity": "low",
+    "sr": "SR-1（判据只有协商到的套件码点与该码点在封闭集中的 enc_mode 字段，均为可观测字节加逐行核对过的表项。无否定、无外推。）",
+    "spec": "GB/T 38636-2020 §6.4.5.2.1 表 2（密码套件列表，逐行核对）。⚠ 本规则**不是**违规判定：表 2 明确定义了 SM4_CBC 系列套件。本条断言的是该合法配置的一项安全属性。判据刻意只用 enc_mode 字段，**不声称**记录层采用 MAC-then-Encrypt——我们的条款抄录中没有可直接引用的记录层 MAC 顺序规定，拿未核对的条款下结论正是溯源门禁要挡的事。",
+    "template": "{subject}：协商套件 {detail} 采用 CBC 分组模式，非 AEAD",
+    "impact": "CBC 模式配合先算 MAC 后加密的记录层，历史上是 Vaudenay 填充预言机与 Lucky13 一类攻击的前提条件：若实现对填充错误与 MAC 错误的处理在报警类型或处理时延上可区分，攻击者可逐字节恢复明文。⚠ **本规则只指出风险暴露面的存在，不构成该端点可被此类攻击利用的结论**——后者需要构造密文并测量时延差异，属主动测试，既在本方法的能力边界之外（本方法只对已发生的握手字节做判定），也被采集规范 §1 明文禁止。两者在论文中必须分开陈述。GCM 套件（0xE051 / 0xE053）为 AEAD，结构上不存在该类问题。",
+    "remediation": "优先协商 ECDHE_SM4_GCM_SM3(0xE051) 或 ECC_SM4_GCM_SM3(0xE053)。若因兼容性必须保留 CBC 套件，实现侧应确保填充校验与 MAC 校验在恒定时间内完成且返回同一种报警。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.2.1"
+    ]
+  },
+  "G20": {
+    "title": "TLCP 密钥交换消息的 ECPoint 不在其声称的命名曲线上",
+    "severity": "high",
+    "sr": "SR-1（判据为对已观测字节的确定性计算：命名曲线取自线上 ServerECDHEParams / ClientECDHEParams 中实际写着的那 2 个字节，点取自同一消息的 ECPoint 字段，再代入 y² = x³ + ax + b (mod p) 验算。无否定字面量、无 LLM 抽取，**也没有 G19 那道跨载体外推**——G19 判的是『编码形式是否符合 GB/T 35276 §7.1』，而该条款的宿主是 ASN.1 BIT STRING 不是 TLS 的 ECPoint，故降为 SR-2；本规则判的是『这串字节是不是那条曲线上的点』，与承载它的是哪种语法无关，因此 SR-1。同一处槽位上的两条规则可以有不同的 SR，原因在判据链不在数据源。）",
+    "spec": "GB/T 38636-2020 §6.4.5.4 a)：服务端密钥交换参数中的命名曲线与 ECPoint；GB/T 35276-2017 §7.1：SM2PublicKey 内容为 04‖X‖Y，其中 X、Y 为该 SM2 公钥点的横纵坐标。一串不满足所声称曲线方程的坐标对**不构成一个 SM2 公钥**，因而该字段承载的不是标准规定的内容。曲线参数出处：GB/T 32918.5-2017 推荐曲线。",
+    "template": "{subject}：{detail}",
+    "impact": "对端若不校验收到的点是否在曲线上，攻击者可送出落在**另一条**（阶含小因子的）曲线上的点，通过多次交互按中国剩余定理逐段恢复私钥的模信息，即经典的无效曲线攻击。注意 SM2 推荐曲线的余因子 h=1，**小子群攻击在此不适用**——曲线上点数就是素数阶 n，『在曲线上』已蕴含『在素数阶子群内』，单独的子群检验是空操作。⚠ 本规则判定的是我们观测到的点本身非法，**不能据此推断对端是否做了校验**——那发生在对端本地，握手字节中没有任何证据，见 U24。",
+    "remediation": "发送方应确保临时密钥对由合规的密钥生成流程产出；接收方应在使用对端点之前校验其是否满足曲线方程（SM2 下 h=1，无需额外的子群检验）。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.4",
+      "GBT38636-2020#6.4.5.4-curve",
+      "GBT35276-2017#7.1"
+    ]
+  },
+  "G21": {
+    "title": "证书公钥点不在 sm2p256v1 曲线上",
+    "severity": "high",
+    "sr": "SR-1（曲线由 SPKI 里实际写着的 OID 指明，点取自同一结构的 subjectPublicKey，代入曲线方程为确定性计算。与 G17 共用同一份点字节，但判的是两件不同的事。）",
+    "spec": "GB/T 35276-2017 §7.1（规范性正文）：SM2PublicKey 为 BIT STRING，内容为 04‖X‖Y，X、Y 为 SM2 公钥点的坐标；GM/T 0010-2023 附录C C.1（规范性）：SM2 公钥的 parameters 只使用 namedCurve 一种表达，曲线由该 OID 唯一确定。坐标对若不满足该曲线的方程，则它不是该曲线上的点，也就不是标准所定义的 SM2 公钥。",
+    "template": "{subject}：{detail}",
+    "impact": "该证书承载的不是一个合法的 SM2 公钥。可能来自密钥生成或证书签发流程的缺陷、存储或传输过程中的比特翻转，也可能是刻意构造。**此类证书无法通过正确实现的点校验，但编码形式完全合规**——G17 一类只看首字节与长度的判据会给它绿灯，这正是本规则存在的理由。",
+    "remediation": "核查密钥生成与证书签发链路；接收方在加载证书公钥时应做曲线方程校验，而不仅仅检查点编码格式与长度。",
+    "clauses": [
+      "GBT35276-2017#7.1",
+      "GMT0010-2023#C.2"
+    ]
+  },
+  "G23": {
+    "title": "TLCP ServerKeyExchange 签名未通过验签",
+    "severity": "high",
+    "sr": "finding 分支 SR-2（invalid 依赖签名者 ID 假设：GB/T 35276—2017 第 10 章规定『无特殊约定的情况下』取默认值，对端若有特殊约定则 invalid 不代表签名被伪造，须人工核实）；confirmed 分支 SR-1（valid 不依赖该假设——假设错了算不出验签通过）。验签为对已观测字节的确定性计算，自写 SM2 验签过 GB/T 32918.2 附录 A 示例 1（门禁 T24），与被测实现零共享代码。",
+    "spec": "GB/T 38636—2020 §6.4.5.4：signed_params 为 digitally-signed struct{client_random[32]; server_random[32]; ServerECDHEParams（ECDHE）/ ASN.1Cert 加密证书（ECC）}；签名者 ID 见 GB/T 35276—2017 第 10 章；验签算法 GB/T 32918.2—2016 §7。",
+    "template": "{subject}：{detail}",
+    "impact": "ServerKeyExchange 签名把服务端身份（签名证书）与本次会话的随机数、密钥交换参数（ECDHE）或加密证书（ECC）绑定在一起。签名不成立而客户端仍完成握手，说明客户端没有验签，或报文在途中被篡改——两者都使中间人替换密钥交换参数成为可能。对应现行密评方法（袁波 2025 表 1 第 1 行）。",
+    "remediation": "先核实服务端是否与客户端有非默认签名者 ID 的特殊约定；若无，排查服务端签名实现与签名证书/私钥是否匹配，并检查客户端为何接受了该签名。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.4-signed",
+      "GBT35276-2017#10"
+    ]
+  },
+  "G24": {
+    "title": "TLCP CertificateVerify 签名未通过验签",
+    "severity": "high",
+    "sr": "finding 分支 SR-2（invalid 依赖签名者 ID 假设：GB/T 35276—2017 第 10 章规定『无特殊约定的情况下』取默认值，对端若有特殊约定则 invalid 不代表签名被伪造，须人工核实）；confirmed 分支 SR-1（valid 不依赖该假设——假设错了算不出验签通过）。验签为对已观测字节的确定性计算，自写 SM2 验签过 GB/T 32918.2 附录 A 示例 1（门禁 T24），与被测实现零共享代码。",
+    "spec": "GB/T 38636—2020 §6.4.5.9：ecc_sm3 分支签名对象为 sm3_hash＝SM3(自 ClientHello 起至本消息前的全部握手消息，含类型与长度域)，使用客户端签名密钥；签名者 ID 见 GB/T 35276—2017 第 10 章。",
+    "template": "{subject}：{detail}",
+    "impact": "CertificateVerify 证明客户端持有其证书对应的签名私钥。签名不成立而服务端仍接受，说明服务端没有验证客户端身份——客户端证书认证形同虚设。对应现行密评方法（袁波 2025 表 1 第 4 行）。",
+    "remediation": "先核实是否存在非默认签名者 ID 的特殊约定；若无，排查客户端签名实现，并检查服务端为何接受了该签名。",
+    "clauses": [
+      "GBT38636-2020#6.4.5.9",
+      "GBT35276-2017#10"
+    ]
+  },
+  "G25": {
+    "title": "TLCP 握手签名值不符合 SM2Signature 结构",
+    "severity": "medium",
+    "sr": "SR-1（判据为对已观测签名字节的严格 TLV 读取与整数取值判定：外层 SEQUENCE、恰好两个 INTEGER、X.690 §8.3.2 最小编码、非负、R/S ∈ [1, n−1]。不调用验签，不依赖签名者 ID 假设。与 G23/G24 正交。）",
+    "spec": "GB/T 35276—2017 §7.3：SM2Signature ::= SEQUENCE{ R INTEGER, S INTEGER }；ITU-T X.690 §8.3.2（INTEGER 的首 9 比特不得全 0 或全 1）；GB/T 32918.2—2016 §7.1 B1/B2（r′、s′ ∈ [1, n−1]）。§7.3 未规定 DER 或 BER，故非最短长度编码只记录、不判违规。",
+    "template": "{subject}：{detail}",
+    "impact": "签名值编码不合规会造成互操作断裂：严格实现拒收、宽松实现接收，同一签名在不同验证方得到不同结论——这正是 #838 那类'互通测试失明'偏差的签名侧版本。R/S 越界则说明签名生成实现本身有缺陷。对应现行密评'分析签名消息 SIG 是否为 r‖s 数据结构'（袁波 2025 §2）。",
+    "remediation": "按 GB/T 35276 §7.3 输出 SEQUENCE{INTEGER, INTEGER}，INTEGER 采用最小编码（仅当最高位为 1 时前置 0x00）。",
+    "clauses": [
+      "GBT35276-2017#7.3"
+    ]
+  },
+  "G26": {
+    "title": "TLCP ECC ClientKeyExchange 的 SM2 密文不符合 SM2Cipher 结构",
+    "severity": "medium",
+    "sr": "SR-1（对已观测密文字节的严格 TLV 读取：四字段个数/类型/顺序、HASH 长 32、INTEGER 最小编码、CipherText 长 48。不需私钥，不依赖任何假设。）",
+    "spec": "GB/T 35276—2017 §7.2：SM2Cipher ::= SEQUENCE{XCoordinate INTEGER, YCoordinate INTEGER, HASH OCTET STRING SIZE(32), CipherText OCTET STRING}；GB/T 38636—2020 §6.4.5.8：ECC 分支密文的明文为 48 字节 PreMasterSecret（故 CipherText 长 48）。",
+    "template": "{subject}：{detail}",
+    "impact": "字段顺序错（典型是 GM/T 0003-2012 旧版 C1‖C2‖C3）或长度不对，会使按标准解析的服务端解密失败或解错——互通测试若两端同错则看不出。对应现行密评'判断密文是否符合 C1‖C3‖C2 结构'（袁波 2025 表 1 第 2 行）。",
+    "remediation": "按 GB/T 35276 §7.2 输出 SM2Cipher（C1‖C3‖C2 顺序、DER 编码）；核查客户端是否沿用了旧版 C1‖C2‖C3。",
+    "clauses": [
+      "GBT35276-2017#7.2",
+      "GBT38636-2020#6.4.5.8"
+    ]
+  },
+  "G27": {
+    "title": "TLCP ECC ClientKeyExchange 的 SM2 密文 C1 不在曲线上",
+    "severity": "high",
+    "sr": "SR-1（C1 坐标取自线上密文，代入 sm2p256v1 曲线方程为确定性计算；曲线由 TLCP 剖面固定为 SM2 推荐曲线。不需私钥。）",
+    "spec": "GB/T 32918.4—2016 §7.1 B1：解密时须验证 C1 满足椭圆曲线方程，否则报错退出；GB/T 35276—2017 §7.2（C1 = (XCoordinate, YCoordinate)）；曲线参数 GB/T 32918.5—2017。",
+    "impact": "正确的 SM2 加密产生的 C1 = [k]G 必在曲线上，C1 不在曲线上说明客户端加密实现错误，或者是有人在探测服务端是否做 B1 校验（无效曲线攻击的入口）。检查方在现场看到它，本身就值得调查。服务端是否真的做了 B1 校验，由主动核验（2 阶点，第 6 节）判定，本规则只判线上这串字节。",
+    "remediation": "排查客户端 SM2 加密实现；若属主动探测流量，按安全事件处置，并用主动核验确认服务端执行了 B1。",
+    "clauses": [
+      "GBT32918.4-2016#7.1-B1",
+      "GBT35276-2017#7.2"
+    ]
+  },
+  "G22": {
+    "title": "证书链签名未通过外部密码库验签预言机验证",
+    "severity": "high",
+    "sr": "finding 分支 SR-2（invalid 判定依赖一个流量之外、无法证实的假设——SM2 签名者标识 ID，实际签发所用 ID 取决于签发 CA，见 RFC 8998 §3.2.1；假设不成立时 invalid 不代表签名被伪造，需要人工核实该 CA 实际使用的 ID 才能采信，故不能给 SR-1）；confirmed 分支 SR-1（valid 判定不依赖该假设是否成立——假设错了根本算不出验签通过，因此 valid 本身即为确定性结论）。同一条规则两个分支的可靠性不对称，这与 G20 因判据链不同而分级不同是两回事，这里是同一判据链下 valid/invalid 两个方向的证明力天然不对称。",
+    "spec": "RFC 8998 §3.2.1：验证 Certificate 消息中对端 SM2 证书时 MUST 使用 GM/T 0009-2012 规定的 \"1234567812345678\"；实际证书签名所用标识取决于签发 CA，实现 SHOULD 自行确认。判据本身（证书链签名验证）另见 cert_sig_oracle（R78）文档，验签动作由外部密码库 CLI 完成（Tongsuo/GmSSL/openHiTLS，多后端交叉，见 docs/oracle-integration-design.md）。",
+    "template": "{subject}：{detail}",
+    "impact": "若 invalid 判定成立（即签发 CA 确实使用了假设的默认 ID），说明该证书链的签名未能通过验证——可能是证书在存储/传输中被篡改，或密钥/证书生成流程本身有缺陷。但 invalid 同样可能只是签发 CA 使用了非默认的签名者 ID，此时不构成安全问题；这条免责声明必须与 finding 一起呈现，不能省略。",
+    "remediation": "confirmed（valid）无需处置。finding（invalid）：先核实签发该证书的 CA 实际使用的 SM2 签名者 ID 是否确为 GM/T 0009-2012 默认值——若确认使用默认值仍验签失败，再排查证书存储、传输链路是否存在篡改，以及签发流程本身是否有缺陷。",
+    "clauses": [
+      "RFC8998#3.2.1"
+    ]
+  },
+  "C14": {
+    "title": "证书路径校验不通过",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §6.1.3（签名、有效期、签发者名称）与 §6.1.4(k)–(o)（中间证书 cA、pathLenConstraint、keyCertSign、未识别关键扩展）；nameConstraints 只做 dNSName",
+    "template": "路径违反项：{detail}（以流量采集时刻为基准）",
+    "impact": "证书链在结构上不成立：客户端若照单全收，任何能拿到一张普通终端证书的人都可能冒充签发者，或让过期、越权的中间 CA 继续生效。",
+    "remediation": "按违反项修正证书链：更换过期证书、确保中间证书为 CA 且置 keyCertSign、遵守 pathLenConstraint。",
+    "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.1.4"
+    ]
+  },
+  "C15": {
+    "title": "证书链无法到达检查方提供的任何信任锚",
+    "severity": "high",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §6.1：路径须从信任锚开始；签名须能用上一张证书的公钥验证（§6.1.3(a)(1)）",
+    "template": "到不了信任锚：{detail}",
+    "impact": "证书不是由被信任的 CA 签发，或链中某一跳签名不成立。依赖该证书的身份认证不成立。",
+    "remediation": "确认服务端证书由受信 CA 签发并在握手中发送完整中间证书；核查签名不成立的那一跳。",
+    "clauses": [
+      "RFC5280#6.1",
+      "RFC5280#6.1.3"
+    ]
+  },
+  "C16": {
+    "title": "采集时刻证书已被吊销",
+    "severity": "critical",
+    "sr": "SR-1",
+    "spec": "RFC 5280 §6.1.3(a)(3)：路径上证书在当前时刻未被吊销；CRL 按 §6.3，OCSP 按 RFC 6960 §3.2（只采信验签通过的来源）",
+    "template": "吊销原因：{detail}",
+    "impact": "被吊销的证书仍在提供服务：私钥可能已泄露，或签发 CA 已撤销对该身份的担保。",
+    "remediation": "立即更换证书与私钥；排查吊销原因；客户端应开启吊销检查。",
+    "clauses": [
+      "RFC5280#6.1.3",
+      "RFC5280#6.3",
+      "RFC6960#3.2"
+    ]
+  },
+  "C17": {
+    "title": "证书在采集之后被吊销",
+    "severity": "medium",
+    "sr": "SR-1",
+    "spec": "同 C16；吊销时间晚于采集时刻，采集那一刻的会话不据此判缺陷",
+    "template": "吊销原因：{detail}（吊销时间晚于采集时刻）",
+    "impact": "当下该证书已不可信；若服务端仍在使用，后续会话即落入 C16。",
+    "remediation": "确认服务端已更换证书。",
+    "clauses": [
+      "RFC5280#6.3",
+      "RFC6960#3.2"
+    ]
+  },
+  "D15": {
+    "title": "会话票据以全零密钥保护",
+    "severity": "high",
+    "sr": "SR-1",
+    "class": "verdict",
+    "spec": "RFC 5077 §5.2（TLS 服务端 MUST 对票据施加强加密与完整性保护）",
+    "template": "NewSessionTicket 中的票据可被全零密钥通过完整性校验（{subject}；{detail}）",
+    "impact": "票据内含会话主密钥。以全零密钥保护等于不保护：任何旁观者可解出票据、恢复主密钥并解密该会话及其恢复会话。CVE-2020-13777（GnuTLS 3.6.4–3.6.13，首次密钥轮换之前）即属此类。",
+    "remediation": "升级到已修复版本（GnuTLS ≥ 3.6.14）；或关闭会话票据直到完成升级；并核查票据密钥的生成与轮换机制。",
+    "clauses": [
+      "RFC5077#5.2"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+138ca907d9b9a7c9078f9acf28b735e4b656cf4b73b6e94bcf892a6f171fa9b0  po_server_faulty
+80ee928b797e62aabaed24ccc3370dd9a93c4a0849944f49c867b18137246829  po_server_normal
+go version go1.22.5 linux/amd64
+warning: GOPATH set to GOROOT (/home/user/go) has no effect
+Tongsuo: Tongsuo 8.4.0 (Library: Tongsuo 8.4.0)
+OpenSSL 3.0.3 3 May 2022 (Library: OpenSSL 3.0.3 3 May 2022)
+module gitee.com/Trisia/gotlcp
+/home/user/gotlcp_workspace/releasenote.md
+# 版本发布说明
+
+## 2022-11-18 21:39:28 v1.2.5
+
+修复：

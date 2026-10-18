@@ -1,0 +1,9 @@
+{
+ "http://crl.cib-test.invalid/p01_pki_chain_ok.crl": "crl_by_url/p01_pki_chain_ok.crl",
+ "http://crl.cib-test.invalid/p02_pki_revoked_crl.crl": "crl_by_url/p02_pki_revoked_crl.crl",
+ "http://crl.cib-test.invalid/p03_pki_revoked_after_capture.crl": "crl_by_url/p03_pki_revoked_after_capture.crl",
+ "http://crl.cib-test.invalid/p06_pki_unknown_critical.crl": "crl_by_url/p06_pki_unknown_critical.crl",
+ "http://crl.cib-test.invalid/p09_pki_ocsp_staple_revoked.crl": "crl_by_url/p09_pki_ocsp_staple_revoked.crl",
+ "http://crl.cib-test.invalid/p10_pki_crl_stale.crl": "crl_by_url/p10_pki_crl_stale.crl",
+ "http://crl.cib-test.invalid/p11_pki_crl_forged.crl": "crl_by_url/p11_pki_crl_forged.crl"
+}

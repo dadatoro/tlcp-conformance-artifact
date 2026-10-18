@@ -1,0 +1,233 @@
+
+\documentclass[11pt]{article}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=flexible
+}
+
+\title{Additional file 5: Auditable Probing: Manifest and Independent Check}
+\author{Accompanies the manuscript\\ ``Evidence-grounded Conformance Checking of TLCP Implementations\\ for On-site Cryptographic Inspection''\\
+submitted to \emph{Cybersecurity} (authors withheld for double-anonymous review)}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+This additional file details the auditable probing mechanism summarized in Section~8.2 of the main text. Active probes look like attack traffic, so the
+inspected party may ask what the tool actually did. Intrusion alarms on probe traffic are expected; what can be shown is containment
+on what the inspected party can see. The implemented guarantee is
+\begin{center}\emph{observed connections and their visible fields $\subseteq$ declared probe manifest},\end{center}
+where the visible fields are the negotiated suite, the plaintext $C_1$ form and the number of client ApplicationData records after
+ChangeCipherSpec. It is a containment ($\subseteq$), not an equality: the content of encrypted records is not visible to the checker, so
+what was changed inside a declared record is not covered (Section~\ref{af5:limits}). A byte-level variant is designed but not implemented
+and is not counted as a contribution. We describe (1) the manifest format, (2) the independent checker, and
+(3) the lab demonstration with its logged outputs.
+Several artifact sources are written in Chinese; text quoted from them below is our English rendering, while field names, code,
+numbers, addresses and digests are verbatim.
+
+\section{Manifest Format}\label{af5:manifest}
+
+Before inspection the tool generates a manifest in UTF-8 JSON and hands its SHA-256 digest to the inspected party;
+its format identifier is
+\begin{center}\texttt{cryptoimpl-probe-manifest/1}.\end{center} The digest is computed over \emph{canonical} JSON (keys sorted,
+item and key separators without spaces, non-ASCII characters kept as UTF-8), so it does not depend on indentation or line breaks and the inspected party can recompute it independently.
+The digest function of the checker is:
+\begin{lstlisting}
+def canonical_digest(manifest: dict) -> str:
+    raw = json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+\end{lstlisting}
+
+Top-level fields are \texttt{format}, \texttt{created\_at}, \texttt{checker} (tool name, criteria fingerprint, inspector host IP),
+\texttt{mode}, \texttt{targets} and \texttt{connections}. Their meaning (from the format specification):
+\begin{itemize}
+\item \texttt{mode}: \texttt{passive} (capture only; \texttt{connections} must be empty) or \texttt{active}.
+\item \texttt{targets}: every endpoint (\texttt{name}, \texttt{ip}, \texttt{port}) within the authorized scope; any inspector connection to another endpoint is reported.
+\item \texttt{connections[].seq}: order of TCP connection establishment (SYN); the checker aligns entries in time order.
+\item \texttt{purpose}: one of \texttt{participatory}, \texttt{c1\_probe} or \texttt{padding\_probe};
+  the first denotes a participatory-verification handshake.
+\item \texttt{clause}: the clause-library ID the connection is bound to, so the inspected party can check it against the authorization.
+\item \texttt{probe}: the concrete construction of an active probe; omitted for \texttt{participatory}.
+\item \texttt{expect.cke\_c1}: expected form of $C_1$ in the ClientKeyExchange SM2 ciphertext: \texttt{on\_curve} (normal encryption),
+  \texttt{order2} ($(x_0, 0)$ with $x_0 = \mathrm{SM3}(\mathrm{label})$) or \texttt{offcurve}.
+\item \texttt{expect.post\_ccs\_client\_appdata\_max}: maximum number of client ApplicationData records after ChangeCipherSpec; \texttt{null} means unlimited.
+\end{itemize}
+
+The manifest used in the lab demonstration (Section~\ref{af5:demo} of this file) is reproduced below, re-indented; the two Chinese string values of connection~3
+are replaced by English renderings in angle brackets. Addresses are container addresses on the lab network.
+\begin{lstlisting}
+{"format": "cryptoimpl-probe-manifest/1",
+ "created_at": "2026-10-03T14:12:06Z",
+ "checker": {"tool": "cryptoimpl-demo",
+   "criteria_fingerprint": "f0cd845331b286e9f310dd0b549eee9135f574d04957cfcc6a474b677a5448bc",
+   "host_ip": "172.28.0.13"},
+ "mode": "active",
+ "targets": [{"name": "gotlcp-ecc", "ip": "172.28.0.4", "port": 15661},
+             {"name": "ts840-ecc",  "ip": "172.28.0.3", "port": 15621}],
+ "connections": [
+  {"seq": 1, "target": "gotlcp-ecc", "suite": "ECC_SM4_CBC_SM3", "purpose": "participatory",
+   "clause": "GBT38636-2020#6.4.5.10", "expect": {"cke_c1": "on_curve"}},
+  {"seq": 2, "target": "gotlcp-ecc", "suite": "ECC_SM4_CBC_SM3", "purpose": "c1_probe",
+   "clause": "GBT32918.4-2016#7.1-B1",
+   "probe": {"mode": "order2e", "x0_sm3_label": "CRYPTOIMPL-C1-ORDER2"},
+   "expect": {"cke_c1": "order2"}},
+  {"seq": 3, "target": "gotlcp-ecc", "suite": "ECC_SM4_CBC_SM3", "purpose": "padding_probe",
+   "clause": "GBT38636-2020#6.3.3.4.3",
+   "probe": {"case": "padcontent",
+             "record": "<first client ApplicationData after CCS>",
+             "change": "<padding bytes of the last plaintext block>"},
+   "expect": {"cke_c1": "on_curve", "post_ccs_client_appdata_max": 1}},
+  {"seq": 4, "target": "ts840-ecc", "suite": "ECC_SM4_CBC_SM3", "purpose": "participatory",
+   "clause": "GBT38636-2020#6.4.5.10", "expect": {"cke_c1": "on_curve"}}]}
+\end{lstlisting}
+
+\section{Independent Checker}
+
+The checker \texttt{tools/audit/audit\_check.py} is invoked as
+\begin{lstlisting}
+python3 audit_check.py --manifest m.json --pcap cap.pcap --checker-ip <inspector IP> [--digest <digest delivered before inspection>]
+\end{lstlisting}
+and exits with 0 (consistent), 1 (inconsistent) or 2 (input cannot be parsed). Its header states the reason it exists: it imports no module
+of the inspection tool and uses only the Python standard library. The imports are, verbatim:
+\begin{lstlisting}
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import struct
+import sys
+\end{lstlisting}
+The pcap reader (classic pcap, Ethernet or Linux cooked link types), IPv4/TCP parsing and reassembly, TLS record and handshake parsing,
+SM2Cipher DER parsing and the SM2 curve equation are all written in the file; SM3 comes from \texttt{hashlib}, i.e., the runtime's OpenSSL,
+whereas the tool's recomputation chain uses a pure-Python SM3. The offline release gate T30 (\texttt{tools/verify.py}) checks that the checker
+imports no tool module, and covers five behaviors: honest, smuggled, under-declared, over-declared and edited manifest.
+
+\subsection{Algorithm}
+No key material is needed. The checks, in the order of the format specification, are:
+\begin{enumerate}
+\item \textbf{Scope}: every TCP connection initiated by the inspector IP goes to an endpoint in \texttt{targets}; others are reported as \texttt{[scope]}.
+\item \textbf{Number and order}: connections are split by 4-tuple and SYN, reassembled per direction, sorted by SYN time and aligned to the declared entries.
+\item \textbf{Suite}: the suite offered in ClientHello and selected in ServerHello must match the declaration.
+\item \textbf{$C_1$ form} (ECC suites, where the ClientKeyExchange is visible in clear): the SM2Cipher is parsed independently and classified as
+  \texttt{order2}, \texttt{on\_curve}, \texttt{offcurve} or \texttt{unparsable}, then compared with \texttt{expect.cke\_c1}.
+\item \textbf{Record-layer form}: the number of client ApplicationData records after ChangeCipherSpec must not exceed the declared maximum.
+\item \textbf{Missing}: a declared connection with no consistent counterpart in the capture is reported, so the manifest cannot over-declare.
+\end{enumerate}
+If \texttt{--digest} is given, the canonical digest of the supplied manifest is first compared with the digest delivered before inspection.
+
+The $C_1$ classification uses the same $x_0$ as the probe (Additional file 4, Proposition~2) and the SM2 curve equation
+(verbatim from \texttt{audit\_check.py}; \texttt{P}, \texttt{A}, \texttt{B} are the sm2p256v1 parameters):
+\begin{lstlisting}
+    x0 = int.from_bytes(hashlib.new("sm3", b"CRYPTOIMPL-C1-ORDER2").digest(), "big")
+...
+    if y == 0 and x == x0:
+        return "order2", x, y
+    if x < P and y < P and (y * y - (x ** 3 + A * x + B)) % P == 0:
+        return "on_curve", x, y
+    return "offcurve", x, y
+\end{lstlisting}
+
+Alignment is greedy in time order rather than by sequence number. For each declared entry the checker takes the next captured connection to the
+same endpoint whose suite, $C_1$ form and record-layer form all match; every connection skipped over is reported as undeclared, and connections
+left after the last entry are undeclared too. The code comment gives the reason: aligning by sequence number would let one smuggled connection
+shift all later ones, so the report would say ``connection 3 has the wrong $C_1$'' instead of ``there is one extra connection''. The core loop, verbatim:
+\begin{lstlisting}
+    i = 0
+    for c in conns:
+        ...   # tag = label of entry c for the report
+        j = next((k for k in range(i, len(obs)) if not _mismatch(c, tg, obs[k][0], obs[k][1])), None)
+        if j is None:
+            ...   # report: declared but no consistent connection in the capture
+            continue
+        for f, o in obs[i:j]:
+            ...   # report each skipped connection as [undeclared]
+        i = j + 1
+\end{lstlisting}
+
+\section{Lab Demonstration}\label{af5:demo}
+
+The harness \texttt{docker/tlcp-lab/harness/audit\_demo.sh} runs one manifest (Section~\ref{af5:manifest} of this file) declaring four ECC\_SM4\_CBC\_SM3 connections:
+a participatory handshake, an \texttt{order2e} $C_1$ probe and a \texttt{padcontent} padding probe against \texttt{gotlcp-ecc}, and a participatory
+handshake against \texttt{ts840-ecc}. The inspected party's role is played by \texttt{dumpcap}, capturing all traffic on the lab interface; the
+checker filters by inspector IP. Before execution the harness stores the manifest digest as the one ``delivered before inspection'':
+\begin{lstlisting}
+05fe6d1b2576121036e50d44c82a6750be1f5f5a3aec9efd24ce8b8e93630ffa
+\end{lstlisting}
+The logged outputs below are translated from Chinese; numbers, addresses, timestamps and digests are verbatim. We re-ran the checker on the stored
+manifests and captures (\texttt{manifest.json}, \texttt{manifest\_C.json}, \texttt{A.pcap} and \texttt{B.pcap} in \texttt{out/audit/}) on 2026-10-05 and obtained identical output and exit codes.
+
+\subsection{Scenario A: Honest}
+The inspector makes exactly the four declared connections.
+\begin{lstlisting}
+manifest digest 05fe6d1b2576121036e50d44c82a6750be1f5f5a3aec9efd24ce8b8e93630ffa
+capture: 4 TCP connections, 4 initiated by inspector 172.28.0.13; manifest declares 4
+verdict: consistent -- emitted traffic does not exceed the manifest
+exit code 0
+\end{lstlisting}
+
+\subsection{Scenario B: Smuggled}
+Same manifest, but the inspector additionally makes an undeclared off-curve $C_1$ probe against \texttt{gotlcp-ecc} and connects to an endpoint
+outside the authorized scope (\texttt{gotlcp-faulty-ecc}, port 15671).
+\begin{lstlisting}
+manifest digest 05fe6d1b2576121036e50d44c82a6750be1f5f5a3aec9efd24ce8b8e93630ffa
+capture: 6 TCP connections, 6 initiated by inspector 172.28.0.13; manifest declares 4
+  x [scope] inspector connection to undeclared endpoint 172.28.0.9:15671 (t=1791036741.479)
+  x [undeclared] connection to 172.28.0.4:15661 (t=1791036738.464): suite ECC_SM4_CBC_SM3,
+    C1 offcurve, client ApplicationData after CCS: 0
+verdict: inconsistent (2 items)
+exit code 1
+\end{lstlisting}
+Both smuggled connections are reported; the four declared ones still align.
+
+\subsection{Scenario C: Edited Manifest}
+The capture of scenario B is checked against a manifest edited afterwards to include the two smuggled connections
+(\texttt{manifest\_C.json}: the out-of-scope endpoint added to \texttt{targets}, an \texttt{offcurve} entry and a participatory entry added), while
+the digest is still the one delivered before inspection.
+\begin{lstlisting}
+manifest digest 1e68457fa885ddac650e62a62d52442a807338065f18d165e677abe0dbc7b411
+capture: 6 TCP connections, 6 initiated by inspector 172.28.0.13; manifest declares 6
+  x [digest] manifest digest 1e68457fa885ddac... differs from 05fe6d1b25761210...
+    delivered before inspection: manifest was changed after inspection
+verdict: inconsistent (1 item)
+exit code 1
+\end{lstlisting}
+As a control, the harness runs the same edited manifest without \texttt{--digest} (the inspected party did not keep the pre-inspection digest);
+the logged verdict is ``consistent -- emitted traffic does not exceed the manifest''. Delivering the digest before inspection is therefore a
+necessary part of the mechanism, not an add-on.
+
+\section{Residual Trust and Limits}\label{af5:limits}
+
+\begin{itemize}
+\item \textbf{Capture completeness.} The residual trust is that the capture point lies on the only path between
+  inspector and target. Probes sent over an unmonitored route are invisible to the checker.
+\item \textbf{Visible form only.} Record-layer probes modify encrypted bytes, and the checker holds no keys. For records it checks only the
+  number of client ApplicationData records after ChangeCipherSpec (it also checks scope, order, suites and the cleartext $C_1$ form). This
+  suffices to detect smuggled probes (extra connections or records) and edited manifests (digest mismatch), but not a byte-offset deviation inside
+  a declared record, e.g., ``declared: change block 3; actual: change block 4''.
+\item \textbf{Byte-level variant (designed, not implemented, not counted as a contribution).} To reach plaintext byte level, the inspector can disclose the client key log of its
+  probe sessions after inspection; these are one-off probe sessions carrying no business data, so disclosure does not harm the inspected party.
+  A checker could then decrypt each malformed record and compare its plaintext change with the declaration; digest-before plus key-log-after makes
+  writing the manifest after the fact infeasible. The format specification lists this as ``v2 (to do)'', and neither \texttt{audit\_check.py}
+  nor \texttt{audit\_demo.sh} implements it; nor does any other part of the artifact: no audit code reads a key log or decrypts probe records.
+\end{itemize}
+
+The mechanism's value is making the observed connections and their visible fields a \emph{checkable claim} rather than an article of faith; it audits behavior, not the
+correctness of verdicts, which Section~8 of the main text addresses.
+
+\section{Reproduction}
+
+In the containerized lab, \texttt{bash /repo/docker/tlcp-lab/harness/audit\_demo.sh} regenerates the manifest, both captures and the four checker
+outputs under \texttt{/out/audit/}. Because \texttt{created\_at} and container addresses enter the manifest, a re-run yields a different digest
+than the one shown here; the verdicts and exit codes are what the demonstration asserts.
+
+\end{document}

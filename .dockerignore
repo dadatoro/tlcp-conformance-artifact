@@ -1,0 +1,20 @@
+# Build context = repository root. Whitelist only what the Dockerfiles COPY.
+*
+!docker/tlcp-lab/vendor/
+!docker/tlcp-lab/targets/
+!docker/tlcp-lab/harness/
+!tools/padding_oracle/positive_control/apply_fault.py
+!tools/padding_oracle/positive_control/gotlcp_po_server.go
+!tools/msverify/remote/gotlcp_keylog_peer.go
+!tools/c1_probe/c1inject.go
+!tools/c1_probe/apply_c1.py
+!tools/c1_probe/c1dbg.go
+!tools/c1_probe/gotlcp_c1_client.go
+!tools/padding_oracle/craft/pocraft.go
+!tools/padding_oracle/craft/apply_pocraft.py
+!tools/padding_oracle/craft/gotlcp_po_craft_client.go
+!tools/hello_profile/helloprofile.go
+!tools/hello_profile/apply_hello.py
+!tools/padding_oracle/craft/make_tls12_overlay.py
+!tools/padding_oracle/craft/tls12_po_craft_client.go
+**/__pycache__

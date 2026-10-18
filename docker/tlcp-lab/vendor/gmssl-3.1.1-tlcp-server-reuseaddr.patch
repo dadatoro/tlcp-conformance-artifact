@@ -1,0 +1,14 @@
+--- a/tools/tlcp_server.c	2026-09-30 01:47:48.662088346 +0800
++++ b/tools/tlcp_server.c	2026-09-30 01:47:48.673088346 +0800
+@@ -134,6 +134,11 @@
+ 		error_print();
+ 		return 1;
+ 	}
++	{	/* [CRYPTOIMPL tlcp-lab] SO_REUSEADDR：握手失败即退出的进程被循环拉起时，
++		   避免 TIME_WAIT 导致 bind 失败。只改 demo 工具的监听套接字，不改库与密码逻辑。 */
++		int on = 1;
++		setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, (const char *)&on, sizeof(on));
++	}
+ 	server_addr.sin_family = AF_INET;
+ 	server_addr.sin_addr.s_addr = INADDR_ANY;
+ 	server_addr.sin_port = htons(port);

@@ -1,0 +1,9 @@
+{
+  "t24_sm2_mutants": 11,
+  "z3_complete_rules": 10,
+  "z3_exclusive_pairs": 15,
+  "z3_exclusive_with_fd": 7,
+  "z3_exclusive_no_fd": 8,
+  "selftest_full_s": 3.84,
+  "oracle_backends_consistent": null
+}

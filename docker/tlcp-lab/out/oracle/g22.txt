@@ -1,0 +1,4 @@
+  gv01_cert_sig_oracle_valid.pcap      G22=confirmed（期望 confirmed） 后端=['gmssl-ssh:3.1.1', 'openhitls-ssh:0.4.0', 'tongsuo-ssh:8.4.0']
+  gs08_cert_point_anomaly.pcap         G22=finding  （期望 finding  ） 后端=['gmssl-ssh:3.1.1', 'openhitls-ssh:0.4.0', 'tongsuo-ssh:8.4.0']
+  gs08b_cert_point_compressed.pcap     G22=finding  （期望 finding  ） 后端=['gmssl-ssh:3.1.1', 'openhitls-ssh:0.4.0', 'tongsuo-ssh:8.4.0']
+G22_OK

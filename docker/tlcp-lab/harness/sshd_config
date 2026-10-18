@@ -1,0 +1,22 @@
+# tlcp-lab harness sshd：只允许 checker 用户、只允许公钥
+Port 22
+ListenAddress 0.0.0.0
+HostKey /etc/ssh/keys/ssh_host_ed25519_key
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AllowUsers checker
+# 公钥由入口脚本从只读挂载复制到这里（root 属主、0644），避开 Windows 绑定挂载的权限问题
+AuthorizedKeysFile /etc/ssh/authorized_keys/%u
+AllowTcpForwarding no
+AllowAgentForwarding no
+X11Forwarding no
+PermitTunnel no
+GatewayPorts no
+PermitUserEnvironment no
+UsePAM no
+PrintMotd no
+LogLevel VERBOSE
+Subsystem sftp internal-sftp

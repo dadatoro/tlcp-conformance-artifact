@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\sloppy
+\newcommand{\Clause}{\paragraph{Clause(s).}}
+\newcommand{\Issue}{\paragraph{Issue.}}
+\newcommand{\Impl}{\paragraph{What implementations do.}}
+\newcommand{\Interp}{\paragraph{Our interpretation.}}
+\newcommand{\Rec}{\paragraph{Recommended clarification.}}
+
+\title{Additional file 6:\\Clarifications Recommended for GB/T 38636 and Related Standards}
+\author{Accompanies the manuscript\\ ``Evidence-grounded Conformance Checking of TLCP Implementations\\
+for On-site Cryptographic Inspection''\\
+submitted to \emph{Cybersecurity} (authors withheld for double-anonymous review)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Scope}
+
+Turning clauses of GB/T 38636-2020 into decidable criteria tests the clauses word by word. This file records the places where
+the text could not directly support a verdict, or where implementers have to rely on their own reading. Sections~1--8 are the eight clarifications
+of Section~10.2 of the main text, which discusses three of them (items (i)--(iii) there = Sections~2, 5 and 8 here) and lists the others. Section~9 lists textual errata.
+Sections~10 and~11 cover two further items that the main text mentions only in passing: the ClientHello structure in GB/T 38636-2020
+versus GM/T 0024-2023, and the SM2 user identifier.
+
+Each section gives the clause(s), the issue, what the implementations we measured do (only where we measured it), our interpretation
+where a requirement had to be derived rather than read, and a recommended clarification. The recommendations are offered for future
+revisions to reduce common-mode deviations, not to judge any implementation. Suggested wording is a starting point, not proposed
+standard text. Implementation versions are those of Section~9.1 of the main text: Tongsuo 8.4.0 and 8.5.0-pre2, GoTLCP v1.5.0,
+openHiTLS (commit 93c13fa) and GmSSL 3.1.1. All measurements come from our laboratory.
+
+\section{On-Wire Encoding of Key-Exchange Parameters}\label{sec:enc}
+
+\Clause GB/T 38636-2020 \S6.4.5.4 (ServerKeyExchange) and \S6.4.5.8 (ClientKeyExchange); GB/T 35276-2017, to which both clauses
+delegate the SM2 key-exchange parameters; RFC~4492 \S5.4 (not cited by GB/T 38636).
+
+\Issue Two separate questions arise, and they have different answers.
+\begin{enumerate}[leftmargin=*]
+\item \emph{Inner prefix of the point.} Whether the elliptic-curve point carries a one-byte inner length prefix on the wire is answered
+  by no document in the reference chain. \S6.4.5.4 and \S6.4.5.8 refer to GB/T 35276-2017 for the format, but GB/T 35276-2017
+  defines data only in ASN.1 and not in the presentation language that TLCP uses. Its \S7.1 gives the content of an SM2 public key
+  ($04\|X\|Y$, 65 bytes) but not how that content is framed inside a TLCP message.
+\item \emph{Outer vector prefix of ClientECDHEParams.} This one is stated. In \S6.4.5.8 the ECDHE branch of ClientKeyExchange is
+  \texttt{opaque ClientECDHEParams<1..2\^{}16-1>}, a variable-length vector with a \emph{two-byte} length prefix. In \S6.4.5.4, by
+  contrast, the server's \texttt{ServerECDHEParams params} is embedded as a bare structure without a length prefix.
+\end{enumerate}
+
+\Impl On the inner prefix, the implementations we measured write the point with a one-byte length (0x41) followed by the
+65-byte point, which is the convention of RFC~4492 \S5.4. On the outer prefix, Tongsuo omits the two-byte prefix (reported by a third
+party as Tongsuo issue \#838), and the GoTLCP v1.5.0 client also omits it by default, while the GoTLCP server accepts both forms
+(Section~10.1 and Table~8 of the main text). In the captured sessions the ECDHE ClientKeyExchange body is 69 bytes beginning
+\texttt{03 00 29 41 04}: curve type, named curve, the one-byte point length and the point, with no leading two-byte vector length.
+The form required by \S6.4.5.8 would be 71 bytes, \texttt{00 45} followed by the same 69 bytes (Additional file~2, Section~4).
+Because two independent implementations share the deviation by default, handshakes between them succeed and do not reveal it.
+
+\Interp \emph{(Conjecture; we cannot confirm the cause.)} The omission may come from the asymmetry within the same clause pair: the
+server's ServerECDHEParams is bare while the client's ClientECDHEParams is a prefixed vector. In addition, the missing prefix carries
+the same value as the length field of the handshake header and is easily taken as redundant.
+
+\Rec Give the on-wire byte format of the key-exchange parameters directly in GB/T 38636, or cite RFC~4492 \S5.4 explicitly; note at
+\S6.4.5.8 that ClientECDHEParams, unlike ServerECDHEParams in \S6.4.5.4, carries a two-byte vector length; and add a complete
+encoding example. A possible note:
+\begin{quote}
+In the ECDHE branch, ClientECDHEParams is a vector and is preceded by a two-byte length. Unlike ServerECDHEParams in ServerKeyExchange,
+which is not length-prefixed, the length field is present even though the handshake header also gives the message length.
+\end{quote}
+In addition, state the inner format of the point explicitly, for example a one-byte length followed by the uncompressed point
+$04\|X\|Y$ as in RFC~4492 \S5.4, and give a complete encoded example.
+
+\section{SM2 Initiator and Responder in ECDHE Suites}\label{sec:role}
+
+\Clause GB/T 32918.3-2016 (SM2 key exchange between users A and B); GB/T 35276-2017 \S9.6, through which TLCP uses it;
+GB/T 38636-2020 \S6.4.5.4 and \S6.4.5.8, which delegate the ECDHE parameters to GB/T 35276-2017.
+
+\Issue The SM2 key exchange of GB/T 32918.3 distinguishes user A from user B, and the two computations are not symmetric. GB/T 38636
+does not state which TLCP party is A. The open-source community raised the same gap: TLCP refers ECDHE to GB/T 35276 but gives no
+provisions for the parameters of SM2 key agreement, so the correctness and interoperability of implementations are hard to verify
+(GoTLCP issue~\#4, \url{https://github.com/Trisia/gotlcp/issues/4}).
+
+\Impl In the ECDHE handshakes of Section~9.3 of the main text, recomputation with the server as A and our client as B closed
+against the server's Finished. The mutation that swaps A and B fails closure. The assignment agrees with every ECDHE closure we
+observed.
+
+\Interp \emph{(Derived, not stated in any standard.)} We take the party that sends its ephemeral public key first as A. In TLCP the
+first ephemeral key appears in ServerKeyExchange, so the server is A and the client is B (Section~5.1 of the main text). This agrees
+with all measured closures and with the role-reversal mutation, but it is our derivation.
+
+\Rec State the role assignment explicitly at \S6.4.5.4 or \S6.4.5.8. If the derived assignment is the intended one, a possible note:
+\begin{quote}
+In ECDHE suites the server acts as initiator A and the client as responder B of the SM2 key exchange (GB/T 32918.3; see GB/T 35276
+\S9.6). The server's ephemeral public key in ServerKeyExchange is $R_A$; the client's ephemeral public key in ClientKeyExchange is $R_B$.
+\end{quote}
+
+\section{Key-Block Segment Lengths}\label{sec:keyblock}
+
+\Clause GB/T 38636-2020 \S6.5.2.
+
+\Issue \S6.5.2 fixes only the order in which the key block is split: client write MAC secret, server write MAC secret, client write
+key, server write key, client write IV, server write IV. The lengths are ``determined by the selected cryptographic algorithm'' and no
+values are given, so lengths such as the IV length of GCM suites must be inferred by each implementer.
+
+\Impl The checker takes the segment lengths from the negotiated suite. With these lengths, the recomputed working keys closed against
+the target's Finished in the ECC and ECDHE handshakes with CBC and GCM suites of Section~9.3 of the main text. The numeric values
+are therefore those used by the measured implementations, not values read from the standard.
+
+\Rec Give, for each cipher suite of the suite table in \S6.4.5.2.1, the length of each key-block segment (MAC secret, write key, IV),
+or a rule for looking them up, together with one worked key-block derivation.
+
+\section{Handling When a ``Shall Check'' Requirement Fails}\label{sec:check}
+
+\Clause GB/T 38636-2020 \S6.4.5.8 (version number in the pre-master secret); \S6.3.3.4.3 (record-layer padding).
+
+\Issue \S6.4.5.8 requires the server to check that the version number in the pre-master secret matches the one sent in the client
+hello, but does not say what to do when the check fails: whether to continue with a random value so as not to reveal the outcome of the
+check, or which alert to send. \S6.3.3.4.3 does specify the alert for padding failures (\texttt{bad\_record\_mac}) and can serve as a
+model, but it says nothing about the rest of the connection handling.
+
+\Impl We did not measure behaviour on a failed version check. For padding (Section~9.3 of the main text), stock GoTLCP, Tongsuo
+8.4.0, Tongsuo 8.5.0-pre2 and openHiTLS answered every error case with a fatal \texttt{bad\_record\_mac} followed by connection
+closure. GmSSL 3.1.1 sent no alert and did not close the connection for all four error cases within the 2\,s observation window
+of our harness, nor within extended windows of 10\,s and 30\,s; within those windows this is a violation of the alert requirement of \S6.3.3.4.3 (the clause sets no deadline), and because all
+error cases produced the same observed response, no difference was observed in the measured response classes (Section~9.3
+of the main text).
+
+\Interp \S6.3.3.4.3 states the alert type only. Our second verdict level (whether padding and MAC failures produce the same set of
+observed response signatures, Section~6.1 of the main text) goes beyond the text: it is the security purpose of a uniform alert, not a stated requirement.
+
+\Rec For each ``shall check'' requirement, state the handling on failure. For \S6.4.5.8: whether processing continues with a random
+pre-master secret and which alert, if any, is sent. For \S6.3.3.4.3, a possible addition:
+\begin{quote}
+When padding is found to be invalid, the receiver shall send a fatal \texttt{bad\_record\_mac} alert. Apart from the alert type, the
+subsequent handling of the connection shall not differ observably between a padding failure and a MAC failure.
+\end{quote}
+
+\section{Validation of Received Points in the Protocol Standard}\label{sec:point}
+
+\Clause GB/T 32918.4-2016 \S7.1, decryption step B1; GB/T 32918.3-2016 \S6.1, steps B5 and A6; GB/T 38636-2020 \S6.4.5.4 and
+\S6.4.5.8.
+
+\Issue GB/T 32918.4 step B1 requires the decrypting party to check that the point $C_1$ taken from the ciphertext satisfies the curve
+equation, and to report an error and stop otherwise. GB/T 32918.3 \S6.1, steps B5 and A6, requires the responder and the initiator
+respectively to check that the received ephemeral keys $R_A$ and $R_B$ satisfy the curve equation, and the exchange fails otherwise.
+GB/T 38636 restates neither. For the ECC branch, \S6.4.5.8 says only that the server, on receiving the encrypted pre-master secret,
+decrypts it with the corresponding private key. Moreover, \S6.4.5.4 and \S6.4.5.8 state explicitly that, for SM2, the first parameter
+(ECParameters) is ignored or not checked, so the receiver is not required to check the curve identifier.
+
+\Impl For $C_1$ in the ECC branch (Section~9.3 and Table~6 of the main text): removing the point check from GoTLCP makes the
+order-two probe succeed, so that positive control does not perform B1; Tongsuo 8.4.0 performs B1 (library-level evidence);
+Tongsuo 8.5.0-pre2, openHiTLS and GmSSL 3.1.1 show no violation; for stock GoTLCP the probe is undecidable. Receiver validation of
+the peer's ephemeral key in the ECDHE branch, and the handling of a mismatched curve identifier, were not measured
+(Section~11 of the main text).
+
+\Rec Cite the point-validation steps of GB/T 32918.4 (B1) and GB/T 32918.3 (B5, A6) at the clauses where points are received, and
+specify the handling when the curve identifier does not match. Since protocol implementers often call a cryptographic library without
+rereading the primitive standard, the protocol text is where this requirement is most likely to be read.
+
+\section{Separating Requirements from Descriptions}\label{sec:modal}
+
+\Clause GB/T 38636-2020 \S6.4.5.3 (Server Certificate) and Table~3.
+
+\Issue \S6.4.5.3 states ``server certificates: signing certificate first, encryption certificate second'' without a modal verb.
+Read with its context, it admits more than one conformant reading (an ordering convention, or a requirement). Descriptive prose without
+modality that admits more than one conformant reading, as here, does not ground a non-conformant verdict alone; normative structure
+definitions do.
+
+\Impl This item concerns what a criterion may rest on, not implementation behaviour. For the check that both certificates are present,
+we rely instead on the modal requirement in Table~3 of GB/T 38636-2020 that the public key of the encryption certificate shall be
+used (Section~7.3 of the main text). The ordering sentence is not used as a mandatory basis on its own.
+
+\Rec Use ``shall'' / ``shall not'' consistently for every requirement that bears on implementation correctness, so that a reader can
+tell a requirement from a description.
+
+\section{Circular and Conflicting References among Certificate-Format Standards}\label{sec:certfmt}
+
+\Clause GM/T 0015-2012 and GM/T 0015-2023 (\S5.2.3.7 and Tables C.3/C.4, AlgorithmIdentifier of the SM2 public key);
+GM/T 0010-2023.
+
+\Issue GM/T 0015-2012 leaves an unreplaced placeholder reference in the AlgorithmIdentifier of SM2 public keys, and its normative
+and informative annexes give conflicting algorithm identifiers. GM/T 0015-2023 refers to GM/T 0010 instead and lists both identifiers
+(\texttt{id-ecPublicKey}, 1.2.840.10045.2.1, and the SM2 identifier 1.2.156.10197.1.301) as valid values, while GM/T 0010 refers back
+to GM/T 0015.
+
+\Impl Both encodings exist in practice. As a consequence, no criterion requiring one specific identifier can be sound; a criterion
+accepting either of the two remains possible.
+
+\Rec Define the AlgorithmIdentifier of SM2 public keys in one document, remove the circular reference, and state whether both
+identifiers are permitted.
+
+\section{Field Order of GenericBlockCipher}\label{sec:fieldorder}
+
+\Clause GB/T 38636-2020 \S6.3.3.4.3 (\texttt{GenericBlockCipher} structure and item f), \emph{Padding}).
+
+\Issue The \texttt{GenericBlockCipher} structure in \S6.3.3.4.3 lists \texttt{padding\_length} before \texttt{padding}, whereas TLS
+(RFC~2246 \S6.2.3.2) places the length byte last. Well-formed records are byte-identical under both readings, because each padding byte
+equals the length; malformed records are not, since the two readings take the length from different bytes.
+
+\Impl In the deterministic padding cases (Section~9.3 of the main text), every measured implementation accepted the records built in
+the TLS order (\texttt{none} and \texttt{maxpad}).
+
+\Interp \emph{(Interpretive choice.)} The checker follows the TLS order: its ground-truth padding test reads the length $L$ from the last
+plaintext byte and requires the last $L+1$ bytes to equal $L$ (\texttt{tools/padding\_oracle/analyze\_batch.py}, \texttt{tls\_padding\_ok}).
+Proposition~3 of the main text depends on this reading (Additional file~4).
+
+\Rec State the byte order of \texttt{padding} and \texttt{padding\_length} explicitly, or align the structure with TLS.
+
+\section{Textual Errata in GB/T 38636-2020}\label{sec:errata}
+
+The following inconsistencies in the text could be corrected together with the items above.
+\begin{itemize}[leftmargin=*]
+\item The structure names ServerECDHEParams and ClientECDHEParams differ by one letter from the names at their closing braces,
+  ServerECDHParams and ClientECDHParams.
+\item In \S6.4.5.4, \texttt{signed\_params} is misspelt once as \texttt{singed\_params}.
+\item In the same clause, the statement that the server's public key need not be exchanged is inconsistent with the presence of the
+  field \texttt{ECPoint public} in the structure.
+\end{itemize}
+
+\section{ClientHello Extensions: GB/T 38636-2020 versus GM/T 0024-2023}\label{sec:ext}
+
+\Clause GB/T 38636-2020 \S6.4.5.2.1 (ClientHello) and \S6.4.5.2.2 (ServerHello); GM/T 0024-2023 \S6.4.5.2.3 (Hello extensions).
+
+\Issue In GB/T 38636-2020 the ClientHello structure closes immediately after \texttt{compression\_methods}, and the ServerHello after
+\texttt{compression\_method}; neither has an extensions field, and the standard defines no extension mechanism. GM/T 0024-2023 adds
+optional Hello extensions (among them \texttt{supported\_groups} and \texttt{signature\_algorithm}). The two standards are therefore
+inconsistent on the structure of the ClientHello, and neither says how an implementation of one should treat a Hello built according to
+the other.
+
+\Impl GmSSL 3.1.1's TLCP server rejects any ClientHello that carries extensions. This is consistent with GB/T 38636-2020 having no
+extensions field, and is not a non-conformance with that standard. In our capture, the inspector client's ClientHello, which carried
+\texttt{supported\_groups} and \texttt{signature\_algorithm} as allowed by GM/T 0024-2023, was rejected at the first message with an
+\texttt{unexpected\_message} alert, while a Tongsuo client's ClientHello reached CertificateRequest; the only structural difference
+between the two ClientHello messages was the presence of extensions.
+The alert was fatal \texttt{unexpected\_message} (10); the lab log of the baseline handshake with the extension-bearing
+(GM/T 0024-2023) profile records the same rejection, and the one with the strict profile records success.
+Once the checker's client used the strict Hello profile (no extensions), all 9 tested endpoints, including GmSSL, negotiated
+(Section~9.1 of the main text). The benchmark also contains TLCP sessions that carry extensions, which the checker classifies as a
+separate profile.
+
+\Interp The rejection reflects the difference between the two standards, not a defect of either party. An inspector that must work
+with both kinds of implementation has to choose its Hello form per target; the checker tries the strict form first and falls back to the
+GM/T 0024-2023 form, and records which one was used.
+
+\Rec State the relationship between the two standards: whether a GB/T 38636-2020 server should accept, ignore or reject data after
+\texttt{compression\_methods}, and whether a client following GM/T 0024-2023 should be able to omit extensions when talking to a
+GB/T 38636-2020 server. A possible note:
+\begin{quote}
+GB/T 38636-2020 does not define a ClientHello extension mechanism. GM/T 0024-2023 adds optional extensions. An implementation that
+supports GM/T 0024-2023 should also be able to send and accept a ClientHello without extensions.
+\end{quote}
+
+\section{SM2 User Identifier}\label{sec:id}
+
+\Clause GB/T 35276-2017 Chapter~10 (default user identifier) and \S8.1 (computation of $Z$ from the identifier);
+GB/T 38636-2020 \S6.4.5.4 and \S6.4.5.9 (handshake signatures); GB/T 35276-2017 \S9.6 (key exchange).
+
+\Issue SM2 signatures and SM2 key exchange take the user identifier as input. GB/T 35276-2017 Chapter~10 gives a default
+(16 bytes, ASCII \texttt{1234567812345678}) to be used ``in the absence of a special agreement''. TLCP does not send the identifier on the
+wire, and GB/T 38636 does not say which identifier the client and the server use for ServerKeyExchange and CertificateVerify signatures
+or for the ECDHE key exchange. A peer that observes the handshake cannot tell whether a special agreement is in force.
+
+\Impl Participatory verification and the passive signature checks assume the default (Sections~5.2 and~3.4 of the main text).
+All closures of Section~9.3 succeeded under this assumption, and the mutant that uses a non-default identifier fails closure. Because
+a non-default identifier also makes closure fail, a failed closure must rule out this assumption before any non-conformant verdict; for
+the same reason the ``fail'' branch of the passive signature checks carries a lower reliability level.
+
+\Interp That the measured implementations use the default is inferred from successful closure, not observed directly.
+
+\Rec State in GB/T 38636 which identifier each party uses for handshake signatures and for the ECDHE key exchange, for example by
+referring to the default of GB/T 35276-2017 Chapter~10 and saying whether any other value may be agreed out of band.
+
+\end{document}

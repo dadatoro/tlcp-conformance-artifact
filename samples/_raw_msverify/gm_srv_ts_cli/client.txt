@@ -1,0 +1,73 @@
+Can't use SSL_get_servername
+depth=1 C = CN, CN = ca
+verify error:num=19:self-signed certificate in certificate chain
+verify return:1
+depth=1 C = CN, CN = ca
+verify return:1
+depth=0 C = CN, CN = localhost
+verify return:1
+depth=1 C = CN, CN = ca
+verify error:num=19:self-signed certificate in certificate chain
+verify return:1
+depth=1 C = CN, CN = ca
+verify return:1
+depth=0 C = CN, CN = localhost
+verify return:1
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:C = CN, CN = localhost
+   i:C = CN, CN = ca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 28 17:18:46 2026 GMT; NotAfter: Sep 28 17:18:46 2027 GMT
+ 1 s:C = CN, CN = localhost
+   i:C = CN, CN = ca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 28 17:18:47 2026 GMT; NotAfter: Sep 28 17:18:47 2027 GMT
+ 2 s:C = CN, CN = ca
+   i:C = CN, CN = ca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 28 17:18:46 2026 GMT; NotAfter: Sep 25 17:18:46 2036 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBRzCB7qADAgECAg0Ani1qJ4tFOQ8VFs2fMAoGCCqBHM9VAYN1MBoxCzAJBgNV
+BAYTAkNOMQswCQYDVQQDEwJjYTAeFw0yNjA5MjgxNzE4NDZaFw0yNzA5MjgxNzE4
+NDZaMCExCzAJBgNVBAYTAkNOMRIwEAYDVQQDEwlsb2NhbGhvc3QwWTATBgcqhkjO
+PQIBBggqgRzPVQGCLQNCAATwsps4whC3mpagksWtAQP8hcpLLw/cKzo8riTNeij3
+FoPSOnkqyG79G1ZzbXGpI6o1m3O6VnBl5DV2U8Q6gvzIoxIwEDAOBgNVHQ8BAf8E
+BAMCB4AwCgYIKoEcz1UBg3UDSAAwRQIhANN2gVp25fwrluwq+jaIpW/he04NTsvb
+pAjzhhUGPg5oAiBn0rfJ9zIoIkmC6kEGNlJM+fyroADRrzfXFvhxzXxM5Q==
+-----END CERTIFICATE-----
+subject=C = CN, CN = localhost
+issuer=C = CN, CN = ca
+---
+No client certificate CA names sent
+Peer signing digest: SM3
+Peer signature type: SM2
+---
+SSL handshake has read 1253 bytes and written 309 bytes
+Verification error: self-signed certificate in certificate chain
+---
+New, NTLSv1.1, Cipher is ECC-SM2-SM4-CBC-SM3
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : NTLSv1.1
+    Cipher    : ECC-SM2-SM4-CBC-SM3
+    Session-ID: 
+    Session-ID-ctx: 
+    Master-Key: 9E0909DD9B26AE471C17E6F41C45C2BEFAF0F6C21D8D8CC0017B10158DD08816A56208DBD2D2691E657D6C942708C9C7
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1790615930
+    Timeout   : 7200 (sec)
+    Verify return code: 19 (self-signed certificate in certificate chain)
+    Extended master secret: no
+    QUIC: no
+---
+DONE

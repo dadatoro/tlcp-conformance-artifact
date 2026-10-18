@@ -1,0 +1,989 @@
+% =====================================================================
+%  G 组 —— 国密传输协议（TLCP / GM/T 0024-2023 / RFC 8998）
+%
+%  设计纪律与 D/C 组一致：
+%   * 一切结论以正向可观测事实触发，否定只用于"已确认可观测但确实缺失"；
+%   * 每条否定字面量前必有 observed(...) 或等价的可观测性前提；
+%   * 剖面前提放在规则体首位，先收窄适用域再判定。
+%
+%  为什么剖面必须是规则的一等前提：同一个套件属性在不同规范下含义不同。
+%  ECC_SM4_CBC_SM3 的 aead=0、pfs=0 是客观事实，但 GB/T 38636-2020 表 2
+%  明确定义了这两类套件，选用它们并不构成规范违规——把 D04/D06 直接套上去
+%  是适用域的范畴错误。故国密侧另设 G15/G16，**规则头是 weakness 而非
+%  finding**：合规但安全属性弱，与违规分开计分母（见本体 weakness 谓词）。
+%
+%  ⚠ 这句注释曾长期停留在"另设 G15/G16 作为策略建议（advisory）"，而
+%  G15/G16 当时根本不存在于规则集中。注释写下了承诺、实现没跟上，
+%  于是读代码的人会以为已经覆盖。这与"门禁看起来在工作、其实没在工作"
+%  是同一类失效，只是载体从断言换成了注释。现已补实现，并加了一条门禁
+%  （verify.py T18）：凡注释里出现的规则编号，都必须真的存在。
+%  另：advisory 在 rule_meta.json 里是**条款溯源成熟度标记**（绑定条款
+%  尚未核对原文时必须标），不是"软告警"，当时那句话连术语也用错了。
+%
+%  P0 阶段先实现 G01/G02/G13/G14 与 U12：它们只依赖剖面分流与参数封闭集，
+%  不需要 TLCP 握手解析，因而不被 Tongsuo 环境阻塞。
+% =====================================================================
+
+% ---- 策略事实 -------------------------------------------------------
+min_sm2_bits(256).
+required_sig_scheme("tls13_sm", "0x0708").
+
+% TLCP 中要求端实体证书为 SM2 证书的密钥交换分支。
+% IBC / IBSDH 走 SM9 标识密码体制，**不在此列**——把它们列进来会对
+% 合规的 SM9 会话报出"证书公钥不是 SM2"，而那恰恰是设计如此。
+% RSA 分支同理：GB/T 38636-2020 表 2 定义了 RSA_SM4_* 套件。
+sm2_cert_branch("ECC").
+sm2_cert_branch("ECDHE").
+
+% GM/T 0015-2023 表 C.3 / C.4 的逐位规定，原样转写成策略表。
+% 写成表而不是把位名硬编进规则里：表是条款的直接转写，读的人能对上原文；
+% 将来标准改版只动表。2012 版与 2023 版在这两组置位上完全一致，
+% 唯一差异是签名证书的 decipherOnly（2012=0，2023 未规定）——
+% **故意不列入禁止集**，无规范依据的位不判。
+%
+% 每条带一句**完整的结论文本**，而不只是位名。Datalog 没有字符串拼接
+% （这也是 num_label 维度表存在的原因），若让规则把裸位名当 detail 输出，
+% 结论消息就会变成孤零零的 "dataEncipherment" ——报告和界面上等于没说。
+sign_cert_forbidden_ku("keyEncipherment",
+  "签名证书置了 keyEncipherment 位；GM/T 0015 表 C.3 规定签名证书该位为 0").
+sign_cert_forbidden_ku("dataEncipherment",
+  "签名证书置了 dataEncipherment 位；GM/T 0015 表 C.3 规定签名证书该位为 0").
+sign_cert_forbidden_ku("keyAgreement",
+  "签名证书置了 keyAgreement 位；GM/T 0015 表 C.3 规定签名证书该位为 0").
+sign_cert_forbidden_ku("keyCertSign",
+  "签名证书置了 keyCertSign 位；终端实体证书不得具备证书签发能力").
+sign_cert_forbidden_ku("cRLSign",
+  "签名证书置了 cRLSign 位；终端实体证书不得具备黑名单签名能力").
+sign_cert_forbidden_ku("encipherOnly",
+  "签名证书置了 encipherOnly 位；GM/T 0015 表 C.3 规定签名证书该位为 0").
+
+enc_cert_required_ku("keyEncipherment",
+  "加密证书的 KeyUsage 未置 keyEncipherment 位；GM/T 0015 表 C.4 要求三个加密/协商位全置").
+enc_cert_required_ku("dataEncipherment",
+  "加密证书的 KeyUsage 未置 dataEncipherment 位；GM/T 0015 表 C.4 要求三个加密/协商位全置").
+enc_cert_required_ku("keyAgreement",
+  "加密证书的 KeyUsage 未置 keyAgreement 位；GM/T 0015 表 C.4 要求三个加密/协商位全置").
+
+enc_cert_forbidden_ku("digitalSignature",
+  "加密证书置了 digitalSignature 位；GM/T 0015 表 C.4 规定加密证书该位为 0").
+enc_cert_forbidden_ku("nonRepudiation",
+  "加密证书置了 nonRepudiation 位；GM/T 0015 表 C.4 规定加密证书该位为 0").
+enc_cert_forbidden_ku("keyCertSign",
+  "加密证书置了 keyCertSign 位；终端实体证书不得具备证书签发能力").
+enc_cert_forbidden_ku("cRLSign",
+  "加密证书置了 cRLSign 位；终端实体证书不得具备黑名单签名能力").
+
+% 承担终端实体职责的 TLCP 证书角色（链证书不在其列）
+terminal_cert_role("sign").
+terminal_cert_role("enc").
+
+% ---- （已删除）中间视图 cert_enc_usage / V04–V06 ----------------------
+% 2026-09-29 判据变异分析发现：三条子句整条删掉，全部门禁（含回归比对）都发现不了。
+% 核查结论：G05 早已改为按 GM/T 0015 表 C.4 逐位判定（enc_cert_required_ku 策略表），
+% 不再引用 cert_enc_usage，全规则库也无其它消费者——它们是孤儿视图，不是缺样本。
+% 原文存档于 _archive/20260929_orphan_views/。
+
+% ---- G01 剖面结构不一致（抗规避前置检查，与 P01 同一设计动机）-------
+%
+% 只看 ServerHello.legacy_version 会被 2 字节注入操纵：把 TLS 1.0 会话的
+% 该字段改成 0x0101，就能让它伪装成 TLCP 从而逃出 D 组的适用域。
+% 抽取层在信号冲突时把剖面判为 unknown 并发出 profile_conflict，
+% 于是所有带剖面前提的规则一并落入不可判定（U12），同时这里报出结构违规。
+%@ G01
+finding(S, "G01", "protocol_profile", D) :- profile_conflict(S, D).
+
+% ---- G02 服务端协商了客户端未提供的套件（跨剖面通用）----------------
+%
+% 闭世界否定，因此必须以"ClientHello 确实可观测"为前提；
+% 否则握手不完整时会凭空报出违规。
+%@ G02
+finding(S, "G02", C, N) :-
+    negotiated_suite(S, C, N), observed(S, "client_hello", "yes"),
+    !offered_suite(S, C, _).
+
+% =====================================================================
+%  G15 / G16 —— 合规但安全属性弱（规则头是 weakness，不是 finding）
+%
+%  这两条的判定对象与 D06 / D04 完全相同（pfs=0 / 非 AEAD），**结论类别却
+%  必须不同**。理由不在实现而在语义：GB/T 38636-2020 表 2 明定了
+%  ECC_SM4_* 与 SM4_CBC_* 套件，协商到它们不违反任何条款。把它们判成
+%  finding 等于把一个合法配置说成违规，会同时污染检出率分母与论文表述。
+%
+%  判据只用套件封闭集（表 2 逐行核对过、tier=registered/derived），
+%  **不外引 RFC 9325 等 TLS 侧建议**——那是跨规范外推，正是 G19 降到 SR-2
+%  的那类缺口。风险论述放在 rule_meta 的 impact 字段里，与判据严格分开。
+% =====================================================================
+
+% ---- G15 协商到无前向安全性的套件 -----------------------------------
+%
+% TLCP 的 ECC 分支由客户端用**服务端加密证书里的静态 SM2 公钥**加密预主
+% 密钥（§6.4.5.8），会话密钥的全部熵源都护在这一把长期私钥之下。RSA 分支
+% 同理。该私钥一旦在未来泄露，此前录下的全部流量都可离线解密。
+% ECDHE 分支不在此列（pfs=1），故本规则**直接读套件表的 pfs 位**而不是
+% 枚举分支名——分支名会随标准修订增加，pfs 位是逐条核对过的属性。
+%@ G15
+weakness(S, "G15", C, N) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    negotiated_suite(S, C, N), suite(C, N, _, _, _, _, _, _, _, 0, _).
+
+% ---- G16 协商到 CBC 分组模式套件（非 AEAD）---------------------------
+%
+% 判据是 enc_mode="CBC" 这一个可观测属性，**不是** "记录层采用
+% MAC-then-Encrypt"。后者虽然是 Lucky13 类攻击的前提，但我们手上的
+% GB/T 38636 条款抄录里没有可直接引用的记录层 MAC 顺序规定，
+% 拿未核对的条款去下结论正是溯源门禁要挡的事。
+% 用 enc_mode 而不是 aead 位：TLCP 只有 CBC 与 GCM 两类，点名 CBC 比
+% "非 AEAD" 更精确，也更贴近该风险的实际机制。
+%
+% ⚠ 本规则给出的是**风险暴露面**，不是漏洞确认。判定"该端点是否真的
+% 存在填充预言机"需要构造密文并测量时延差异，属主动测试，既在本方法的
+% 能力边界之外，也被采集规范 §1 明文禁止。论文中这两件事必须分开写。
+%@ G16
+weakness(S, "G16", C, N) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    negotiated_suite(S, C, N), suite(C, N, _, _, _, _, "CBC", _, _, _, _).
+
+
+% ---- G13 RFC 8998 套件用于非 TLS 1.3 版本（§3.1 MUST NOT）-----------
+%
+% 刻意不依赖 protocol_profile：剖面分流以版本字节为准，这类会话会被判为
+% tls 剖面。违规事实由"套件所属剖面"与"协商版本"直接比对得出，
+% 与剖面判定结果相互独立，这样即便剖面判错也不会漏掉这条。
+%@ G13
+finding(S, "G13", C, V) :-
+    negotiated_suite(S, C, _), suite_profile(C, "tls13_sm"),
+    negotiated_version(S, V, _), V != "TLS1.3".
+
+% ---- G14 RFC 8998 剖面 ClientHello 缺少强制项（§3.3.1.1 MUST）-------
+%
+% 三个变体都用闭世界否定，故都以 observed(...)="yes" 与
+% "扩展块长度自洽" 为前提——扩展块不自洽时不能断言某项缺失。
+%@ G14
+finding(S, "G14", "supported_groups",
+        "RFC 8998 要求 ClientHello 的 supported_groups 必须包含 curveSM2") :-
+    protocol_profile(S, "tls13_sm", _),
+    observed(S, "client_hello", "yes"), !ext_list_incomplete(S, "client"),
+    !offered_group(S, "curveSM2", _).
+
+%@ G14b
+finding(S, "G14", "signature_algorithms",
+        "RFC 8998 要求 ClientHello 的 signature_algorithms 必须包含 sm2sig_sm3") :-
+    protocol_profile(S, "tls13_sm", _),
+    observed(S, "signature_schemes", "yes"),
+    !sig_scheme_offered(S, "client", "0x0708").
+
+%@ G14c
+finding(S, "G14", "key_share",
+        "RFC 8998 要求 ClientHello 的 key_share 必须包含 curveSM2 的 KeyShareEntry") :-
+    protocol_profile(S, "tls13_sm", _),
+    observed(S, "client_hello", "yes"), !ext_list_incomplete(S, "client"),
+    !key_share_group(S, "client", "curveSM2").
+
+% ======================================================================
+%  证书层（A-P1）—— G04–G10、G17
+%
+%  共同的设计约束有三条，每条都是踩过的坑：
+%
+%  1. **角色来自位置，不来自 KeyUsage。** GB/T 38636-2020 §6.4.5.3 规定
+%     Certificate 消息里第一张是签名证书、第二张是加密证书。若改用
+%     "按 KeyUsage 推角色"，G04/G05 就成了循环论证——先用 KeyUsage 定
+%     角色，再用角色去查 KeyUsage，任何样本都不可能违规。
+%  2. **每条闭世界否定前必有"该扩展确实存在"的正前提**（cert_key_usage_ext
+%     (F,1)）。KeyUsage 扩展缺席时，"某位未置"这句话没有意义：RFC 5280
+%     把用途不受限作为缺席的语义，不是"什么都不允许"。
+%  3. **OID 比对而非算法名比对。** 同一算法在不同库里名称不一（OpenSSL 把
+%     曲线 OID 1.2.156.10197.1.301 也显示成 "sm2"），只有 OID 是线上字节
+%     的直接映射。
+% ======================================================================
+
+% ---- G04 签名证书的 KeyUsage 置位不符 --------------------------------
+%
+% GM/T 0015-2023 表 C.3（规范性附录，关键项标识 TRUE）逐位规定：
+%   digitalSignature=1  nonRepudiation=1
+%   keyEncipherment=0   dataEncipherment=0  keyAgreement=0
+%   KeyCertSign=0       CRLSign=0           encipherOnly=0
+%   decipherOnly=—（2023 版未规定；2012 版为 0）
+%
+% 原先只查 digitalSignature 一位，是**漏报**：按标准，只置 digitalSignature
+% 而不置 nonRepudiation 的签名证书同样不合规。三个子句分别对应
+% "缺必需位"与"置了禁止位"两类偏离，证据落点不同，不合并。
+%@ G04
+finding(S, "G04", F, "签名证书的 KeyUsage 未置 digitalSignature 位") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F, "sign"), cert_key_usage_ext(F, 1),
+    !cert_key_usage(F, "digitalSignature").
+
+%@ G04b
+finding(S, "G04", F, "签名证书的 KeyUsage 未置 nonRepudiation 位") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F, "sign"), cert_key_usage_ext(F, 1),
+    !cert_key_usage(F, "nonRepudiation").
+
+% 置了标准规定为 0 的位。用策略表列举而不是逐位写规则：
+% 表一改，规则不用动；而且表本身就是条款的直接转写，读起来能对上原文。
+%@ G04c
+finding(S, "G04", F, MSG) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F, "sign"), cert_key_usage_ext(F, 1),
+    sign_cert_forbidden_ku(B, MSG), cert_key_usage(F, B).
+
+% ---- G05 加密证书的 KeyUsage 置位不符 --------------------------------
+%
+% GM/T 0015-2023 表 C.4：keyEncipherment=1、dataEncipherment=1、keyAgreement=1
+% **三位全置**，签名类位与证书签发类位全 0。
+%
+% 原先写的是"三者任一即可"，为的是同时容纳 ECC 分支（密钥传输）与 ECDHE 分支
+% （密钥协商）——那是在没有原文时的猜测，实际**大幅放宽**了判据：
+% 只置了 keyEncipherment 的证书拿去做 ECDHE 密钥协商，原写法检不出来。
+% 标准并不按分支区分，三位一律要求置位。
+%@ G05
+finding(S, "G05", F, MSG) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F, "enc"), cert_key_usage_ext(F, 1),
+    enc_cert_required_ku(B, MSG), !cert_key_usage(F, B).
+
+%@ G05b
+finding(S, "G05", F, MSG) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F, "enc"), cert_key_usage_ext(F, 1),
+    enc_cert_forbidden_ku(B, MSG), cert_key_usage(F, B).
+
+% ---- G18 缺少 KeyUsage 扩展（GM/T 0015 列为"必须的扩展"）------------
+%
+% 这条把原先的一个**空白**补上了：G04/G05 都以 `cert_key_usage_ext(F,1)`
+% 为闭世界前提，于是"根本不带 KeyUsage 扩展"的证书从两条规则里静静溜走。
+% 在 RFC 5280 下这是合理的（缺席即用途不受限），但 GM/T 0015 的规范性附录
+% 把 KeyUsage 列在**"必须的扩展"**之下、关键项标识 TRUE——国密剖面下
+% 缺席本身就是违规。前提仍然成立，只是缺席这件事另有一条规则接住。
+%@ G18
+finding(S, "G18", F, "国密终端实体证书缺少 KeyUsage 扩展（GM/T 0015 列为必须的扩展）") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F, R), terminal_cert_role(R),
+    cert_key_usage_ext(F, 0).
+
+% ---- G06 签名证书与加密证书未做密钥对分离 ---------------------------
+%
+% 判据是 SubjectPublicKeyInfo 的字节哈希，不是"公钥点相同"——SPKI 包含
+% 算法与曲线参数，两张证书即便点相同而参数编码不同，复用的也仍是同一把
+% 私钥。用整段 SPKI 比对既不漏也不会把编码差异误当成密钥不同。
+%@ G06
+finding(S, "G06", H, "签名证书与加密证书的 SubjectPublicKeyInfo 完全相同，密钥对未分离") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F1, "sign"), tlcp_cert_role(S, F2, "enc"),
+    cert_spki_hash(F1, H), cert_spki_hash(F2, H), F1 != F2.
+
+% 退化情形：服务端把同一张证书发了两遍。此时 F1 == F2，上面那条
+% 因 F1 != F2 不命中，必须单列——否则最严重的一种复用反而漏掉。
+%@ G06b
+finding(S, "G06", F, "签名证书与加密证书是同一张证书") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_cert_role(S, F, "sign"), tlcp_cert_role(S, F, "enc").
+
+% ---- G07 国密剖面下证书公钥不是 SM2 ---------------------------------
+%
+% 分两支写，因为"不是 SM2"有两种完全不同的形态，证据也落在不同的 OID 上：
+%   G07  —— 公钥是椭圆曲线密钥，但曲线不是 curveSM2（证据 = parameters 里的曲线 OID）；
+%   G07c —— 公钥根本不是椭圆曲线密钥，如 RSA（证据 = algorithm 里的算法 OID）。
+%
+% 早先只写了一条、且读的是 parameters：RSA 证书的 parameters 是 NULL 不是 OID，
+% 于是结论的 detail 是空串（报告里那一行是空白）；而 `{sm2, 无 parameters}`
+% 形式的 SM2 证书会被判成"公钥不是 SM2"，与 G10 说的"是 SM2，只是编码不合
+% GM/T 0015"当场自相矛盾。两支分开后，algorithm 位为 SM2 OID 的证书
+% 不再落入 G07，只由 G10 判编码形式。
+%@ G07
+finding(S, "G07", F, O) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, KX), sm2_cert_branch(KX),
+    cert(S, _, F, "leaf"), cert_key_oid(F, "1.2.840.10045.2.1", O),
+    O != "1.2.156.10197.1.301".
+
+%@ G07c
+finding(S, "G07", F, A) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, KX), sm2_cert_branch(KX),
+    cert(S, _, F, "leaf"), cert_key_oid(F, A, _),
+    A != "1.2.840.10045.2.1", A != "1.2.156.10197.1.301".
+
+% RFC 8998 §3.3.3：TLS 1.3 国密剖面同样要求证书公钥为 SM2。
+% 与 G07 分开写而不是并进剖面前提，是因为两者的条款出处不同：
+% 一个是 GB/T 38636，一个是 RFC 8998，证明树里要能指到各自的原文。
+%@ G07b
+finding(S, "G07", F, O) :-
+    protocol_profile(S, "tls13_sm", _),
+    cert(S, _, F, "leaf"), cert_key_oid(F, "1.2.840.10045.2.1", O),
+    O != "1.2.156.10197.1.301".
+
+%@ G07d
+finding(S, "G07", F, A) :-
+    protocol_profile(S, "tls13_sm", _),
+    cert(S, _, F, "leaf"), cert_key_oid(F, A, _),
+    A != "1.2.840.10045.2.1", A != "1.2.156.10197.1.301".
+
+% ---- G08 国密剖面下证书签名算法不是 SM2-with-SM3 --------------------
+%@ G08
+finding(S, "G08", F, O) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, KX), sm2_cert_branch(KX),
+    cert(S, _, F, "leaf"), cert_sig_oid(F, O, _),
+    O != "1.2.156.10197.1.501".
+
+% ---- G09 外层 signatureAlgorithm 与 tbsCertificate.signature 不一致 --
+%
+% RFC 5280 §4.1.1.2，**跨剖面通用**，不带剖面前提。两处不一致意味着
+% 签名覆盖的算法声明与验签方读到的算法声明不是同一个，是典型的
+% 签名算法替换攻击面。现有代码此前拿不到 tbs 内那一份，故检不出。
+%@ G09
+finding(S, "G09", F, O1) :-
+    cert(S, _, F, _), cert_sig_oid(F, O1, O2), O1 != O2.
+
+% ---- G10 已撤销 ------------------------------------------------------
+%
+% 原 G10 判"SPKI 的 algorithm 位为 SM2 OID 而非 id-ecPublicKey 即编码偏差"。
+% 核对原文后**这条判据不成立，整条规则撤下**：
+%
+%   * GM/T 0015-2012 正文 §5.2.3.7 把 SM2 的 AlgorithmIdentifier 外引到
+%     "GM/T CCCCC"——一个起草时**未替换的占位符**，正文没有可执行规定；
+%     其规范性附录表只列 1.2.156.10197.1.301，资料性附录 D.2 的编码实例
+%     却用 ecPublicKey。两个附录互相矛盾。
+%   * 现行的 GM/T 0015-2023（代替 2012 版）把 1.2.840.10045.2.1
+%     与 1.2.156.10197.1.301 **并列为 algorithm 位的合法取值**。
+%
+% 两种编码都不违规，再报"偏差"就是我们自己在造判据。
+% 编码形式仍作为事实 `cert_spki_form` 留在图谱里供复核层查看，
+% 但不再产生结论；这件事由 U19 显式声明为"标准二义，不判定"。
+% 这正是本方法该有的处理方式：把标准的模糊性说出来，而不是替它裁决。
+
+% ---- G17 SM2 公钥结构异常 -------------------------------------------
+%
+% 判据来自 **GB/T 35276-2017 §7.1（规范性正文）**：
+%   "SM2PublicKey 为 BIT STRING 类型，内容为 04‖X‖Y，其中 X 和 Y 分别标识
+%    公钥的 x 分量和 y 分量，其长度各为 256 位。"
+%
+% 这条来之不易：GM/T 0015 的两版都只在**资料性**附录的编码实例里体现过
+% 04||X||Y，规范性条款仅约束长度，本规则一度只能是 advisory。
+% 拿到 GB/T 35276 才发现国标的规范性正文写死了公钥内容的编码形式，
+% 于是压缩点(02/03)与混合点(06/07)在 SM2 下确定不合规。
+%
+% ⚠ 别指望第三方工具替这条判据背书：X9.62 允许混合点编码，OpenSSL 照收
+%   （实测 gs08 的 0x06 首字节，openssl 退出码 0）。不合规的是国密这一侧。
+%@ G17
+finding(S, "G17", F, D) :- cert(S, _, F, _), cert_key_anomaly(F, D).
+
+% 位长单列。GB/T 35276 §7.1 说 X、Y "其长度各为 256 位"（精确值），
+% 而 GM/T 0015 表 C.3/C.4 说"公钥至少 256 位"（下限）——两者问的不是同一件事：
+% 前者是 SM2 专用的数据格式规定，后者是证书格式标准里的强度下限。
+% 判"是不是合法的 SM2 公钥"以前者为准，故用 `!=` 而非 `<`。
+% `!cert_key_anomaly` 守卫避免与上一条重复报同一张证书。
+%
+% ⚠ 已知覆盖缺口：`classify_key` 对认得出的编码形式一律给 bits=256，
+%   认不出的会先落进 point_anomaly 被上一条接住，所以本子句目前**不可达**、
+%   无样本覆盖。留着是防御性的（将来若新增按曲线折算位长的路径），
+%   但不能声称它被验证过。
+%@ G17b
+finding(S, "G17", F, L) :-
+    cert(S, _, F, _), cert_pubkey(F, "SM2", B), min_sm2_bits(M), B != M,
+    !cert_key_anomaly(F, _), num_label(B, L).
+
+% ---- U 组扩展：把剖面带来的新边界说出来 -----------------------------
+
+% 剖面判不了时，宁可整体落入不可判定，也不能滑向某个更宽松的剖面。
+%@ U12
+undetermined(S, "all",
+  "协议剖面不可判定：版本、套件与扩展信号不足或相互矛盾，不按任一剖面的条款集判定") :-
+    protocol_profile(S, "unknown", _).
+
+% TLCP 剖面下没有 SNI，证书名称绑定类检查（C05/C08/C09）的前提不成立。
+% 这不是"没发现问题"，是观测不到判定所需的引用标识。
+%@ U13
+undetermined(S, "name-binding",
+  "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"), observed(S, "certificate_chain", "yes").
+
+% 常驻声明：被动分析器只看明文握手字节，不重算密钥派生。
+% 2026-10-17 修订：原文"本剖面仅完成 T0"会被读成"工具不做握手密码学重算"，
+% 与判据 I 冲突——判据 I 由独立工具 tools/msverify/ 以检查方自持的客户端秘密
+% 完成，不经过本分析器，本分析器也不读 keylog。文案据此改为说清分工。
+%@ U14
+undetermined(S, "G-group",
+  "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp").
+
+% 证书层能做到"读出每个字段并按条款比对"，做不到"验签"。这两件事的差距
+% 必须说出来：SM2 验签需要签名者标识 ID（进 Z 值），而该标识在流量里看不到——
+% 无特殊约定时取 GB/T 35276-2017 第 10 章的默认值 1234567812345678，
+% 而证书由 CA 签发时实际用的是哪个取决于该 CA 的实现选择。
+% 不是"暂时没做"，是 T0 观测层级上没有判据。
+% 2026-10-17 修订：原文把"握手中为 TLSv1.3+GM+Cipher+Suite"写进了 U15。该 ID 是
+% RFC 8998 为 TLS 1.3 CertificateVerify 规定的，只适用于 tls13_sm 剖面；
+% U15 只在 tlcp 剖面触发，且判的是证书签名而非握手签名，与之无关。
+%
+% 2026-09-28 起有一个例外：调用方若显式注册了验签预言机
+% （`cryptoimpl/oracle/`，见 docs/oracle-integration-design.md）且链里能
+% 找到签发者证书，`cert_sig_oracle` 会真正跑一次验签，此时改由 G22 给出
+% 结论，U15 让位。`!cert_sig_oracle(S, _, _, _, _, _)` 是会话级否定——只要
+% 本会话产生过**任意一条**该谓词的事实（哪怕 verdict 是 indeterminate 或
+% unavailable，哪怕只验了签名证书、加密证书没找到签发者）就不再声称
+% "完全没有判据"，因为确实跑过一次尝试。
+% ⚠ 这留下一个已知的、有意保留的空隙：verdict 为 indeterminate/unavailable
+% 时 G22 不产出任何结论（见下），U15 又被这里的否定挡住，该会话在
+% cert-crypto 这个 scope 上会同时缺少 undetermined 与 finding/confirmed。
+% 门禁需要显式断言这个空隙存在，不能假装它不存在。
+%@ U15
+undetermined(S, "cert-crypto",
+  "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    observed(S, "certificate_chain", "yes"),
+    !cert_sig_oracle(S, _, _, _, _, _).
+
+% ---- G22 证书链签名的外部预言机验签 ----------------------------------
+%
+% 覆盖链里**每一张非 CA 证书**——签名证书与加密证书各自独立判定，
+% Idx 与 `cert(S, Idx, F, _)` 的下标同一含义，不再假设只有下标 0
+% （签名证书）需要验（2026-09-28 当天第二次改动，此前漏了加密证书）。
+%
+% U15 声明的是"没有判据"；本条给的是"在一个写明的假设下有判据"，两者
+% 并存不互斥（见 cert_sig_oracle 的本体文档）。
+%
+% 多后端可能给出不一致的判定——2026-09-28 实测就抓到过 openHiTLS 默认
+% SM2 ID 与另外两库不同、导致真实合法链被判 invalid 的真实缺陷（M5 那侧
+% 已经踩过）。此处采用与 M5 `verify_against_trust_anchors()` 相同的
+% 优先级：**同一张证书（同一 Idx），只要有一个后端判 valid，就不产出
+% finding**——valid 判定不依赖签名者 ID 假设是否成立，可信；invalid
+% 判定依赖该假设，可能只是假设错了。反过来不成立：任一 invalid 都不足以
+% 压制其它后端给出的 valid。⚠ 这条优先级按 Idx 分别判断，不是整个会话
+% 共用一个优先级——签名证书判 invalid 不该被加密证书的 valid 压下去，
+% 反之亦然，两张证书是各自独立的判定对象。
+%
+% confirmed 分支的文案是**整条链**级别的宣称（"证书链签名已通过验证"），
+% 不区分是哪一张证书——`confirmed` 谓词本身没有 subject 字段可用（与
+% finding/weakness 不同），做不到像 finding 那样精确到某一张证书。因此
+% 必须有会话级否定守卫：链上只要有**任何一张**证书被判定为真正 invalid
+% （已按上面的同 Idx 优先级规则解出），就不能再声称"链签名已通过验证"，
+% 否则"签名证书签名坏了、加密证书签名是好的"这种会话会**同时**产出
+% G22 finding 与 G22 confirmed，报告层读起来自相矛盾——与 G19/G20 的
+% 会话级否定是同一个理由。
+%@ V16
+cert_sig_bad_session(S) :-
+    cert_sig_oracle(S, Idx, _, "invalid", _, _),
+    !cert_sig_oracle(S, Idx, _, "valid", _, _).
+
+% ---- U32  验签预言机给不出结论（2026-10-03，Z3 完备性证明找出的空隙）----
+% U15 的注释早写了"verdict 为 indeterminate/unavailable 时 G22 不出结论、U15 又被否定挡住，
+% 门禁需要显式断言这个空隙存在"——但没有任何门禁断言它，空隙就一直开着。
+% tools/formal/z3_complete.py 对 G22 给出的反例正是 verdict=unavailable。补上之后 G22 证毕。
+% 同一张证书只要有任一后端给出 valid 或 invalid，就已由 G22 的 finding/confirmed 接管。
+%@ U32
+undetermined(S, "cert-crypto",
+  "证书签名验签预言机对该证书给不出结论（后端返回 indeterminate 或 unavailable），证书签名是否成立不可判定") :-
+    cert_sig_oracle(S, Idx, _, "indeterminate", _, _),
+    !cert_sig_oracle(S, Idx, _, "valid", _, _), !cert_sig_oracle(S, Idx, _, "invalid", _, _).
+
+%@ U32
+undetermined(S, "cert-crypto",
+  "证书签名验签预言机对该证书给不出结论（后端返回 indeterminate 或 unavailable），证书签名是否成立不可判定") :-
+    cert_sig_oracle(S, Idx, _, "unavailable", _, _),
+    !cert_sig_oracle(S, Idx, _, "valid", _, _), !cert_sig_oracle(S, Idx, _, "invalid", _, _).
+
+%@ G22
+finding(S, "G22", F, Caveat) :-
+    cert(S, Idx, F, _),
+    cert_sig_oracle(S, Idx, _, "invalid", _, Caveat),
+    !cert_sig_oracle(S, Idx, _, "valid", _, _).
+
+%@ G22
+confirmed(S, "G22", "证书链签名已通过外部密码库验签预言机验证（签名者 ID 假设见 R78 文档）") :-
+    cert_sig_oracle(S, _, _, "valid", _, _),
+    !cert_sig_bad_session(S).
+
+% 标准本身二义时，把二义说出来，不要替标准裁决。
+% GM/T 0015-2023 的规范性附录把 id-ecPublicKey 与 SM2 OID 并列为 SPKI
+% algorithm 位的合法取值（2012 版更糟：正文是未替换的占位符 "GM/T CCCCC"，
+% 两个附录互相矛盾）。原 G10 曾按"必须 id-ecPublicKey"判违规，那是我们
+% 自己造了一条标准里没有的判据。撤下 G10，改为在此显式声明。
+%@ U19
+undetermined(S, "spki-encoding",
+  "SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不据此下合规结论") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    observed(S, "certificate_chain", "yes").
+
+% ---- G11 TLCP ECDHE ClientKeyExchange 缺向量长度前缀 (Issue #838) ---
+%
+% GB/T 38636-2020 §6.4.5.8：case ECDHE: opaque ClientECDHEParams<1..2^16-1>。
+% 此为 TLS 变长向量语法，上界 2^16-1 → 长度前缀为 2 字节。
+% **线上实测：Tongsuo 8.4.0 / 8.5.0-pre2 / master(2026-09-23) 在 ECDHE 分支
+% 直接裸写 [curve_type u8][namedcurve u16][point_len u8][point]，缺少该前缀。**
+% 服务端硬编码读 3+1+65，会拒收合规编码——这是"合规方被非合规方拒绝"陷阱。
+%
+% 判据：cke_layout 由 parse_tlcp_cke() 按形式化证明的判别式给出，
+% bare 对应缺前缀的线上形态，u16_prefixed 对应合规形态。
+% ECC 分支合规（`00 9c 30 81 99…`），故此规则仅门控 ECDHE/IBSDH。
+%
+%@ G11
+finding(S, "G11", "cke_layout", "bare") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    cke_layout(S, _, "bare").
+
+finding(S, "G11", "cke_layout", "bare") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    cke_layout(S, _, "bare").
+
+% 对称规则：若观测到合规编码，记为阴性结论（无违规）——
+% 这是外部有效性的要求：阴性基线必须与阳性样本经同一套规则判定。
+%@ G11
+confirmed(S, "G11", "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    cke_layout(S, _, "u16_prefixed").
+
+confirmed(S, "G11", "遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    cke_layout(S, _, "u16_prefixed").
+
+% ---- G12 TLCP ECDHE ServerKeyExchange 命名曲线非 curveSM2 ----------
+%
+% GB/T 38636-2020 §6.4.5.4：ECDHE 分支 struct { ECParameters curve_params; ... }。
+% a) 项："当使用 SM2 算法时，忽略第一个参数 ECParameters。"
+% 但 TLS 线上编码此字段仍存在（RFC 4492 §5.4：named_curve 时为
+% [curve_type=3 u8][namedcurve u16]），且表 2 的四个套件全部强制 SM2，
+% 故此处 namedcurve 应为 **curveSM2 (0x0029)**。
+%
+% 判据强度为"剖面约束推导"而非"标准明文"（标准未显式规定此处的值），
+% 但协议设计上只支持 SM2（套件表、证书要求、密钥交换算法全部绑定 SM2），
+% 若此处协商其他曲线则构成剖面内不一致。
+% 可靠性等级因此定为 SR-2（2026-10-17 修订，原 rule_meta 记 SR-1 与本段矛盾）：
+% 字节读取与比较是确定性的，降级原因在判据链——"此处应为 curveSM2"是从套件表
+% 与 a) 项推出来的剖面约束，不是条款明文，与 G19 的跨载体外推同属一步标准未明说的推导。
+%
+%@ G12
+finding(S, "G12", "group", G) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    tlcp_ske_curve(S, G),
+    G != "curveSM2".
+
+finding(S, "G12", "group", G) :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    tlcp_ske_curve(S, G),
+    G != "curveSM2".
+
+%@ G12
+confirmed(S, "G12", "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    tlcp_ske_curve(S, "curveSM2").
+
+confirmed(S, "G12", "遵循剖面约束：ECDHE ServerKeyExchange 命名曲线为 curveSM2") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    tlcp_ske_curve(S, "curveSM2").
+
+% ---- U16 未观测到 ClientKeyExchange（观测缺失）-----------------------
+%
+% 方案附录一 §6.3 定义的 U16。握手不完整或 CKE 已落在加密区时，
+% 密钥交换参数结构整体无从判定——G11/G12 一并沉默，必须显式声明，
+% 否则"没看见"会被读成"没问题"。
+%
+%@ U16
+undetermined(S, "G-group",
+  "未观测到 ClientKeyExchange（握手不完整或已加密），密钥交换参数结构无法判定") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    observed(S, "client_key_exchange", "no").
+
+% ---- U17 预主密钥 client_version 校验不可判定（Tongsuo Issue #839）---
+%
+% GB/T 38636-2020 §6.4.5.8 用"要"字规定服务端须校验预主密钥中的
+% client_version。Issue #839 报的正是这条缺失。判定它需要解密预主密钥，
+% 属 T2 输入层级，T0 观测**做不到**——于是显式声明不可判定。
+%
+% 这条规则与 G11 构成本方法能力边界的一次干净演示：同一个 §6.4.5.8，
+% 一处（向量前缀）纯字节可判并已在真实流量上检出，另一处（client_version
+% 校验）明确声明检不了。比"检不出就不提"诚实得多。详见论文 §4.3。
+%
+%@ U17
+undetermined(S, "pms-check",
+  "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECC").
+
+% ---- U20 TLCP ClientKeyExchange 结构无法识别 -------------------------
+%
+% parse_tlcp_cke() 的判别式覆盖"有前缀""无前缀"两种形态（已形式化证明互斥），
+% 若都不匹配则 layout = "unparsable"——握手不完整、注入破坏结构、
+% 或者有第三种我们未知的编码形态。此时无法判定 G11，显式声明观测缺失。
+%
+% 注：本规则原实现误占 U16 号，且把条款 ID 当作 scope 传入 undetermined。
+% scope 是**粗粒度范围标签**（供报告分组），条款 ID 属于 %@ 标注那一侧。
+%
+%@ U20
+undetermined(S, "G-group",
+  "ClientKeyExchange 结构无法识别（既不匹配有前缀形态也不匹配无前缀形态），无法判定是否符合 GB/T 38636-2020 6.4.5.8 的向量语法要求") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    cke_layout(S, _, "unparsable").
+
+undetermined(S, "G-group",
+  "ClientKeyExchange 结构无法识别（既不匹配有前缀形态也不匹配无前缀形态），无法判定是否符合 GB/T 38636-2020 6.4.5.8 的向量语法要求") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    cke_layout(S, _, "unparsable").
+
+% ---- U21 观测到 CKE 但密钥交换分支未知 -------------------------------
+%
+% 分支未知则不知道该套用哪种编码语法，G11/G12 的适用域无从确定。
+% 原实现误占 U17 号，挤掉了 #839 的边界声明。
+%
+%@ U21
+undetermined(S, "G-group",
+  "观测到 ClientKeyExchange 但密钥交换分支未知，无法判定向量编码是否合规") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    observed(S, "client_key_exchange", "yes"),
+    !kx_branch(S, _).
+
+
+
+% ==================================================================
+%  G19 / U22  TLCP 密钥交换消息中 ECPoint 的点编码形式
+% ==================================================================
+%
+% 判据链（**这条链是断的，必须如实记录**）：
+%   GB/T 38636-2020 §6.4.5.4 a) 项原文："服务端的密钥交换参数，当使用 SM2
+%   算法时，交换的参数见 GB/T 35276，其中服务端的公钥不需要交换，客户端
+%   直接从服务端的加密证书中获取。"
+%   → 外引 GB/T 35276-2017，该标准 §7.1（规范性正文）规定 SM2 公钥
+%     "内容为 04‖X‖Y"。
+%
+% 缺口在于：GB/T 35276 通篇是 **ASN.1 数据格式**，§7.1 的宿主是
+% BIT STRING 而非 TLS presentation language 的 ECPoint。把它套到线上
+% ECPoint 需要一步"同一公钥在两种载体下采用同一点编码"的推断。
+% 这一步**标准没有明说**（A-X2 已查明整条国标链不含任何 TLS 线上编码定义），
+% 所以 G19 的 SR 等级低于证书侧的 G17：G17 的宿主就是 §7.1 说的那个
+% BIT STRING，是直接适用；G19 是跨载体外推。
+%
+% 补强论据（独立于上述推断，且更硬）：
+%   TLCP **没有 ec_point_formats 扩展**——GB/T 38636 与 GM/T 0024-2014
+%   都完全没有扩展机制（A-X2 三方交叉确认）。RFC 4492 §5.4 的点格式
+%   协商在 TLCP 里不存在，因此压缩/混合编码**无从协商**：发送方单方面
+%   采用非未压缩编码，接收方没有任何协议手段得知。这使得它不只是"格式
+%   偏好问题"，而是确定的互操作断裂——与 #838 同构。
+%
+% 与 G17 的分工（两条独立判据，不可互相替代）：
+%   G17 判**证书 SPKI** 里的点（静态密钥，来自 certder.classify_key）
+%   G19 判**线上 SKE/CKE** 里的点（临时密钥，来自 tlsparse.classify_ec_point）
+% 同一实现完全可能一处合规一处不合规：证书由 CA 签发工具产出，
+% 线上点由 TLS 库现场编码，两条代码路径根本不同。
+%
+%@ G19
+finding(S, "G19", Slot, "ECPoint 采用 X9.62 压缩编码 02/03‖X（33 字节），非 GB/T 35276-2017 7.1 要求的未压缩 04‖X‖Y") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    tlcp_point_encoding(S, Slot, "compressed").
+
+finding(S, "G19", Slot, "ECPoint 采用 X9.62 压缩编码 02/03‖X（33 字节），非 GB/T 35276-2017 7.1 要求的未压缩 04‖X‖Y") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    tlcp_point_encoding(S, Slot, "compressed").
+
+finding(S, "G19", Slot, "ECPoint 采用 X9.62 混合编码 06/07‖X‖Y（65 字节），非 GB/T 35276-2017 7.1 要求的未压缩 04‖X‖Y") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    tlcp_point_encoding(S, Slot, "hybrid").
+
+finding(S, "G19", Slot, "ECPoint 采用 X9.62 混合编码 06/07‖X‖Y（65 字节），非 GB/T 35276-2017 7.1 要求的未压缩 04‖X‖Y") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    tlcp_point_encoding(S, Slot, "hybrid").
+
+% detail 写成字面量而不是拼接：本引擎没有 cat()/substr() 内建
+% （datalog.py 只支持比较算子）。槽位信息走 field 位传出，
+% 于是 SKE 与 CKE 各自成一条独立 finding，报告层天然分得开。
+
+% compressed 与 hybrid 都是 X9.62 下合法、国密剖面下不合规的编码。
+% unrecognized **不在此列**——那是"判不了"，交给 U22，
+% 把它算成违规就是拿观测失败冒充检出结果。
+point_encoding_noncompliant("compressed").
+point_encoding_noncompliant("hybrid").
+
+% 阴性对照。用"本会话不存在任何非未压缩点"来写，而不是逐槽位点亮：
+% 否则一侧合规、另一侧不合规的会话会**同时**产出 finding 与 confirmed，
+% 报告层读起来自相矛盾。会话级否定保证二者互斥。
+%@ G19
+confirmed(S, "G19", "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "ECDHE"),
+    tlcp_point_encoding(S, _, "uncompressed"),
+    !point_encoding_bad_session(S).
+
+confirmed(S, "G19", "遵循剖面约束：密钥交换消息的 ECPoint 均为未压缩编码 04‖X‖Y") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, "IBSDH"),
+    tlcp_point_encoding(S, _, "uncompressed"),
+    !point_encoding_bad_session(S).
+
+% 会话内存在任一非未压缩点（含 unrecognized）——confirmed 的否定前提。
+% unrecognized 也计入：点编码判不了时不能声称"均为未压缩"。
+point_encoding_bad_session(S) :-
+    tlcp_point_encoding(S, _, E), point_encoding_noncompliant(E).
+point_encoding_bad_session(S) :-
+    tlcp_point_encoding(S, _, "unrecognized").
+
+% ---- U22 ECPoint 点编码无法识别 -------------------------------------
+%
+% 首字节与长度的组合不落在 X9.62 的任何一种已定义编码上。可能是握手被
+% 截断、点被注入破坏、或采用了我们未知的编码。区分不了，所以不判。
+%
+% 这条与 U20 的分工：U20 说"CKE 的**外层结构**认不出"，
+% U22 说"外层结构认出来了、但**点本身**的编码认不出"。
+%
+%@ U22
+undetermined(S, "G-group",
+  "密钥交换消息中 ECPoint 的点编码无法识别（首字节与长度不匹配 X9.62 的任一已定义编码），无法判定是否符合 GB/T 35276-2017 7.1 的未压缩点要求") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    tlcp_point_encoding(S, _, "unrecognized").
+
+% =====================================================================
+%  G20 / G21 —— ECPoint 的**数学**有效性（曲线方程）
+%
+%  为什么必须与 G17/G19 分开成独立规则：
+%  G17/G19 判的是**编码形式**（首字节与长度），G20/G21 判的是
+%  **这串字节是不是那条曲线上的点**。两者正交——把 X 分量改掉一个比特，
+%  编码形式分毫不变，G19 照样给"编码合规"的阴性结论，而点早已离开曲线。
+%  在 G20 出现之前，这正是本规则集的一处**静默失效**：
+%  检查器为它从未检查过的事情背了书。
+%
+%  关于子群检验（写在这里免得将来有人"顺手补上"）：
+%  GB/T 32918.5-2017 推荐曲线的余因子 h = 1，曲线上点数就是素数阶 n，
+%  因此"在曲线上"**蕴含**"在素数阶子群内"，单独的子群检验是空操作。
+%  声称"我们还做了子群检验"是不诚实的——它没有排除任何东西。
+%  真正被曲线方程挡住的是**无效曲线攻击**（点落在另一条弱曲线上）。
+%  曲线表里 h≠1 的曲线，eccurve 会拒绝声称子群成立并降为 undecidable。
+% =====================================================================
+
+% ---- G20 线上 ECPoint 不在其声称的命名曲线上 -------------------------
+%
+% 判据链上没有任何跨载体外推（这正是 G19 只能是 SR-2 的原因）：
+% 曲线由线上字段自己指明，点由线上字节自己给出，方程判定是确定性计算。
+% 故 G20 是 SR-1，**比它旁边的 G19 更硬**。
+%@ G20
+finding(S, "G20", Slot, "ECPoint 不满足其声称命名曲线的曲线方程，该点不在该曲线上") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    ec_point_validity(S, Slot, "off_curve").
+
+%@ G20
+confirmed(S, "G20", "密钥交换消息中的 ECPoint 均落在其声称的命名曲线上（已逐点代入曲线方程验算）") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    ec_point_validity(S, _, "on_curve"),
+    !ec_point_bad_session(S).
+
+% 会话级否定，理由与 G19 的 point_encoding_bad_session 完全相同：
+% SKE 与 CKE 是两个独立槽位，逐槽位点亮阴性结论会让
+% "一侧合法、另一侧不在曲线上"的会话**同时**产出 finding 与 confirmed。
+%
+% ⚠ **必须同时收 undecidable**，这一条是独立复核抓出来的：
+% 我照着 point_encoding_bad_session 写，却漏了它那条对称子句
+% （"unrecognized 也计入：点编码判不了时不能声称『均为未压缩』"）。
+% 漏掉的后果不是漏报而是**错误的绿灯**——一个槽位根本没被代入验算的会话，
+% 照样会拿到 "ECPoint **均**落在其声称的命名曲线上（已逐点代入曲线方程验算）"
+% 这句阴性结论，同时旁边还挂着 U23 说"判不了"，两句话在同一份报告里互相打脸。
+% 报告层还会把 confirmed 渲染成"判据已求值"——等于对一件没做的计算出具书面保证。
+%@ V14
+ec_point_bad_session(S) :- ec_point_validity(S, _, "off_curve").
+%@ V14b
+ec_point_bad_session(S) :- ec_point_validity(S, _, "undecidable").
+
+% ---- G21 证书公钥点不在 SM2 曲线上 -----------------------------------
+%
+% 与 G17 分工：G17 判编码形式（压缩/混合/长度异常），G21 判点本身。
+% 一份把 X 改了一个比特的证书，cert_key_anomaly **为空**，G17 沉默。
+%@ G21
+finding(S, "G21", F, "证书公钥点不满足 sm2p256v1 的曲线方程，该点不是合法的 SM2 公钥") :-
+    cert(S, _, F, _), cert_point_validity(F, "off_curve").
+
+%@ G21
+confirmed(S, "G21", "证书公钥点已代入 sm2p256v1 曲线方程验算，落在曲线上") :-
+    cert(S, _, F, _), cert_point_validity(F, "on_curve"),
+    !cert_point_bad_session(S).
+
+%@ V15
+cert_point_bad_session(S) :- cert(S, _, F, _), cert_point_validity(F, "off_curve").
+% 与 V14b 同理。这一条在现役基准上**当场就有反例**：gs04（非 SM2 证书）与
+% gs05 的证书链里同时有 undecidable 与 on_curve 的证书，补这条之前
+% 它们都拿到了 "证书公钥点已代入曲线方程验算" 的阴性结论——
+% 而那张非 SM2 证书根本没被代入过任何方程。
+%@ V15b
+cert_point_bad_session(S) :- cert(S, _, F, _), cert_point_validity(F, "undecidable").
+
+% ---- U23 曲线参数不在已核对的曲线表内 --------------------------------
+%
+% 不判违规，也不判合规。这条是刻意留的：把"没有参数所以算不了"
+% 说成"没问题"，正是本项目反复要避免的那种失真。
+%@ U23
+undetermined(S, "G-group",
+  "密钥交换消息中 ECPoint 所声称的命名曲线不在已核对参数的曲线表内，无法代入曲线方程判定该点是否合法") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    ec_point_validity(S, _, "undecidable").
+
+% ---- U24 我们不判"对端是否校验了它收到的点" --------------------------
+%
+% 这条是**结构性**不可观测，不是"当前缺能力"：校验发生在对端本地，
+% pcap 里没有任何字节能证实或证伪。把它写成 lacks_point_validation
+% 之类的谓词就是典型的伪正向谓词——语法正向、语义否定、实际 SR-4，
+% 且在闭世界下对所有端点恒真，100% 误报（D2 原型犯过一模一样的错）。
+%
+% 前提用 ec_point_validity 的存在性而非剖面：只有真的看见了点，
+% 说"我们不判对端有没有校验它"才有意义；一个没有 ECDHE 的会话
+% 上挂这句话是噪声。
+%@ U24
+undetermined(S, "peer-point-validation",
+  "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    ec_point_validity(S, _, _).
+
+
+% ==================================================================
+%  G03  TLCP 服务端未发送双证书（缺加密证书）
+% ==================================================================
+%
+% GB/T 38636-2020 §6.4.5.3：
+%   "服务端应发送一个服务端证书消息给客户端……当选中的密码套件使用 RSA 或
+%    ECC 或 ECDHE 算法时，本消息的内容为服务端的签名证书和加密证书"
+%
+% **判据刻意不挂在那句陈述句上。** A-X 核对时已记明：紧随其后的
+% "服务器证书：签名证书在前，加密证书在后。" 是**无情态动词的陈述句**，
+% 拿它判违规是把陈述当规定。本规则挂的是**表 3**——RSA / ECC / ECDHE
+% 三个分支均规定"**应**使用加密证书中的公钥"。那是带情态动词的要求，
+% 而加密证书根本不存在时，这条"应"在物理上无法满足。
+% 于是缺加密证书构成规范违规，且论证不依赖任何陈述句。
+%
+% **适用分支是 RSA / ECC / ECDHE 三者**，不止 ECC/ECDHE ——
+% 这是 A-X 推翻的一处原假设，`sm2_cert_branch`（只含 ECC/ECDHE，服务于 G07
+% 的"公钥须为 SM2"判据）**不能复用**，故另立 `tlcp_dual_cert_branch`。
+% IBC/IBSDH 分支不在此列：该分支的 Certificate 内容是服务端标识与 IBC
+% 公共参数，根本不是证书，套用双证书要求是范畴错误。
+%
+% **两道正前提缺一不可，否则闭世界否定会把"没看见"报成"缺证书"：**
+%   observed(cert_roles,"yes")  —— 确实观测到至少一张非 CA 的终端证书；
+%   !cert_unparsable            —— 证书存在但解析失败时不下结论（U 组接管）。
+% 少了前者，TLS 1.3 那种证书加密不可见的会话、以及握手截断的会话，
+% 都会因 tlcp_cert_role 为空而凭空挨一条 G03。
+%
+%@ G03
+finding(S, "G03", "certificate_chain",
+  "TLCP 服务端证书消息中缺少加密证书；GB/T 38636-2020 表 3 规定 RSA/ECC/ECDHE 分支应使用加密证书中的公钥") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, KX), tlcp_dual_cert_branch(KX),
+    observed(S, "cert_roles", "yes"),
+    !cert_unparsable(S, _, _),
+    !tlcp_cert_role(S, _, "enc").
+
+tlcp_dual_cert_branch("RSA").
+tlcp_dual_cert_branch("ECC").
+tlcp_dual_cert_branch("ECDHE").
+
+% 阴性对照：双证书齐备。与 G11/G12/G19 同理，阴性规则必须有样本点亮，
+% 否则"没开火"分不清是合规还是规则本身坏了。
+%@ G03
+confirmed(S, "G03", "遵循标准：服务端证书消息含签名证书与加密证书各一张") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    kx_branch(S, KX), tlcp_dual_cert_branch(KX),
+    tlcp_cert_role(S, _, "sign"), tlcp_cert_role(S, _, "enc").
+
+% ---- G23 / G24  TLCP 握手签名验签（袁波 2025 表 1 第 1、4 行）-----------
+%
+% 现行密评对这两项的方法是"从报文与签名证书取原文、公钥，用签名验证工具验证"。
+% 本工具用自写 SM2 验签（tools/msverify/sm2sig.py，过 GB/T 32918.2 附录 A 示例）
+% 对已观测字节计算，事实 hs_sig（R88）由 cryptoimpl/hssig.py 发出。
+% 签名原文：SKE 按 GB/T 38636 §6.4.5.4，CV 按 §6.4.5.9；ID 按 GB/T 35276 第 10 章默认值。
+%
+% 两个分支可靠性不对称，与 G22 同理：valid 不依赖 ID 假设（SR-1），
+% invalid 依赖它——"无特殊约定的情况下"才取默认值（SR-2，须人工核实）。
+% 每条规则只看一个槽位，故 finding 与 confirmed 的互斥只需 hs_sig 在
+% (会话, 槽位) 上取唯一值——见 tools/formal/fd_assumptions.py。
+%@ G23
+finding(S, "G23", "server_key_exchange", "ServerKeyExchange 签名未通过 SM2 验签") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    hs_sig(S, "server_key_exchange", "invalid").
+
+%@ G23
+confirmed(S, "G23", "ServerKeyExchange 签名已用服务端签名证书公钥独立验签通过") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    hs_sig(S, "server_key_exchange", "valid").
+
+%@ G24
+finding(S, "G24", "certificate_verify", "CertificateVerify 签名未通过 SM2 验签") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    hs_sig(S, "certificate_verify", "invalid").
+
+%@ G24
+confirmed(S, "G24", "CertificateVerify 签名已用客户端签名证书公钥独立验签通过") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    hs_sig(S, "certificate_verify", "valid").
+
+% 判不了时说出来：签名证书/签名值取不出、ECC 分支缺加密证书、握手消息不全。
+%@ U30
+undetermined(S, "hs-sig",
+  "握手签名无法验签：签名证书或签名值无法解析、ECC 分支缺加密证书（签名原文需要它），或握手消息不全") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    hs_sig(S, _, "undecidable").
+
+% ---- G25  握手签名值的 SM2Signature 结构（GB/T 35276—2017 §7.3）---------
+%
+% 袁波 2025 §2："当无法获取签名原文时，可以分析签名消息 SIG 是否为 r‖s 数据结构"。
+% TLCP 下签名值是 SM2Signature ::= SEQUENCE{R INTEGER, S INTEGER}，裸 r‖s 反而是违规。
+% 判据只看字节（SR-1），不依赖签名者 ID；与 G23/G24 正交——结构坏而签名验得过
+% （INTEGER 带冗余 0x00）、结构好而签名验不过，都会出现（gm39 即前者）。
+% ber_long_length（BER 合法、DER 不合法的长度编码）不判违规：§7.3 未规定编码规则。
+%@ G25
+finding(S, "G25", Slot, "握手签名值不符合 SM2Signature ::= SEQUENCE{R INTEGER, S INTEGER}（或 R/S 越出 [1, n−1]）") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    hs_sig_struct(S, Slot, "bad").
+
+% 会话级否定，理由同 G20：SKE 与 CV 两个槽位，逐槽位点亮阴性结论会让
+% "一侧坏一侧好"的会话同时产出 finding 与 confirmed。
+%@ V17
+sig_struct_bad_session(S) :- hs_sig_struct(S, _, "bad").
+
+%@ G25
+confirmed(S, "G25", "握手签名值均为合法的 SM2Signature 结构，R、S ∈ [1, n−1]") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    hs_sig_struct(S, _, Ok), sig_struct_ok(Ok),
+    !sig_struct_bad_session(S).
+
+%@ V18
+sig_struct_ok("der").
+%@ V18
+sig_struct_ok("ber_long_length").
+
+% ---- G26 / G27  ECC 分支 CKE 的 SM2 密文（袁波 2025 表 1 第 2 行）--------
+%
+% 现行密评："无法对预主密钥进行加解密验证，但可分析密文 ASN.1 结构是否符合 C1‖C3‖C2"。
+% G26 即这一项（GB/T 35276 §7.2 + CipherText 长度 = PMS 48 字节）；G27 是现行方法未列的：
+% C1 是否在 sm2p256v1 上——不需私钥，对线上字节代入曲线方程即可。两者都只看字节（SR-1）。
+% cke_sm2cipher 每会话至多一条，故 finding/confirmed 互斥需 FD 前提（fd_assumptions.py）。
+%@ G26
+finding(S, "G26", "client_key_exchange", "ECC ClientKeyExchange 的 SM2 密文不符合 SM2Cipher 结构（字段个数/类型/顺序、HASH 32 字节或 CipherText 48 字节）") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    cke_sm2cipher(S, "bad", _).
+
+%@ G26
+confirmed(S, "G26", "ECC ClientKeyExchange 的 SM2 密文为合法的 SM2Cipher 结构（C1‖C3‖C2 顺序，HASH 32 字节，CipherText 48 字节）") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    cke_sm2cipher(S, St, _), sig_struct_ok(St).
+
+%@ G27
+finding(S, "G27", "client_key_exchange", "ECC ClientKeyExchange 的 SM2 密文 C1 不在 sm2p256v1 曲线上") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    cke_sm2cipher(S, _, "off_curve").
+
+%@ G27
+confirmed(S, "G27", "ECC ClientKeyExchange 的 SM2 密文 C1 已代入 sm2p256v1 曲线方程验算，在曲线上") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    cke_sm2cipher(S, _, "on_curve").
+
+%@ U31
+undetermined(S, "cke-c1", "ECC ClientKeyExchange 的 SM2 密文坐标无法取出，C1 是否在曲线上不可判定") :-
+    protocol_profile(S, P, _), profile_family(P, "tlcp"),
+    cke_sm2cipher(S, _, "unreadable").

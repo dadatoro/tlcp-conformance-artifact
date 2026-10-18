@@ -1,0 +1,25 @@
+/home/user/gmssl/src/GmSSL-3.1.1/src/pem.c:88:pem_read():
+Connection Established!
+
+[+] Opening keylog file: server_keylog.txt
+[+] Initializing TLCP server context
+[+] Loading certificates and keys
+    Chain file: tlcp_chain.pem
+    Sign key: SM2_sign_key.pem
+    Enc key: SM2_enc_key.pem
+[+] Setting keylog callback
+[+] Creating server socket
+[+] Binding to 0.0.0.0:15106
+[+] Listening on port 15106
+[+] Waiting for client connection...
+[+] Client connected from 127.0.0.1:39122
+[+] Starting TLCP handshake
+[+] TLCP handshake completed successfully
+[+] Waiting for data from client...
+[+] Received 18 bytes from client
+[+] Data: GET / HTTP/1.0
+
+
+[+] Echoing data back to client
+[+] Test completed successfully
+[+] Keylog file closed: server_keylog.txt

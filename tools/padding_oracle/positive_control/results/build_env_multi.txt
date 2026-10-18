@@ -1,0 +1,8 @@
+== 构建环境
+30ddf3d4092f315354ad5f86dd9d29294552b8f885bf5922ec93bec1327e8b69  /home/user/po_multi/po_server_go
+Tongsuo: Tongsuo 8.4.0 (Library: Tongsuo 8.4.0)
+OpenSSL 3.0.3 3 May 2022 (Library: OpenSSL 3.0.3 3 May 2022)
+Tongsuo: Tongsuo 8.5.0-pre2 (Library: Tongsuo 8.5.0-pre2)
+OpenSSL 3.5.4 3 Aug 2026 (Library: OpenSSL 3.5.4 3 Aug 2026)
+warning: GOPATH set to GOROOT (/home/user/go) has no effect
+go version go1.22.5 linux/amd64

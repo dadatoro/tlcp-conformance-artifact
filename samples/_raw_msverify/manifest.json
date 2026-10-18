@@ -1,0 +1,189 @@
+[
+ {
+  "tag": "ts_ts_ecc_sm2_sm4_cbc_sm3",
+  "port": 15101,
+  "server": "Tongsuo 8.4.0",
+  "client": "Tongsuo 8.4.0",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "ts_ts_ecc_sm2_sm4_gcm_sm3",
+  "port": 15102,
+  "server": "Tongsuo 8.4.0",
+  "client": "Tongsuo 8.4.0",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "ts_ts_ecdhe_sm2_sm4_cbc_sm3",
+  "port": 15103,
+  "server": "Tongsuo 8.4.0",
+  "client": "Tongsuo 8.4.0",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "ts_ts_ecdhe_sm2_sm4_gcm_sm3",
+  "port": 15104,
+  "server": "Tongsuo 8.4.0",
+  "client": "Tongsuo 8.4.0",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "gm_srv_ts_cli",
+  "port": 15105,
+  "server": "GmSSL 3.1.1+keylog补丁",
+  "client": "Tongsuo 8.4.0",
+  "enc_key": "pki/enc.key",
+  "key_pass": "1234",
+  "mode": "lab"
+ },
+ {
+  "tag": "gm_srv_gm_cli",
+  "port": 15106,
+  "server": "GmSSL 3.1.1+keylog补丁",
+  "client": "GmSSL 3.1.1+keylog补丁",
+  "enc_key": "pki/enc.key",
+  "key_pass": "1234",
+  "mode": "lab"
+ },
+ {
+  "tag": "ts_srv_gm_cli",
+  "port": 15107,
+  "server": "Tongsuo 8.4.0",
+  "client": "GmSSL 3.1.1+keylog补丁",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "go_srv_ts_cli_CBC",
+  "port": 15108,
+  "server": "GoTLCP+KeyLogWriter补丁",
+  "client": "Tongsuo 8.4.0",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "ts_srv_go_cli_CBC",
+  "port": 15109,
+  "server": "Tongsuo 8.4.0",
+  "client": "GoTLCP+KeyLogWriter补丁",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "go_srv_ts_cli_GCM",
+  "port": 15110,
+  "server": "GoTLCP+KeyLogWriter补丁",
+  "client": "Tongsuo 8.4.0",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "ts_srv_go_cli_GCM",
+  "port": 15111,
+  "server": "Tongsuo 8.4.0",
+  "client": "GoTLCP+KeyLogWriter补丁",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "mode": "lab"
+ },
+ {
+  "tag": "go_cli_ts_srv_ECDHE_CBC",
+  "port": 15201,
+  "server": "Tongsuo 8.4.0",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": null,
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": "pki/cenc.key",
+  "mode": "field"
+ },
+ {
+  "tag": "go_cli_go_srv_ECDHE_CBC",
+  "port": 15202,
+  "server": "GoTLCP+KeyLogWriter补丁",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": null,
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": "pki/cenc.key",
+  "mode": "field"
+ },
+ {
+  "tag": "go_cli_ts_srv_ECDHE_GCM",
+  "port": 15203,
+  "server": "Tongsuo 8.4.0",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": null,
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": "pki/cenc.key",
+  "mode": "field"
+ },
+ {
+  "tag": "go_cli_go_srv_ECDHE_GCM",
+  "port": 15204,
+  "server": "GoTLCP+KeyLogWriter补丁",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": null,
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": "pki/cenc.key",
+  "mode": "field"
+ },
+ {
+  "tag": "go_cli_ts_srv_ECC_CBC",
+  "port": 15205,
+  "server": "Tongsuo 8.4.0",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": null,
+  "mode": "field"
+ },
+ {
+  "tag": "go_cli_go_srv_ECC_CBC",
+  "port": 15206,
+  "server": "GoTLCP+KeyLogWriter补丁",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": null,
+  "mode": "field"
+ },
+ {
+  "tag": "go_cli_ts_srv_ECC_GCM",
+  "port": 15207,
+  "server": "Tongsuo 8.4.0",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": null,
+  "mode": "field"
+ },
+ {
+  "tag": "go_cli_go_srv_ECC_GCM",
+  "port": 15208,
+  "server": "GoTLCP+KeyLogWriter补丁",
+  "client": "GoTLCP+KeyLogWriter补丁（我方检测工具）",
+  "enc_key": "pki/senc.key",
+  "key_pass": null,
+  "client_secrets": "client_keylog.txt",
+  "client_enc_key": null,
+  "mode": "field"
+ }
+]

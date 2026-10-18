@@ -1,0 +1,100 @@
+# tlcp-lab 版本锁（2026-09-30 从 Kali v2 环境只读收集）
+# 每一项都对应 v2 冻结结果实际用到的构建；Dockerfile 从这里读，不另写版本号。
+# 源码包统一放 vendor/，构建全程离线（Kali 上 github.com 直连被墙，Windows 侧也不假定可达）。
+
+# ---------------------------------------------------------------- Tongsuo
+# 源码：codeload.github.com 下载的 tag 包，tar 内无 .git
+# 构建：./config enable-ntls --prefix=P --openssldir=P/ssl -Wl,-rpath,P/lib -Wl,-rpath,P/lib64
+#       make install_sw（与 ~/tongsuo/build_tongsuo.sh 一致；rpath 代替 LD_LIBRARY_PATH）
+TONGSUO_840_TGZ=ts-8.4.0.tgz
+TONGSUO_840_SHA256=57c2741750a699bfbdaa1bbe44a5733e9c8fc65d086c210151cfbc2bbd6fc975
+TONGSUO_850_TGZ=ts-8.5.0-pre2.tgz
+TONGSUO_850_SHA256=b29fa0dd494f4d79a73a6a3402a545050d7701565914ed4f04ae9a359283ec22
+
+# ---------------------------------------------------------------- GmSSL
+# 上游 tarball；v2 装机版打了 keylog 补丁（tools/gmssl_keylog_patch/，3 文件 31 行）
+# 被测镜像默认用**原版**（C₁/填充预言机不需要服务端 keylog）；GMSSL_KEYLOG=1 才打补丁
+# cmake 默认选项，CMAKE_BUILD_TYPE 为空；Kali 用的是 pip 装的 cmake 4.4.3
+GMSSL_TGZ=gmssl-3.1.1.tar.gz
+GMSSL_SHA256=23ed2ce74e408fc4c80289d2b499c7c5eec8373fefaf3827a53cb4c134dd5263
+
+# ---------------------------------------------------------------- openHiTLS
+# main 分支快照，tar 内嵌 commit（git get-tar-commit-id）；项目里别处写的"0.4.0"是 oracle 标签，不是 tag
+# cmake 默认选项（HITLS_TLS_PROTO_TLCP11=ON、SM2 全开、ASM 全关），shared+static
+OPENHITLS_TGZ=openhitls-main.tar.gz
+OPENHITLS_SHA256=b9d676ce5798c7f39635a168f9c16b4923dc4818c980687e9e443361880f2df5
+OPENHITLS_COMMIT=93c13fa29fc1cf9ab1f5e158fb38d5bfc99de84e
+
+# ---------------------------------------------------------------- GoTLCP
+# gitee.com/Trisia/gotlcp v1.5.0（模块缓存 .info 时间 2026-07-10T09:41:18Z）
+# 已核对：Kali ~/gotlcp_workspace/tlcp.orig 与 gotlcp@v1.5.0/tlcp 逐文件一致，go.mod/releasenote 相同
+# → 内部笔记"releasenote 末条 v1.2.5 与 go.mod 矛盾"的答案：源码就是 v1.5.0，上游 releasenote 没更新
+GOTLCP_VERSION=v1.5.0
+GOTLCP_ZIPHASH=h1:Q5ZCrSRqjVv+65/ekNDU0NVNPSWVSdNlko47U7Xbfl4=
+# go.mod 声明 go 1.25.0；Kali 装的是 go1.22.5，GOTOOLCHAIN=auto 实际切到 go1.25.0 构建
+# （build_env.txt 里记的 "go1.22.5" 是 wrapper 版本，不是实际编译器——已知的记录偏差）
+GO_IMAGE=golang:1.25.0-bookworm
+# 基准样本 gm02/gm29–gm32 是在沙箱里用 Go 1.25.1 编译同一份 gotlcp v1.5.0 采的（samples/ground_truth.json
+# _provenance_gotlcp.version_note），与本镜像的 1.25.0 是两套环境，源码相同（2026-10-17 核对）。
+# 离线构建用的源码包：gotlcp@v1.5.0 原版 + go mod vendor（依赖 gmsm v0.44.0、x/crypto v0.53.0）
+# 由 Kali 模块缓存以 GOPROXY=off 生成，tar 用 --sort=name --owner=0 --mtime=2026-07-10 做成可复现包
+GOTLCP_TGZ=gotlcp-v1.5.0-vendored.tgz
+GOTLCP_TGZ_SHA256=32dcefa60e0f632dc615f94753311f6b65ae3facb92de58ee457b784446ed907
+# keylog 补丁 = diff -ruN tlcp.orig tlcp（4 个文件：common/handshake_client/handshake_server/key_schedule）
+# 取代 tools/gotlcp_keylog_patch/ 整树拷贝——顺带解决 release_check 三项阻断之一
+GOTLCP_KEYLOG_PATCH=gotlcp-v1.5.0-keylog.patch
+GOTLCP_KEYLOG_PATCH_SHA256=b50158731f3bb0bd557cdc471007a1d742e32bfc052fffe9b6443516d0cec4a8
+
+# ---------------------------------------------------------------- 与 Kali 不同、需在论文/留痕里说明的
+# 编译器：Kali gcc 16.2.0（Debian testing） → 镜像用 debian:trixie-slim 自带 gcc
+# Python：Kali 3.14.7 → harness 用 python:3.14-slim-trixie
+# dumpcap：Kali Wireshark 4.6.6 → 镜像内 Debian 包版本，以 build_env 输出为准
+# 基础镜像拉取后请记录 digest（build_lab.sh 会写进 out/build_env.json）
+BASE_IMAGE=debian:trixie-slim
+PY_IMAGE=python:3.14-slim-trixie
+
+# ---------------------------------------------------------------- Soufflé（harness，双引擎第二引擎）
+# 上游 GitHub Release 的 Ubuntu 24.04 .deb；Debian 官方源无此包。harness 里解包安装（不走 apt，
+# 因为 Depends 里的 libncurses5-dev 在 trixie 已移除），只用解释器模式。
+# /usr/bin/souffle 已核对与 Kali 上 v2 冻结时用的那一份逐字节相同。
+SOUFFLE_DEB=souffle-2.5-ubuntu2404-amd64.deb
+SOUFFLE_DEB_URL=https://github.com/souffle-lang/souffle/releases/download/2.5/x86_64-ubuntu-2404-souffle-2.5-Linux.deb
+SOUFFLE_DEB_SHA256=c7e9dd1349506bbb23c4dcf89e87396198006235f79b1cc516c0a2b67ac067bc
+SOUFFLE_BIN_SHA256=e8e4d8bff0b8377d2d42ae30886121a61061ec0c8bb948f1f5129e09aecfa9a1
+
+# ---------------------------------------------------------------- 旧版 OpenSSL（计划 A：历史 CVE 阳性对照，2026-10-02）
+# 摘要取自 openssl.org/source/old/1.0.2/*.sha256，下载后逐个 sha256sum -c 通过。
+# CVE-2016-2107：1.0.2g 受影响 / 1.0.2h 修复。CVE-2019-1559：1.0.2q 受影响 / 1.0.2r 修复。
+OPENSSL_102G_SHA256=b784b1b3907ce39abf4098702dade6365522a253ad1552e267a9a0e89594aa33
+OPENSSL_102H_SHA256=1d4007e53aad94a5b2002fe045ee7bb0b3d98f1a47f8b2bc851dcd1c74332919
+OPENSSL_102Q_SHA256=5744cfcbcec2b1b48629f7354203bc1e5e9b5466998bbccc5b5fcde3b18eb684
+OPENSSL_102R_SHA256=ae51d08bba8a83958e894946f15303ff894d75c2b8bbd44a852b64e3fe11d0d6
+
+# ---------------------------------------------------------------- 旧版 GnuTLS（计划 A：CVE-2020-13777 对照，2026-10-02）
+# GnuTLS 官方不发布 SHA256，只发布 GPG 签名（.sig 同存 vendor/）。2026-10-02 用上游签名验证通过：
+#   3.6.13：Good signature, Nikos Mavrogiannopoulos, 1F42 4189 05D8 206A A754  CCDC 29EE 58B9 9686 5171
+#   3.6.14：Good signature, Daiki Ueno,             4622 25C3 B46F 3487 9FC8  496C D605 848E D7E6 9871（密钥现已过期，不影响 2020 年签名的有效性）
+# 验签通过后记下的 SHA256（构建时以此为准）：
+# CVE-2020-13777：3.6.4–3.6.13 受影响 / 3.6.14 修复。
+GNUTLS_3613_SHA256=32041df447d9f4644570cf573c9f60358e865637d69b7e59d1159b7240b52f38
+GNUTLS_3614_SHA256=5630751adec7025b8ef955af4d141d00d252a985769f51b4059e5affa3d39d63
+# vendor/gnutls-3.6.14.tar.xz.partial-truncated 是首次下载中断的残件（2.7 MB，xz 校验截断），保留不删、不参与构建。
+
+# ---------------------------------------------------------------- 旧版 openHiTLS（计划 A：CVE-2026-57826 对照，2026-10-02）
+# GitHub tag 源码包（codeload），tar 内嵌 commit 与 tag 一致（git get-tar-commit-id 核对）。
+# CVE-2026-57826：0.2.0–0.3.2 v1/v2 中间 CA 不查 basicConstraints；0.3.3 修复。公告 HTLS-2026-001。
+OPENHITLS_032_SHA256=e41303c9ac57213311dfb3bf81186d00c1dcf7572ddd15d29ba4b24e241ebe41
+OPENHITLS_032_COMMIT=3d29581401bff58e07bdbe551729ef24082134c5
+OPENHITLS_033_SHA256=d3cc4811e0776e589e0134e857b8827632f50f22ba09f562c84da37a0eaf54e6
+OPENHITLS_033_COMMIT=dd08164cb161b3d1ba7253f96db40e726ed921ce
+# 0.3.x 子模块 platform/Secure_C = libboundscheck，两个 tag 锁定同一提交（GitHub contents API 查得）。
+# gitee 源不可达，取自 github.com/openeuler-mirror/libboundscheck；tar 内嵌 commit 与锁定提交一致。
+LIBBOUNDSCHECK_COMMIT=1ae16ab92de4884eacea211dcd1989af95dae79b
+LIBBOUNDSCHECK_SHA256=eb8c966c70034ce090823827ab45304b9cc652fd073e2e2774716e5d53a85851
+
+# ---------------------------------------------------------------- harness 的 Python 依赖（与 Kali v2 pip list 对齐）
+PY_CRYPTOGRAPHY=46.0.7
+PY_GMSSL=3.2.2
+PY_PYYAML=6.0.3
+PY_NUMPY=2.3.5
+PY_SCIPY=1.16.3

@@ -1,0 +1,53 @@
+{
+ "generated_at": "2026-10-03T10:31:03+08:00",
+ "ticket": {
+  "by_format_verdict": {
+   "openssl_hmac_sha256:not_zero_key": 45,
+   "hmac_sha1:zero_key_confirmed": 1,
+   "hmac_sha1:not_zero_key": 1
+  },
+  "sessions_with_ticket": 47,
+  "openssl_not_zero": 45,
+  "unknown_format": 0,
+  "cve01_gnutls3613": "zero_key_confirmed",
+  "cve02_gnutls3614": "not_zero_key"
+ },
+ "first_version_bug": {
+  "sessions_misjudged_undetermined": 11,
+  "sessions": [
+   "b02_baseline_tls12",
+   "b18_rng_reuse_a",
+   "b19_rng_reuse_b",
+   "b20_shared_cert_host1",
+   "b21_shared_cert_host2",
+   "b22_identity_cert_a",
+   "b23_identity_cert_b",
+   "b25_cert_ku_correct",
+   "p01_pki_chain_ok",
+   "p10_pki_crl_stale",
+   "p11_pki_crl_forged"
+  ],
+  "source": "docker/tlcp-lab/out/freeze_20261002_1708_ticketfmt_bug/ablation.json"
+ },
+ "cert57826": {
+  "v1inter": {
+   "c14": "invalid",
+   "c14_problems": [
+    "issuer_not_ca"
+   ],
+   "openssl3": "reject",
+   "openhitls_032": "accept",
+   "openhitls_033": "reject",
+   "openhitls_033_errcode": "0x04000026 HITLS_X509_ERR_VFY_INTERCA_INVALID_VERSION"
+  },
+  "v3inter": {
+   "c14": "valid",
+   "c14_problems": [],
+   "openssl3": "accept",
+   "openhitls_032": "accept",
+   "openhitls_033": "accept"
+  },
+  "openhitls_source": "宿主 Docker 2026-10-02 实测，命令与原始输出见 samples/_raw_cve57826/README.md",
+  "certs_not_after": "2026-11-01"
+ }
+}

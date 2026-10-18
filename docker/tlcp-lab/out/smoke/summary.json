@@ -1,0 +1,13 @@
+{
+  "hs_ts840-ecc": "ok",
+  "hs_gmssl-ecc": "FAIL",
+  "po_gotlcp-faulty": "ok",
+  "hs_openhitls-ecc": "FAIL",
+  "hs_gotlcp-ecc": "ok",
+  "hs_gotlcp-faulty": "ok",
+  "hs_gotlcp-ecdhe": "ok",
+  "po_gotlcp-ecc": "ok",
+  "hs_ts850-ecc": "ok",
+  "po_ts840-ecc": "ok",
+  "hs_ts840-ecdhe": "ok"
+}

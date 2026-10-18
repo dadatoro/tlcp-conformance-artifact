@@ -1,0 +1,101 @@
+{
+  "format": "cryptoimpl-probe-manifest/1",
+  "created_at": "2026-10-03T14:12:06Z",
+  "checker": {
+    "tool": "cryptoimpl-demo",
+    "criteria_fingerprint": "f0cd845331b286e9f310dd0b549eee9135f574d04957cfcc6a474b677a5448bc",
+    "host_ip": "172.28.0.13"
+  },
+  "mode": "active",
+  "targets": [
+    {
+      "name": "gotlcp-ecc",
+      "ip": "172.28.0.4",
+      "port": 15661
+    },
+    {
+      "name": "ts840-ecc",
+      "ip": "172.28.0.3",
+      "port": 15621
+    },
+    {
+      "name": "gotlcp-faulty-ecc",
+      "ip": "172.28.0.9",
+      "port": 15671
+    }
+  ],
+  "connections": [
+    {
+      "seq": 1,
+      "target": "gotlcp-ecc",
+      "suite": "ECC_SM4_CBC_SM3",
+      "purpose": "participatory",
+      "clause": "GBT38636-2020#6.4.5.10",
+      "expect": {
+        "cke_c1": "on_curve"
+      }
+    },
+    {
+      "seq": 2,
+      "target": "gotlcp-ecc",
+      "suite": "ECC_SM4_CBC_SM3",
+      "purpose": "c1_probe",
+      "clause": "GBT32918.4-2016#7.1-B1",
+      "probe": {
+        "mode": "order2e",
+        "x0_sm3_label": "CRYPTOIMPL-C1-ORDER2"
+      },
+      "expect": {
+        "cke_c1": "order2"
+      }
+    },
+    {
+      "seq": 3,
+      "target": "gotlcp-ecc",
+      "suite": "ECC_SM4_CBC_SM3",
+      "purpose": "c1_probe",
+      "clause": "GBT32918.4-2016#7.1-B1",
+      "probe": {
+        "mode": "offcurve"
+      },
+      "expect": {
+        "cke_c1": "offcurve"
+      }
+    },
+    {
+      "seq": 4,
+      "target": "gotlcp-ecc",
+      "suite": "ECC_SM4_CBC_SM3",
+      "purpose": "padding_probe",
+      "clause": "GBT38636-2020#6.3.3.4.3",
+      "probe": {
+        "case": "padcontent",
+        "record": "CCS 后客户端首条 ApplicationData",
+        "change": "明文末块填充字节"
+      },
+      "expect": {
+        "cke_c1": "on_curve",
+        "post_ccs_client_appdata_max": 1
+      }
+    },
+    {
+      "seq": 5,
+      "target": "ts840-ecc",
+      "suite": "ECC_SM4_CBC_SM3",
+      "purpose": "participatory",
+      "clause": "GBT38636-2020#6.4.5.10",
+      "expect": {
+        "cke_c1": "on_curve"
+      }
+    },
+    {
+      "seq": 6,
+      "target": "gotlcp-faulty-ecc",
+      "suite": "ECC_SM4_CBC_SM3",
+      "purpose": "participatory",
+      "expect": {
+        "cke_c1": "on_curve"
+      }
+    }
+  ]
+}

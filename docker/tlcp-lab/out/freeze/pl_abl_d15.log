@@ -1,0 +1,5 @@
+[A2 本体门禁] ['session_ticket_key']
+  session_ticket_key           rename  门禁开=blocked          门禁关=caught_by_labels
+  session_ticket_key           arity   门禁开=blocked          门禁关=caught_by_labels
+  session_ticket_key           domain  门禁开=silent           门禁关=silent
+→ /work/freeze/cib/out/ablation.json

@@ -1,0 +1,29 @@
+
+[T21] U15/G22 证书签名验签预言机
+  [PASS] 默认不注册预言机时，gv01 上不产生 cert_sig_oracle 事实 — cert_sig_oracle 事实数=0
+  [PASS] 默认不注册预言机时，gv01 上 U15（cert-crypto）正常触发 — undetermined=['G-group', 'cert-crypto', 'name-binding', 'pms-check', 'revocation', 'spki-encoding']
+  [PASS] 默认不注册预言机时，G22 不产出任何结论 — findings=[]，confirmed=['C14', 'G03', 'G21']
+  [PASS] T21：注册到 3 个预言机后端 — ['tongsuo-ssh:8.4.0', 'gmssl-ssh:3.1.1', 'openhitls-ssh:0.4.0']
+  [PASS] gv01（真实 Tongsuo PKI，三后端一致 valid）-> G22 confirmed — confirmed=['C14', 'G03', 'G21', 'G22']
+  [PASS] gv01 -> 不产出 G22 finding — findings=[]
+  [PASS] gv01 -> U15（cert-crypto）让位（预言机已经判过） — undetermined=['G-group', 'name-binding', 'pms-check', 'revocation', 'spki-encoding']
+  [PASS] gv01 -> chain[0]（签名证书）确实发起了预言机验签（idx=0 有事实） — 实际出现的 idx 集合=[0, 1]
+  [PASS] gv01 -> chain[1]（加密证书）也确实发起了预言机验签（idx=1 有事实——这正是本轮要补的缺口，不能只验签名证书） — 实际出现的 idx 集合=[0, 1]
+  [PASS] gv01 -> idx=0/idx=1 都被同一组已注册后端验过（不是只有一个后端覆盖了其中一张证书） — idx=0 后端={'tongsuo-ssh:8.4.0', 'openhitls-ssh:0.4.0', 'gmssl-ssh:3.1.1'}，idx=1 后端={'tongsuo-ssh:8.4.0', 'openhitls-ssh:0.4.0', 'gmssl-ssh:3.1.1'}，已注册后端={'tongsuo-ssh:8.4.0', 'openhitls-ssh:0.4.0', 'gmssl-ssh:3.1.1'}
+  [PASS] gs08_cert_point_anomaly（已知签名失效）-> G22 finding — findings=['C15', 'G22', 'G22', 'G17']
+  [PASS] gs08_cert_point_anomaly -> G22 结论文本包含 ID 假设免责声明（不能只写签名验证失败） — detail=['本判定假设签名者标识 ID=1234567812345678', '本判定假设签名者标识 ID=1234567812345678']
+  [PASS] gs08_cert_point_anomaly -> 不产出 G22 confirmed — confirmed=['G03', 'G21']
+  [PASS] gs08_cert_point_anomaly -> chain[0]（签名证书，字节被注入的那张）被验签 — 实际出现的 idx 集合=[0, 1]
+  [PASS] gs08_cert_point_anomaly -> chain[1]（加密证书，未被注入但同样是 stock OpenSSL 签发）也被独立验签，不因 idx=0 已经 invalid 就跳过——两者是各自独立的判定对象 — 实际出现的 idx 集合=[0, 1]
+  [PASS] gs08_cert_point_anomaly -> G22 finding 分别覆盖签名证书与加密证书两个不同主体（两个不同指纹），不是只报了签名证书这一张就漏了加密证书 — finding 主体（证书指纹）集合={'85777330cbb348dc', '70f48489355396ca'}
+  [PASS] gs08b_cert_point_compressed（已知签名失效）-> G22 finding — findings=['C15', 'G22', 'G22', 'G17']
+  [PASS] gs08b_cert_point_compressed -> G22 结论文本包含 ID 假设免责声明（不能只写签名验证失败） — detail=['本判定假设签名者标识 ID=1234567812345678', '本判定假设签名者标识 ID=1234567812345678']
+  [PASS] gs08b_cert_point_compressed -> 不产出 G22 confirmed — confirmed=['G03', 'G21']
+  [PASS] gs08b_cert_point_compressed -> chain[0]（签名证书，字节被注入的那张）被验签 — 实际出现的 idx 集合=[0, 1]
+  [PASS] gs08b_cert_point_compressed -> chain[1]（加密证书，未被注入但同样是 stock OpenSSL 签发）也被独立验签，不因 idx=0 已经 invalid 就跳过——两者是各自独立的判定对象 — 实际出现的 idx 集合=[0, 1]
+  [PASS] gs08b_cert_point_compressed -> G22 finding 分别覆盖签名证书与加密证书两个不同主体（两个不同指纹），不是只报了签名证书这一张就漏了加密证书 — finding 主体（证书指纹）集合={'80c8a16c88d7c339', '64952c3142a1d1e8'}
+  [PASS] gm19（TLCP 双证书链，不含 CA，无签发者可验）-> 不发起预言机调用，不产出任何 G22 结论 — findings=[]，confirmed=['C14', 'G03', 'G21']
+  [PASS] gm19 -> U15（cert-crypto）正常触发（没有走到预言机这条例外分支） — undetermined=['G-group', 'cert-crypto', 'kx-group', 'name-binding', 'pms-check', 'revocation', 'spki-encoding']
+
+  T21：通过 24 项，失败 0 项
+T21_OK

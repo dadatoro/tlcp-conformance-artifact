@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Evidence graphs (generated)</title>
+<style>:root{color-scheme:light}body{font-family:sans-serif;background:#fff;color:#222;margin:1.5em;max-width:1400px}h2{border-bottom:1px solid #ccc;padding-bottom:.2em}.meta{font-size:.85em;color:#555}svg{max-width:100%;height:auto}section{margin-bottom:2.5em}</style></head><body>
+<h1>Evidence graphs generated from checker output</h1>
+<p class="meta">Source: proofs.json (generated 2026-10-17T15:17:20+00:00). Criteria fingerprint 7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749; equals frozen paper_numbers.json: True. Generator: gen_evidence_graphs.py. No external resources.</p>
+<section><h2>C14 — p04_pki_issuer_not_ca</h2><svg width="1028pt" height="374pt"
+ viewBox="0.00 0.00 1027.50 374.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 370)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-370 1023.5,-370 1023.5,4 -4,4"/>
+<text text-anchor="start" x="373.75" y="-351.9" font-family="Noto Sans CJK SC" font-weight="bold" font-size="12.00">C14 proof tree — real output of analyze_pcap()</text>
+<text text-anchor="start" x="373.75" y="-339.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">session p04_pki_issuer_not_ca · criteria fingerprint</text>
+<text text-anchor="start" x="373.75" y="-328.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> 7bdab1b6cadd0bbd… (= frozen: True)</text>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#fde2e2" stroke="black" stroke-width="1.6" d="M417,-320C417,-320 161,-320 161,-320 155,-320 149,-314 149,-308 149,-308 149,-276 149,-276 149,-270 155,-264 161,-264 161,-264 417,-264 417,-264 423,-264 429,-270 429,-276 429,-276 429,-308 429,-308 429,-314 423,-320 417,-320"/>
+<text text-anchor="start" x="158" y="-308" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">verdict (finding)</text>
+<text text-anchor="start" x="158" y="-294.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(p04_pki_issuer_not_ca, C14, 7e3b974c4946ff5e, issu</text>
+<text text-anchor="start" x="158" y="-282.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">er_not_ca)</text>
+<text text-anchor="start" x="158" y="-271.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">证书路径校验不通过 · severity=high · SR&#45;1</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e8eefc" stroke="black" d="M417,-230C417,-230 161,-230 161,-230 155,-230 149,-224 149,-218 149,-218 149,-174 149,-174 149,-168 155,-162 161,-162 161,-162 417,-162 417,-162 423,-162 429,-168 429,-174 429,-174 429,-218 429,-218 429,-224 423,-230 417,-230"/>
+<text text-anchor="start" x="158" y="-218" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">⇐ 规则 C14</text>
+<text text-anchor="start" x="158" y="-205.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">rules/pki.dl:21</text>
+<text text-anchor="start" x="158" y="-193.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(S, &quot;C14&quot;, F, Code) :&#45;</text>
+<text text-anchor="start" x="158" y="-181.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;cert_path_status(S, F, &quot;invalid&quot;, _), cert_path_proble</text>
+<text text-anchor="start" x="158" y="-169.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">m(S, F, Code, _).</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#555555" d="M289,-263.81C289,-256.42 289,-248.22 289,-240.17"/>
+<polygon fill="#555555" stroke="#555555" points="292.5,-240.13 289,-230.13 285.5,-240.13 292.5,-240.13"/>
+<text text-anchor="middle" x="309.5" y="-244.6" font-family="Noto Sans CJK SC" font-size="8.00">derived by</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#ffffff" stroke="black" d="M268,-129C268,-129 12,-129 12,-129 6,-129 0,-123 0,-117 0,-117 0,-98 0,-98 0,-92 6,-86 12,-86 12,-86 268,-86 268,-86 274,-86 280,-92 280,-98 280,-98 280,-117 280,-117 280,-123 274,-129 268,-129"/>
+<text text-anchor="start" x="9" y="-116.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">cert_path_status(p04_pki_issuer_not_ca, 7e3b974c4946ff5e, </text>
+<text text-anchor="start" x="9" y="-104.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">invalid, issuer_not_ca:5240433be227ed2f)</text>
+<text text-anchor="start" x="9" y="-93.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R79 · kind=oracle · encodes_absence=False</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M231.82,-161.8C216.19,-152.73 199.48,-143.03 184.66,-134.43"/>
+<polygon fill="#555555" stroke="#555555" points="186.11,-131.22 175.7,-129.23 182.59,-137.27 186.11,-131.22"/>
+<text text-anchor="middle" x="231.5" y="-143.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- n3 -->
+<g id="node5" class="node">
+<title>n3</title>
+<path fill="#ffffff" stroke="black" d="M566,-129C566,-129 310,-129 310,-129 304,-129 298,-123 298,-117 298,-117 298,-98 298,-98 298,-92 304,-86 310,-86 310,-86 566,-86 566,-86 572,-86 578,-92 578,-98 578,-98 578,-117 578,-117 578,-123 572,-129 566,-129"/>
+<text text-anchor="start" x="307" y="-116.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">cert_path_problem(p04_pki_issuer_not_ca, 7e3b974c4946ff5e,</text>
+<text text-anchor="start" x="307" y="-104.3" font-family="Noto Sans Mono CJK SC" font-size="9.00"> issuer_not_ca, issuer_not_ca:5240433be227ed2f)</text>
+<text text-anchor="start" x="307" y="-93.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R81 · kind=oracle · encodes_absence=False</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#555555" d="M346.18,-161.8C361.81,-152.73 378.52,-143.03 393.34,-134.43"/>
+<polygon fill="#555555" stroke="#555555" points="395.41,-137.27 402.3,-129.23 391.89,-131.22 395.41,-137.27"/>
+<text text-anchor="middle" x="402.5" y="-143.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- cl0 -->
+<g id="node7" class="node">
+<title>cl0</title>
+<polygon fill="#e6f4ea" stroke="black" points="724.5,-321 447.5,-321 447.5,-317 443.5,-317 443.5,-313 447.5,-313 447.5,-271 443.5,-271 443.5,-267 447.5,-267 447.5,-263 724.5,-263 724.5,-321"/>
+<polyline fill="none" stroke="black" points="447.5,-317 451.5,-317 451.5,-313 447.5,-313 "/>
+<polyline fill="none" stroke="black" points="447.5,-271 451.5,-271 451.5,-267 447.5,-267 "/>
+<text text-anchor="start" x="457" y="-309" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">bound clause (rule_meta.json → spec_clauses.yaml)</text>
+<text text-anchor="start" x="457" y="-296" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">RFC5280#6.1.3</text>
+<text text-anchor="start" x="457" y="-282" font-family="Noto Sans CJK SC" font-size="10.00">RFC 5280 — Basic Certificate Processing</text>
+<text text-anchor="start" x="457" y="-270.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">level MUST · checked 2026&#45;09&#45;22</text>
+</g>
+<!-- n1&#45;&gt;cl0 -->
+<g id="edge6" class="edge">
+<title>n1&#45;&gt;cl0</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M393.46,-230.06C424.06,-239.75 457.4,-250.3 487.6,-259.86"/>
+<polygon fill="#555555" stroke="#555555" points="486.7,-263.24 497.29,-262.92 488.81,-256.57 486.7,-263.24"/>
+<text text-anchor="middle" x="470" y="-244.6" font-family="Noto Sans CJK SC" font-size="8.00">clauses</text>
+</g>
+<!-- cl1 -->
+<g id="node8" class="node">
+<title>cl1</title>
+<polygon fill="#e6f4ea" stroke="black" points="1019.5,-321 742.5,-321 742.5,-317 738.5,-317 738.5,-313 742.5,-313 742.5,-271 738.5,-271 738.5,-267 742.5,-267 742.5,-263 1019.5,-263 1019.5,-321"/>
+<polyline fill="none" stroke="black" points="742.5,-317 746.5,-317 746.5,-313 742.5,-313 "/>
+<polyline fill="none" stroke="black" points="742.5,-271 746.5,-271 746.5,-267 742.5,-267 "/>
+<text text-anchor="start" x="752" y="-309" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">bound clause (rule_meta.json → spec_clauses.yaml)</text>
+<text text-anchor="start" x="752" y="-296" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">RFC5280#6.1.4</text>
+<text text-anchor="start" x="752" y="-282" font-family="Noto Sans CJK SC" font-size="10.00">RFC 5280 — Preparation for Certificate i+1</text>
+<text text-anchor="start" x="752" y="-270.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">level MUST · checked 2026&#45;09&#45;29</text>
+</g>
+<!-- n1&#45;&gt;cl1 -->
+<g id="edge7" class="edge">
+<title>n1&#45;&gt;cl1</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M429.03,-216.27C514.12,-228.34 625.2,-244.73 732.14,-262.71"/>
+<polygon fill="#555555" stroke="#555555" points="731.7,-266.18 742.14,-264.39 732.86,-259.28 731.7,-266.18"/>
+<text text-anchor="middle" x="663" y="-244.6" font-family="Noto Sans CJK SC" font-size="8.00">clauses</text>
+</g>
+<!-- n2e -->
+<g id="node4" class="node">
+<title>n2e</title>
+<polygon fill="#fff7d6" stroke="black" points="251.5,-53 22.5,-53 22.5,0 257.5,0 257.5,-47 251.5,-53"/>
+<polyline fill="none" stroke="black" points="251.5,-53 251.5,-47 "/>
+<polyline fill="none" stroke="black" points="257.5,-47 251.5,-47 "/>
+<text text-anchor="start" x="32" y="-41.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">server→client · frame 5 · file offset 626 · stream o</text>
+<text text-anchor="start" x="32" y="-30.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ffset 85 · length 979</text>
+<text text-anchor="start" x="32" y="-18.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">first 16 bytes: 308203cf308202b7a00302010202140a</text>
+<text text-anchor="start" x="32" y="-7.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">extractor label: 证书链第 0 张（DER）</text>
+</g>
+<!-- n2&#45;&gt;n2e -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n2e</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M140,-85.74C140,-78.89 140,-71.06 140,-63.41"/>
+<polygon fill="#555555" stroke="#555555" points="143.5,-63.2 140,-53.2 136.5,-63.2 143.5,-63.2"/>
+<text text-anchor="middle" x="157.5" y="-67.6" font-family="Noto Sans CJK SC" font-size="8.00">evidence</text>
+</g>
+<!-- n3e -->
+<g id="node6" class="node">
+<title>n3e</title>
+<polygon fill="#fff7d6" stroke="black" points="561.5,-53 308.5,-53 308.5,0 567.5,0 567.5,-47 561.5,-53"/>
+<polyline fill="none" stroke="black" points="561.5,-53 561.5,-47 "/>
+<polyline fill="none" stroke="black" points="567.5,-47 561.5,-47 "/>
+<text text-anchor="start" x="318" y="-41.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">server→client · frame 5 · file offset 1608 · stream </text>
+<text text-anchor="start" x="318" y="-30.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">offset 1067 · length 919</text>
+<text text-anchor="start" x="318" y="-18.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">first 16 bytes: 308203933082027ba00302010202146e</text>
+<text text-anchor="start" x="318" y="-7.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">extractor label: 证书链第 1 张（DER），issuer_not_ca 的涉事证书</text>
+</g>
+<!-- n3&#45;&gt;n3e -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n3e</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M438,-85.74C438,-78.89 438,-71.06 438,-63.41"/>
+<polygon fill="#555555" stroke="#555555" points="441.5,-63.2 438,-53.2 434.5,-63.2 441.5,-63.2"/>
+<text text-anchor="middle" x="455.5" y="-67.6" font-family="Noto Sans CJK SC" font-size="8.00">evidence</text>
+</g>
+</g>
+</svg>
+</section>
+<section><h2>C14 — CVE-2026-57826 control chains (pathval)</h2><svg width="883pt" height="351pt"
+ viewBox="0.00 0.00 883.00 351.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 347)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-347 879,-347 879,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_cve</title>
+<path fill="none" stroke="#888888" stroke-dasharray="5,2" d="M20,-8C20,-8 855,-8 855,-8 861,-8 867,-14 867,-20 867,-20 867,-323 867,-323 867,-329 861,-335 855,-335 855,-335 20,-335 20,-335 14,-335 8,-329 8,-323 8,-323 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="start" x="210.5" y="-319.8" font-family="Times,serif" font-weight="bold" font-size="14.00">CVE&#45;2026&#45;57826 control chains (samples/_raw_cve57826)</text>
+<text text-anchor="start" x="210.5" y="-306.6" font-family="Times,serif" font-size="8.00" fill="#444444">Not a Datalog proof: certificates only (no pcap). Sa</text>
+<text text-anchor="start" x="210.5" y="-295.6" font-family="Times,serif" font-size="8.00" fill="#444444">me call as tools/cve_controls_summary.py &#45;&gt; cryptoim</text>
+<text text-anchor="start" x="210.5" y="-284.6" font-family="Times,serif" font-size="8.00" fill="#444444">pl.pki.pathval.validate(), the function facts.py use</text>
+<text text-anchor="start" x="210.5" y="-273.6" font-family="Times,serif" font-size="8.00" fill="#444444">s to emit cert_path_status/problem.</text>
+<text text-anchor="start" x="210.5" y="-262.6" font-family="Times,serif" font-size="8.00" fill="#444444">evaluated 2026&#45;10&#45;17T15:17:23+00:00</text>
+</g>
+<!-- rule -->
+<g id="node1" class="node">
+<title>rule</title>
+<path fill="#e8eefc" stroke="black" d="M545,-92C545,-92 289,-92 289,-92 283,-92 277,-86 277,-80 277,-80 277,-36 277,-36 277,-30 283,-24 289,-24 289,-24 545,-24 545,-24 551,-24 557,-30 557,-36 557,-36 557,-80 557,-80 557,-86 551,-92 545,-92"/>
+<text text-anchor="start" x="286" y="-80" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">C14 rule body (for reference)</text>
+<text text-anchor="start" x="286" y="-67.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">rules/pki.dl:21</text>
+<text text-anchor="start" x="286" y="-55.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(S, &quot;C14&quot;, F, Code) :&#45;</text>
+<text text-anchor="start" x="286" y="-43.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;cert_path_status(S, F, &quot;invalid&quot;, _), cert_path_proble</text>
+<text text-anchor="start" x="286" y="-31.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">m(S, F, Code, _).</text>
+</g>
+<!-- v1inter -->
+<g id="node2" class="node">
+<title>v1inter</title>
+<path fill="#f3f3f3" stroke="black" d="M702,-247C702,-247 442,-247 442,-247 436,-247 430,-241 430,-235 430,-235 430,-156 430,-156 430,-150 436,-144 442,-144 442,-144 702,-144 702,-144 708,-144 714,-150 714,-156 714,-156 714,-235 714,-235 714,-241 708,-247 702,-247"/>
+<text text-anchor="start" x="439" y="-234.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">v1inter</text>
+<text text-anchor="start" x="439" y="-222.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">files: leaf.crt + inter.crt, anchor root.crt</text>
+<text text-anchor="start" x="439" y="-210.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">path fingerprints (pathval order): 7569b45c63135259 → 8fb8</text>
+<text text-anchor="start" x="439" y="-198.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">ab11bf7e06dd → b53e0418196f8649</text>
+<text text-anchor="start" x="439" y="-186.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">status = invalid</text>
+<text text-anchor="start" x="439" y="-173.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">problems = issuer_not_ca:8fb8ab11bf7e06dd</text>
+<text text-anchor="start" x="439" y="-162.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">recomputed status equals recorded cve_controls c14 (</text>
+<text text-anchor="start" x="439" y="-151.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">invalid): True</text>
+</g>
+<!-- v1inter&#45;&gt;rule -->
+<g id="edge3" class="edge">
+<title>v1inter&#45;&gt;rule</title>
+<path fill="none" stroke="#888888" stroke-dasharray="5,2" d="M506.09,-143.79C500.93,-139.53 495.84,-135.23 491,-131 479.6,-121.03 467.66,-109.8 456.78,-99.22"/>
+<polygon fill="#888888" stroke="#888888" points="459.03,-96.53 449.44,-92.03 454.13,-101.53 459.03,-96.53"/>
+<text text-anchor="middle" x="563.5" y="-124.6" font-family="Noto Sans CJK SC" font-size="8.00">status invalid + problem issuer_not_ca</text>
+<text text-anchor="middle" x="563.5" y="-115.6" font-family="Noto Sans CJK SC" font-size="8.00">= same code as p04_pki_issuer_not_ca</text>
+</g>
+<!-- v1interv -->
+<g id="node3" class="node">
+<title>v1interv</title>
+<polygon fill="#fff7d6" stroke="black" points="853,-100 579,-100 579,-16 859,-16 859,-94 853,-100"/>
+<polyline fill="none" stroke="black" points="853,-100 853,-94 "/>
+<polyline fill="none" stroke="black" points="859,-94 853,-94 "/>
+<text text-anchor="start" x="588" y="-88" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">other validators</text>
+<text text-anchor="start" x="588" y="-74" font-family="Noto Sans CJK SC" font-size="10.00">OpenSSL 3 (openssl verify, recorded): reject</text>
+<text text-anchor="start" x="588" y="-61" font-family="Noto Sans CJK SC" font-size="10.00">openHiTLS 0.3.2 (recorded, host Docker): accept</text>
+<text text-anchor="start" x="588" y="-48" font-family="Noto Sans CJK SC" font-size="10.00">openHiTLS 0.3.3 (recorded, host Docker): reject</text>
+<text text-anchor="start" x="588" y="-35.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">0.3.3 error: 0x04000026 HITLS_X509_ERR_VFY_INTERCA_INVALID</text>
+<text text-anchor="start" x="588" y="-23.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">_VERSION</text>
+</g>
+<!-- v1inter&#45;&gt;v1interv -->
+<g id="edge1" class="edge">
+<title>v1inter&#45;&gt;v1interv</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M627.16,-143.66C642.63,-129.39 659.27,-114.05 674.08,-100.41"/>
+</g>
+<!-- v3inter -->
+<g id="node4" class="node">
+<title>v3inter</title>
+<path fill="#f3f3f3" stroke="black" d="M288,-247C288,-247 28,-247 28,-247 22,-247 16,-241 16,-235 16,-235 16,-156 16,-156 16,-150 22,-144 28,-144 28,-144 288,-144 288,-144 294,-144 300,-150 300,-156 300,-156 300,-235 300,-235 300,-241 294,-247 288,-247"/>
+<text text-anchor="start" x="25" y="-234.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">v3inter</text>
+<text text-anchor="start" x="25" y="-222.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">files: leaf3.crt + inter3.crt, anchor root.crt</text>
+<text text-anchor="start" x="25" y="-210.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">path fingerprints (pathval order): cf470421c222bee8 → 5798</text>
+<text text-anchor="start" x="25" y="-198.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">766ec0104d52 → b53e0418196f8649</text>
+<text text-anchor="start" x="25" y="-186.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">status = valid</text>
+<text text-anchor="start" x="25" y="-173.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">problems = none</text>
+<text text-anchor="start" x="25" y="-162.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">recomputed status equals recorded cve_controls c14 (</text>
+<text text-anchor="start" x="25" y="-151.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">valid): True</text>
+</g>
+<!-- v3interv -->
+<g id="node5" class="node">
+<title>v3interv</title>
+<polygon fill="#fff7d6" stroke="black" points="248.5,-88 15.5,-88 15.5,-28 254.5,-28 254.5,-82 248.5,-88"/>
+<polyline fill="none" stroke="black" points="248.5,-88 248.5,-82 "/>
+<polyline fill="none" stroke="black" points="254.5,-82 248.5,-82 "/>
+<text text-anchor="start" x="25" y="-76" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">other validators</text>
+<text text-anchor="start" x="25" y="-62" font-family="Noto Sans CJK SC" font-size="10.00">OpenSSL 3 (openssl verify, recorded): accept</text>
+<text text-anchor="start" x="25" y="-49" font-family="Noto Sans CJK SC" font-size="10.00">openHiTLS 0.3.2 (recorded, host Docker): accept</text>
+<text text-anchor="start" x="25" y="-36" font-family="Noto Sans CJK SC" font-size="10.00">openHiTLS 0.3.3 (recorded, host Docker): accept</text>
+</g>
+<!-- v3inter&#45;&gt;v3interv -->
+<g id="edge2" class="edge">
+<title>v3inter&#45;&gt;v3interv</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M149.37,-143.66C146.18,-124.89 142.68,-104.26 139.93,-88.07"/>
+</g>
+</g>
+</svg>
+</section>
+<section><h2>D15 — cve01_gnutls3613_ticket_zerokey (contrast cve02_gnutls3614_ticket_ok)</h2><svg width="987pt" height="456pt"
+ viewBox="0.00 0.00 986.50 455.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 451.5)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-451.5 982.5,-451.5 982.5,4 -4,4"/>
+<text text-anchor="start" x="352.25" y="-433.4" font-family="Noto Sans CJK SC" font-weight="bold" font-size="12.00">D15 proof tree — real output of analyze_pcap()</text>
+<text text-anchor="start" x="352.25" y="-420.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">session cve01_gnutls3613_ticket_zerokey · criteria f</text>
+<text text-anchor="start" x="352.25" y="-409.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ingerprint 7bdab1b6cadd0bbd… (= frozen: True)</text>
+<g id="clust1" class="cluster">
+<title>cluster_neg</title>
+<path fill="none" stroke="#888888" stroke-dasharray="5,2" d="M620.5,-8C620.5,-8 958.5,-8 958.5,-8 964.5,-8 970.5,-14 970.5,-20 970.5,-20 970.5,-382.5 970.5,-382.5 970.5,-388.5 964.5,-394.5 958.5,-394.5 958.5,-394.5 620.5,-394.5 620.5,-394.5 614.5,-394.5 608.5,-388.5 608.5,-382.5 608.5,-382.5 608.5,-20 608.5,-20 608.5,-14 614.5,-8 620.5,-8"/>
+<text text-anchor="start" x="678.5" y="-380.9" font-family="Noto Sans CJK SC" font-weight="bold" font-size="12.00">contrast: cve02_gnutls3614_ticket_ok</text>
+<text text-anchor="start" x="678.5" y="-368.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">confirmed verdicts carry no proof list in the checke</text>
+<text text-anchor="start" x="678.5" y="-357.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">r output; shown: the base fact matching the body of </text>
+<text text-anchor="start" x="678.5" y="-346.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">the confirmed clause</text>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#fde2e2" stroke="black" stroke-width="1.6" d="M290.5,-336C290.5,-336 34.5,-336 34.5,-336 28.5,-336 22.5,-330 22.5,-324 22.5,-324 22.5,-292 22.5,-292 22.5,-286 28.5,-280 34.5,-280 34.5,-280 290.5,-280 290.5,-280 296.5,-280 302.5,-286 302.5,-292 302.5,-292 302.5,-324 302.5,-324 302.5,-330 296.5,-336 290.5,-336"/>
+<text text-anchor="start" x="31.5" y="-324" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">verdict (finding)</text>
+<text text-anchor="start" x="31.5" y="-310.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(cve01_gnutls3613_ticket_zerokey, D15, hmac_sha1, h</text>
+<text text-anchor="start" x="31.5" y="-298.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">mac_sha1 零密钥校验通过；key_name 全零=True)</text>
+<text text-anchor="start" x="31.5" y="-287.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">会话票据以全零密钥保护 · severity=high · SR&#45;1</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e8eefc" stroke="black" d="M281.5,-246C281.5,-246 43.5,-246 43.5,-246 37.5,-246 31.5,-240 31.5,-234 31.5,-234 31.5,-202 31.5,-202 31.5,-196 37.5,-190 43.5,-190 43.5,-190 281.5,-190 281.5,-190 287.5,-190 293.5,-196 293.5,-202 293.5,-202 293.5,-234 293.5,-234 293.5,-240 287.5,-246 281.5,-246"/>
+<text text-anchor="start" x="40.5" y="-234" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">⇐ 规则 D15</text>
+<text text-anchor="start" x="40.5" y="-221.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">rules/rules.dl:129</text>
+<text text-anchor="start" x="40.5" y="-209.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(S, &quot;D15&quot;, F, D) :&#45;</text>
+<text text-anchor="start" x="40.5" y="-197.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;session_ticket_key(S, &quot;zero_key_confirmed&quot;, F, D).</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#555555" d="M162.5,-279.64C162.5,-272.2 162.5,-264.02 162.5,-256.14"/>
+<polygon fill="#555555" stroke="#555555" points="166,-256.04 162.5,-246.04 159,-256.04 166,-256.04"/>
+<text text-anchor="middle" x="183" y="-260.6" font-family="Noto Sans CJK SC" font-size="8.00">derived by</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#ffffff" stroke="black" d="M313,-157C313,-157 12,-157 12,-157 6,-157 0,-151 0,-145 0,-145 0,-114 0,-114 0,-108 6,-102 12,-102 12,-102 313,-102 313,-102 319,-102 325,-108 325,-114 325,-114 325,-145 325,-145 325,-151 319,-157 313,-157"/>
+<text text-anchor="start" x="9.5" y="-144.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">session_ticket_key(cve01_gnutls3613_ticket_zerokey, zero_k</text>
+<text text-anchor="start" x="9.5" y="-132.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">ey_confirmed, hmac_sha1, hmac_sha1 零密钥校验通过；key_name 全零=Tru</text>
+<text text-anchor="start" x="9.5" y="-120.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">e)</text>
+<text text-anchor="start" x="9.5" y="-109.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R87 · kind=computed · encodes_absence=False</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M162.5,-189.63C162.5,-182.48 162.5,-174.67 162.5,-167.13"/>
+<polygon fill="#555555" stroke="#555555" points="166,-167.1 162.5,-157.1 159,-167.1 166,-167.1"/>
+<text text-anchor="middle" x="183" y="-171.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- cl0 -->
+<g id="node5" class="node">
+<title>cl0</title>
+<polygon fill="#e6f4ea" stroke="black" points="598,-337 321,-337 321,-333 317,-333 317,-329 321,-329 321,-287 317,-287 317,-283 321,-283 321,-279 598,-279 598,-337"/>
+<polyline fill="none" stroke="black" points="321,-333 325,-333 325,-329 321,-329 "/>
+<polyline fill="none" stroke="black" points="321,-287 325,-287 325,-283 321,-283 "/>
+<text text-anchor="start" x="330.5" y="-325" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">bound clause (rule_meta.json → spec_clauses.yaml)</text>
+<text text-anchor="start" x="330.5" y="-312" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">RFC5077#5.2</text>
+<text text-anchor="start" x="330.5" y="-298" font-family="Noto Sans CJK SC" font-size="10.00">RFC 5077 — Stolen Tickets（会话票据的保护）</text>
+<text text-anchor="start" x="330.5" y="-286.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">level MUST · checked 2026&#45;10&#45;02</text>
+</g>
+<!-- n1&#45;&gt;cl0 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;cl0</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M253.86,-246.07C285.86,-255.55 322.05,-266.27 355.04,-276.05"/>
+<polygon fill="#555555" stroke="#555555" points="354.13,-279.43 364.71,-278.91 356.12,-272.72 354.13,-279.43"/>
+<text text-anchor="middle" x="334.5" y="-260.6" font-family="Noto Sans CJK SC" font-size="8.00">clauses</text>
+</g>
+<!-- n2e -->
+<g id="node4" class="node">
+<title>n2e</title>
+<polygon fill="#fff7d6" stroke="black" points="274,-69 45,-69 45,-16 280,-16 280,-63 274,-69"/>
+<polyline fill="none" stroke="black" points="274,-69 274,-63 "/>
+<polyline fill="none" stroke="black" points="280,-63 274,-63 "/>
+<text text-anchor="start" x="54.5" y="-57.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">server→client · frame 10 · file offset 2440 · stream</text>
+<text text-anchor="start" x="54.5" y="-46.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> offset 1276 · length 390</text>
+<text text-anchor="start" x="54.5" y="-34.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">first 16 bytes: 00000000000000000000000000000000</text>
+<text text-anchor="start" x="54.5" y="-23.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">extractor label: NewSessionTicket.ticket</text>
+</g>
+<!-- n2&#45;&gt;n2e -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n2e</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M162.5,-101.61C162.5,-94.45 162.5,-86.61 162.5,-79.07"/>
+<polygon fill="#555555" stroke="#555555" points="166,-79.06 162.5,-69.06 159,-79.06 166,-79.06"/>
+<text text-anchor="middle" x="180" y="-83.6" font-family="Noto Sans CJK SC" font-size="8.00">evidence</text>
+</g>
+<!-- k0 -->
+<g id="node6" class="node">
+<title>k0</title>
+<path fill="#e2f5e2" stroke="black" d="M951,-330.5C951,-330.5 628,-330.5 628,-330.5 622,-330.5 616,-324.5 616,-318.5 616,-318.5 616,-297.5 616,-297.5 616,-291.5 622,-285.5 628,-285.5 628,-285.5 951,-285.5 951,-285.5 957,-285.5 963,-291.5 963,-297.5 963,-297.5 963,-318.5 963,-318.5 963,-324.5 957,-330.5 951,-330.5"/>
+<text text-anchor="start" x="625.5" y="-318" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">verdict (confirmed)</text>
+<text text-anchor="start" x="625.5" y="-304.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">confirmed(cve02_gnutls3614_ticket_ok, D15, 会话票据不能被全零密钥通过完整</text>
+<text text-anchor="start" x="625.5" y="-292.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">性校验)</text>
+</g>
+<!-- k1 -->
+<g id="node7" class="node">
+<title>k1</title>
+<path fill="#e8eefc" stroke="black" d="M926.5,-239.5C926.5,-239.5 652.5,-239.5 652.5,-239.5 646.5,-239.5 640.5,-233.5 640.5,-227.5 640.5,-227.5 640.5,-208.5 640.5,-208.5 640.5,-202.5 646.5,-196.5 652.5,-196.5 652.5,-196.5 926.5,-196.5 926.5,-196.5 932.5,-196.5 938.5,-202.5 938.5,-208.5 938.5,-208.5 938.5,-227.5 938.5,-227.5 938.5,-233.5 932.5,-239.5 926.5,-239.5"/>
+<text text-anchor="start" x="649.5" y="-227.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">rules/rules.dl:133</text>
+<text text-anchor="start" x="649.5" y="-215.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">confirmed(S, &quot;D15&quot;, &quot;会话票据不能被全零密钥通过完整性校验&quot;) :&#45;</text>
+<text text-anchor="start" x="649.5" y="-203.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;session_ticket_key(S, &quot;not_zero_key&quot;, _, _).</text>
+</g>
+<!-- k0&#45;&gt;k1 -->
+<g id="edge5" class="edge">
+<title>k0&#45;&gt;k1</title>
+<path fill="none" stroke="#555555" d="M789.5,-285.25C789.5,-274.57 789.5,-261.52 789.5,-249.84"/>
+<polygon fill="#555555" stroke="#555555" points="793,-249.6 789.5,-239.6 786,-249.6 793,-249.6"/>
+<text text-anchor="middle" x="801.5" y="-260.6" font-family="Noto Sans CJK SC" font-size="8.00">clause</text>
+</g>
+<!-- k20 -->
+<g id="node8" class="node">
+<title>k20</title>
+<path fill="#ffffff" stroke="black" d="M917.5,-151C917.5,-151 661.5,-151 661.5,-151 655.5,-151 649.5,-145 649.5,-139 649.5,-139 649.5,-120 649.5,-120 649.5,-114 655.5,-108 661.5,-108 661.5,-108 917.5,-108 917.5,-108 923.5,-108 929.5,-114 929.5,-120 929.5,-120 929.5,-139 929.5,-139 929.5,-145 923.5,-151 917.5,-151"/>
+<text text-anchor="start" x="658.5" y="-138.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">session_ticket_key(cve02_gnutls3614_ticket_ok, not_zero_ke</text>
+<text text-anchor="start" x="658.5" y="-126.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">y, hmac_sha1, 结构符合 hmac_sha1，零密钥校验不通过)</text>
+<text text-anchor="start" x="658.5" y="-115.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R87 · kind=computed · encodes_absence=False</text>
+</g>
+<!-- k1&#45;&gt;k20 -->
+<g id="edge6" class="edge">
+<title>k1&#45;&gt;k20</title>
+<path fill="none" stroke="#555555" d="M789.5,-196.06C789.5,-185.65 789.5,-172.86 789.5,-161.35"/>
+<polygon fill="#555555" stroke="#555555" points="793,-161.25 789.5,-151.25 786,-161.25 793,-161.25"/>
+<text text-anchor="middle" x="810" y="-171.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- k20e -->
+<g id="node9" class="node">
+<title>k20e</title>
+<polygon fill="#fff7d6" stroke="black" points="901,-69 672,-69 672,-16 907,-16 907,-63 901,-69"/>
+<polyline fill="none" stroke="black" points="901,-69 901,-63 "/>
+<polyline fill="none" stroke="black" points="907,-63 901,-63 "/>
+<text text-anchor="start" x="681.5" y="-57.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">server→client · frame 10 · file offset 2440 · stream</text>
+<text text-anchor="start" x="681.5" y="-46.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> offset 1276 · length 390</text>
+<text text-anchor="start" x="681.5" y="-34.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">first 16 bytes: 02158545dcbcd1e42327ae6042d22440</text>
+<text text-anchor="start" x="681.5" y="-23.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">extractor label: NewSessionTicket.ticket</text>
+</g>
+<!-- k20&#45;&gt;k20e -->
+<g id="edge7" class="edge">
+<title>k20&#45;&gt;k20e</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M789.5,-107.92C789.5,-99.34 789.5,-89.1 789.5,-79.35"/>
+<polygon fill="#555555" stroke="#555555" points="793,-79.06 789.5,-69.06 786,-79.06 793,-79.06"/>
+<text text-anchor="middle" x="807" y="-83.6" font-family="Noto Sans CJK SC" font-size="8.00">evidence</text>
+</g>
+</g>
+</svg>
+</section>
+<section><h2>G11 — gm10_t850p2_ecdhe_gcm</h2><svg width="1074pt" height="407pt"
+ viewBox="0.00 0.00 1074.00 407.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 403)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-403 1070,-403 1070,4 -4,4"/>
+<text text-anchor="start" x="396" y="-384.9" font-family="Noto Sans CJK SC" font-weight="bold" font-size="12.00">G11 proof tree — real output of analyze_pcap()</text>
+<text text-anchor="start" x="396" y="-372.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">session gm10_t850p2_ecdhe_gcm · criteria fingerprint</text>
+<text text-anchor="start" x="396" y="-361.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> 7bdab1b6cadd0bbd… (= frozen: True)</text>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#fde2e2" stroke="black" stroke-width="1.6" d="M625.5,-352.5C625.5,-352.5 387.5,-352.5 387.5,-352.5 381.5,-352.5 375.5,-346.5 375.5,-340.5 375.5,-340.5 375.5,-309.5 375.5,-309.5 375.5,-303.5 381.5,-297.5 387.5,-297.5 387.5,-297.5 625.5,-297.5 625.5,-297.5 631.5,-297.5 637.5,-303.5 637.5,-309.5 637.5,-309.5 637.5,-340.5 637.5,-340.5 637.5,-346.5 631.5,-352.5 625.5,-352.5"/>
+<text text-anchor="start" x="384.5" y="-340" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">verdict (finding)</text>
+<text text-anchor="start" x="384.5" y="-326.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(gm10_t850p2_ecdhe_gcm, G11, cke_layout, bare)</text>
+<text text-anchor="start" x="384.5" y="-315.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">TLCP ECDHE ClientKeyExchange 缺少向量长度前缀 · severity=hig</text>
+<text text-anchor="start" x="384.5" y="-304.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">h · SR&#45;1</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e8eefc" stroke="black" d="M632,-263C632,-263 381,-263 381,-263 375,-263 369,-257 369,-251 369,-251 369,-195 369,-195 369,-189 375,-183 381,-183 381,-183 632,-183 632,-183 638,-183 644,-189 644,-195 644,-195 644,-251 644,-251 644,-257 638,-263 632,-263"/>
+<text text-anchor="start" x="378.5" y="-251" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">⇐ 规则 G11</text>
+<text text-anchor="start" x="378.5" y="-238.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">rules/gm.dl:522</text>
+<text text-anchor="start" x="378.5" y="-226.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(S, &quot;G11&quot;, &quot;cke_layout&quot;, &quot;bare&quot;) :&#45;</text>
+<text text-anchor="start" x="378.5" y="-214.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;protocol_profile(S, P, _), profile_family(P, &quot;tlcp&quot;),</text>
+<text text-anchor="start" x="378.5" y="-202.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;kx_branch(S, &quot;ECDHE&quot;),</text>
+<text text-anchor="start" x="378.5" y="-190.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;cke_layout(S, _, &quot;bare&quot;).</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#555555" d="M506.5,-297.46C506.5,-289.98 506.5,-281.58 506.5,-273.22"/>
+<polygon fill="#555555" stroke="#555555" points="510,-273.09 506.5,-263.09 503,-273.09 510,-273.09"/>
+<text text-anchor="middle" x="527" y="-277.6" font-family="Noto Sans CJK SC" font-size="8.00">derived by</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#ffffff" stroke="black" d="M277,-145C277,-145 12,-145 12,-145 6,-145 0,-139 0,-133 0,-133 0,-114 0,-114 0,-108 6,-102 12,-102 12,-102 277,-102 277,-102 283,-102 289,-108 289,-114 289,-114 289,-133 289,-133 289,-139 283,-145 277,-145"/>
+<text text-anchor="start" x="9.5" y="-132.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">protocol_profile(gm10_t850p2_ecdhe_gcm, tlcp_ext, 版本 0x010</text>
+<text text-anchor="start" x="9.5" y="-120.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">1，携带 Hello 扩展（GB/T 38636&#45;2020 未定义扩展）)</text>
+<text text-anchor="start" x="9.5" y="-109.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R48 · kind=computed · encodes_absence=False</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M368.87,-184.93C322.42,-172.42 271.91,-158.82 230.6,-147.69"/>
+<polygon fill="#555555" stroke="#555555" points="231.42,-144.29 220.85,-145.06 229.6,-151.05 231.42,-144.29"/>
+<text text-anchor="middle" x="336" y="-164.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- n3 -->
+<g id="node5" class="node">
+<title>n3</title>
+<path fill="#ffffff" stroke="black" d="M533.5,-150C533.5,-150 319.5,-150 319.5,-150 313.5,-150 307.5,-144 307.5,-138 307.5,-138 307.5,-109 307.5,-109 307.5,-103 313.5,-97 319.5,-97 319.5,-97 533.5,-97 533.5,-97 539.5,-97 545.5,-103 545.5,-109 545.5,-109 545.5,-138 545.5,-138 545.5,-144 539.5,-150 533.5,-150"/>
+<text text-anchor="start" x="316.5" y="-137.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">profile_family(tlcp_ext, tlcp)</text>
+<text text-anchor="start" x="316.5" y="-126.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R49 · kind=dimension · encodes_absence=Fals</text>
+<text text-anchor="start" x="316.5" y="-115.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">e</text>
+<text text-anchor="start" x="316.5" y="-104.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">no byte evidence (ontology evidence=none)</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#555555" d="M474.42,-182.9C467.64,-174.64 460.54,-165.99 453.95,-157.96"/>
+<polygon fill="#555555" stroke="#555555" points="456.61,-155.68 447.56,-150.16 451.2,-160.12 456.61,-155.68"/>
+<text text-anchor="middle" x="485" y="-164.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- n4 -->
+<g id="node6" class="node">
+<title>n4</title>
+<path fill="#ffffff" stroke="black" d="M793,-141.5C793,-141.5 576,-141.5 576,-141.5 570,-141.5 564,-135.5 564,-129.5 564,-129.5 564,-117.5 564,-117.5 564,-111.5 570,-105.5 576,-105.5 576,-105.5 793,-105.5 793,-105.5 799,-105.5 805,-111.5 805,-117.5 805,-117.5 805,-129.5 805,-129.5 805,-135.5 799,-141.5 793,-141.5"/>
+<text text-anchor="start" x="573.5" y="-126.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">kx_branch(gm10_t850p2_ecdhe_gcm, ECDHE)</text>
+<text text-anchor="start" x="573.5" y="-115.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R52 · kind=computed · encodes_absence=False</text>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge6" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#555555" d="M577.87,-182.9C600.42,-170.56 624.53,-157.35 644.12,-146.62"/>
+<polygon fill="#555555" stroke="#555555" points="645.97,-149.6 653.06,-141.72 642.61,-143.46 645.97,-149.6"/>
+<text text-anchor="middle" x="632" y="-164.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- n5 -->
+<g id="node8" class="node">
+<title>n5</title>
+<path fill="#ffffff" stroke="black" d="M1054,-144.5C1054,-144.5 835,-144.5 835,-144.5 829,-144.5 823,-138.5 823,-132.5 823,-132.5 823,-114.5 823,-114.5 823,-108.5 829,-102.5 835,-102.5 835,-102.5 1054,-102.5 1054,-102.5 1060,-102.5 1066,-108.5 1066,-114.5 1066,-114.5 1066,-132.5 1066,-132.5 1066,-138.5 1060,-144.5 1054,-144.5"/>
+<text text-anchor="start" x="832.5" y="-132.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">cke_layout(gm10_t850p2_ecdhe_gcm, ECDHE, bare)</text>
+<text text-anchor="start" x="832.5" y="-121.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ontology R62 · kind=computed · encodes_absence=condi</text>
+<text text-anchor="start" x="832.5" y="-110.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">tional</text>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="edge8" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="#555555" d="M644.18,-191.35C709.03,-176.92 784.97,-160.01 844.25,-146.82"/>
+<polygon fill="#555555" stroke="#555555" points="845.37,-150.15 854.37,-144.56 843.85,-143.32 845.37,-150.15"/>
+<text text-anchor="middle" x="785" y="-164.6" font-family="Noto Sans CJK SC" font-size="8.00">body atom</text>
+</g>
+<!-- cl0 -->
+<g id="node10" class="node">
+<title>cl0</title>
+<polygon fill="#e6f4ea" stroke="black" points="933,-354 656,-354 656,-350 652,-350 652,-346 656,-346 656,-304 652,-304 652,-300 656,-300 656,-296 933,-296 933,-354"/>
+<polyline fill="none" stroke="black" points="656,-350 660,-350 660,-346 656,-346 "/>
+<polyline fill="none" stroke="black" points="656,-304 660,-304 660,-300 656,-300 "/>
+<text text-anchor="start" x="665.5" y="-342" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">bound clause (rule_meta.json → spec_clauses.yaml)</text>
+<text text-anchor="start" x="665.5" y="-329" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">GBT38636&#45;2020#6.4.5.8</text>
+<text text-anchor="start" x="665.5" y="-315" font-family="Noto Sans CJK SC" font-size="10.00">GB/T 38636&#45;2020 — 客户端密钥交换消息 / 预主密钥</text>
+<text text-anchor="start" x="665.5" y="-303.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">level MUST（标准用语&quot;要&quot;） · checked 2026&#45;09&#45;23</text>
+</g>
+<!-- n1&#45;&gt;cl0 -->
+<g id="edge9" class="edge">
+<title>n1&#45;&gt;cl0</title>
+<path fill="none" stroke="#555555" stroke-dasharray="1,5" d="M618.84,-263.01C646.97,-272.77 676.79,-283.13 703.73,-292.48"/>
+<polygon fill="#555555" stroke="#555555" points="702.91,-295.9 713.51,-295.88 705.21,-289.29 702.91,-295.9"/>
+<text text-anchor="middle" x="689.5" y="-277.6" font-family="Noto Sans CJK SC" font-size="8.00">clauses</text>
+</g>
+<!-- n2e -->
+<g id="node4" class="node">
+<title>n2e</title>
+<polygon fill="#fff7d6" stroke="black" points="275.5,-64 7.5,-64 7.5,0 281.5,0 281.5,-58 275.5,-64"/>
+<polyline fill="none" stroke="black" points="275.5,-64 275.5,-58 "/>
+<polyline fill="none" stroke="black" points="281.5,-58 275.5,-58 "/>
+<text text-anchor="start" x="16.5" y="-52.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">server→client · frame 6 · file offset 599 · stream o</text>
+<text text-anchor="start" x="16.5" y="-41.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ffset 9 · length 2</text>
+<text text-anchor="start" x="16.5" y="-29.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">first 2 bytes: 0101</text>
+<text text-anchor="start" x="16.5" y="-18.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">extractor label: 剖面判定依据：版本 0x0101，携带 Hello 扩展（GB/T 3</text>
+<text text-anchor="start" x="16.5" y="-7.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">8636&#45;2020 未定义扩展）</text>
+</g>
+<!-- n2&#45;&gt;n2e -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n2e</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M144.5,-101.74C144.5,-93.55 144.5,-83.84 144.5,-74.33"/>
+<polygon fill="#555555" stroke="#555555" points="148,-74.18 144.5,-64.18 141,-74.18 148,-74.18"/>
+<text text-anchor="middle" x="162" y="-78.6" font-family="Noto Sans CJK SC" font-size="8.00">evidence</text>
+</g>
+<!-- n4e -->
+<g id="node7" class="node">
+<title>n4e</title>
+<polygon fill="#fff7d6" stroke="black" points="789,-58.5 574,-58.5 574,-5.5 795,-5.5 795,-52.5 789,-58.5"/>
+<polyline fill="none" stroke="black" points="789,-58.5 789,-52.5 "/>
+<polyline fill="none" stroke="black" points="795,-52.5 789,-52.5 "/>
+<text text-anchor="start" x="583.5" y="-46.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">server→client · frame 6 · file offset 634 · stream o</text>
+<text text-anchor="start" x="583.5" y="-35.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ffset 44 · length 2</text>
+<text text-anchor="start" x="583.5" y="-23.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">first 2 bytes: e051</text>
+<text text-anchor="start" x="583.5" y="-12.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">extractor label: 协商套件的密钥交换分支（kx=ECDHE）</text>
+</g>
+<!-- n4&#45;&gt;n4e -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n4e</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M684.5,-105.24C684.5,-94.93 684.5,-81.42 684.5,-68.89"/>
+<polygon fill="#555555" stroke="#555555" points="688,-68.68 684.5,-58.68 681,-68.68 688,-68.68"/>
+<text text-anchor="middle" x="702" y="-78.6" font-family="Noto Sans CJK SC" font-size="8.00">evidence</text>
+</g>
+<!-- n5e -->
+<g id="node9" class="node">
+<title>n5e</title>
+<polygon fill="#fff7d6" stroke="black" points="1056,-58.5 827,-58.5 827,-5.5 1062,-5.5 1062,-52.5 1056,-58.5"/>
+<polyline fill="none" stroke="black" points="1056,-58.5 1056,-52.5 "/>
+<polyline fill="none" stroke="black" points="1062,-52.5 1056,-52.5 "/>
+<text text-anchor="start" x="836.5" y="-46.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">client→server · frame 8 · file offset 3427 · stream </text>
+<text text-anchor="start" x="836.5" y="-35.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">offset 1239 · length 69</text>
+<text text-anchor="start" x="836.5" y="-23.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">first 16 bytes: 0300294104ef47431f9bd1a3a362f6df</text>
+<text text-anchor="start" x="836.5" y="-12.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">extractor label: TLCP CKE 结构（bare）</text>
+</g>
+<!-- n5&#45;&gt;n5e -->
+<g id="edge7" class="edge">
+<title>n5&#45;&gt;n5e</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M944.5,-102.19C944.5,-92.32 944.5,-80.16 944.5,-68.8"/>
+<polygon fill="#555555" stroke="#555555" points="948,-68.68 944.5,-58.68 941,-68.68 948,-68.68"/>
+<text text-anchor="middle" x="962" y="-78.6" font-family="Noto Sans CJK SC" font-size="8.00">evidence</text>
+</g>
+</g>
+</svg>
+</section>
+<section><h2>Padding check — judge_craft.py / analyze_batch.py</h2><svg width="1084pt" height="643pt"
+ viewBox="0.00 0.00 1084.00 643.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 639)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-639 1080,-639 1080,4 -4,4"/>
+<text text-anchor="start" x="263" y="-619.3" font-family="Times,serif" font-weight="bold" font-size="14.00">Padding check (GB/T 38636&#45;2020 §6.3.3.4.3) — po_craft/summary.json</text>
+<text text-anchor="start" x="263" y="-606.1" font-family="Times,serif" font-size="8.00" fill="#444444">Verdict computed by tools/padding_oracle/craft/judge</text>
+<text text-anchor="start" x="263" y="-595.1" font-family="Times,serif" font-size="8.00" fill="#444444">_craft.py (deterministic) and analyze_batch.py (rand</text>
+<text text-anchor="start" x="263" y="-584.1" font-family="Times,serif" font-size="8.00" fill="#444444">om); NOT a Datalog proof.</text>
+<text text-anchor="start" x="263" y="-573.1" font-family="Times,serif" font-size="8.00" fill="#444444">R = 100 trials per case; gate_failures = []; level1/</text>
+<text text-anchor="start" x="263" y="-562.1" font-family="Times,serif" font-size="8.00" fill="#444444">level2 re&#45;derived from stored distributions: all 9 e</text>
+<text text-anchor="start" x="263" y="-551.1" font-family="Times,serif" font-size="8.00" fill="#444444">ndpoints match summary.json</text>
+<!-- cases -->
+<g id="node1" class="node">
+<title>cases</title>
+<path fill="#f3f3f3" stroke="black" d="M218,-284C218,-284 12,-284 12,-284 6,-284 0,-278 0,-272 0,-272 0,-203 0,-203 0,-197 6,-191 12,-191 12,-191 218,-191 218,-191 224,-191 230,-197 230,-203 230,-203 230,-272 230,-272 230,-278 224,-284 218,-284"/>
+<text text-anchor="start" x="9" y="-271.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">deterministic cases (judge_craft.CASES)</text>
+<text text-anchor="start" x="9" y="-258.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">none &#160;(baseline, must be accepted)</text>
+<text text-anchor="start" x="9" y="-246.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">mac &#160;(malformed: must be fatal alert:20)</text>
+<text text-anchor="start" x="9" y="-234.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padcontent &#160;(malformed: must be fatal alert:20)</text>
+<text text-anchor="start" x="9" y="-222.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padlen &#160;(malformed: must be fatal alert:20)</text>
+<text text-anchor="start" x="9" y="-210.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padmac &#160;(malformed: must be fatal alert:20)</text>
+<text text-anchor="start" x="9" y="-198.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">maxpad &#160;(recorded only, not judged)</text>
+</g>
+<!-- g0 -->
+<g id="node2" class="node">
+<title>g0</title>
+<path fill="#ffffff" stroke="black" d="M528,-544C528,-544 317,-544 317,-544 311,-544 305,-538 305,-532 305,-532 305,-397 305,-397 305,-391 311,-385 317,-385 317,-385 528,-385 528,-385 534,-385 540,-391 540,-397 540,-397 540,-532 540,-532 540,-538 534,-544 528,-544"/>
+<text text-anchor="start" x="314.5" y="-531.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">observed response signature (group of 6)</text>
+<text text-anchor="start" x="314.5" y="-519.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">normal (neg, gotlcp&#45;ecc, ECC_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="314.5" y="-508.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">go_ecdhe (neg, gotlcp&#45;ecdhe, ECDHE_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="314.5" y="-497.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ts840_ecc (target, ts840&#45;ecc, ECC_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="314.5" y="-486.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ts840_ecdhe (target, ts840&#45;ecdhe, ECDHE_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="314.5" y="-475.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ts850_ecc (target, ts850&#45;ecc, ECC_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="314.5" y="-464.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">openhitls (target, openhitls&#45;ecc, ECC_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="314.5" y="-452.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">none: data/n/a ×100</text>
+<text text-anchor="start" x="314.5" y="-440.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">mac: alert:20/fin ×100</text>
+<text text-anchor="start" x="314.5" y="-428.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padcontent: alert:20/fin ×100</text>
+<text text-anchor="start" x="314.5" y="-416.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padlen: alert:20/fin ×100</text>
+<text text-anchor="start" x="314.5" y="-404.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padmac: alert:20/fin ×100</text>
+<text text-anchor="start" x="314.5" y="-392.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">maxpad: data/n/a ×100</text>
+</g>
+<!-- cases&#45;&gt;g0 -->
+<g id="edge1" class="edge">
+<title>cases&#45;&gt;g0</title>
+<path fill="none" stroke="#555555" d="M178.51,-284.26C215.3,-311.75 262.76,-347.15 305,-378.5 305.18,-378.63 305.35,-378.76 305.53,-378.89"/>
+<polygon fill="#555555" stroke="#555555" points="303.47,-381.72 313.58,-384.87 307.64,-376.1 303.47,-381.72"/>
+<text text-anchor="middle" x="267.5" y="-365.1" font-family="Noto Sans CJK SC" font-size="8.00">6 cases × R</text>
+</g>
+<!-- g1 -->
+<g id="node4" class="node">
+<title>g1</title>
+<path fill="#ffffff" stroke="black" d="M522.5,-371.5C522.5,-371.5 322.5,-371.5 322.5,-371.5 316.5,-371.5 310.5,-365.5 310.5,-359.5 310.5,-359.5 310.5,-279.5 310.5,-279.5 310.5,-273.5 316.5,-267.5 322.5,-267.5 322.5,-267.5 522.5,-267.5 522.5,-267.5 528.5,-267.5 534.5,-273.5 534.5,-279.5 534.5,-279.5 534.5,-359.5 534.5,-359.5 534.5,-365.5 528.5,-371.5 522.5,-371.5"/>
+<text text-anchor="start" x="319.5" y="-359.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">observed response signature (group of 1)</text>
+<text text-anchor="start" x="319.5" y="-347.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">faulty (faulty, gotlcp&#45;faulty&#45;ecc, ECC_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="319.5" y="-335.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">none: data/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-323.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">mac: alert:20/fin ×100</text>
+<text text-anchor="start" x="319.5" y="-311.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padcontent: alert:21/fin ×100</text>
+<text text-anchor="start" x="319.5" y="-299.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padlen: alert:21/fin ×100</text>
+<text text-anchor="start" x="319.5" y="-287.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padmac: alert:21/fin ×100</text>
+<text text-anchor="start" x="319.5" y="-275.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">maxpad: data/n/a ×100</text>
+</g>
+<!-- cases&#45;&gt;g1 -->
+<g id="edge3" class="edge">
+<title>cases&#45;&gt;g1</title>
+<path fill="none" stroke="#555555" d="M230.19,-268.15C253.18,-274.32 277.41,-280.82 300.61,-287.05"/>
+<polygon fill="#555555" stroke="#555555" points="299.92,-290.49 310.49,-289.7 301.74,-283.73 299.92,-290.49"/>
+<text text-anchor="middle" x="267.5" y="-285.1" font-family="Noto Sans CJK SC" font-size="8.00">6 cases × R</text>
+</g>
+<!-- g2 -->
+<g id="node6" class="node">
+<title>g2</title>
+<path fill="#ffffff" stroke="black" d="M522.5,-254.5C522.5,-254.5 322.5,-254.5 322.5,-254.5 316.5,-254.5 310.5,-248.5 310.5,-242.5 310.5,-242.5 310.5,-162.5 310.5,-162.5 310.5,-156.5 316.5,-150.5 322.5,-150.5 322.5,-150.5 522.5,-150.5 522.5,-150.5 528.5,-150.5 534.5,-156.5 534.5,-162.5 534.5,-162.5 534.5,-242.5 534.5,-242.5 534.5,-248.5 528.5,-254.5 522.5,-254.5"/>
+<text text-anchor="start" x="319.5" y="-242.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">observed response signature (group of 1)</text>
+<text text-anchor="start" x="319.5" y="-230.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">lax (lax, gotlcp&#45;lax&#45;ecc, ECC_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="319.5" y="-218.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">none: data/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-206.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">mac: alert:20/fin ×100</text>
+<text text-anchor="start" x="319.5" y="-194.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padcontent: data/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-182.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padlen: alert:20/fin ×100</text>
+<text text-anchor="start" x="319.5" y="-170.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padmac: alert:20/fin ×100</text>
+<text text-anchor="start" x="319.5" y="-158.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">maxpad: data/n/a ×100</text>
+</g>
+<!-- cases&#45;&gt;g2 -->
+<g id="edge5" class="edge">
+<title>cases&#45;&gt;g2</title>
+<path fill="none" stroke="#555555" d="M230.19,-224.42C253.07,-221.8 277.19,-219.03 300.3,-216.39"/>
+<polygon fill="#555555" stroke="#555555" points="300.95,-219.83 310.49,-215.22 300.16,-212.88 300.95,-219.83"/>
+<text text-anchor="middle" x="267.5" y="-224.1" font-family="Noto Sans CJK SC" font-size="8.00">6 cases × R</text>
+</g>
+<!-- g3 -->
+<g id="node8" class="node">
+<title>g3</title>
+<path fill="#ffffff" stroke="black" d="M522.5,-127.5C522.5,-127.5 322.5,-127.5 322.5,-127.5 316.5,-127.5 310.5,-121.5 310.5,-115.5 310.5,-115.5 310.5,-35.5 310.5,-35.5 310.5,-29.5 316.5,-23.5 322.5,-23.5 322.5,-23.5 522.5,-23.5 522.5,-23.5 528.5,-23.5 534.5,-29.5 534.5,-35.5 534.5,-35.5 534.5,-115.5 534.5,-115.5 534.5,-121.5 528.5,-127.5 522.5,-127.5"/>
+<text text-anchor="start" x="319.5" y="-115.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">observed response signature (group of 1)</text>
+<text text-anchor="start" x="319.5" y="-103.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">gmssl_ecc (target, gmssl&#45;ecc, ECC_SM4_CBC_SM3)</text>
+<text text-anchor="start" x="319.5" y="-91.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">none: data/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-79.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">mac: timeout/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-67.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padcontent: timeout/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-55.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padlen: timeout/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-43.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padmac: timeout/n/a ×100</text>
+<text text-anchor="start" x="319.5" y="-31.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">maxpad: data/n/a ×100</text>
+</g>
+<!-- cases&#45;&gt;g3 -->
+<g id="edge7" class="edge">
+<title>cases&#45;&gt;g3</title>
+<path fill="none" stroke="#555555" d="M203.95,-190.86C238.32,-172.64 278.06,-151.56 314.1,-132.45"/>
+<polygon fill="#555555" stroke="#555555" points="315.98,-135.42 323.18,-127.64 312.7,-129.23 315.98,-135.42"/>
+<text text-anchor="middle" x="267.5" y="-168.1" font-family="Noto Sans CJK SC" font-size="8.00">6 cases × R</text>
+</g>
+<!-- v0 -->
+<g id="node3" class="node">
+<title>v0</title>
+<path fill="#e2f5e2" stroke="black" d="M1009.5,-500C1009.5,-500 753.5,-500 753.5,-500 747.5,-500 741.5,-494 741.5,-488 741.5,-488 741.5,-441 741.5,-441 741.5,-435 747.5,-429 753.5,-429 753.5,-429 1009.5,-429 1009.5,-429 1015.5,-429 1021.5,-435 1021.5,-441 1021.5,-441 1021.5,-488 1021.5,-488 1021.5,-494 1015.5,-500 1009.5,-500"/>
+<text text-anchor="start" x="750.5" y="-487.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">judge_craft verdict</text>
+<text text-anchor="start" x="750.5" y="-474.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">violations: {&#39;mac&#39;: 0, &#39;padcontent&#39;: 0, &#39;padlen&#39;: 0, &#39;padm</text>
+<text text-anchor="start" x="750.5" y="-462.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">ac&#39;: 0}</text>
+<text text-anchor="start" x="750.5" y="-450.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 1 (clause conformance): conformant</text>
+<text text-anchor="start" x="750.5" y="-437.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 2 (distinguishability): indistinguishable</text>
+</g>
+<!-- g0&#45;&gt;v0 -->
+<g id="edge2" class="edge">
+<title>g0&#45;&gt;v0</title>
+<path fill="none" stroke="#555555" d="M540,-464.5C598.12,-464.5 669.08,-464.5 731.15,-464.5"/>
+<polygon fill="#555555" stroke="#555555" points="731.43,-468 741.43,-464.5 731.43,-461 731.43,-468"/>
+</g>
+<!-- v1 -->
+<g id="node5" class="node">
+<title>v1</title>
+<path fill="#fde2e2" stroke="black" d="M1009.5,-386C1009.5,-386 753.5,-386 753.5,-386 747.5,-386 741.5,-380 741.5,-374 741.5,-374 741.5,-327 741.5,-327 741.5,-321 747.5,-315 753.5,-315 753.5,-315 1009.5,-315 1009.5,-315 1015.5,-315 1021.5,-321 1021.5,-327 1021.5,-327 1021.5,-374 1021.5,-374 1021.5,-380 1015.5,-386 1009.5,-386"/>
+<text text-anchor="start" x="750.5" y="-373.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">judge_craft verdict</text>
+<text text-anchor="start" x="750.5" y="-360.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">violations: {&#39;mac&#39;: 0, &#39;padcontent&#39;: 100, &#39;padlen&#39;: 100, &#39;</text>
+<text text-anchor="start" x="750.5" y="-348.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padmac&#39;: 100}</text>
+<text text-anchor="start" x="750.5" y="-336.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 1 (clause conformance): violation</text>
+<text text-anchor="start" x="750.5" y="-323.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 2 (distinguishability): distinguishable</text>
+</g>
+<!-- g1&#45;&gt;v1 -->
+<g id="edge4" class="edge">
+<title>g1&#45;&gt;v1</title>
+<path fill="none" stroke="#555555" d="M534.71,-327.04C593.77,-331.05 667.17,-336.03 731.14,-340.37"/>
+<polygon fill="#555555" stroke="#555555" points="731.11,-343.87 741.32,-341.06 731.58,-336.89 731.11,-343.87"/>
+</g>
+<!-- v2 -->
+<g id="node7" class="node">
+<title>v2</title>
+<path fill="#fde2e2" stroke="black" d="M1009.5,-302C1009.5,-302 753.5,-302 753.5,-302 747.5,-302 741.5,-296 741.5,-290 741.5,-290 741.5,-243 741.5,-243 741.5,-237 747.5,-231 753.5,-231 753.5,-231 1009.5,-231 1009.5,-231 1015.5,-231 1021.5,-237 1021.5,-243 1021.5,-243 1021.5,-290 1021.5,-290 1021.5,-296 1015.5,-302 1009.5,-302"/>
+<text text-anchor="start" x="750.5" y="-289.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">judge_craft verdict</text>
+<text text-anchor="start" x="750.5" y="-276.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">violations: {&#39;mac&#39;: 0, &#39;padcontent&#39;: 100, &#39;padlen&#39;: 0, &#39;pa</text>
+<text text-anchor="start" x="750.5" y="-264.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">dmac&#39;: 0}</text>
+<text text-anchor="start" x="750.5" y="-252.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 1 (clause conformance): violation</text>
+<text text-anchor="start" x="750.5" y="-239.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 2 (distinguishability): distinguishable</text>
+</g>
+<!-- g2&#45;&gt;v2 -->
+<g id="edge6" class="edge">
+<title>g2&#45;&gt;v2</title>
+<path fill="none" stroke="#555555" d="M534.71,-218.07C593.77,-226.35 667.17,-236.63 731.14,-245.58"/>
+<polygon fill="#555555" stroke="#555555" points="730.93,-249.09 741.32,-247.01 731.9,-242.16 730.93,-249.09"/>
+</g>
+<!-- rand -->
+<g id="node10" class="node">
+<title>rand</title>
+<path fill="#fff1cc" stroke="black" d="M1064,-200.5C1064,-200.5 699,-200.5 699,-200.5 693,-200.5 687,-194.5 687,-188.5 687,-188.5 687,-96.5 687,-96.5 687,-90.5 693,-84.5 699,-84.5 699,-84.5 1064,-84.5 1064,-84.5 1070,-84.5 1076,-90.5 1076,-96.5 1076,-96.5 1076,-188.5 1076,-188.5 1076,-194.5 1070,-200.5 1064,-200.5"/>
+<text text-anchor="start" x="696.5" y="-188.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">random&#45;ciphertext probe on lax (lax_rand_verdict.json, analyze_batch.py)</text>
+<text text-anchor="start" x="696.5" y="-175.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padding&#45;valid group: n_pad_ok = 0 → {}</text>
+<text text-anchor="start" x="696.5" y="-163.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">padding&#45;invalid group: n_pad_bad = 100 → {&#39;alert:fatal/bad</text>
+<text text-anchor="start" x="696.5" y="-151.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">_record_mac&#39;: 100}</text>
+<text text-anchor="start" x="696.5" y="-140.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">total samples = 100</text>
+<text text-anchor="start" x="696.5" y="-128.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 1: conformant</text>
+<text text-anchor="start" x="696.5" y="-115.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 2: inconclusive</text>
+<text text-anchor="start" x="696.5" y="-103.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">analyze_batch.verdict(): an empty padding&#45;valid grou</text>
+<text text-anchor="start" x="696.5" y="-92.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">p gives inconclusive</text>
+</g>
+<!-- g2&#45;&gt;rand -->
+<g id="edge9" class="edge">
+<title>g2&#45;&gt;rand</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M534.71,-187.9C577.47,-182.28 627.75,-175.68 676.52,-169.28"/>
+<polygon fill="#555555" stroke="#555555" points="677.12,-172.73 686.58,-167.96 676.21,-165.79 677.12,-172.73"/>
+<text text-anchor="middle" x="613.5" y="-187.1" font-family="Noto Sans CJK SC" font-size="8.00">same endpoint, random probe</text>
+</g>
+<!-- v3 -->
+<g id="node9" class="node">
+<title>v3</title>
+<path fill="#fde2e2" stroke="black" d="M1009.5,-71C1009.5,-71 753.5,-71 753.5,-71 747.5,-71 741.5,-65 741.5,-59 741.5,-59 741.5,-12 741.5,-12 741.5,-6 747.5,0 753.5,0 753.5,0 1009.5,0 1009.5,0 1015.5,0 1021.5,-6 1021.5,-12 1021.5,-12 1021.5,-59 1021.5,-59 1021.5,-65 1015.5,-71 1009.5,-71"/>
+<text text-anchor="start" x="750.5" y="-58.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">judge_craft verdict</text>
+<text text-anchor="start" x="750.5" y="-45.3" font-family="Noto Sans Mono CJK SC" font-size="9.00">violations: {&#39;mac&#39;: 100, &#39;padcontent&#39;: 100, &#39;padlen&#39;: 100,</text>
+<text text-anchor="start" x="750.5" y="-33.3" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#39;padmac&#39;: 100}</text>
+<text text-anchor="start" x="750.5" y="-21.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 1 (clause conformance): violation</text>
+<text text-anchor="start" x="750.5" y="-8.5" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">Level 2 (distinguishability): indistinguishable</text>
+</g>
+<!-- g3&#45;&gt;v3 -->
+<g id="edge8" class="edge">
+<title>g3&#45;&gt;v3</title>
+<path fill="none" stroke="#555555" d="M534.71,-65.77C593.77,-60.6 667.17,-54.17 731.14,-48.57"/>
+<polygon fill="#555555" stroke="#555555" points="731.66,-52.04 741.32,-47.68 731.05,-45.07 731.66,-52.04"/>
+</g>
+<!-- rand&#45;&gt;v2 -->
+<g id="edge10" class="edge">
+<title>rand&#45;&gt;v2</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="1,5" d="M881.5,-200.51C881.5,-210.84 881.5,-221.33 881.5,-230.81"/>
+<text text-anchor="middle" x="869.5" y="-218.35" font-family="Noto Sans CJK SC" font-size="8.00">random: L1 conformant</text>
+<text text-anchor="middle" x="869.5" y="-209.35" font-family="Noto Sans CJK SC" font-size="8.00">deterministic: L1 violation</text>
+</g>
+</g>
+</svg>
+</section>
+</body></html>

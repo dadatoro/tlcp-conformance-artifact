@@ -1,0 +1,83 @@
++ test -x /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl
++ /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl version
+Tongsuo: Tongsuo 8.5.0-pre2 (Library: Tongsuo 8.5.0-pre2)
+OpenSSL 3.5.4 3 Aug 2026 (Library: OpenSSL 3.5.4 3 Aug 2026)
++ P=/home/user/rfc8998_out/gm12/pki
++ cat
++ printf 'subjectAltName=DNS:%s\n' rfc8998-gm12.test
++ /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl genpkey -algorithm SM2 -out /home/user/rfc8998_out/gm12/pki/ca.key
++ /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl req -x509 -new -key /home/user/rfc8998_out/gm12/pki/ca.key -sm3 -days 3650 -config /home/user/rfc8998_out/gm12/pki/req.cnf -extensions v3_ca -subj '/C=CN/O=CryptoImpl-Bench A-P3/CN=gm12 RFC8998 Root CA' -out /home/user/rfc8998_out/gm12/pki/ca.crt
++ /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl genpkey -algorithm SM2 -out /home/user/rfc8998_out/gm12/pki/srv.key
++ /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl req -x509 -new -key /home/user/rfc8998_out/gm12/pki/srv.key -sm3 -days 825 -config /home/user/rfc8998_out/gm12/pki/req.cnf -extensions leaf -CA /home/user/rfc8998_out/gm12/pki/ca.crt -CAkey /home/user/rfc8998_out/gm12/pki/ca.key -subj '/C=CN/O=CryptoImpl-Bench A-P3/CN=rfc8998-gm12.test' -out /home/user/rfc8998_out/gm12/pki/srv.crt
+Warning: Not using -key or -newkey for signing since -CA option is given
++ DUMP=3520
++ sleep 2
++ dumpcap -i lo -P -q -w /home/user/rfc8998_out/gm12/gm12.pcap -f 'tcp port 14601'
+dumpcap: '-P' is deprecated; use '-F pcap' to set the output format to pcap.
+Capturing on 'Loopback: lo'
+File: /home/user/rfc8998_out/gm12/gm12.pcap
++ SRV=3530
++ sleep 2
++ /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl s_server -accept 14601 -naccept 1 -www -tls1_3 -cert /home/user/rfc8998_out/gm12/pki/srv.crt -key /home/user/rfc8998_out/gm12/pki/srv.key -ciphersuites TLS_SM4_GCM_SM3 -groups SM2 -msg -debug -state
++ echo 'GET / HTTP/1.0'
++ timeout 25 /home/user/opt/tongsuo-8.5.0-pre2/bin/openssl s_client -connect 127.0.0.1:14601 -tls1_3 -ciphersuites TLS_SM4_GCM_SM3 -groups SM2 -CAfile /home/user/rfc8998_out/gm12/pki/ca.crt -msg -debug -state
++ RC=0
++ sleep 2
++ kill 3530
++ wait 3530
++ sleep 1
++ kill 3520
++ wait 3520
+Packets captured: 18
+Packets received/dropped on interface 'Loopback: lo': 18/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)
++ echo CLIENT_RC=0
+CLIENT_RC=0
++ echo '=== 协商结果 ==='
+=== 协商结果 ===
++ grep -m6 -E '^New,|Cipher\s+is|Protocol|Verification' /home/user/rfc8998_out/gm12/client.txt
+Verification: OK
+New, TLSv1.3, Cipher is TLS_SM4_GCM_SM3
+Protocol: TLSv1.3
++ echo '=== 握手报文序列（客户端视角）==='
+=== 握手报文序列（客户端视角）===
++ head -30
++ grep -E '^(>>>|<<<)' /home/user/rfc8998_out/gm12/client.txt
+>>> TLS 1.0, RecordHeader [length 0005]
+>>> TLS 1.3, Handshake [length 00eb], ClientHello
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, Handshake [length 009b], ServerHello
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, ChangeCipherSpec [length 0001]
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 0006], EncryptedExtensions
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 023c], Certificate
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 004e], CertificateVerify
+<<< TLS 1.2, RecordHeader [length 0005]
+<<< TLS 1.3, InnerContent [length 0001]
+<<< TLS 1.3, Handshake [length 0024], Finished
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.3, ChangeCipherSpec [length 0001]
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.2, InnerContent [length 0001]
+>>> TLS 1.3, Handshake [length 0024], Finished
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.2, InnerContent [length 0001]
+>>> TLS 1.2, RecordHeader [length 0005]
+>>> TLS 1.2, InnerContent [length 0001]
+>>> TLS 1.3, Alert [length 0002], warning close_notify
++ ls -la /home/user/rfc8998_out/gm12
+total 104
+drwxrwxr-x 3 user user  4096 Sep 23 23:43 .
+drwxrwxr-x 3 user user  4096 Sep 23 23:43 ..
+-rw-rw-r-- 1 user user  3953 Sep 23 23:43 capture.log
+-rw-rw-r-- 1 user user 39548 Sep 23 23:43 client.txt
+-rw------- 1 user user  8066 Sep 23 23:43 gm12.pcap
+drwxrwxr-x 2 user user  4096 Sep 23 23:43 pki
+-rw-rw-r-- 1 user user 40000 Sep 23 23:43 server.txt
++ echo 'CAPTURE_DONE gm12 rc=0'
+CAPTURE_DONE gm12 rc=0

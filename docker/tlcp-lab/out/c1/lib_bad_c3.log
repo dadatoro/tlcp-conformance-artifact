@@ -1,0 +1,2 @@
+Public Key operation error
+C040B436647F0000:error:1A800066:SM2 routines:ossl_sm2_decrypt:reason(102):crypto/sm2/sm2_crypt.c:386:

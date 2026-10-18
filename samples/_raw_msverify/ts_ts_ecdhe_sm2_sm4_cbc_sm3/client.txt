@@ -1,0 +1,116 @@
+Can't use SSL_get_servername
+depth=0 C = CN, CN = senc.test
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 C = CN, CN = senc.test
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 C = CN, CN = senc.test
+verify return:1
+depth=0 C = CN, CN = ssign.test
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 C = CN, CN = ssign.test
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 C = CN, CN = ssign.test
+verify return:1
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:C = CN, CN = ssign.test
+   i:C = CN, CN = sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 28 17:18:36 2026 GMT; NotAfter: Dec 31 17:18:36 2028 GMT
+ 1 s:C = CN, CN = senc.test
+   i:C = CN, CN = sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 28 17:18:36 2026 GMT; NotAfter: Dec 31 17:18:36 2028 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBnzCCAUWgAwIBAgIUOUhifBx0S0id7MbpAcicvuMDAREwCgYIKoEcz1UBg3Uw
+GzELMAkGA1UEBhMCQ04xDDAKBgNVBAMMA3NjYTAeFw0yNjA5MjgxNzE4MzZaFw0y
+ODEyMzExNzE4MzZaMCIxCzAJBgNVBAYTAkNOMRMwEQYDVQQDDApzc2lnbi50ZXN0
+MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEgu0sogoo7CXd9B4lNa0bFdmBNRNI
+A7UJkghOE2WFmHfa2CD2Zx1ZRH6pZJI4HNGBrbyGR57Z9WC5ydrpGPAZMqNgMF4w
+DAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBsAwHQYDVR0OBBYEFD4lFcIqIhKh
+/6WwysIrevAhZt49MB8GA1UdIwQYMBaAFDAhUiaKWjVhZ6p4QCrL2LmhlMH7MAoG
+CCqBHM9VAYN1A0gAMEUCIQD/m2O/20RB56KESnPn/oB7UBabZVwJ8TZCKpxMhAgT
+6AIgEb5aOF4R2uiMSwdHxP+6hixFK7QSkcMpiu2NkaRBg3I=
+-----END CERTIFICATE-----
+subject=C = CN, CN = ssign.test
+issuer=C = CN, CN = sca
+---
+Acceptable client certificate CA names
+C = CN, CN = cca
+Client Certificate Types: RSA sign, ECDSA sign
+Peer signing digest: SM3
+Peer signature type: SM2
+Server Temp Key: SM2, 256 bits
+---
+SSL handshake has read 1812 bytes and written 1164 bytes
+Verification error: unable to verify the first certificate
+---
+New, NTLSv1.1, Cipher is ECDHE-SM2-SM4-CBC-SM3
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : NTLSv1.1
+    Cipher    : ECDHE-SM2-SM4-CBC-SM3
+    Session-ID: 2B1A8D2AFFADF8BCE08F5F94C5062934E539DDBCEA1884E07BA2B38CC4098741
+    Session-ID-ctx: 
+    Master-Key: 0CD0F52F7863C3EF203EAF090CBA03AFBB9509B31351364CC4DDF625C944B55F0D1598BD2E7104622A735B82FF92F8FC
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - a9 02 aa 42 80 4b ca 30-98 83 2c 29 9e 5e 08 f5   ...B.K.0..,).^..
+    0010 - 65 96 4b a9 17 bd a8 d8-3e 0f 3f d4 b4 72 26 eb   e.K.....>.?..r&.
+    0020 - 2a ce 06 b0 68 6a c3 18-2f fd 0f fc 75 ef ba 7d   *...hj../...u..}
+    0030 - 05 9f b7 e5 6c 5d 4a 71-82 c8 d9 39 d3 89 2d be   ....l]Jq...9..-.
+    0040 - 8e a7 7f fb 64 da 31 9c-bf 92 9a 72 92 fc 58 d4   ....d.1....r..X.
+    0050 - 99 9e 03 f1 c8 35 06 62-79 61 b9 95 d6 4f fa 43   .....5.bya...O.C
+    0060 - bf a4 a1 9b 26 e1 97 63-d5 ba bb cf 26 90 40 08   ....&..c....&.@.
+    0070 - 14 88 88 b3 e7 78 3b 23-16 b3 0e 56 0a 7e e4 7f   .....x;#...V.~..
+    0080 - 5b 80 dd 4b 26 a4 cf ea-8c 1d fb 5c 0f 76 f0 ec   [..K&......\.v..
+    0090 - 55 45 1c 5d fa 60 d1 f7-1d 43 60 12 90 87 ea a6   UE.].`...C`.....
+    00a0 - ef 01 5e 84 9c 83 82 97-89 28 a0 31 31 6e 07 f4   ..^......(.11n..
+    00b0 - 07 22 19 d9 1b 0c cd 91-c8 66 47 92 f5 6e cb 60   .".......fG..n.`
+    00c0 - 51 c5 9a a6 e7 e6 ff 78-b1 5f e4 2d 2c 8e ad e6   Q......x._.-,...
+    00d0 - 6a 07 5d 81 fc ce 22 86-e8 c2 b7 2a ac 3e 3b 90   j.]..."....*.>;.
+    00e0 - 8c 08 d2 cb 30 42 7c c1-18 f5 cd d6 17 10 e4 76   ....0B|........v
+    00f0 - 6c 33 08 50 c6 43 31 db-3c 4f b7 8c b3 dc 51 30   l3.P.C1.<O....Q0
+    0100 - 43 ff e2 fa 77 fc 0c 42-27 7b ce ca 7f e8 09 69   C...w..B'{.....i
+    0110 - 48 1b b6 83 57 40 a6 c3-30 4e 65 ba d4 f3 4c 0b   H...W@..0Ne...L.
+    0120 - 93 21 ae 45 4d 37 29 d7-c1 30 0f 45 9d f0 d3 6c   .!.EM7)..0.E...l
+    0130 - fa fc 48 61 80 a3 39 27-3c 00 e5 19 6c bd df 05   ..Ha..9'<...l...
+    0140 - d8 c1 ee 7c b6 ad 14 d8-01 21 4b 1a 35 49 b7 9a   ...|.....!K.5I..
+    0150 - 24 db 06 e4 e3 63 f1 91-b6 28 72 2a 5c 78 50 98   $....c...(r*\xP.
+    0160 - 90 7d f7 3d db 3a 8a 34-df 8e 74 a1 1d 7a 29 16   .}.=.:.4..t..z).
+    0170 - 3a 5d 3f 0b 67 ec 2e d4-52 55 df a1 7f 30 08 0a   :]?.g...RU...0..
+    0180 - 0c 72 c4 c9 bc 64 1f d6-e4 c0 9b 74 cb 6c dd 1a   .r...d.....t.l..
+    0190 - c8 d3 b5 d3 b8 3c 27 12-1d 43 96 55 47 2e ad 1d   .....<'..C.UG...
+    01a0 - 3f cc aa 32 51 7d 7f 52-fe e2 c7 b7 72 58 6d 93   ?..2Q}.R....rXm.
+    01b0 - de 21 a9 68 5b ec f8 19-d0 b1 bc 95 52 d0 61 4b   .!.h[.......R.aK
+    01c0 - e2 83 76 25 b1 eb 86 d6-64 7b 17 c8 0e de 32 65   ..v%....d{....2e
+    01d0 - 7f 2a 6c 8d 6b 1e 35 48-06 87 c8 5e 89 42 4e 66   .*l.k.5H...^.BNf
+    01e0 - a5 27 89 be 58 39 66 ba-74 11 b7 03 b9 a9 b3 8e   .'..X9f.t.......
+    01f0 - c0 30 6d 4f 85 2a b4 9e-e1 72 c3 f9 c3 60 61 cc   .0mO.*...r...`a.
+    0200 - 5a 45 2b 33 ac 79 cd 58-e6 58 99 b5 74 0b 59 8c   ZE+3.y.X.X..t.Y.
+    0210 - a5 14 be a6 a0 be 62 d6-96 ed eb 6b 4f e3 57 fd   ......b....kO.W.
+    0220 - e6 d9 fd ca 84 ab af 4d-78 f1 46 24 4d 50 b9 0a   .......Mx.F$MP..
+    0230 - 6c 4e ae cc 44 70 6f b2-73 c8 4c 56 01 b2 34 bf   lN..Dpo.s.LV..4.
+    0240 - 90 8e 0f 8e 06 0b a6 16-43 e5 84 f8 5c b6 83 6b   ........C...\..k
+
+    Start Time: 1790615919
+    Timeout   : 7200 (sec)
+    Verify return code: 21 (unable to verify the first certificate)
+    Extended master secret: no
+    QUIC: no
+---
+DONE

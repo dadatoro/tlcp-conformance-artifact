@@ -1,0 +1,83 @@
+% =====================================================================
+%  PKI 组 —— 证书路径验证、签名验签、吊销查询（2026-09-29）
+%
+%  事实由 cryptoimpl/pki/ 产出：路径构建与 RFC 5280 §6.1 子集校验（pathval）、
+%  多后端异构验签（sigverify）、OCSP stapling / CRL / OCSP 合并（revocation）。
+%  与 rules.dl / gm.dl 同属单会话规则，拼在一起求值；分文件只为让"哪些规则属于
+%  路径与吊销"一眼可见。
+%
+%  判定纪律：
+%   * 路径结论只对"找到了到信任锚的路径"下；没配信任锚、或所有候选路径都到不了锚时，
+%     不说"证书不可信"——前者是检查方没给输入，后者才是被测系统的问题（C15）。
+%   * 吊销结论只采信验签通过的 CRL / OCSP 响应；吊销源不可达或不可信时判不可判定。
+%   * 吊销源反映查询时刻、检查结论针对采集时刻：两者分开报（C16 / C17）。
+% =====================================================================
+
+% ---- C14 证书路径校验不通过（RFC 5280 §6.1.3 / §6.1.4）------------------
+% 找到了一条到信任锚的路径，但路径上有违反项：过期/未生效、签发者不是 CA、
+% 签发者未置 keyCertSign、pathLen 越界、未识别的关键扩展、nameConstraints 越界。
+% 一个违反项一条结论，detail 带涉事证书指纹。
+%@ C14
+finding(S, "C14", F, Code) :-
+    cert_path_status(S, F, "invalid", _), cert_path_problem(S, F, Code, _).
+
+% ---- C15 配置了信任锚，但证书链到不了任何信任锚 ----------------------------
+% 包括：链里缺中间证书且锚目录里也没有、链上某一跳签名验不过、自签证书不在锚里。
+% detail 是逐跳的原因（签名 invalid 的那一跳会写出来）。
+%@ C15
+finding(S, "C15", F, D) :-
+    cert_path_status(S, F, "no_path", D), trust_anchors_configured(S, 1).
+
+% ---- C16 采集时刻证书已被吊销（RFC 5280 §6.1.3(a)(3)、§6.3；RFC 6960 §3.2）---
+%@ C16
+finding(S, "C16", F, R) :-
+    cert_revocation(S, F, "revoked_at_capture", R).
+
+% ---- C17 证书在采集之后被吊销 ------------------------------------------------
+% 查询时已吊销、吊销时间晚于采集时刻：采集那一刻的会话不能据此判缺陷，但证书
+% 当下不可再用——现场检查报告需要知道。单独一条，不与 C16 混淆。
+%@ C17
+finding(S, "C17", F, R) :-
+    cert_revocation(S, F, "revoked_after_capture", R).
+
+% ---- 阴性结论 -----------------------------------------------------------------
+% 会话级否定守卫：会话里只要有一张终端实体证书的路径不是 valid，就不能宣称
+% "证书路径校验通过"——与 G19/G20/G22 的会话级否定同一理由（confirmed 没有 subject 字段）。
+%@ V17
+cert_path_bad_session(S) :- cert_path_status(S, _, St, _), St != "valid".
+%@ V18
+cert_revocation_open_session(S) :- cert_revocation(S, _, St, _), St != "good".
+
+%@ C14
+confirmed(S, "C14", "证书路径到信任锚校验通过（RFC 5280 §6.1 子集，时刻取采集时刻）") :-
+    cert_path_status(S, _, "valid", _), !cert_path_bad_session(S).
+
+%@ C16
+confirmed(S, "C16", "终端实体证书吊销状态为未吊销（来源已验签）") :-
+    cert_revocation(S, _, "good", _), !cert_revocation_open_session(S).
+
+% ---- 边界声明 -----------------------------------------------------------------
+%@ U25
+undetermined(S, "cert-path",
+  "未配置信任锚：证书路径只能在握手所给证书内部构建，无法判定是否可信（检查方可通过 CRYPTOIMPL_TRUST_ANCHORS 提供）") :-
+    cert_path_status(S, _, "no_path", _), trust_anchors_configured(S, 0).
+
+%@ U26
+undetermined(S, "cert-path",
+  "证书路径上的签名无任何验签后端能判定（签名算法不在支持范围内），路径是否成立不可判定") :-
+    cert_path_status(S, _, "undetermined", _).
+
+%@ U27
+undetermined(S, "revocation",
+  "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立") :-
+    cert_revocation(S, _, "undetermined", _).
+
+%@ U28
+undetermined(S, "revocation",
+  "给出吊销结论的 CRL 或 OCSP 响应已过有效期（nextUpdate 早于查询时刻），结论可能已过时") :-
+    cert_revocation_stale(S, _).
+
+%@ U29
+undetermined(S, "sig-backends",
+  "同一张证书的签名，不同验签后端给出了相反结论——至少一个密码库实现有误，本跳以 valid 采信，分歧本身需要人工复核") :-
+    sig_backend_disagreement(S, _, _).

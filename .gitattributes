@@ -1,0 +1,10 @@
+# shell scripts run inside Linux containers: force LF; patches are byte-compared with upstream
+*.sh          text eol=lf
+Dockerfile    text eol=lf
+sshd_config   text eol=lf
+*.yaml        text eol=lf
+*.lock        text eol=lf
+*.ps1         text eol=crlf
+*.patch       -text
+*.diff        -text
+docker/tlcp-lab/vendor/** -text

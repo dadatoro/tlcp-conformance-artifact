@@ -1,0 +1,5 @@
+POCRAFT case=none hs=ok resp=data close=n/a
+POCRAFT case=none hs=ok resp=data close=n/a
+POCRAFT case=none hs=ok resp=data close=n/a
+POCRAFT case=none hs=ok resp=data close=n/a
+POCRAFT case=none hs=ok resp=data close=n/a

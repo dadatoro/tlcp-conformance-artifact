@@ -1,0 +1,9 @@
+· 分析样本（自研引擎）…
+  [一致] finding          自研  138 条 / Soufflé  138 条
+  [一致] undetermined     自研  390 条 / Soufflé  390 条
+  [一致] not_applicable   自研    1 条 / Soufflé    1 条
+  [一致] global_finding   自研   41 条 / Soufflé   41 条
+  [一致] confirmed        自研  325 条 / Soufflé  325 条
+  [一致] weakness         自研   30 条 / Soufflé   30 条
+
+· 双引擎完全一致，详情写入 out/souffle/compare_summary.json

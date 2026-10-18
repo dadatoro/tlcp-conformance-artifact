@@ -1,0 +1,546 @@
+{
+ "R": 100,
+ "results": {
+  "normal": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 0,
+    "padlen": 0,
+    "padmac": 0
+   },
+   "level1": "conformant",
+   "level2": "indistinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "neg"
+  },
+  "go_ecdhe": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 0,
+    "padlen": 0,
+    "padmac": 0
+   },
+   "level1": "conformant",
+   "level2": "indistinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "neg"
+  },
+  "faulty": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:21/fin": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:21/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:21/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 100,
+    "padlen": 100,
+    "padmac": 100
+   },
+   "level1": "violation",
+   "level2": "distinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "faulty"
+  },
+  "lax": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 100,
+    "padlen": 0,
+    "padmac": 0
+   },
+   "level1": "violation",
+   "level2": "distinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "lax"
+  },
+  "ts840_ecc": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 0,
+    "padlen": 0,
+    "padmac": 0
+   },
+   "level1": "conformant",
+   "level2": "indistinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "target"
+  },
+  "ts840_ecdhe": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 0,
+    "padlen": 0,
+    "padmac": 0
+   },
+   "level1": "conformant",
+   "level2": "indistinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "target"
+  },
+  "ts850_ecc": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 0,
+    "padlen": 0,
+    "padmac": 0
+   },
+   "level1": "conformant",
+   "level2": "indistinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "target"
+  },
+  "openhitls": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "alert:20/fin": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 0,
+    "padcontent": 0,
+    "padlen": 0,
+    "padmac": 0
+   },
+   "level1": "conformant",
+   "level2": "indistinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "target"
+  },
+  "gmssl_ecc": {
+   "cases": {
+    "none": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    },
+    "mac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "timeout/n/a": 100
+     }
+    },
+    "padcontent": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "timeout/n/a": 100
+     }
+    },
+    "padlen": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "timeout/n/a": 100
+     }
+    },
+    "padmac": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "timeout/n/a": 100
+     }
+    },
+    "maxpad": {
+     "n": 100,
+     "hs_ok": 100,
+     "dist": {
+      "data/n/a": 100
+     }
+    }
+   },
+   "complete": true,
+   "baseline_accepted": true,
+   "violations": {
+    "mac": 100,
+    "padcontent": 100,
+    "padlen": 100,
+    "padmac": 100
+   },
+   "level1": "violation",
+   "level2": "indistinguishable",
+   "maxpad": {
+    "data/n/a": 100
+   },
+   "role": "target"
+  }
+ },
+ "gate_failures": []
+}
