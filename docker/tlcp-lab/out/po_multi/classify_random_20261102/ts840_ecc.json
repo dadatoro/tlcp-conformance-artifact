@@ -1,0 +1,28 @@
+{
+  "pcap": "ts840_ecc.pcap",
+  "n": 2000,
+  "skipped": 0,
+  "classes": {
+    "lenonly": 380,
+    "invalid": 1614,
+    "full": 6
+  },
+  "resp_by_class": {
+    "lenonly": {
+      "alert:fatal/bad_record_mac": 380
+    },
+    "invalid": {
+      "alert:fatal/bad_record_mac": 1614
+    },
+    "full": {
+      "alert:fatal/bad_record_mac": 6
+    }
+  },
+  "full_L": {
+    "0": 6
+  },
+  "ptlen": {
+    "48": 2000
+  },
+  "mac_ok": {}
+}

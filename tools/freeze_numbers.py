@@ -67,14 +67,22 @@ print(json.dumps({"wall": wall, "extract": ext, "reason": rea, "global_reason": 
                   "base_facts": sum(r["stats"]["base_facts"] for r in b["results"]),
                   "derived_facts": sum(r["stats"]["derived_facts"] for r in b["results"])}))
 """
-        r = subprocess.run([sys.executable, "-c", code, tmp, str(n)], capture_output=True, text=True)
+        # 2026-11-05：性能子进程被信号杀死（重冻 #6 实测 rc=-11）时重跑，最多 3 次，次数记进结果；
+        # 正常失败（rc>0，如样本分析失败）不重跑。
+        sig_retries = 0
+        for _ in range(3):
+            r = subprocess.run([sys.executable, "-c", code, tmp, str(n)], capture_output=True, text=True)
+            if r.returncode >= 0:
+                break
+            sig_retries += 1
+            print(f"[perf] 性能测量子进程被信号 {-r.returncode} 杀死，重跑（第 {sig_retries} 次）", file=sys.stderr)
         if r.returncode or not r.stdout.strip():
             raise RuntimeError(f"性能测量子进程失败 rc={r.returncode}: {r.stderr[-400:]}")
         d = json.loads(r.stdout.strip().splitlines()[-1])
         ms = lambda xs: {"mean": round(statistics.mean(xs), 1), "std": round(statistics.stdev(xs), 1),
                          "min": round(min(xs), 1), "max": round(max(xs), 1)}
         import platform
-        return {"runs": n, "warmup": 1, "disk": "local (/tmp copy)",
+        return {"runs": n, "warmup": 1, "disk": "local (/tmp copy)", "signal_retries": sig_retries,
                 "end_to_end_ms": ms(d["wall"]), "extract_ms": ms(d["extract"]),
                 "reason_single_session_ms": ms(d["reason"]), "reason_global_ms": ms(d["global_reason"]),
                 "sessions": d["sessions"], "base_facts": d["base_facts"], "derived_facts": d["derived_facts"],
@@ -160,6 +168,7 @@ def main() -> int:
                 if k < len(outcomes) and outcomes[k] == "survived":
                     unex.append(key[1] if len(outcomes) == 1 else f"{key[1]}#{k + 1}")
         N["mutation"] = {"fresh": fresh, "mutants": s["mutants"], "crash": s["crash"],
+                         "unstable": s.get("unstable", 0), "baseline": s.get("baseline"),   # 2026-11-04
                          "k1": s["score_k1_gates"], "k2": s["score_k2_with_regress"],
                          "killed_load": s["killed_load"], "killed_score": s["killed_score"],
                          "killed_gate": s.get("killed_gate", 0), "killed_regress": s["killed_regress"],

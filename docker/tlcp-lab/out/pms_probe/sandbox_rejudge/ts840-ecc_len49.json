@@ -1,0 +1,212 @@
+{
+ "target": "ts840-ecc",
+ "case": "len49",
+ "n": 20,
+ "dist": {
+  "alert_before_ccs:fatal/decrypt_error": 20
+ },
+ "server_key_pms_mismatch": 0,
+ "stray_connections": 0,
+ "rows": [
+  {
+   "client_random": "6ae8759fa6e375aa9b0ba02445cdb10792102587e549f964c5dab304905d346b",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f3d4b27ae142a906670bb9770b51b5f466d646a88b6ff34c7a6bb9576",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f6039479f02c76951d8de67f201350356d87a1163c74475d7c3352682",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f07f1e15e9a17664cae430456239e540d10fe5357c847ed3d9066438e",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f00302d257df14a6c21dab76282a86814ccc786bc92a7ce1a84ca21ed",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f81e0d9b814b383cf51a0ffa80081d058943d1eb08c10d60ae75dda06",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759fb5445c93b22f88f18ec8c34f846db9f5c023bfb14f288ca78d39e60a",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759fbcbd7f5579190727ff05cf3663f4b4445218368443a658939960e936",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f044438e5d471b9827097fb206934e449c584a5e55c4ab528e561abe6",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f236e0c22cf6a105d88116fcbfaff000b8eafef2536fd7714c1548473",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f7d0cf85a7c437eeb119bfb40b71404787a0c0f392ec3553e8913c3ce",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f46e43004827a565eb72827a36da3129355e1ca3688e5441c8d862c23",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f746f0058cc2d578b6342f074c930e78cce451485b01f902ab7f09ad4",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759ff42ed9caa24f52691809ed3358b33f81cf498c52c7e06fbbe3376dbd",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f02d46c3db75ffa4f2b49b6474e4e8f23ad709c71162c431d7395f6e8",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f6c54665bc7474f1a6dfd0dbeb73251a042878d0a16bec3486f78bbd0",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f8b936dea51715f9caf07f9f18dee5f2fbbfd4104e74d6bc82a73df61",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759fe480b2b5976ad85d6000552af25de7416d91461a1542027502c92423",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f5a7e036f4e4ee90aa4bc8cfc97fbbb3c75b91e7e96f716825d4872e8",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  },
+  {
+   "client_random": "6ae8759f4d93d6b23c960863e50329e75257fcce7a3d0901787ce890092b4984",
+   "pms_len": 49,
+   "pms_head": "0101",
+   "case_seen": "len49",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/decrypt_error"
+  }
+ ]
+}

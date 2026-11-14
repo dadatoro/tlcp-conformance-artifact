@@ -1,0 +1,12 @@
+== WAIT=10s R=21 开始 08:47:26
+   mac 完成（原有 0 次，补到 21）08:50:59
+   padcontent 完成（原有 0 次，补到 21）08:54:31
+   padlen 完成（原有 0 次，补到 21）08:58:02
+   padmac 完成（原有 0 次，补到 21）09:01:34
+  none        n=  5  {'hs=ok resp=data close=n/a': 5}
+  maxpad      n=  5  {'hs=ok resp=data close=n/a': 5}
+  mac         n= 21  {'hs=ok resp=timeout close=n/a': 21}
+  padcontent  n= 21  {'hs=ok resp=timeout close=n/a': 21}
+  padlen      n= 21  {'hs=ok resp=timeout close=n/a': 21}
+  padmac      n= 21  {'hs=ok resp=timeout close=n/a': 21}
+ALL_DONE

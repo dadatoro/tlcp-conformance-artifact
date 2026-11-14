@@ -1,0 +1,2196 @@
+{
+ "pairs": {},
+ "rows": {
+  "ossl302|12|0x0016|h2c": [
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0016|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0016|offcurve": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   }
+  ],
+  "ossl302|12|0x0016|order2": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 5
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 6
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 7
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 8
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 9
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 10
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 11
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 12
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 13
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 14
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 15
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 16
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 17
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 18
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 19
+   }
+  ],
+  "ossl302|12|0x0017|h2c": [
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0017|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0017|offcurve": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   }
+  ],
+  "ossl302|12|0x0017|order2": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 5
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 6
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 7
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 8
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 9
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 10
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 11
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 12
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 13
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 14
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 15
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 16
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 17
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 18
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 19
+   }
+  ],
+  "ossl302|12|0x0018|h2c": [
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0018|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0018|offcurve": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   }
+  ],
+  "ossl302|12|0x0018|order2": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 5
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 6
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 7
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 8
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 9
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 10
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 11
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 12
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 13
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 14
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 15
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 16
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 17
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 18
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 19
+   }
+  ],
+  "ossl302|12|0x0019|h2c": [
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0019|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x0019|offcurve": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   }
+  ],
+  "ossl302|12|0x0019|order2": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 5
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 6
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 7
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 8
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 9
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 10
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 11
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 12
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 13
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 14
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 15
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 16
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 17
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 18
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 19
+   }
+  ],
+  "ossl302|12|0x001d|h2c": [
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x001d|lowu": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 4
+   }
+  ],
+  "ossl302|12|0x001d|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x001e|h2c": [
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "bad_record_mac",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x001e|lowu": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_ccs",
+    "cls": "alert_before_ccs",
+    "idx": 2
+   }
+  ],
+  "ossl302|12|0x001e|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0016|h2c": [
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 0
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 1
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0016|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0016|offcurve": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   }
+  ],
+  "ossl302|13|0x0016|order2": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 5
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 6
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 7
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 8
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 9
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 10
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 11
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 12
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 13
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 14
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 15
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 16
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 17
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 18
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 19
+   }
+  ],
+  "ossl302|13|0x0017|h2c": [
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 0
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 1
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0017|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0017|offcurve": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   }
+  ],
+  "ossl302|13|0x0017|order2": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 5
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 6
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 7
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 8
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 9
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 10
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 11
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 12
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 13
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 14
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 15
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 16
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 17
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 18
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 19
+   }
+  ],
+  "ossl302|13|0x0018|h2c": [
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 0
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 1
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0018|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0018|offcurve": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   }
+  ],
+  "ossl302|13|0x0018|order2": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 5
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 6
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 7
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 8
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 9
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 10
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 11
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 12
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 13
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 14
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 15
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 16
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 17
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 18
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 19
+   }
+  ],
+  "ossl302|13|0x0019|h2c": [
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 0
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 1
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0019|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x0019|offcurve": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   }
+  ],
+  "ossl302|13|0x0019|order2": [
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 5
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 6
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 7
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 8
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 9
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 10
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 11
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 12
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 13
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 14
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 15
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 16
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 17
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 18
+   },
+   {
+    "alert": "illegal_parameter",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 19
+   }
+  ],
+  "ossl302|13|0x001d|h2c": [
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 0
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 1
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x001d|lowu": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 3
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 4
+   }
+  ],
+  "ossl302|13|0x001d|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x001e|h2c": [
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 0
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 1
+   },
+   {
+    "after": "closed",
+    "client_cls": "server_hello_no_secret",
+    "cls": "server_hello_no_secret",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x001e|lowu": [
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 0
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 1
+   },
+   {
+    "alert": "internal_error",
+    "client_cls": "alert_before_server_hello",
+    "cls": "alert_before_server_hello",
+    "idx": 2
+   }
+  ],
+  "ossl302|13|0x001e|none": [
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 0
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 1
+   },
+   {
+    "client_cls": "accepted",
+    "cls": "accepted",
+    "idx": 2
+   }
+  ]
+ },
+ "sensitivity": {},
+ "verdicts": {
+  "ossl302|tls12|secp256k1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "alert_before_ccs:bad_record_mac": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_ccs:internal_error": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "SEC 1 v2 §3.2.2 public key validation (secp256k1 is outside the RFC 8422/8446 MUST scope)",
+    "dist": {
+     "alert_before_ccs:internal_error": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls12|secp256r1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "alert_before_ccs:bad_record_mac": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_ccs:internal_error": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "RFC 8422 §5.11 (peer public key MUST be validated)",
+    "dist": {
+     "alert_before_ccs:internal_error": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls12|secp384r1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "alert_before_ccs:bad_record_mac": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_ccs:internal_error": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "RFC 8422 §5.11 (peer public key MUST be validated)",
+    "dist": {
+     "alert_before_ccs:internal_error": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls12|secp521r1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "alert_before_ccs:bad_record_mac": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_ccs:internal_error": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "RFC 8422 §5.11 (peer public key MUST be validated)",
+    "dist": {
+     "alert_before_ccs:internal_error": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls12|x25519": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "alert_before_ccs:bad_record_mac": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "lowu": {
+    "clause": "RFC 8422 §5.11 (abort if the X25519/X448 premaster secret is all-zero)",
+    "dist": {
+     "alert_before_ccs:internal_error": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   }
+  },
+  "ossl302|tls12|x448": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "alert_before_ccs:bad_record_mac": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "lowu": {
+    "clause": "RFC 8422 §5.11 (abort if the X25519/X448 premaster secret is all-zero)",
+    "dist": {
+     "alert_before_ccs:internal_error": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   }
+  },
+  "ossl302|tls13|secp256k1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "server_hello_no_secret:closed": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "SEC 1 v2 §3.2.2 public key validation (secp256k1 is outside the RFC 8422/8446 MUST scope)",
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls13|secp256r1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "server_hello_no_secret:closed": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "RFC 8446 §4.2.8.2 (ECDHE public value MUST be validated as a point on the curve)",
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls13|secp384r1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "server_hello_no_secret:closed": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "RFC 8446 §4.2.8.2 (ECDHE public value MUST be validated as a point on the curve)",
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls13|secp521r1": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "server_hello_no_secret:closed": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   },
+   "offcurve": {
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "order2": {
+    "clause": "RFC 8446 §4.2.8.2 (ECDHE public value MUST be validated as a point on the curve)",
+    "dist": {
+     "alert_before_server_hello:illegal_parameter": 20
+    },
+    "miss_probability_if_unchecked": 9.5367431640625e-07,
+    "n": 20,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   }
+  },
+  "ossl302|tls13|x25519": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "server_hello_no_secret:closed": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "lowu": {
+    "clause": "RFC 8446 §7.4.2 (abort if the X25519/X448 shared secret is all-zero)",
+    "dist": {
+     "alert_before_server_hello:internal_error": 5
+    },
+    "n": 5,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   }
+  },
+  "ossl302|tls13|x448": {
+   "control": "control_passed",
+   "h2c": {
+    "dist": {
+     "server_hello_no_secret:closed": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_reference"
+   },
+   "lowu": {
+    "clause": "RFC 8446 §7.4.2 (abort if the X25519/X448 shared secret is all-zero)",
+    "dist": {
+     "alert_before_server_hello:internal_error": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "rejected_at_key_share_processing"
+   },
+   "none": {
+    "dist": {
+     "accepted": 3
+    },
+    "n": 3,
+    "n_invalid": 0,
+    "verdict": "control_passed"
+   }
+  }
+ }
+}

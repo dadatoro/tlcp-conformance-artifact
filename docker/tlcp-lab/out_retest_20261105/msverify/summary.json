@@ -1,0 +1,10 @@
+{
+ "results": {
+  "ts850-ecc": "VERIFIED_INDEPENDENT",
+  "gotlcp-ecc": "VERIFIED_INDEPENDENT",
+  "openhitls-ecc": "VERIFIED_INDEPENDENT",
+  "ts840-ecc": "VERIFIED_INDEPENDENT",
+  "gmssl-ecc": "ERROR"
+ },
+ "gate_ok": false
+}

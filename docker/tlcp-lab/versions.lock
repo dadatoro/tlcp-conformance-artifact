@@ -98,3 +98,14 @@ PY_GMSSL=3.2.2
 PY_PYYAML=6.0.3
 PY_NUMPY=2.3.5
 PY_SCIPY=1.16.3
+
+# ---------------------------------------------------------------- 补测（2026-11-05，retest_20261105/，不进冻结）
+# GitHub tag 源码包（codeload），2026-11-05 在沙箱下载后拷入 vendor/；tar 内嵌 commit 用 git get-tar-commit-id 读出。
+# Tongsuo 8.5.0 正式版（RELEASE_DATE 30 Sep 2026，VERSION.dat 无 PRE_RELEASE_TAG）。
+TONGSUO_850_GA_TGZ=ts-8.5.0.tgz
+TONGSUO_850_GA_SHA256=505085d457214e5662ea7109c3919fb75f695edf74c91ec6f690da0e58c07dea
+TONGSUO_850_GA_COMMIT=80cfbe3eb194a4d30da90742273c305ad4d096be
+# GmSSL v3.2.0（2026-06-21 发布）。
+GMSSL_320_TGZ=gmssl-3.2.0.tar.gz
+GMSSL_320_SHA256=b0bb50f935c1b35c614ff0a7f235b00520b86a3e9a659a681d77be6dadcb5d6b
+GMSSL_320_COMMIT=7c9f02904ef33e59c87b4f16621cc8fd434e7579

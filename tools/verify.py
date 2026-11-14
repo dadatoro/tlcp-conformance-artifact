@@ -10,7 +10,7 @@
 T1  证书字段交叉验证：把从流量里抠出的证书 DER 交给 `openssl x509` 独立解析，
     逐字段比对（签名算法、公钥长度、有效期、SAN）。第三方工具说的和我们说的
     必须一致。
-T2  抗规避（RFC 8446 §4.2.1）：向 TLS 1.0 会话注入 6 字节 supported_versions，
+T2  抗规避（RFC 9846 §4.3.1）：向 TLS 1.0 会话注入 6 字节 supported_versions，
     企图把它伪装成 TLS 1.3 以抹掉 D01。断言 D01 仍然命中，且额外报出 P01 违规。
 T3  证书解析失败不得被当成阴性：破坏叶证书 DER 首字节，断言结果里没有
     "干净"结论，而是出现 undetermined。
@@ -45,7 +45,8 @@ T18 合规但弱（compliant-but-weak）语义隔离：G15/G16 产出的是 weak
     生效、只改 ServerHello 那 2 字节套件码点结论即翻转、类别一致性门禁不是
     摆设（摘掉 class=weak 必须加载失败），以及**注释里引用的规则编号必须真的
     存在**——后者的由来是 gm.dl 文件头长期承诺"另设 G15/G16"而实现并不存在。
-T20 汽车工具映射矩阵同步性：automotive/mapping.yaml 记录每条规则在汽车通信流量
+T20 汽车工具映射矩阵：**2026-11-04 起冻结，只打印提示、不计入门禁**（下段为冻结前的说明）。
+    automotive/mapping.yaml 记录每条规则在汽车通信流量
     密码检测工具（ATC）下的定位。最危险的失效不是缺条目，而是**判据被改了而映射
     还停留在旧判据的结论上**——矩阵完整、门禁绿，而"该规则属于直接复用"已不成立。
     故除漏项与孤项外，另断言判据指纹一致、指纹具备区分力（53 条互不相同）、
@@ -194,7 +195,7 @@ def t1_cert_cross_check() -> None:
 
 # ------------------------------------------------------------------ T2
 def t2_version_spoof() -> None:
-    print("\nT2 抗规避：注入 supported_versions 伪装 TLS 1.3（RFC 8446 §4.2.1）")
+    print("\nT2 抗规避：注入 supported_versions 伪装 TLS 1.3（RFC 9846 §4.3.1）")
     src = os.path.join(SAMPLES, "b03_tls10_legacy.pcap")
     base = run(src)
     base_rules = {f["rule"] for f in base["findings"]}
@@ -663,8 +664,13 @@ def t12_profile_isolation() -> None:
 
     gm_rules = {s: {f["rule"] for f in r["findings"]}
                 for s, r in by.items() if s.startswith("gm")}
-    check("G 组规则未在任何既有 TLS 样本上命中",
-          not any(any(x.startswith("G") for x in {f["rule"] for f in r["findings"]})
+    # 2026-11-02 起 G 组不再全是国密规则：G28/G29 是 TLS 族的点合法性规则（b37 就是 G29 的阳性样本）。
+    # 本断言守的仍是原来那件事——**国密专属**的 G 规则不得在 TLS 样本上开火——所以把两条 TLS 族规则排除在外，
+    # 而不是把断言整条删掉。
+    # 2026-11-04：G30/G31（小标量私钥）剖面不限，国际与国密曲线都覆盖（b41 是 G30 的国际侧阳性），同样排除。
+    G_TLS_FAMILY = {"G28", "G29", "G30", "G31"}
+    check("国密专属的 G 组规则未在任何既有 TLS 样本上命中（G28–G31 为跨剖面规则，不在此列）",
+          not any(any(x.startswith("G") and x not in G_TLS_FAMILY for x in {f["rule"] for f in r["findings"]})
                   for s, r in by.items() if s.startswith("b")))
 
     # 反向：合成 TLCP 样本上，TLS 族专属的规则一条都不该命中。
@@ -2181,9 +2187,10 @@ def t19_point_curve_validity() -> None:
     u24 = {r["session"] for r in b["results"]
            for u in r["undetermined"] + r.get("constant_limits", [])
            if u["scope"] == "peer-point-validation"}
+    # 2026-11-02 扩曲线：x25519/x448 的 u 坐标走 montgomery_u_validity，U34b 给同一句声明
     withpt = {r["session"] for r in b["results"]
-              if [t for rel, t in r["facts"] if rel == "ec_point_validity"]}
-    check(f"凡观测到 ECPoint 的会话都声明了『不判对端是否校验』（U24，{len(u24)} 个会话）",
+              if [t for rel, t in r["facts"] if rel in ("ec_point_validity", "montgomery_u_validity")]}
+    check(f"凡观测到 ECPoint 的会话都声明了『不判对端是否校验』（U24/U34，{len(u24)} 个会话）",
           u24 == withpt and bool(u24),
           f"有点无声明={sorted(withpt - u24)}，无点却声明={sorted(u24 - withpt)}")
     check("不存在 lacks_*/missing_* 形态的点校验谓词（伪正向谓词）",
@@ -2240,6 +2247,8 @@ def t19_point_curve_validity() -> None:
         "D15": "会话票据结构不属已知格式 —— 基准里 47 张票据全属 GnuTLS / OpenSSL 两种已知布局；"
                "该分支由 tools/test_tlsticket.py 的截断用例覆盖（2026-10-02）",
         # U22 由 gm36（2026-09-29）常驻点亮，已移出未点亮登记
+        # U33b 由 b40（2026-11-04，x25519 公钥 32 字节、群号改 x448 → 应为 56 字节）常驻点亮，已移出。
+        # 原登记理由"需改三层长度字段"不成立：换群号即可让长度与曲线不符，仍是定长注入。
     }
     ann_u = [a for a in BUNDLE["annotations"] if a["kind"] == "boundary"]
     lit_u = {a["clause_id"]: a["title"] for a in ann_u
@@ -2275,70 +2284,29 @@ def t19_point_curve_validity() -> None:
 
 
 def t20_auto_mapping_sync() -> None:
-    """T20 汽车工具映射矩阵的同步性。
+    """T20 汽车工具映射矩阵——**2026-11-04 起冻结，不再计入门禁**。
 
-    automotive/mapping.yaml 记录了每条规则在汽车通信流量密码检测工具（ATC）下的
-    承载、条款、判定对象与迁移动作。它最危险的失效不是"缺了一条"——那一眼能看出来——
-    而是**某条规则的判据被改了、映射却还停留在旧判据的结论上**：矩阵照样完整、
-    门禁照样绿，而"该规则在汽车工具下属于直接复用"这句话已经不成立了。
-
-    因此本项断言四件事：规则集里的每条规则都已登记；映射里没有指向已删规则的孤项；
-    每条规则的判据指纹与映射中记录的一致；条款号、承载与枚举取值都没有笔误。
+    用户裁定（2026-11-04）：汽车映射表版本冻结，不再随规则更新维持同步；汽车项目与本项目
+    后续修改互不影响指纹与门禁。automotive/ 本来就不在 CRITERIA_FILES / CODE_GLOBS 里，
+    唯一的耦合是本项的"指纹漂移/漏项"断言会让门禁失败、进而撤销自检凭证、让 run_demo 拒绝出报告。
+    故本项改为只打印提示（冻结版本摘要 + 当前失同步条数），不调用 check()，不影响通过/失败计数。
+    冻结前的断言实现见归档的 verify.py（2026-11-04 之前版本）。
     """
-    print("\n[T20] 汽车工具映射矩阵同步性")
-    sys.path.insert(0, os.path.join(ROOT, "automotive"))
-    try:
-        import atc_sync
-    except Exception as e:  # pragma: no cover
-        check("T20：atc_sync 模块可导入", False, f"{type(e).__name__}: {e}")
+    import hashlib
+    print("\n[T20] 汽车工具映射矩阵（已冻结，仅提示，不计入门禁）")
+    mp = os.path.join(ROOT, "automotive", "mapping.yaml")
+    if not os.path.exists(mp):
+        print("  automotive/mapping.yaml 不存在（汽车项目已脱钩，忽略）")
         return
-
-    mapping = atc_sync.load_mapping()
-    problems = atc_sync.check_mapping(mapping)
-
-    # 分类断言，使失败信息直接指向失同步的类型
-    for tag, label in (
-            ("[漏项]", "新增规则必须同时登记其在汽车工具下的定位"),
-            ("[孤项]", "映射中不得留有指向已删规则的死条目"),
-            ("[指纹漂移]", "规则判据改动后必须重新裁定汽车工具下的定位"),
-            ("[取值失效]", "条款号、承载与枚举取值不得笔误")):
-        hits = [p for p in problems if p.startswith(tag)]
-        check(f"T20 {tag[1:-1]}：{label}", not hits,
-              "；".join(hits[:3]) + (f"（共 {len(hits)} 项）" if len(hits) > 3 else ""))
-
-    meta = atc_sync.load_rule_meta()
-    entries = mapping.get("rules") or {}
-    check("T20：映射条目数与在册规则数一致",
-          len(entries) == len(meta), f"映射 {len(entries)}，规则 {len(meta)}")
-
-    # 指纹必须真的有区分力：53 条规则不应出现重复指纹（否则说明抽取出了问题，
-    # 例如某条规则的子句没被归集到，指纹退化为只由元数据决定）
-    fps = atc_sync.current_fingerprints()
-    check("T20：53 条规则的判据指纹互不相同（指纹具备区分力）",
-          len(set(fps.values())) == len(fps),
-          f"唯一指纹 {len(set(fps.values()))} / {len(fps)}")
-
-    # 每条在册规则都必须至少归集到一条子句。归集不到而指纹照算，
-    # 是"看起来在守护、其实没在守护"的典型形态。
-    clauses = atc_sync.rule_clauses()
-    empty = sorted(r for r in meta if not clauses.get(r))
-    check("T20：每条在册规则都至少归集到一条 .dl 子句",
-          not empty, f"无子句：{empty}")
-
-    # 子句归集必须覆盖无 %@ 标注的兄弟子句（G11/G12/G19 的 IBSDH 镜像子句）。
-    # 这三条规则的子句数若退回到只有带标注的那些，说明归集途径一失效了。
-    for rid, expect in (("G11", 4), ("G12", 4), ("G19", 6)):
-        got = len(clauses.get(rid, []))
-        check(f"T20：{rid} 归集到 {expect} 条子句（含无标注的兄弟子句）",
-              got == expect, f"实际 {got} 条")
-
-    s = atc_sync.summarize(mapping)
-    check("T20：支撑度分布之和等于在册规则数",
-          sum(s["support"].values()) == len(meta),
-          f"{s['support']}")
-    check("T20：迁移动作分布之和等于在册规则数",
-          sum(s["migration"].values()) == len(meta),
-          f"{s['migration']}")
+    print(f"  冻结版本 sha256 {hashlib.sha256(open(mp, 'rb').read()).hexdigest()[:16]}"
+          f"（2026-11-04 冻结时为 de1ed76b4c29e487）")
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "automotive"))
+        import atc_sync
+        probs = atc_sync.check_mapping(atc_sync.load_mapping())
+        print(f"  与当前规则集的失同步 {len(probs)} 项（冻结后预期存在，不处理）")
+    except Exception as e:  # noqa: BLE001  提示性质，任何异常都不影响门禁
+        print(f"  失同步统计不可用：{type(e).__name__}: {e}")
 
 
 def t21_sig_oracle() -> None:
@@ -2544,6 +2512,33 @@ def t23_msverify() -> None:
           "\n".join(bad_lines) or ret.stderr[-400:] or None)
 
 
+def t33_msverify_tls() -> None:
+    """T33 msverify 国际侧（TLS 1.2 / 1.3）：RFC 8448 全轨迹 + OpenSSL TLS1-PRF 核对；7 条真实 OpenSSL 握手正例全过，
+    变异全被抓。数下限：删掉用例返回码照样 0。（2026-11-03，feedback-intl-and-gm-parity）"""
+    print("\n[T33] msverify TLS 1.2 / 1.3（国际侧）")
+    d = os.path.join(ROOT, "tools", "msverify")
+    r1 = _run_py_signal_retry([os.path.join(d, "test_tlskdf.py")])
+    ok1 = [l for l in r1.stdout.splitlines() if l.startswith("  ok ")]
+    bad1 = [l for l in r1.stdout.splitlines() if l.startswith("  FAIL ")]
+    check("T33 tlskdf：TLS 1.3 对 RFC 8448 §3 全轨迹逐字节通过",
+          any("RFC 8448" in l for l in ok1) and not bad1, "\n".join(bad1) or r1.stderr[-300:] or None)
+    check("T33 tlskdf：TLS 1.2 PRF 与 OpenSSL TLS1-PRF 一致、4 个 1.2 套件记录自造回解",
+          any("TLS1-PRF" in l for l in ok1) and sum("自造记录" in l for l in ok1) >= 4 and not bad1,
+          "\n".join(bad1) or None)
+    n_mut1 = sum("源码变异" in l for l in ok1)
+    check(f"T33 tlskdf：源码变异 {n_mut1} 个全被抓，至少 7", n_mut1 >= 7 and r1.returncode == 0)
+    r2 = _run_py_signal_retry([os.path.join(d, "test_tls_msverify.py")])
+    ok2 = [l for l in r2.stdout.splitlines() if l.startswith("  ok ")]
+    bad2 = [l for l in r2.stdout.splitlines() if l.startswith("  FAIL ")]
+    n_pos = sum(1 for l in ok2 if ": KEYLOG_VERIFIED_BY_FINISHED" in l or ": VERIFIED_INDEPENDENT" in l)
+    n_mut2 = sum(1 for l in ok2 if " M" in l and l.split(" M")[1][:1].isdigit())
+    check(f"T33 tls_ms_verify：真实 OpenSSL 握手正例 {n_pos} 条全部闭环，至少 7（含 HRR、EtM、EMS、RSA 独立链）",
+          n_pos >= 7 and not bad2 and any("HelloRetryRequest" in l for l in ok2) and any("encrypt_then_mac=True" in l for l in ok2),
+          "\n".join(bad2) or r2.stderr[-300:] or None)
+    check(f"T33 tls_ms_verify：变异 {n_mut2} 项全部把结论拉下 GOOD，至少 18", n_mut2 >= 18 and r2.returncode == 0 and not bad2,
+          "\n".join(bad2) or None)
+
+
 def t24_crypto_pure() -> None:
     """T24 纯 Python SM3/SM4：国标 KAT、OpenSSL 差分、变异、接线；并以 cross 模式重跑 msverify。
 
@@ -2589,7 +2584,8 @@ def t25_power_on_selftest() -> None:
 
     # 1. 各 KAT 在正常环境下通过
     for name, fn in (("SM3", ST._kat_sm3), ("曲线方程", ST._kat_curve),
-                     ("推理引擎分层否定", ST._kat_engine), ("判据库加载", ST._load_criteria)):
+                     ("推理引擎分层否定", ST._kat_engine), ("判据库加载", ST._load_criteria),
+                     ("小标量私钥判定", ST._kat_weakscalar)):
         err = fn()
         check(f"T25 上电自检项『{name}』在正常环境下通过", err is None, err)
 
@@ -2600,6 +2596,16 @@ def t25_power_on_selftest() -> None:
         check("T25 变异：推理引擎失效（run 为空操作）时引擎 KAT 变红", ST._kat_engine() is not None)
     finally:
         D.Engine.run = orig
+
+    # 2b. 小标量私钥 KAT 守得住：大步只走一个方向（删掉对 −Q 的第二遍）时 n−5 必须漏、KAT 必须变红
+    from cryptoimpl import weakscalar as WS
+    orig_dlog = WS.small_scalar_dlog
+    WS.small_scalar_dlog = lambda Q, key, bits=WS.PIPELINE_BITS: WS._giant(
+        Q, WS.EC.CURVES[key], key, max(1, -(-(1 << bits) // (1 << WS.BABY_BITS))))
+    try:
+        check("T25 变异：小标量私钥只搜正方向时 KAT 变红", ST._kat_weakscalar() is not None)
+    finally:
+        WS.small_scalar_dlog = orig_dlog
 
     # 3. 指纹：确定、有区分力、跨行尾一致
     fp1, fp2 = ST.criteria_fingerprint(), ST.criteria_fingerprint()
@@ -2694,17 +2700,42 @@ def t25_power_on_selftest() -> None:
         ST.NO_RESIDENT_POSITIVE.update(saved)
     check("T25 全量规则自检：删掉 G22 的'无常驻阳性'登记 → 报'规则无阳性样本且未登记'",
           bool(e2) and "G22" in e2, e2)
+    # 2026-11-03 教训：这段篡改真文件 + finally 复原的写法，在进程被 SIGSEGV 杀死时 finally 不会执行——
+    # 沙箱里一次崩溃就把篡改过的 ground_truth.json 留在了盘上，之后所有门禁（含 lab 重冻）都在拿
+    # 被篡改的期望跑，lab 的 T25 报 "extra=1 G23" 才被发现。改成：先写备份文件到磁盘（进程死了也在），
+    # 开头若发现备份存在就先复原；篡改用临时副本 + monkeypatch SAMPLES_DIR，根本不碰真文件。
     gt = os.path.join(SAMPLES, "ground_truth.json")
+    bak = gt + ".t25bak"
+    if os.path.exists(bak):                      # 上一次在篡改窗口内被杀：先复原
+        open(gt, "wb").write(open(bak, "rb").read())
+        os.remove(bak)
+        print("  [WARN] 发现上次 T25 残留的 ground_truth 备份，已复原")
     raw = open(gt, "rb").read()
+    import tempfile, shutil as _sh
+    tmpd = tempfile.mkdtemp(prefix="t25gt_")
     try:
+        for f_ in os.listdir(SAMPLES):
+            src = os.path.join(SAMPLES, f_)
+            if f_.endswith(".pcap"):
+                os.symlink(src, os.path.join(tmpd, f_)) if hasattr(os, "symlink") else _sh.copy(src, tmpd)
+        # 信任锚与吊销源也要跟着走：analyze_dir 按 sample_dir/pki_trust 配置 PKI，少了它 C14 类结论会整体变化，
+        # 那样 extra/fn 里混进的就不只是我们故意篡改的 G23 了
+        if os.path.isdir(os.path.join(SAMPLES, "pki_trust")):
+            os.symlink(os.path.join(SAMPLES, "pki_trust"), os.path.join(tmpd, "pki_trust"))
         d = json.loads(raw)
         d["gm37_ske_sig_tampered"]["expected_rules"] = []      # 篡改期望：把 G23 阳性改成"不该亮"
-        open(gt, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False))
-        e3, _ = ST.full_rule_selftest()
-        cert_ok = ST.read_certificate() or {}
-        moved = cert_ok.get("benchmark_fingerprint") and ST.benchmark_fingerprint()["digest"] != cert_ok["benchmark_fingerprint"]
+        open(os.path.join(tmpd, "ground_truth.json"), "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False))
+        orig_dir = ST.SAMPLES_DIR
+        ST.SAMPLES_DIR = tmpd
+        try:
+            e3, _ = ST.full_rule_selftest()
+            cert_ok = ST.read_certificate() or {}
+            moved = cert_ok.get("benchmark_fingerprint") and ST.benchmark_fingerprint()["digest"] != cert_ok["benchmark_fingerprint"]
+        finally:
+            ST.SAMPLES_DIR = orig_dir
     finally:
-        open(gt, "wb").write(raw)
+        _sh.rmtree(tmpd, ignore_errors=True)
+    assert open(gt, "rb").read() == raw, "T25 不得改动真实 ground_truth.json"
     check("T25 篡改 ground truth：全量规则自检报多报，且基准指纹随之偏离凭证",
           bool(e3) and "extra" in e3 and (moved or not cert_ok.get("benchmark_fingerprint")), e3)
 
@@ -2728,6 +2759,10 @@ def t26_mutation_score() -> None:
     fresh = s.get("rules_digest") == MS.rules_digest()
     check(f"T26 变异全集完整：{s['mutants']} 个，崩溃 {s['crash']}",
           s["mutants"] == len(MS.all_mutants()) or not fresh, None)
+    # 2026-11-04：分片基线各自独立求值，合并时核对一致（mutation_score.merge 写入）；旧结果无此字段不判
+    bl = s.get("baseline", {})
+    check(f"T26 各分片基线一致（复核 {bl.get('rechecked', '-')}，两次不同 {bl.get('recheck_mismatch', '-')}，"
+          f"不稳定 {s.get('unstable', 0)}）", bl.get("shards_agree", True) is not False)
     # 2026-09-29 实测 438/857 与 531/857；只许上调。用分数而不是四舍五入后的小数——
     # 首版写 0.620，而实测 531/857=0.6196，门禁把自己的基线判成了失败
     FLOOR_K1, FLOOR_K2 = 572 / 891, 628 / 891     # K1 含合成输入门禁（mutation_gates.py）
@@ -2757,7 +2792,7 @@ def main() -> int:
                t23_msverify, t24_crypto_pure, t25_power_on_selftest,
                t26_mutation_score, t27_pki, t28_fd_assumptions,
                t29_new_rule_guards, t30_probe_audit, t31_dual_engine_agreement,
-               t32_evidence_enforced):
+               t32_evidence_enforced, t33_msverify_tls):
         try:
             fn()
         except Exception as e:
@@ -2898,6 +2933,18 @@ def t29_new_rule_guards() -> None:
     cx = {t[1] for t in eng.query("confirmed")}
     check("T29 签名长度用非最短长格式（ber_long_length）：G25 判合规，不判违规（§7.3 未规定 DER）",
           "G25" in cx and "G25" not in fx, f"finding={sorted(fx & ours)} confirmed={sorted(cx & ours)}")
+
+
+    # 2026-11-04：G30/G31 小标量私钥判据核心的五曲线单元测试（含独立复验不符必须降级）。
+    # 单独进程跑；仅被信号杀死时重跑（环境级段错误），正常失败不重跑。
+    import subprocess as _sp
+    for _ in range(3):
+        r = _sp.run([sys.executable, os.path.join(ROOT, "tools", "test_weakscalar_pipeline.py")],
+                    capture_output=True, text=True, timeout=900)
+        if r.returncode >= 0:
+            break
+    check("T29 小标量私钥判据（G30/G31）五曲线单元测试全过", r.returncode == 0,
+          (r.stdout + r.stderr)[-300:])
 
 
 def t30_probe_audit() -> None:

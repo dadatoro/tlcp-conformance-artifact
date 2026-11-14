@@ -1,0 +1,113 @@
+{
+  "A4_dual": {
+    "baseline_identical_to_souffle": true,
+    "bugs": [
+      {
+        "bug": "neg_ignored",
+        "desc": "否定字面量被忽略（恒为真）",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 353,
+          "undetermined": 26,
+          "global_finding": 88,
+          "confirmed": 18
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.6
+      },
+      {
+        "bug": "neg_inverted",
+        "desc": "否定语义取反",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 318,
+          "undetermined": 78,
+          "global_finding": 113,
+          "confirmed": 237
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.6
+      },
+      {
+        "bug": "no_stratify",
+        "desc": "不分层：全部规则在同一轮不动点里求值",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 3,
+          "global_finding": 1,
+          "confirmed": 13
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.5
+      },
+      {
+        "bug": "one_iteration",
+        "desc": "每层只迭代一轮且不报错（不动点未收敛）",
+        "labels_catch": false,
+        "souffle_catch": false,
+        "souffle_diff_by_relation": {},
+        "sessions_errored": 0,
+        "elapsed_s": 1.3
+      },
+      {
+        "bug": "join_unchecked",
+        "desc": "重复变量不做相等约束（连接条件失效）",
+        "timeout_s": 60,
+        "outcome": "nonterminating"
+      },
+      {
+        "bug": "lt_as_le",
+        "desc": "比较运算 < 实现成 <=",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 188,
+          "global_finding": 27
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.7
+      },
+      {
+        "bug": "head_swap",
+        "desc": "finding 规则头投影时把 subject 与 detail 两列写反",
+        "labels_catch": true,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "finding": 308,
+          "global_finding": 35
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.4
+      },
+      {
+        "bug": "undet_dropped",
+        "desc": "编号以 3/4 结尾的 undetermined 规则被跳过（部分边界声明静默丢失）",
+        "labels_catch": false,
+        "souffle_catch": true,
+        "souffle_diff_by_relation": {
+          "undetermined": 109
+        },
+        "sessions_errored": 0,
+        "elapsed_s": 1.5
+      }
+    ],
+    "partial": false
+  },
+  "_baseline": {
+    "sessions": 104,
+    "tp": 121,
+    "fn": 0,
+    "extra": 0,
+    "recall": 1.0,
+    "global_detected": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ]
+  }
+}

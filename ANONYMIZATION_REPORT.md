@@ -1,6 +1,6 @@
 # ANONYMIZATION REPORT
 
-Scope: every file in this repository (1 309 files plus the self-test credential, including this report). Rebuilt 2026-10-17 from the freeze of record; same rules as the 2026-10-05 copy. Since the last re-freeze the source tree itself uses the shortened clause library and the placeholder lab defaults, so code and criteria files here are byte-identical to the frozen tree (only comments in non-fingerprinted files and logs still carry substitutions).
+Scope: every file in this repository (about 2 140 files including the self-test credential and this report). Rebuilt 2026-11-14 from the freeze of record of 2026-11-05 plus the 2026-11-05 retest; same rules as the 2026-10-17 copy, plus one rule mapping the local Windows project path in retest notes and PowerShell error echoes to `<repo>`. Since the last re-freeze the source tree itself uses the shortened clause library and the placeholder lab defaults, so code and criteria files here are byte-identical to the frozen tree (only comments in non-fingerprinted files and logs still carry substitutions).
 The scan covers text files (`grep -I`) and binary files (pcap, PDF, DER, keys) separately (`grep -a`). PDFs were also
 checked after decompression (`qpdf --qdf --object-streams=disable`) and through `pdftotext`. `pdfinfo` shows empty
 Author/Title/Subject/Keywords for all PDFs.
@@ -16,9 +16,9 @@ Author/Title/Subject/Keywords for all PDFs.
 | P5 | internal assistant / memory / handoff notes | `CLAUDE.md`, `MEMORY.md`, `.auto-memory`, `claude`, `anthropic`, handoff-file prefix, `handoff` | **0** |
 | N | forbidden file names | `*claude*`, `*memory*`, handoff files, `.git`, `.ssh`, `*keymap*`, `automotive`, `*.tgz`, `*.tar.gz`, `*.tar.xz` | **0** |
 | K | private keys outside a folder carrying `TEST_ONLY.txt` | `BEGIN (EC|RSA|ENCRYPTED|) PRIVATE KEY` | **0** |
-| P6 | synthetic addresses (informational, allow-listed) | `10.0.0.0/8`, `172.16-31.x.x` | 192 (synthetic benchmark topology `10.0.*` and Docker bridge `172.28.*` in lab logs) |
+| P6 | synthetic addresses (informational, allow-listed) | `10.0.0.0/8`, `172.16-31.x.x` | 227 (synthetic benchmark topology `10.0.*` and Docker bridge `172.28.*` in lab logs) |
 
-Git metadata: no `.git` directory (group N). The repository has never been a git repository.
+Git metadata: the scan runs on the working tree before `git init` (group N would otherwise count `.git`). The published history is a single commit by `Anonymous Authors <anonymous@example.invalid>` (UTC timestamp) with no other metadata.
 
 ## 2. Exact commands
 
@@ -40,7 +40,8 @@ PDF checks:
     for f in $(find . -name '*.pdf'); do pdfinfo "$f" | grep -E 'Author|Title|Subject|Keywords'; \
       qpdf --qdf --object-streams=disable "$f" /tmp/q.pdf; grep -aciE "<P1 terms>|Users|kali|claude" /tmp/q.pdf; \
       pdftotext "$f" - | grep -ciE "<P1 terms>|Users|kali|claude"; done
-    # only remaining hit: the string "TeX USERS GROUPS" in an embedded font copyright (not identifying)
+    # remaining hits: the string "TeX USERS GROUPS" in embedded font copyrights and the words "users A and B" (SM2 key
+    # exchange) in Additional file 6 (not identifying)
 
 Output of the final run:
 
@@ -50,7 +51,7 @@ Output of the final run:
     P4 0 0
     P5 0 0
     -- P6 is informational (synthetic/Docker-bridge addresses, allow-listed; not required to be 0):
-    P6 192 0
+    P6 227 0
     N  0
     K  0
 

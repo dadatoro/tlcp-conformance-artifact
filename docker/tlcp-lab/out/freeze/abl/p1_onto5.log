@@ -1,0 +1,20 @@
+[A2 本体门禁] ['tlcp_cert_role', 'cert_key_oid', 'cert_key_anomaly', 'cert_self_issued', 'cert_path_problem', 'cke_sm2cipher']
+  tlcp_cert_role               rename  门禁开=blocked          门禁关=caught_by_labels
+  tlcp_cert_role               arity   门禁开=blocked          门禁关=caught_by_labels
+  tlcp_cert_role               domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_key_anomaly             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_anomaly             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_anomaly             domain  门禁开=silent           门禁关=silent
+  cert_self_issued             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_self_issued             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_self_issued             domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            domain  门禁开=no_effect        门禁关=no_effect
+  cke_sm2cipher                rename  门禁开=blocked          门禁关=caught_by_labels
+  cke_sm2cipher                arity   门禁开=blocked          门禁关=caught_by_labels
+  cke_sm2cipher                domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p1_onto5.json

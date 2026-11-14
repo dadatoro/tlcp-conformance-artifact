@@ -15,6 +15,8 @@ case "$BUILD" in
   nlen)     BIN=/opt/gotlcp/po_server_nlen ;;
   nocheck)  BIN=/opt/gotlcp/po_server_nocheck ;;
   lax)      BIN=/opt/gotlcp/po_server_lax ;;
+  vercheck)   BIN=/opt/gotlcp/po_server_vercheck ;;    # 2026-11-02 PMS 探针匹配对：补上 client_version 比对
+  nolencheck) BIN=/opt/gotlcp/po_server_nolencheck ;;  # 2026-11-02 PMS 探针阳性对照：去掉 48 字节长度检查
   *) echo "FATAL: 未知 BUILD=$BUILD"; exit 2 ;;
 esac
 EXTRA=""; [ "$MODE" = ecdhe ] && EXTRA="-request-client-cert"

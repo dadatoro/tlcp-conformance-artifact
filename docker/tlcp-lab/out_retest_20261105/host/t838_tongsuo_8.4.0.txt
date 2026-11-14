@@ -1,0 +1,274 @@
+﻿CONNECTED(00000003)
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 2f
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 002f]
+    01 00 00 2b 01 01 ae df d8 56 22 91 84 85 33 78
+    68 2b 9e 53 bb 27 2a 9e d9 23 51 7e f0 a8 7b 54
+    4a d9 1f fa f1 08 00 00 04 e0 11 00 ff 01 00
+Can't use SSL_get_servername
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 4a
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 004a]
+    02 00 00 46 01 01 6a ec 52 60 3a 95 0a e6 b5 e4
+    44 e4 0e e5 3b fc de 14 48 8d 1b 45 e5 93 fb ac
+    a7 fa 75 29 c7 8c 20 20 8e 2d aa 90 cf 63 7f 06
+    b3 80 a7 1b 4f ff e1 24 e9 91 26 68 d3 10 7b e6
+    08 97 f5 68 05 d9 f9 e0 11 00
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 03 ed
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 03ed]
+    0b 00 03 e9 00 03 e6 00 01 f0 30 82 01 ec 30 82
+    01 92 a0 03 02 01 02 02 14 49 9f 2c f3 0f a4 45
+    b6 2b 60 6a 33 4c 59 86 01 fc 72 a0 06 30 0a 06
+    08 2a 81 1c cf 55 01 83 75 30 43 31 0b 30 09 06
+    03 55 04 06 13 02 43 4e 31 23 30 21 06 03 55 04
+    0a 0c 1a 43 72 79 70 74 6f 49 6d 70 6c 2d 42 65
+    6e 63 68 20 54 45 53 54 20 4f 4e 4c 59 31 0f 30
+    0d 06 03 55 04 03 0c 06 70 6f 2d 73 63 61 30 1e
+    17 0d 32 36 30 39 33 30 30 34 33 34 33 39 5a 17
+    0d 32 39 30 31 30 32 30 34 33 34 33 39 5a 30 47
+    31 0b 30 09 06 03 55 04 06 13 02 43 4e 31 23 30
+    21 06 03 55 04 0a 0c 1a 43 72 79 70 74 6f 49 6d
+    70 6c 2d 42 65 6e 63 68 20 54 45 53 54 20 4f 4e
+    4c 59 31 13 30 11 06 03 55 04 03 0c 0a 73 73 69
+    67 6e 2e 74 65 73 74 30 59 30 13 06 07 2a 86 48
+    ce 3d 02 01 06 08 2a 81 1c cf 55 01 82 2d 03 42
+    00 04 56 23 87 90 34 76 ee 0e c1 68 2a f8 9b a4
+    13 90 1a e1 f8 56 22 b6 82 ea 39 0f 4f 8e 75 f8
+    ef a9 d3 6f ce f9 74 4d 7d 78 f3 28 70 fc 71 af
+    43 e9 30 21 72 8f 22 e3 10 c1 cc 23 87 6c 2f 10
+    c6 72 a3 60 30 5e 30 0c 06 03 55 1d 13 01 01 ff
+    04 02 30 00 30 0e 06 03 55 1d 0f 01 01 ff 04 04
+    03 02 06 c0 30 1d 06 03 55 1d 0e 04 16 04 14 db
+    48 8f 2c 6b 02 08 0b c3 64 cd fc cb 96 ef 01 f5
+    66 5f 76 30 1f 06 03 55 1d 23 04 18 30 16 80 14
+    28 8a 06 42 91 ba ec 50 7a 8d c6 8c f6 9e 8d 4c
+    93 13 c7 ce 30 0a 06 08 2a 81 1c cf 55 01 83 75
+    03 48 00 30 45 02 20 65 ac ae 3f 48 4d 83 80 7c
+    81 b9 4a cb 2a 98 6f ac 39 28 18 f3 26 5f ad 33
+    ae b0 fa 19 e8 8f de 02 21 00 83 06 f0 14 a0 0c
+    4c 31 aa 35 7a 07 23 ee 55 fa d2 26 ba f1 e8 a1
+    17 98 1e 9f e5 21 ce 55 8e dd 00 01 f0 30 82 01
+    ec 30 82 01 91 a0 03 02 01 02 02 14 6f 56 e1 31
+    2d 6f 25 45 64 99 34 49 8c fa 3a 00 00 37 99 94
+    30 0a 06 08 2a 81 1c cf 55 01 83 75 30 43 31 0b
+    30 09 06 03 55 04 06 13 02 43 4e 31 23 30 21 06
+    03 55 04 0a 0c 1a 43 72 79 70 74 6f 49 6d 70 6c
+    2d 42 65 6e 63 68 20 54 45 53 54 20 4f 4e 4c 59
+    31 0f 30 0d 06 03 55 04 03 0c 06 70 6f 2d 73 63
+    61 30 1e 17 0d 32 36 30 39 33 30 30 34 33 34 33
+    39 5a 17 0d 32 39 30 31 30 32 30 34 33 34 33 39
+    5a 30 46 31 0b 30 09 06 03 55 04 06 13 02 43 4e
+    31 23 30 21 06 03 55 04 0a 0c 1a 43 72 79 70 74
+    6f 49 6d 70 6c 2d 42 65 6e 63 68 20 54 45 53 54
+    20 4f 4e 4c 59 31 12 30 10 06 03 55 04 03 0c 09
+    73 65 6e 63 2e 74 65 73 74 30 59 30 13 06 07 2a
+    86 48 ce 3d 02 01 06 08 2a 81 1c cf 55 01 82 2d
+    03 42 00 04 31 f7 e3 96 a1 03 43 40 85 30 5c c2
+    36 c1 c7 e3 3c a3 9f a0 67 06 09 4d 2e b0 10 d4
+    de 47 35 70 1a e8 cf e7 f9 4e e9 b4 07 00 8f 20
+    d8 e6 fb 7d 69 94 e3 be e6 fc 18 e1 85 0d 7a 35
+    e0 3b 9f e1 a3 60 30 5e 30 0c 06 03 55 1d 13 01
+    01 ff 04 02 30 00 30 0e 06 03 55 1d 0f 01 01 ff
+    04 04 03 02 03 38 30 1d 06 03 55 1d 0e 04 16 04
+    14 5b f0 cb 9e fc 1a 5a 64 fc 76 07 cd c4 35 a5
+    78 e0 45 39 71 30 1f 06 03 55 1d 23 04 18 30 16
+    80 14 28 8a 06 42 91 ba ec 50 7a 8d c6 8c f6 9e
+    8d 4c 93 13 c7 ce 30 0a 06 08 2a 81 1c cf 55 01
+    83 75 03 49 00 30 46 02 21 00 b5 d4 d4 2f ee ca
+    89 83 77 46 74 b5 92 3a cd 36 03 e1 9c a4 70 60
+    d1 dc be 7e b2 54 a3 2a 1d 4d 02 21 00 e8 ec a4
+    8c 86 e2 7f 89 fa 4d de 49 cf fe 59 92 ca d3 bd
+    17 8b d1 bc 82 60 db 3f 74 66 cd f6 7a
+depth=1 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+verify return:1
+depth=0 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = senc.test
+verify return:1
+depth=1 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+verify return:1
+depth=0 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = ssign.test
+verify return:1
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 93
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0093]
+    0c 00 00 8f 03 00 29 41 04 8b 82 b9 df 1d 3f 3b
+    0e 90 ba e0 9e 9d 2b 48 35 1d 5f a4 02 92 72 3f
+    10 58 80 fb ec 80 3c 71 23 cb 53 b0 26 77 dc 7e
+    52 e8 fc cd 1e 64 23 c0 ee 5b fd 27 93 1a 70 c0
+    e3 13 ff db 55 73 52 c1 90 00 48 30 46 02 21 00
+    d4 86 e4 f2 f2 be e3 3e 68 8b 0d 31 03 48 63 88
+    7e d2 61 80 f4 f7 18 4b 75 6d 80 92 cc 8d 5f 11
+    02 21 00 de 8f 02 e1 9d 3f cb c2 91 52 bb e9 58
+    75 52 10 36 43 70 4d af 19 bb 26 57 37 5b 09 74
+    f9 ae 18
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 09
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0009]
+    0d 00 00 05 02 01 40 00 00
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 04
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0004]
+    0e 00 00 00
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 03 ec
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 03ec]
+    0b 00 03 e8 00 03 e5 00 01 f0 30 82 01 ec 30 82
+    01 92 a0 03 02 01 02 02 14 1f 84 af cf 1a 2b 3c
+    df ea c8 45 f8 57 ff 6b 55 5d 64 b0 69 30 0a 06
+    08 2a 81 1c cf 55 01 83 75 30 43 31 0b 30 09 06
+    03 55 04 06 13 02 43 4e 31 23 30 21 06 03 55 04
+    0a 0c 1a 43 72 79 70 74 6f 49 6d 70 6c 2d 42 65
+    6e 63 68 20 54 45 53 54 20 4f 4e 4c 59 31 0f 30
+    0d 06 03 55 04 03 0c 06 70 6f 2d 63 63 61 30 1e
+    17 0d 32 36 30 39 33 30 30 34 33 34 33 39 5a 17
+    0d 32 39 30 31 30 32 30 34 33 34 33 39 5a 30 47
+    31 0b 30 09 06 03 55 04 06 13 02 43 4e 31 23 30
+    21 06 03 55 04 0a 0c 1a 43 72 79 70 74 6f 49 6d
+    70 6c 2d 42 65 6e 63 68 20 54 45 53 54 20 4f 4e
+    4c 59 31 13 30 11 06 03 55 04 03 0c 0a 63 73 69
+    67 6e 2e 74 65 73 74 30 59 30 13 06 07 2a 86 48
+    ce 3d 02 01 06 08 2a 81 1c cf 55 01 82 2d 03 42
+    00 04 73 d9 ad 0e e8 f1 68 ba d8 81 0b 62 b8 2d
+    cd 7d 77 81 cd 68 4e ea 77 77 8a 0d 27 c4 e2 64
+    c1 f4 c6 7c 3e 6d 52 99 b0 4f 1f e5 1f 55 26 f6
+    5a 84 6a 40 0e 87 6c 1f 66 f6 60 1c 9c c0 f8 51
+    83 32 a3 60 30 5e 30 0c 06 03 55 1d 13 01 01 ff
+    04 02 30 00 30 0e 06 03 55 1d 0f 01 01 ff 04 04
+    03 02 06 c0 30 1d 06 03 55 1d 0e 04 16 04 14 fd
+    df 7a 1b 7e bd 17 a5 73 39 6a c3 c5 06 6d 1c bc
+    c4 25 3b 30 1f 06 03 55 1d 23 04 18 30 16 80 14
+    bd a8 0a 8c 8c 44 e9 bc f4 e2 e6 d0 1b 76 c0 21
+    5c 09 51 46 30 0a 06 08 2a 81 1c cf 55 01 83 75
+    03 48 00 30 45 02 20 10 d5 45 9f f0 96 97 1f 37
+    96 9c cd a9 b5 42 86 c4 98 b0 53 12 a6 d2 2d ef
+    97 6e 08 b4 93 0e be 02 21 00 af d9 ee 8b f4 ce
+    fd ba 38 cc 70 86 c6 76 60 c6 e8 b6 f5 dd 97 28
+    55 7b 5b c7 4c 98 a0 e1 ea 59 00 01 ef 30 82 01
+    eb 30 82 01 91 a0 03 02 01 02 02 14 62 ca de 71
+    26 41 a1 7c 1d 6a 1c 56 a0 41 12 b7 d1 7f 59 f4
+    30 0a 06 08 2a 81 1c cf 55 01 83 75 30 43 31 0b
+    30 09 06 03 55 04 06 13 02 43 4e 31 23 30 21 06
+    03 55 04 0a 0c 1a 43 72 79 70 74 6f 49 6d 70 6c
+    2d 42 65 6e 63 68 20 54 45 53 54 20 4f 4e 4c 59
+    31 0f 30 0d 06 03 55 04 03 0c 06 70 6f 2d 63 63
+    61 30 1e 17 0d 32 36 30 39 33 30 30 34 33 34 33
+    39 5a 17 0d 32 39 30 31 30 32 30 34 33 34 33 39
+    5a 30 46 31 0b 30 09 06 03 55 04 06 13 02 43 4e
+    31 23 30 21 06 03 55 04 0a 0c 1a 43 72 79 70 74
+    6f 49 6d 70 6c 2d 42 65 6e 63 68 20 54 45 53 54
+    20 4f 4e 4c 59 31 12 30 10 06 03 55 04 03 0c 09
+    63 65 6e 63 2e 74 65 73 74 30 59 30 13 06 07 2a
+    86 48 ce 3d 02 01 06 08 2a 81 1c cf 55 01 82 2d
+    03 42 00 04 cd 93 2a 9e c0 c5 0a b9 26 4b e5 a4
+    02 30 0a 9d 54 e0 b9 87 5c 3b 72 77 66 15 3c ff
+    6d 81 aa ec a9 6b d2 d2 83 c7 b9 b7 df 64 07 f0
+    6b b6 fe 63 bd 7e 3b e4 4e 3b 60 a0 41 8a 67 c4
+    5e a2 55 a6 a3 60 30 5e 30 0c 06 03 55 1d 13 01
+    01 ff 04 02 30 00 30 0e 06 03 55 1d 0f 01 01 ff
+    04 04 03 02 03 38 30 1d 06 03 55 1d 0e 04 16 04
+    14 d3 0e 2b a9 3e 71 98 2f df 70 47 60 a9 9a ff
+    69 a6 b6 c1 47 30 1f 06 03 55 1d 23 04 18 30 16
+    80 14 bd a8 0a 8c 8c 44 e9 bc f4 e2 e6 d0 1b 76
+    c0 21 5c 09 51 46 30 0a 06 08 2a 81 1c cf 55 01
+    83 75 03 48 00 30 45 02 20 71 25 26 e5 28 06 1a
+    33 1f 12 eb 65 1f 84 ee c0 42 e2 d6 d9 c6 0e 4a
+    18 ef bb 91 03 2c 83 49 a7 02 21 00 b2 32 7a 4a
+    e0 34 ab 71 80 9e 35 c1 f1 0a b8 49 ca 63 0a 5d
+    9d 37 88 7a e8 ce cd 05 67 82 16 23
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 49
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 0049]
+    10 00 00 45 03 00 29 41 04 f5 54 fb 41 31 a9 0b
+    b5 13 b8 46 f2 8c df 64 cf 66 47 fe 79 90 65 53
+    ba 0b df d4 03 bd 54 4a 8c 4d 3c be 20 ae 8c f5
+    10 26 91 d9 fd b9 5e e0 e0 1d 91 84 f1 bc 35 2b
+    c0 bb d8 ab b2 60 0a f8 8e
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 4c
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 004c]
+    0f 00 00 48 00 46 30 44 02 20 38 1a b9 e5 d5 7b
+    89 6f 7b b6 b9 c3 29 70 c0 e0 b8 77 d3 4b 59 6a
+    7e 98 72 2c 83 a9 4a 5a 55 ec 02 20 14 e9 1a ce
+    9e a7 20 1b e8 26 60 ef a2 a3 cf 45 f3 f2 60 47
+    aa c7 0b 81 65 6a 17 c6 00 52 1a 1e
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    14 01 01 00 01
+>>> Not TLS data or unknown version (version=257, content_type=20) [length 0001]
+    01
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 50
+>>> Not TLS data or unknown version (version=257, content_type=22) [length 0010]
+    14 00 00 0c c2 e5 22 e3 0c 7d 09 68 1d 0d 1c 6f
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    14 01 01 00 01
+<<< Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    16 01 01 00 50
+DONE
+<<< Not TLS data or unknown version (version=257, content_type=22) [length 0010]
+    14 00 00 0c ce 9a 77 37 e5 28 e4 b1 09 9f 0d 78
+---
+Certificate chain
+ 0 s:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = ssign.test
+   i:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 30 04:34:39 2026 GMT; NotAfter: Jan  2 04:34:39 2029 GMT
+ 1 s:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = senc.test
+   i:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 30 04:34:39 2026 GMT; NotAfter: Jan  2 04:34:39 2029 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIB7DCCAZKgAwIBAgIUSZ8s8w+kRbYrYGozTFmGAfxyoAYwCgYIKoEcz1UBg3Uw
+QzELMAkGA1UEBhMCQ04xIzAhBgNVBAoMGkNyeXB0b0ltcGwtQmVuY2ggVEVTVCBP
+TkxZMQ8wDQYDVQQDDAZwby1zY2EwHhcNMjYwOTMwMDQzNDM5WhcNMjkwMTAyMDQz
+NDM5WjBHMQswCQYDVQQGEwJDTjEjMCEGA1UECgwaQ3J5cHRvSW1wbC1CZW5jaCBU
+RVNUIE9OTFkxEzARBgNVBAMMCnNzaWduLnRlc3QwWTATBgcqhkjOPQIBBggqgRzP
+VQGCLQNCAARWI4eQNHbuDsFoKvibpBOQGuH4ViK2guo5D0+OdfjvqdNvzvl0TX14
+8yhw/HGvQ+kwIXKPIuMQwcwjh2wvEMZyo2AwXjAMBgNVHRMBAf8EAjAAMA4GA1Ud
+DwEB/wQEAwIGwDAdBgNVHQ4EFgQU20iPLGsCCAvDZM38y5bvAfVmX3YwHwYDVR0j
+BBgwFoAUKIoGQpG67FB6jcaM9p6NTJMTx84wCgYIKoEcz1UBg3UDSAAwRQIgZayu
+P0hNg4B8gblKyyqYb6w5KBjzJl+tM66w+hnoj94CIQCDBvAUoAxMMao1egcj7lX6
+0ia68eihF5gen+UhzlWO3Q==
+-----END CERTIFICATE-----
+subject=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = ssign.test
+issuer=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+---
+No client certificate CA names sent
+Client Certificate Types: RSA sign, ECDSA sign
+Peer signing digest: SM3
+Peer signature type: SM2
+Server Temp Key: SM2, 256 bits
+---
+SSL handshake has read 1355 bytes and written 1311 bytes
+Verification: OK
+---
+New, NTLSv1.1, Cipher is ECDHE-SM2-SM4-CBC-SM3
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : NTLSv1.1
+    Cipher    : ECDHE-SM2-SM4-CBC-SM3
+    Session-ID: 208E2DAA90CF637F06B380A71B4FFFE124E9912668D3107BE60897F56805D9F9
+    Session-ID-ctx: 
+    Master-Key: F2CE672C1664FE935BE4AAD3A24568A01B1333EC563354C653392EEA2892F898FE2331488AE333EAA21B8A06B03388FB
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1793872480
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    QUIC: no
+---
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    17 01 01 00 40
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    17 01 01 00 40
+>>> Not TLS data or unknown version (version=257, content_type=256) [length 0005]
+    15 01 01 00 40
+>>> Not TLS data or unknown version (version=257, content_type=21) [length 0002]
+    01 00

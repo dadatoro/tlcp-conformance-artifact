@@ -1,0 +1,67 @@
+Can't use SSL_get_servername
+depth=1 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+verify return:1
+depth=0 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = senc.test
+verify return:1
+depth=1 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+verify return:1
+depth=0 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = ssign.test
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = ssign.test
+   i:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 30 04:34:39 2026 GMT; NotAfter: Jan  2 04:34:39 2029 GMT
+ 1 s:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = senc.test
+   i:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Sep 30 04:34:39 2026 GMT; NotAfter: Jan  2 04:34:39 2029 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIB7DCCAZKgAwIBAgIUSZ8s8w+kRbYrYGozTFmGAfxyoAYwCgYIKoEcz1UBg3Uw
+QzELMAkGA1UEBhMCQ04xIzAhBgNVBAoMGkNyeXB0b0ltcGwtQmVuY2ggVEVTVCBP
+TkxZMQ8wDQYDVQQDDAZwby1zY2EwHhcNMjYwOTMwMDQzNDM5WhcNMjkwMTAyMDQz
+NDM5WjBHMQswCQYDVQQGEwJDTjEjMCEGA1UECgwaQ3J5cHRvSW1wbC1CZW5jaCBU
+RVNUIE9OTFkxEzARBgNVBAMMCnNzaWduLnRlc3QwWTATBgcqhkjOPQIBBggqgRzP
+VQGCLQNCAARWI4eQNHbuDsFoKvibpBOQGuH4ViK2guo5D0+OdfjvqdNvzvl0TX14
+8yhw/HGvQ+kwIXKPIuMQwcwjh2wvEMZyo2AwXjAMBgNVHRMBAf8EAjAAMA4GA1Ud
+DwEB/wQEAwIGwDAdBgNVHQ4EFgQU20iPLGsCCAvDZM38y5bvAfVmX3YwHwYDVR0j
+BBgwFoAUKIoGQpG67FB6jcaM9p6NTJMTx84wCgYIKoEcz1UBg3UDSAAwRQIgZayu
+P0hNg4B8gblKyyqYb6w5KBjzJl+tM66w+hnoj94CIQCDBvAUoAxMMao1egcj7lX6
+0ia68eihF5gen+UhzlWO3Q==
+-----END CERTIFICATE-----
+subject=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = ssign.test
+issuer=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = po-sca
+---
+No client certificate CA names sent
+Peer signing digest: SM3
+Peer signature type: SM2
+---
+SSL handshake has read 1272 bytes and written 309 bytes
+Verification: OK
+---
+New, NTLSv1.1, Cipher is ECC-SM2-SM4-CBC-SM3
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : NTLSv1.1
+    Cipher    : ECC-SM2-SM4-CBC-SM3
+    Session-ID: 29D4FD21E10A4921F891ECBCE74595E975709662791D21F110AEA7FB603A3B23
+    Session-ID-ctx: 
+    Master-Key: EB4D44A169F4F56C1A458918C99C4D5EF278CFA13849856720850DF8141FBB9B329F9474F2E156C61EA253AE50B26297
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1793867023
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    QUIC: no
+---
+DONE

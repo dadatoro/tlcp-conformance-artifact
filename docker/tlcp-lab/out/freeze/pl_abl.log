@@ -1,126 +1,281 @@
-[A1 图谱]
-  {'global_rules_expected': ['X01', 'X02', 'X03', 'X04', 'X05'], 'with_kg': ['X01', 'X02', 'X03', 'X04', 'X05'], 'per_session_only': ['X02'], 'lost': ['X01', 'X03', 'X04', 'X05'], 'global_findings_with_kg': 12, 'raw_tuples_with_kg': 41}
-→ /work/freeze/cib/out/ablation.json
-[A3 三值]
-  二值下误报为干净 24 个会话（证书组 3）；三值下干净 1 / 96
-→ /work/freeze/cib/out/ablation.json
 [A4 双引擎]
-  neg_ignored     标注发现=True  Soufflé 比对发现=True  {'finding': 330, 'undetermined': 26, 'global_finding': 86, 'confirmed': 15}
-  neg_inverted    标注发现=True  Soufflé 比对发现=True  {'finding': 299, 'undetermined': 71, 'global_finding': 111, 'confirmed': 175}
-  no_stratify     标注发现=True  Soufflé 比对发现=True  {'finding': 3, 'global_finding': 1, 'confirmed': 10}
+  neg_ignored     标注发现=True  Soufflé 比对发现=True  {'finding': 353, 'undetermined': 26, 'global_finding': 88, 'confirmed': 18}
+  neg_inverted    标注发现=True  Soufflé 比对发现=True  {'finding': 318, 'undetermined': 78, 'global_finding': 113, 'confirmed': 237}
+  no_stratify     标注发现=True  Soufflé 比对发现=True  {'finding': 3, 'global_finding': 1, 'confirmed': 13}
   one_iteration   标注发现=False Soufflé 比对发现=False {}
   join_unchecked  超过 60 s 未完成（组合爆炸），单列
-  lt_as_le        标注发现=True  Soufflé 比对发现=True  {'finding': 172, 'global_finding': 27}
-  head_swap       标注发现=True  Soufflé 比对发现=True  {'finding': 276, 'global_finding': 33}
-  undet_dropped   标注发现=False Soufflé 比对发现=True  {'undetermined': 95}
-→ /work/freeze/cib/out/ablation.json
-[A2 本体门禁] ['protocol_profile', 'profile_family', 'cert', 'kx_branch', 'observed', 'tlcp_cert_role', 'negotiated_suite', 'suite', 'negotiated_version', 'cert_key_usage', 'cke_layout', 'cert_key_oid', 'ext_present', 'ext_list_incomplete', 'cert_time_status', 'cert_wildcard_scope', 'cert_spki_hash', 'cert_key_anomaly', 'client_random', 'downgrade_sentinel', 'negotiated_group', 'compression_negotiated', 'cert_sig_hash', 'cert_self_issued', 'cert_validity_days', 'cert_ca_flag', 'cert_eku', 'sig_scheme_offered', 'cert_path_status', 'cert_path_problem', 'cert_revocation', 'trust_anchors_configured', 'session_ticket_key', 'hs_sig', 'hs_sig_struct', 'cke_sm2cipher']
+  lt_as_le        标注发现=True  Soufflé 比对发现=True  {'finding': 188, 'global_finding': 27}
+[A4 双引擎]
+  neg_ignored     标注发现=True  Soufflé 比对发现=True  {'finding': 353, 'undetermined': 26, 'global_finding': 88, 'confirmed': 18}
+  neg_inverted    标注发现=True  Soufflé 比对发现=True  {'finding': 318, 'undetermined': 78, 'global_finding': 113, 'confirmed': 237}
+  no_stratify     标注发现=True  Soufflé 比对发现=True  {'finding': 3, 'global_finding': 1, 'confirmed': 13}
+  one_iteration   标注发现=False Soufflé 比对发现=False {}
+  join_unchecked  超过 60 s 未完成（组合爆炸），单列
+  lt_as_le        标注发现=True  Soufflé 比对发现=True  {'finding': 188, 'global_finding': 27}
+  head_swap       标注发现=True  Soufflé 比对发现=True  {'finding': 308, 'global_finding': 35}
+  undet_dropped   标注发现=False Soufflé 比对发现=True  {'undetermined': 109}
+→ out/abl/p1_dual.json
+[A1 图谱]
+  {'global_rules_expected': ['X01', 'X02', 'X03', 'X04', 'X05'], 'with_kg': ['X01', 'X02', 'X03', 'X04', 'X05'], 'per_session_only': ['X02'], 'lost': ['X01', 'X03', 'X04', 'X05'], 'global_findings_with_kg': 14, 'raw_tuples_with_kg': 43}
+→ out/abl/p1_kg.json
+[A2 本体门禁] ['protocol_profile', 'negotiated_suite', 'ext_present', 'client_random', 'cert_validity_days', 'cert_revocation']
   protocol_profile             rename  门禁开=blocked          门禁关=caught_by_labels
   protocol_profile             arity   门禁开=blocked          门禁关=caught_by_labels
   protocol_profile             domain  门禁开=no_effect        门禁关=no_effect
-  profile_family               rename  门禁开=blocked          门禁关=caught_by_labels
-  profile_family               arity   门禁开=blocked          门禁关=caught_by_labels
-  profile_family               domain  门禁开=blocked          门禁关=caught_by_labels
-  cert                         rename  门禁开=blocked          门禁关=caught_by_labels
-  cert                         arity   门禁开=blocked          门禁关=caught_by_labels
-  cert                         domain  门禁开=blocked          门禁关=caught_by_labels
-  kx_branch                    rename  门禁开=blocked          门禁关=caught_by_labels
-  kx_branch                    arity   门禁开=blocked          门禁关=caught_by_labels
-  kx_branch                    domain  门禁开=caught_by_labels 门禁关=caught_by_labels
-  observed                     rename  门禁开=blocked          门禁关=caught_by_labels
-  observed                     arity   门禁开=blocked          门禁关=caught_by_labels
-  observed                     domain  门禁开=blocked          门禁关=caught_by_labels
-  tlcp_cert_role               rename  门禁开=blocked          门禁关=caught_by_labels
-  tlcp_cert_role               arity   门禁开=blocked          门禁关=caught_by_labels
-  tlcp_cert_role               domain  门禁开=blocked          门禁关=caught_by_labels
   negotiated_suite             rename  门禁开=blocked          门禁关=caught_by_labels
   negotiated_suite             arity   门禁开=blocked          门禁关=caught_by_labels
   negotiated_suite             domain  门禁开=caught_by_labels 门禁关=caught_by_labels
-  suite                        rename  门禁开=blocked          门禁关=caught_by_labels
-  suite                        arity   门禁开=blocked          门禁关=caught_by_labels
-  suite                        domain  门禁开=blocked          门禁关=caught_by_labels
-  negotiated_version           rename  门禁开=blocked          门禁关=caught_by_labels
-  negotiated_version           arity   门禁开=blocked          门禁关=caught_by_labels
-  negotiated_version           domain  门禁开=blocked          门禁关=blocked
-  cert_key_usage               rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_key_usage               arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_key_usage               domain  门禁开=blocked          门禁关=caught_by_labels
-  cke_layout                   rename  门禁开=blocked          门禁关=caught_by_labels
-  cke_layout                   arity   门禁开=blocked          门禁关=caught_by_labels
-  cke_layout                   domain  门禁开=blocked          门禁关=caught_by_labels
-  cert_key_oid                 rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_key_oid                 arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_key_oid                 domain  门禁开=caught_by_labels 门禁关=caught_by_labels
   ext_present                  rename  门禁开=blocked          门禁关=caught_by_labels
   ext_present                  arity   门禁开=blocked          门禁关=caught_by_labels
   ext_present                  domain  门禁开=caught_by_labels 门禁关=caught_by_labels
-  ext_list_incomplete          rename  门禁开=no_effect        门禁关=no_effect
-  ext_list_incomplete          arity   门禁开=no_effect        门禁关=no_effect
-  ext_list_incomplete          domain  门禁开=no_effect        门禁关=no_effect
-  cert_time_status             rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_time_status             arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_time_status             domain  门禁开=blocked          门禁关=caught_by_labels
-  cert_wildcard_scope          rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_wildcard_scope          arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_wildcard_scope          domain  门禁开=blocked          门禁关=caught_by_labels
-  cert_spki_hash               rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_spki_hash               arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_spki_hash               domain  门禁开=silent           门禁关=silent
-  cert_key_anomaly             rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_key_anomaly             arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_key_anomaly             domain  门禁开=silent           门禁关=silent
   client_random                rename  门禁开=blocked          门禁关=caught_by_labels
   client_random                arity   门禁开=blocked          门禁关=caught_by_labels
   client_random                domain  门禁开=silent           门禁关=silent
-  downgrade_sentinel           rename  门禁开=blocked          门禁关=caught_by_labels
-  downgrade_sentinel           arity   门禁开=blocked          门禁关=caught_by_labels
-  downgrade_sentinel           domain  门禁开=silent           门禁关=silent
-  negotiated_group             rename  门禁开=blocked          门禁关=caught_by_labels
-  negotiated_group             arity   门禁开=blocked          门禁关=caught_by_labels
-  negotiated_group             domain  门禁开=blocked          门禁关=blocked
-  compression_negotiated       rename  门禁开=blocked          门禁关=caught_by_labels
-  compression_negotiated       arity   门禁开=blocked          门禁关=caught_by_labels
-  compression_negotiated       domain  门禁开=blocked          门禁关=blocked
-  cert_sig_hash                rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_sig_hash                arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_sig_hash                domain  门禁开=caught_by_labels 门禁关=caught_by_labels
-  cert_self_issued             rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_self_issued             arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_self_issued             domain  门禁开=blocked          门禁关=caught_by_labels
   cert_validity_days           rename  门禁开=blocked          门禁关=caught_by_labels
   cert_validity_days           arity   门禁开=blocked          门禁关=caught_by_labels
   cert_validity_days           domain  门禁开=blocked          门禁关=blocked
-  cert_ca_flag                 rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_ca_flag                 arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_ca_flag                 domain  门禁开=blocked          门禁关=caught_by_labels
-  cert_eku                     rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_eku                     arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_eku                     domain  门禁开=caught_by_labels 门禁关=caught_by_labels
-  sig_scheme_offered           rename  门禁开=blocked          门禁关=caught_by_labels
-  sig_scheme_offered           arity   门禁开=blocked          门禁关=caught_by_labels
-  sig_scheme_offered           domain  门禁开=caught_by_labels 门禁关=caught_by_labels
-  cert_path_status             rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_path_status             arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_path_status             domain  门禁开=silent           门禁关=silent
-  cert_path_problem            rename  门禁开=blocked          门禁关=caught_by_labels
-  cert_path_problem            arity   门禁开=blocked          门禁关=caught_by_labels
-  cert_path_problem            domain  门禁开=no_effect        门禁关=no_effect
   cert_revocation              rename  门禁开=blocked          门禁关=caught_by_labels
   cert_revocation              arity   门禁开=blocked          门禁关=caught_by_labels
   cert_revocation              domain  门禁开=silent           门禁关=silent
+→ out/abl/p1_onto0.json
+[A2 本体门禁] ['profile_family', 'suite', 'ext_list_incomplete', 'downgrade_sentinel', 'cert_ca_flag', 'trust_anchors_configured']
+  profile_family               rename  门禁开=blocked          门禁关=caught_by_labels
+  profile_family               arity   门禁开=blocked          门禁关=caught_by_labels
+  profile_family               domain  门禁开=blocked          门禁关=caught_by_labels
+  suite                        rename  门禁开=blocked          门禁关=caught_by_labels
+  suite                        arity   门禁开=blocked          门禁关=caught_by_labels
+  suite                        domain  门禁开=blocked          门禁关=caught_by_labels
+  ext_list_incomplete          rename  门禁开=no_effect        门禁关=no_effect
+  ext_list_incomplete          arity   门禁开=no_effect        门禁关=no_effect
+  ext_list_incomplete          domain  门禁开=no_effect        门禁关=no_effect
+  downgrade_sentinel           rename  门禁开=blocked          门禁关=caught_by_labels
+  downgrade_sentinel           arity   门禁开=blocked          门禁关=caught_by_labels
+  downgrade_sentinel           domain  门禁开=silent           门禁关=silent
+  cert_ca_flag                 rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_ca_flag                 arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_ca_flag                 domain  门禁开=blocked          门禁关=caught_by_labels
   trust_anchors_configured     rename  门禁开=blocked          门禁关=caught_by_labels
   trust_anchors_configured     arity   门禁开=blocked          门禁关=caught_by_labels
   trust_anchors_configured     domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p1_onto1.json
+[A2 本体门禁] ['cert', 'negotiated_version', 'cert_time_status', 'negotiated_group', 'cert_eku', 'session_ticket_key']
+  cert                         rename  门禁开=blocked          门禁关=caught_by_labels
+  cert                         arity   门禁开=blocked          门禁关=caught_by_labels
+  cert                         domain  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           domain  门禁开=blocked          门禁关=blocked
+  cert_time_status             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_time_status             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_time_status             domain  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             domain  门禁开=blocked          门禁关=blocked
+  cert_eku                     rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_eku                     arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_eku                     domain  门禁开=caught_by_labels 门禁关=caught_by_labels
   session_ticket_key           rename  门禁开=blocked          门禁关=caught_by_labels
   session_ticket_key           arity   门禁开=blocked          门禁关=caught_by_labels
   session_ticket_key           domain  门禁开=silent           门禁关=silent
+→ out/abl/p1_onto2.json
+[A2 本体门禁] ['kx_branch', 'cert_key_usage', 'cert_wildcard_scope', 'compression_negotiated', 'sig_scheme_offered', 'hs_sig']
+  kx_branch                    rename  门禁开=blocked          门禁关=caught_by_labels
+  kx_branch                    arity   门禁开=blocked          门禁关=caught_by_labels
+  kx_branch                    domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_key_usage               rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_usage               arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_usage               domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          domain  门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       rename  门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       arity   门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       domain  门禁开=blocked          门禁关=blocked
+  sig_scheme_offered           rename  门禁开=blocked          门禁关=caught_by_labels
+  sig_scheme_offered           arity   门禁开=blocked          门禁关=caught_by_labels
+  sig_scheme_offered           domain  门禁开=caught_by_labels 门禁关=caught_by_labels
   hs_sig                       rename  门禁开=blocked          门禁关=caught_by_labels
   hs_sig                       arity   门禁开=blocked          门禁关=caught_by_labels
   hs_sig                       domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p1_onto3.json
+[A2 本体门禁] ['observed', 'cke_layout', 'cert_spki_hash', 'cert_sig_hash', 'cert_path_status', 'hs_sig_struct']
+  observed                     rename  门禁开=blocked          门禁关=caught_by_labels
+  observed                     arity   门禁开=blocked          门禁关=caught_by_labels
+  observed                     domain  门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   rename  门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   arity   门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               domain  门禁开=silent           门禁关=silent
+  cert_sig_hash                rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_sig_hash                arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_sig_hash                domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_path_status             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_status             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_path_status             domain  门禁开=silent           门禁关=silent
   hs_sig_struct                rename  门禁开=blocked          门禁关=caught_by_labels
   hs_sig_struct                arity   门禁开=blocked          门禁关=caught_by_labels
   hs_sig_struct                domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p1_onto4.json
+[A2 本体门禁] ['tlcp_cert_role', 'cert_key_oid', 'cert_key_anomaly', 'cert_self_issued', 'cert_path_problem', 'cke_sm2cipher']
+  tlcp_cert_role               rename  门禁开=blocked          门禁关=caught_by_labels
+  tlcp_cert_role               arity   门禁开=blocked          门禁关=caught_by_labels
+  tlcp_cert_role               domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_key_anomaly             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_anomaly             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_anomaly             domain  门禁开=silent           门禁关=silent
+  cert_self_issued             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_self_issued             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_self_issued             domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            domain  门禁开=no_effect        门禁关=no_effect
   cke_sm2cipher                rename  门禁开=blocked          门禁关=caught_by_labels
   cke_sm2cipher                arity   门禁开=blocked          门禁关=caught_by_labels
   cke_sm2cipher                domain  门禁开=blocked          门禁关=caught_by_labels
-→ /work/freeze/cib/out/ablation.json
+→ out/abl/p1_onto5.json
+[A3 三值]
+  二值下误报为干净 27 个会话（证书组 5）；三值下干净 0 / 104
+→ out/abl/p1_tri.json
+[A4 双引擎]
+  neg_ignored     标注发现=True  Soufflé 比对发现=True  {'finding': 353, 'undetermined': 26, 'global_finding': 88, 'confirmed': 18}
+  neg_inverted    标注发现=True  Soufflé 比对发现=True  {'finding': 318, 'undetermined': 78, 'global_finding': 113, 'confirmed': 237}
+  no_stratify     标注发现=True  Soufflé 比对发现=True  {'finding': 3, 'global_finding': 1, 'confirmed': 13}
+  one_iteration   标注发现=False Soufflé 比对发现=False {}
+  join_unchecked  超过 60 s 未完成（组合爆炸），单列
+  lt_as_le        标注发现=True  Soufflé 比对发现=True  {'finding': 188, 'global_finding': 27}
+  head_swap       标注发现=True  Soufflé 比对发现=True  {'finding': 308, 'global_finding': 35}
+  undet_dropped   标注发现=False Soufflé 比对发现=True  {'undetermined': 109}
+→ out/abl/p2_dual.json
+[A1 图谱]
+  {'global_rules_expected': ['X01', 'X02', 'X03', 'X04', 'X05'], 'with_kg': ['X01', 'X02', 'X03', 'X04', 'X05'], 'per_session_only': ['X02'], 'lost': ['X01', 'X03', 'X04', 'X05'], 'global_findings_with_kg': 14, 'raw_tuples_with_kg': 43}
+→ out/abl/p2_kg.json
+[A2 本体门禁] ['protocol_profile', 'negotiated_suite', 'ext_present', 'client_random', 'cert_validity_days', 'cert_revocation']
+  protocol_profile             rename  门禁开=blocked          门禁关=caught_by_labels
+  protocol_profile             arity   门禁开=blocked          门禁关=caught_by_labels
+  protocol_profile             domain  门禁开=no_effect        门禁关=no_effect
+  negotiated_suite             rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_suite             arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_suite             domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  ext_present                  rename  门禁开=blocked          门禁关=caught_by_labels
+  ext_present                  arity   门禁开=blocked          门禁关=caught_by_labels
+  ext_present                  domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  client_random                rename  门禁开=blocked          门禁关=caught_by_labels
+  client_random                arity   门禁开=blocked          门禁关=caught_by_labels
+  client_random                domain  门禁开=silent           门禁关=silent
+  cert_validity_days           rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_validity_days           arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_validity_days           domain  门禁开=blocked          门禁关=blocked
+  cert_revocation              rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_revocation              arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_revocation              domain  门禁开=silent           门禁关=silent
+→ out/abl/p2_onto0.json
+[A2 本体门禁] ['profile_family', 'suite', 'ext_list_incomplete', 'downgrade_sentinel', 'cert_ca_flag', 'trust_anchors_configured']
+  profile_family               rename  门禁开=blocked          门禁关=caught_by_labels
+  profile_family               arity   门禁开=blocked          门禁关=caught_by_labels
+  profile_family               domain  门禁开=blocked          门禁关=caught_by_labels
+  suite                        rename  门禁开=blocked          门禁关=caught_by_labels
+  suite                        arity   门禁开=blocked          门禁关=caught_by_labels
+  suite                        domain  门禁开=blocked          门禁关=caught_by_labels
+  ext_list_incomplete          rename  门禁开=no_effect        门禁关=no_effect
+  ext_list_incomplete          arity   门禁开=no_effect        门禁关=no_effect
+  ext_list_incomplete          domain  门禁开=no_effect        门禁关=no_effect
+  downgrade_sentinel           rename  门禁开=blocked          门禁关=caught_by_labels
+  downgrade_sentinel           arity   门禁开=blocked          门禁关=caught_by_labels
+  downgrade_sentinel           domain  门禁开=silent           门禁关=silent
+  cert_ca_flag                 rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_ca_flag                 arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_ca_flag                 domain  门禁开=blocked          门禁关=caught_by_labels
+  trust_anchors_configured     rename  门禁开=blocked          门禁关=caught_by_labels
+  trust_anchors_configured     arity   门禁开=blocked          门禁关=caught_by_labels
+  trust_anchors_configured     domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p2_onto1.json
+[A2 本体门禁] ['cert', 'negotiated_version', 'cert_time_status', 'negotiated_group', 'cert_eku', 'session_ticket_key']
+  cert                         rename  门禁开=blocked          门禁关=caught_by_labels
+  cert                         arity   门禁开=blocked          门禁关=caught_by_labels
+  cert                         domain  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           domain  门禁开=blocked          门禁关=blocked
+  cert_time_status             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_time_status             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_time_status             domain  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             domain  门禁开=blocked          门禁关=blocked
+  cert_eku                     rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_eku                     arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_eku                     domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  session_ticket_key           rename  门禁开=blocked          门禁关=caught_by_labels
+  session_ticket_key           arity   门禁开=blocked          门禁关=caught_by_labels
+  session_ticket_key           domain  门禁开=silent           门禁关=silent
+→ out/abl/p2_onto2.json
+[A2 本体门禁] ['kx_branch', 'cert_key_usage', 'cert_wildcard_scope', 'compression_negotiated', 'sig_scheme_offered', 'hs_sig']
+  kx_branch                    rename  门禁开=blocked          门禁关=caught_by_labels
+  kx_branch                    arity   门禁开=blocked          门禁关=caught_by_labels
+  kx_branch                    domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_key_usage               rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_usage               arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_usage               domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          domain  门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       rename  门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       arity   门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       domain  门禁开=blocked          门禁关=blocked
+  sig_scheme_offered           rename  门禁开=blocked          门禁关=caught_by_labels
+  sig_scheme_offered           arity   门禁开=blocked          门禁关=caught_by_labels
+  sig_scheme_offered           domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  hs_sig                       rename  门禁开=blocked          门禁关=caught_by_labels
+  hs_sig                       arity   门禁开=blocked          门禁关=caught_by_labels
+  hs_sig                       domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p2_onto3.json
+[A2 本体门禁] ['observed', 'cke_layout', 'cert_spki_hash', 'cert_sig_hash', 'cert_path_status', 'hs_sig_struct']
+  observed                     rename  门禁开=blocked          门禁关=caught_by_labels
+  observed                     arity   门禁开=blocked          门禁关=caught_by_labels
+  observed                     domain  门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   rename  门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   arity   门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               domain  门禁开=silent           门禁关=silent
+  cert_sig_hash                rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_sig_hash                arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_sig_hash                domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_path_status             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_status             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_path_status             domain  门禁开=silent           门禁关=silent
+  hs_sig_struct                rename  门禁开=blocked          门禁关=caught_by_labels
+  hs_sig_struct                arity   门禁开=blocked          门禁关=caught_by_labels
+  hs_sig_struct                domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p2_onto4.json
+[A2 本体门禁] ['tlcp_cert_role', 'cert_key_oid', 'cert_key_anomaly', 'cert_self_issued', 'cert_path_problem', 'cke_sm2cipher']
+  tlcp_cert_role               rename  门禁开=blocked          门禁关=caught_by_labels
+  tlcp_cert_role               arity   门禁开=blocked          门禁关=caught_by_labels
+  tlcp_cert_role               domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_oid                 domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_key_anomaly             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_anomaly             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_anomaly             domain  门禁开=silent           门禁关=silent
+  cert_self_issued             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_self_issued             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_self_issued             domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_path_problem            domain  门禁开=no_effect        门禁关=no_effect
+  cke_sm2cipher                rename  门禁开=blocked          门禁关=caught_by_labels
+  cke_sm2cipher                arity   门禁开=blocked          门禁关=caught_by_labels
+  cke_sm2cipher                domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p2_onto5.json
+[A3 三值]
+  二值下误报为干净 27 个会话（证书组 5）；三值下干净 0 / 104
+→ out/abl/p2_tri.json
+表决：18 个文件；两遍不一致的项 0 个：[]
+→ /work/freeze/cib/out/ablation.json（A2 108 行，A4 8 条）

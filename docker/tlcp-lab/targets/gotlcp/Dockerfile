@@ -117,6 +117,40 @@ RUN mkdir -p /out \
     && go version > /out/build_env.txt \
     && (cd /out && sha256sum po_server po_server_faulty po_server_nlen po_server_nocheck keylogpeer c1client c1dbg_pristine c1dbg_nocheck po_server_lax pocraftclient >> build_env.txt)
 
+# ---- 2026-11-02 畸形预主密钥探针（tools/pms_probe/，外部建议 3 / 代码②）----
+# 单独一层，放在上面全部构建之后：前面八棵树与十个二进制一个字节都不动（build_env.txt 只追加行）。
+#   /src/pmscli    原版 + keylog + PMS hook + hello 剖面 → pmsclient（检查方客户端；main 复用 gotlcp_c1_client.go）
+#   /src/vercheck  原版 + 补上 client_version 比对      → po_server_vercheck   （匹配对："版本校验在"）
+#   /src/nolen     原版 + 去掉 48 字节长度检查          → po_server_nolencheck （阳性对照："长度校验不在"）
+# 原版 po_server 本身就不比对 client_version，因此 ver_* 用例的匹配对是 pristine ↔ vercheck，
+# len* 用例的匹配对是 pristine ↔ nolencheck；每对只差 key_agreement.go 里一处（留痕见 pms_*.diff）。
+ARG PMSINJECT_SHA256=a0f1783ee1cf5a349161ddd479fca82e4e5447e51f232ce01357efa2ba9e69df
+ARG APPLY_PMS_SHA256=00479c706368ae9744ac0400eb241e9bee764838a40d954209cc1d99a7e82f7a
+COPY tools/pms_probe/pmsinject.go tools/pms_probe/apply_pms.py /in/
+RUN cd /in && echo "${PMSINJECT_SHA256}  pmsinject.go" | sha256sum -c - \
+    && echo "${APPLY_PMS_SHA256}  apply_pms.py" | sha256sum -c - \
+    && for t in pmscli vercheck nolen; do \
+         mkdir -p /src/$t && tar xzf /in/gotlcp-v1.5.0-vendored.tgz -C /src/$t --strip-components=1; \
+       done \
+    && (cd /src/pmscli/tlcp && patch -p1 --no-backup-if-mismatch < /in/gotlcp-v1.5.0-keylog.patch) \
+    && python3 /in/apply_pms.py client /src/pmscli /in/pmsinject.go \
+    && python3 /in/apply_hello.py /src/pmscli /in/helloprofile.go \
+    && python3 /in/apply_pms.py vercheck   /src/vercheck \
+    && python3 /in/apply_pms.py nolencheck /src/nolen \
+    && mkdir -p /src/pmscli/example/pmsclient && cp /in/gotlcp_c1_client.go /src/pmscli/example/pmsclient/main.go \
+    && (cd /src/pmscli && go build -trimpath -o /out/pmsclient ./example/pmsclient) \
+    && for t in vercheck nolen; do \
+         mkdir -p /src/$t/example/poserver && cp /in/gotlcp_po_server.go /src/$t/example/poserver/main.go \
+         && (cd /src/$t && go build -trimpath -o /out/po_server_$t ./example/poserver); \
+       done \
+    && mv /out/po_server_nolen /out/po_server_nolencheck \
+    && (diff -u /src/pristine/tlcp/key_agreement.go /src/vercheck/tlcp/key_agreement.go > /out/pms_vercheck.diff || true) \
+    && (diff -u /src/pristine/tlcp/key_agreement.go /src/nolen/tlcp/key_agreement.go    > /out/pms_nolencheck.diff || true) \
+    && (diff -rq -x example /src/pristine /src/vercheck > /out/pms_vercheck_diffq.txt || true) \
+    && (diff -rq -x example /src/pristine /src/nolen    > /out/pms_nolencheck_diffq.txt || true) \
+    && (diff -u /src/c1/tlcp/key_agreement.go /src/pmscli/tlcp/key_agreement.go > /out/pms_client_hook.diff || true) \
+    && (cd /out && sha256sum pmsclient po_server_vercheck po_server_nolencheck >> build_env.txt)
+
 FROM ${BASE_IMAGE}
 COPY --from=build /out/ /opt/gotlcp/
 COPY docker/tlcp-lab/targets/gotlcp/entrypoint.sh /usr/local/bin/entrypoint.sh

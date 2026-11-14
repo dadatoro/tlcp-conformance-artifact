@@ -1,0 +1,156 @@
+{
+ "n_rules": 214,
+ "n_with_syntactic": 29,
+ "n_with_hidden": 17,
+ "hidden": [
+  {
+   "rid": "C05",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "cert_san_ext(F, 0)"
+   ]
+  },
+  {
+   "rid": "C15",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "trust_anchors_configured(S, 1)"
+   ]
+  },
+  {
+   "rid": "D09",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "ext_absent(S, \"client\", \"extended_master_secret\")"
+   ]
+  },
+  {
+   "rid": "D09b",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "ext_absent(S, \"server\", \"extended_master_secret\")"
+   ]
+  },
+  {
+   "rid": "D11",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "ext_absent(S, \"server\", \"renegotiation_info\")"
+   ]
+  },
+  {
+   "rid": "D11b",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "ext_absent(S, \"server\", \"renegotiation_info\")"
+   ]
+  },
+  {
+   "rid": "G11",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "cke_layout(S, _, \"bare\")"
+   ]
+  },
+  {
+   "rid": "G18",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "cert_key_usage_ext(F, 0)"
+   ]
+  },
+  {
+   "rid": "U01",
+   "visible_depth": 2,
+   "effective_depth": 3,
+   "hidden_atoms": [
+    "observed(S, \"certificate_chain\", \"no\")"
+   ]
+  },
+  {
+   "rid": "U02",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "observed(S, \"server_hello\", \"no\")"
+   ]
+  },
+  {
+   "rid": "U08",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "observed(S, \"kx_group\", \"no\")"
+   ]
+  },
+  {
+   "rid": "U10",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "cert_not_applicable(S, R)"
+   ]
+  },
+  {
+   "rid": "U16",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "observed(S, \"client_key_exchange\", \"no\")"
+   ]
+  },
+  {
+   "rid": "U20",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "cke_layout(S, _, \"unparsable\")"
+   ]
+  },
+  {
+   "rid": "U25",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "trust_anchors_configured(S, 0)"
+   ]
+  },
+  {
+   "rid": "r140",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "cke_layout(S, _, \"bare\")"
+   ]
+  },
+  {
+   "rid": "r150",
+   "visible_depth": 0,
+   "effective_depth": 1,
+   "hidden_atoms": [
+    "cke_layout(S, _, \"unparsable\")"
+   ]
+  }
+ ],
+ "absence_predicates": [
+  "cert_eku_ext",
+  "cert_key_usage_ext",
+  "cert_not_applicable",
+  "cert_san_ext",
+  "cert_spki_form",
+  "cke_layout",
+  "ext_absent",
+  "not_applicable",
+  "observed",
+  "trust_anchors_configured",
+  "undetermined"
+ ]
+}

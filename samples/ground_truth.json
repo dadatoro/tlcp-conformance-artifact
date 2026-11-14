@@ -1255,7 +1255,8 @@
   "gm24_rfc8998_keyshare_not_sm2": {
     "description": "字节注入：把 ClientHello key_share 的 NamedGroup 从 curveSM2 改成 secp256r1，违反 RFC 8998 §3.3.1.1（key_share 必须含 curveSM2 的 KeyShareEntry）",
     "expected_rules": [
-      "G14"
+      "G14",
+      "G28"
     ],
     "expected_confirmed": [],
     "expected_absent": [
@@ -1286,7 +1287,7 @@
     "profile": "tls13_sm",
     "status": "ok",
     "provenance": "injection_from_gm12",
-    "note": "gm13 的对照样本：这里只改 key_share，supported_groups 仍是 curveSM2 → 预期**只有 key_share 变体命中**。secp256r1 与 curveSM2 的未压缩点同为 65 字节，故 key_exchange 长度字段无需改动，注入只引入这一个语义偏差。",
+    "note": "gm13 的对照样本：这里只改 key_share，supported_groups 仍是 curveSM2 → 预期**只有 key_share 变体命中**。secp256r1 与 curveSM2 的未压缩点同为 65 字节，故 key_exchange 长度字段无需改动，注入只引入这一个语义偏差。 2026-11-02 扩曲线后同时命中 G28：key_share 的 group 字节改成了 secp256r1，而 key_exchange 里仍是 SM2 曲线上的点，代入 P-256 方程不成立——这份注入恰好也是 G28 的第一份阳性样本（点与声称的曲线不一致）。",
     "injection": "以 gm12 为源，key_share 的 NamedGroup 0x0029→0x0017；长度不变"
   },
   "gm25_rfc8998_suite_on_tls12": {
@@ -1872,9 +1873,10 @@
     "note": "本样本的要害全在 expected_confirmed 里的 **G19**：它断言编码判据在这份样本上**照样给出『合规』的阴性结论**——也就是说，在 G20 出现之前，这份握手在本工具下一条告警都不出，还会被盖一个合规的章。这是那处静默失效的可执行证据，也是 G20 与 G19 判的是两个正交属性的直接证明。expected_absent 里的 G21 同理：证书侧的点没动，若开火说明两处判据串了。**派生自 gm02（gotlcp 真实录制），非独立采集**；与 gm27/gm28 共用端点与重写后的 Hello.random，不自造 X01/X03/X05。签名因此失效，接入验签预言机时必须重新生成而不是给预言机开后门。"
   },
   "gm35_ske_foreign_curve": {
-    "description": "TLCP ECDHE ServerKeyExchange 的命名曲线被改成曲线表外的 secp256r1(0x0017)。**U23 的唯一载荷样本**：点字节没动，但我们没有该曲线的参数，于是点合不合法**判不了**，只能如实声明",
+    "description": "TLCP ECDHE ServerKeyExchange 的命名曲线被改成曲线表外的 secp192r1(0x0013)。**U23 的唯一载荷样本**：点字节没动，但我们没有该曲线的参数，于是点合不合法**判不了**，只能如实声明",
     "expected_rules": [
-      "G12"
+      "G12",
+      "D08"
     ],
     "expected_confirmed": [
       "G03",
@@ -1916,8 +1918,8 @@
     "server_ip": "10.0.2.31",
     "status": "ok",
     "provenance": "derived_injection_from_gm02",
-    "injection": "定长注入：ServerKeyExchange 的 named_curve 由 0x0029(curveSM2) 改为 0x0017(secp256r1)。点字节与全部长度字段不变。",
-    "note": "两条结论说的是不同的事，都该出：**G12** 说『这条曲线不该在 TLCP 上用』，**U23** 说『这条曲线的参数我们没有，所以这个点合不合法我判不了』。expected_confirmed_absent 里的 **G20** 是本样本最要紧的一条断言：SKE 槽位判不了，就不得声称『ECPoint 均落在其声称的命名曲线上』——独立复核正是在这里抓到 `ec_point_bad_session` 漏收 undecidable，补 V14b/V15b 之前这份样本会同时输出『判不了』和『都验算过了』两句话。"
+    "injection": "定长注入：ServerKeyExchange 的 named_curve 由 0x0029(curveSM2) 改为 0x0013(secp192r1)。点字节与全部长度字段不变。（2026-11-02 由 0x0017 改为 0x0013：secp256r1 已进曲线表，不再是\"表外\"。）",
+    "note": "两条结论说的是不同的事，都该出：**G12** 说『这条曲线不该在 TLCP 上用』，**U23** 说『这条曲线的参数我们没有，所以这个点合不合法我判不了』。expected_confirmed_absent 里的 **G20** 是本样本最要紧的一条断言：SKE 槽位判不了，就不得声称『ECPoint 均落在其声称的命名曲线上』——独立复核正是在这里抓到 `ec_point_bad_session` 漏收 undecidable，补 V14b/V15b 之前这份样本会同时输出『判不了』和『都验算过了』两句话。 2026-11-02 起同时命中 D08（secp192r1 为 96 位弱群）：三条结论各说各的——G12 不该用这条曲线、D08 这条曲线太弱、U23 这条曲线的参数我们没有。"
   },
   "b29_cert_ecdsa_p192": {
     "description": "服务端 ECDSA 证书曲线为 P-192（96 位强度，低于 224 位下限）。TLS 1.2 要求客户端在 supported_groups 里列出证书曲线，故 D13（客户端提供弱群）同时成立，属真实后果；群偏好把 X25519 放前，避免协商到 P-192 而连带 D08",
@@ -2685,5 +2687,186 @@
     "expected_weakness": [
       "G15"
     ]
+  },
+  "b37_x25519_low_order_keyshare": {
+    "description": "字节注入：ClientHello key_share 的 x25519 公钥换成 u = 0（RFC 7748 §6.1 低阶点）。G29 的阳性样本：共享秘密恒为全零；服务端槽位仍正常，G29 的阴性结论不得点亮",
+    "expected_rules": [
+      "G29"
+    ],
+    "expected_confirmed": [],
+    "expected_confirmed_absent": [
+      "G29"
+    ],
+    "expected_absent": [
+      "G28",
+      "D08"
+    ],
+    "profile": "tls",
+    "status": "ok",
+    "provenance": "injection_from_b01",
+    "injection": "定长注入：首个 KeyShareEntry 的 key_exchange 32 字节全置 0。群与长度字段不变。"
+  },
+  "b38_x25519_keyshare_bad_group": {
+    "description": "字节注入：ClientHello key_share 的 NamedGroup 由 x25519 改为 secp256r1，32 字节公钥不动。群已登记参数、点却解不出（P-256 点应为 65 字节）：U33 的载荷；G28 不得命中（判不了不是违规）",
+    "expected_rules": [],
+    "expected_confirmed": [
+      "G29"
+    ],
+    "expected_confirmed_absent": [
+      "G28"
+    ],
+    "expected_absent": [
+      "G28",
+      "G29"
+    ],
+    "profile": "tls",
+    "status": "ok",
+    "provenance": "injection_from_b01",
+    "injection": "定长注入：首个 KeyShareEntry 的 group 0x001D → 0x0017。公钥字节与全部长度字段不变。",
+    "note": "ServerHello 的 key_share 仍是 x25519，服务端槽位 not_low_order 照发，于是 G29 的阴性结论成立——它判的是\"看见的 x25519 u 坐标都不低阶\"，而客户端槽位的 undecidable 挂在 ec_point_validity（另一个谓词、另一条曲线族）下，不是 G29 的论域。两个谓词分开正是为了让这两句话各自成立。"
+  },
+  "gs14_enc_cert_encipher_only": {
+    "description": "加密证书 KeyUsage 在合规三位之外多置 encipherOnly（GM/T 0015-2023 表 C.4 规定该位为 0）",
+    "expected_rules": [
+      "G05"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.27",
+    "capture_bytes": 1656,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "2026-11-03 G05b 补 encipherOnly/decipherOnly 后的阳性样本；只隔离 encipherOnly 一位，签名证书与其余加密证书位均合规。"
+  },
+  "gs15_enc_cert_decipher_only": {
+    "description": "加密证书 KeyUsage 在合规三位之外多置 decipherOnly（GM/T 0015-2023 表 C.4 规定该位为 0）",
+    "expected_rules": [
+      "G05"
+    ],
+    "expected_absent": [
+      "D01",
+      "D04",
+      "D06",
+      "D09",
+      "D11",
+      "C05",
+      "C06",
+      "C12",
+      "C13",
+      "G04",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G17"
+    ],
+    "expected_weakness": [
+      "G15"
+    ],
+    "profile": "tlcp",
+    "server_ip": "10.0.1.28",
+    "capture_bytes": 1658,
+    "status": "ok",
+    "synthetic": "握手报文按 GB/T 38636-2020 线上语法合成；证书为 stock OpenSSL 真实签发的 SM2 证书",
+    "note": "2026-11-03 G05b 补 encipherOnly/decipherOnly 后的阳性样本；只隔离 decipherOnly 一位，签名证书与其余加密证书位均合规。"
+  },
+  "b40_x25519_keyshare_as_x448": {
+    "description": "字节注入：ClientHello key_share 的 NamedGroup 由 x25519 改为 x448，32 字节公钥不动。x448 公钥应为 56 字节：客户端槽位 u 坐标判不了（U33b）；服务端 x25519 槽位正常，G29 的阴性结论必须保持沉默——这是 V19b 唯一的守卫样本",
+    "expected_rules": [],
+    "expected_confirmed": [],
+    "expected_confirmed_absent": [
+      "G29"
+    ],
+    "expected_absent": [
+      "G28",
+      "G29"
+    ],
+    "profile": "tls",
+    "status": "ok",
+    "provenance": "injection_from_b01",
+    "injection": "定长注入：首个 KeyShareEntry 的 group 0x001D → 0x001E。公钥字节与全部长度字段不变。",
+    "note": "与 b38 的区别：b38 的客户端槽位落到 ec_point_validity（Weierstrass 族，U33），不触及 montgomery_bad_session，所以 b38 的 G29 阴性结论照常成立；本样本两个槽位都在 montgomery_u_validity 下，一个 undecidable、一个 not_low_order，会话级否定 V19b 是唯一挡住'均不低阶'这句话的子句。2026-11-04 重冻 #4 对账发现 V19b 删除不被任何样本察觉，按用户裁定补。"
+  },
+  "gm43_rfc8998_keyshare_small_d": {
+    "description": "字节注入：ClientHello key_share 的 curveSM2 公钥换成 [0x1234]G（点仍在曲线上）。G31 的国密侧阳性：临时私钥可由公钥求出，旁观者可算出该次会话的共享秘密；服务端槽位为随机强密钥（not_in_range）",
+    "expected_rules": [
+      "G31"
+    ],
+    "expected_confirmed": [
+      "G28"
+    ],
+    "expected_absent": [
+      "G28",
+      "G14",
+      "G30"
+    ],
+    "profile": "tls13_sm",
+    "status": "ok",
+    "provenance": "injection_from_gm12",
+    "injection": "定长注入：首个 KeyShareEntry（curveSM2，65 字节）的 key_exchange 换成 04‖x‖y，(x,y)=[0x1234]G。群与长度字段不变；reseed 换 random。"
+  },
+  "b41_tls12_emudhra_weak_intermediate": {
+    "description": "eMudhra 2026 事件复现：TLS 1.2 明文握手，服务端链 = [自建 P-256 终端证书, 真实 eMudhra 中间 CA 'EM OV TLS CA - G3C'（P-384，私钥 d = 4）]。G30 的国际侧阳性：弱的是中间 CA，不是终端证书",
+    "expected_rules": [
+      "C03",
+      "C15",
+      "D09",
+      "G30"
+    ],
+    "expected_absent": [
+      "G31",
+      "G28"
+    ],
+    "profile": "tls",
+    "status": "ok",
+    "provenance": "weakkey_wk01_real_emudhra_intermediate",
+    "note": "C03/C15/D09 来自自建终端证书与握手构造（自签终端、无法建路径、未协商 EMS），与弱私钥无关；eMudhra 中间证书原样取自公开披露（we-have-a-problem.com impacted-intermediates），本项目未用其弱私钥签任何东西。cert_point_validity 对 NIST 曲线证书仍记 undecidable（只判国密集合），弱私钥判定在抽取层就地验算点在曲线上后才做。"
+  },
+  "gs16_tlcp_enc_cert_small_d": {
+    "description": "TLCP 双证书，加密证书 SM2 私钥 d = 0x1234。G30 的国密侧阳性",
+    "expected_rules": [
+      "C03",
+      "C04",
+      "C10",
+      "C15",
+      "G30"
+    ],
+    "expected_weakness": [
+      "G15",
+      "G16"
+    ],
+    "expected_confirmed": [
+      "G21"
+    ],
+    "expected_absent": [
+      "G31",
+      "G17",
+      "G20"
+    ],
+    "profile": "tlcp",
+    "status": "ok",
+    "provenance": "weakkey_wk08_synthetic",
+    "note": "C03/C04/C10/C15 与 G15/G16 来自 wk08 生成器的简化证书与套件选择（自签、CA 标志、ECC_SM4_CBC 套件），与弱私钥无关，照实登记。"
   }
 }

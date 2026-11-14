@@ -1,0 +1,52 @@
+﻿== ct_ok.der
+rc=0
+== ct_badc3.der
+Public Key operation error
+00C305016F7F0000:error:1A800066:SM2 routines:ossl_sm2_decrypt:reason(102):crypto/sm2/sm2_crypt.c:394:
+rc=1
+== ct_py.der
+Public Key operation error
+00E3534CD57F0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:1118:
+00E3534CD57F0000:error:1A880010:SM2 routines:ossl_sm2_decrypt:EC lib:crypto/sm2/sm2_crypt.c:358:
+rc=1
+== ct_malformed.der
+Public Key operation error
+0063B036357F0000:error:0680009B:asn1 encoding routines:ASN1_get_object:too long:crypto/asn1/asn1_lib.c:95:
+0063B036357F0000:error:06800066:asn1 encoding routines:asn1_check_tlen:bad object header:crypto/asn1/tasn_dec.c:1194:
+0063B036357F0000:error:0688010A:asn1 encoding routines:asn1_item_embed_d2i:nested asn1 error:crypto/asn1/tasn_dec.c:349:Type=SM2_Ciphertext
+0063B036357F0000:error:1A800068:SM2 routines:ossl_sm2_plaintext_size:reason(104):crypto/sm2/sm2_crypt.c:77:
+rc=1
+== ls /work/c1
+total 112
+drwxr-xr-x  2 target 10001 4096 2026-10-04_16:08:25 .
+drwxr-xr-x 16 target root  4096 2026-11-05_09:01:34 ..
+-rw-------  1 target 10001 1017 2026-09-30_09:29:52 c1.pcap
+-rw-r--r--  1 target 10001  721 2026-09-30_09:28:25 cenc2.crt
+-rw-r--r--  1 target 10001  420 2026-09-30_09:28:25 cenc2.csr
+-rw-r--r--  1 target 10001   99 2026-09-30_09:28:25 cenc2.ext
+-rw-------  1 target 10001  241 2026-09-30_09:28:25 cenc2.key
+-rw-r--r--  1 target 10001  721 2026-09-30_09:28:25 csign2.crt
+-rw-r--r--  1 target 10001  420 2026-09-30_09:28:25 csign2.csr
+-rw-r--r--  1 target 10001   99 2026-09-30_09:28:25 csign2.ext
+-rw-------  1 target 10001  241 2026-09-30_09:28:25 csign2.key
+-rw-r--r--  1 target 10001  157 2026-11-05_08:47:26 ct_badc3.der
+-rw-r--r--  1 target 10001   40 2026-11-05_08:47:26 ct_malformed.der
+-rw-r--r--  1 target 10001  157 2026-11-05_08:47:26 ct_ok.der
+-rw-r--r--  1 target 10001  123 2026-11-05_08:47:21 ct_py.der
+-rw-r--r--  1 target 10001  247 2026-11-05_08:47:21 der_py.txt
+-rw-r--r--  1 target 10001  611 2026-10-04_16:08:25 gmcsign.crt
+-rw-r--r--  1 target 10001  420 2026-10-04_16:08:25 gmcsign.csr
+-rw-------  1 target 10001  241 2026-10-04_16:08:25 gmcsign.key
+-rw-r--r--  1 target 10001  291 2026-11-05_08:47:21 plain_py.txt
+-rw-r--r--  1 target 10001   48 2026-11-05_08:47:26 pms.txt
+-rw-r--r--  1 target 10001  178 2026-11-05_08:47:26 pub.pem
+-rw-r--r--  1 target 10001   77 2026-11-05_08:47:21 req.cnf
+-rw-r--r--  1 target 10001 1051 2026-11-05_08:47:26 res.tsv
+-rw-------  1 target 10001  933 2026-09-30_09:45:45 sni.pcap
+-rw-------  1 target 10001 3518 2026-09-30_09:45:42 sninone.pcap
+-rw-------  1 target 10001   24 2026-09-30_09:29:53 sock.pcap
+-rw-------  1 target 10001 3345 2026-09-30_09:30:02 ts.pcap
+== csign2.crt 鏈夋晥鏈燂紙c1.sh 澶嶇敤鐨?openHiTLS 瀹㈡埛绔瘉涔︼級
+notBefore=Sep 30 09:28:25 2026 GMT
+notAfter=Oct 30 09:28:25 2026 GMT
+

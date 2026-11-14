@@ -110,59 +110,125 @@ def main() -> int:
 
     # 断点续跑：结果按行追加写入 a.out（jsonl），已完成的 idx 直接跳过。
     # 工具调用有约 180 s 的硬上限，一个分片跑不完时反复调用同一条命令即可。
-    done = {}
+    # 同一 idx 可能有两行：首轮结果，以及复核后的终判行（带 runs）；以最后一行为准。
+    done, final = {}, set()
     if os.path.exists(a.out):
         for line in open(a.out, encoding="utf-8"):
             if line.strip():
                 r = json.loads(line)
                 done[r["i"]] = r["red"]
+                if "runs" in r:
+                    final.add(r["i"])
     muts = [m for m in muts if m["idx"] not in done]
     if a.budget:
         muts = muts[:a.budget]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     sink = open(a.out, "a", encoding="utf-8")
+    killed = lambda red: bool(red) and red != ["CRASH"]
     tmp = make_copy()
     try:
+        # 2026-11-04：基线。未变异规则上这些门禁必须全绿，否则"变红"不能归因于变异。
+        # 此前没有这一步：任一门禁在未变异规则上偶发或确定性变红，全部候选都会被记成 killed_gate。
+        # 每次用新 worker；崩溃不算票，直到全绿或变红有一方得 2 票（最多 5 次），须全绿胜出。
+        bj = {"i": -1, "file": MS.RULE_FILES[0], "text": origs[MS.RULE_FILES[0]], "orig": origs[MS.RULE_FILES[0]]}
+        bruns = []
+        while len(bruns) < 5 and _vote(bruns) is None:
+            bruns.append(_drive(tmp, [bj], lambda i, red, line: None)[-1])
+            if len(bruns) == 1 and bruns[0] == []:
+                break
+        print(f"分片 {a.shard} 基线（未变异规则）门禁：{bruns}")
+        if not (bruns == [[]] or _vote(bruns) is False):
+            print("!! 基线门禁未以全绿胜出，拒绝计算")
+            return 2
+
         pending = [{"i": m["idx"], "file": m["file"], "text": m["text"], "orig": origs[m["file"]]}
                    for m in muts]
-        tries = {}
-        while pending:
-            # 逐行流式读：communicate() 要等整批跑完才返回，被外部超时杀掉时一条都落不了盘
-            # （首版实测：一整轮 68 个结果全丢）。每完成一个变异体就写一行。
-            import threading
-            # 每个分片的门禁 worker 用自己的 TMPDIR（兜底：门禁里若还有写固定文件名的，
-            # 也不会与其它并行分片撞车）。2026-09-30 为此多杀 2 个变异体，见 verify.py T15 注释。
-            wenv = dict(os.environ, TMPDIR=os.path.join(tmp, ".tmp"))
-            os.makedirs(wenv["TMPDIR"], exist_ok=True)
-            p = subprocess.Popen([sys.executable, "-u", "-c", WORKER, tmp, ",".join(GATES)],
-                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
-                                 env=wenv)
-            feed = "".join(json.dumps(j) + "\n" for j in pending)
-            threading.Thread(target=lambda: (p.stdin.write(feed), p.stdin.close()), daemon=True).start()
-            for line in p.stdout:
-                r = json.loads(line)
-                done[r["i"]] = r["red"]
-                sink.write(line if line.endswith("\n") else line + "\n"); sink.flush()
-            p.wait()
-            for fn in MS.RULE_FILES:
-                shutil.copy(os.path.join(ROOT, "rules", fn), os.path.join(tmp, "rules", fn))
-            rest = [j for j in pending if j["i"] not in done]
-            if rest and p.returncode != 0:
-                h = rest[0]["i"]
-                tries[h] = tries.get(h, 0) + 1
-                if tries[h] >= 2:
-                    done[h] = ["CRASH"]
-                    sink.write(json.dumps({"i": h, "red": ["CRASH"]}) + "\n"); sink.flush()
-                    rest = rest[1:]
-            pending = rest
+
+        def first(i, red, line):
+            done[i] = red
+            sink.write(line if line.endswith("\n") else line + "\n"); sink.flush()
+        _drive(tmp, pending, first)
+
+        # 2026-11-04：复核。偶发异常只会让门禁"变红"，不会让红的变绿，所以只复核变红的：
+        # 新 worker 再跑；崩溃不算票，直到"变红"或"全绿"一方得 2 票（总计最多 5 次）。
+        # 全绿胜出按未杀计；始终无 2 票记 unstable，也按未杀计（保守，K1 只会偏低）。
+        left_main = len([i for i in todo if i % n == k]) - len(done)
+        cand = [i for i, red in done.items() if killed(red) and i not in final] if left_main == 0 else []
+        if cand:
+            cs = set(cand)
+            jobs = {i: {"i": i, "file": m["file"], "text": m["text"], "orig": origs[m["file"]]}
+                    for i, m in enumerate(MS.all_mutants()) if i in cs}
+            runs = {i: [done[i]] for i in cand}
+            todo_c = list(cand)
+            while todo_c:
+                r = _drive(tmp, [jobs[i] for i in todo_c], lambda i, red, line: None)
+                for i in todo_c:
+                    runs[i].append(r.get(i, ["CRASH"]))
+                todo_c = [i for i in todo_c if _vote(runs[i]) is None and len(runs[i]) < 5]
+            flipped = unst = 0
+            for i in cand:
+                v = _vote(runs[i])
+                if v is True:
+                    reds = [set(x) for x in runs[i] if killed(x)]
+                    rec = {"i": i, "red": sorted(set.intersection(*reds)) or done[i], "runs": runs[i]}
+                else:
+                    rec = {"i": i, "red": [], "runs": runs[i]} | ({"unstable": True} if v is None else {})
+                    flipped += v is False
+                    unst += v is None
+                done[i] = rec["red"]
+                sink.write(json.dumps(rec) + "\n"); sink.flush()
+            print(f"分片 {a.shard} 复核 {len(cand)} 个变红的：改判未杀 {flipped}，无 2 票（按未杀计）{unst}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
     sink.close()
     left = len([i for i in todo if i % n == k]) - len(done)
-    killed = sum(1 for r in done.values() if r and r != ["CRASH"])
-    print(f"分片 {a.shard}：已完成 {len(done)}，剩余 {left}，门禁变红 {killed}，崩溃 {sum(1 for r in done.values() if r == ['CRASH'])}")
+    nk = sum(1 for r in done.values() if killed(r))
+    print(f"分片 {a.shard}：已完成 {len(done)}，剩余 {left}，门禁变红 {nk}，崩溃 {sum(1 for r in done.values() if r == ['CRASH'])}")
     return 0
+
+
+def _vote(runs):
+    """True = "变红"得 2 票；False = "全绿"得 2 票；None = 都不够。CRASH 不算票。"""
+    red = sum(1 for r in runs if r and r != ["CRASH"])
+    green = sum(1 for r in runs if r == [])
+    return True if red >= 2 else False if green >= 2 else None
+
+
+def _drive(tmp, pending, on_result) -> dict:
+    """在常驻 worker 里顺序跑 pending；worker 意外退出则从断点重启，同一个崩两次记 CRASH。
+    每出一个结果就回调 on_result(i, red, 原始行)，返回 {i: red}。"""
+    import threading
+    out, tries = {}, {}
+    while pending:
+        # 逐行流式读：communicate() 要等整批跑完才返回，被外部超时杀掉时一条都落不了盘
+        # （首版实测：一整轮 68 个结果全丢）。每完成一个变异体就写一行。
+        # 每个分片的门禁 worker 用自己的 TMPDIR（兜底：门禁里若还有写固定文件名的，
+        # 也不会与其它并行分片撞车）。2026-09-30 为此多杀 2 个变异体，见 verify.py T15 注释。
+        wenv = dict(os.environ, TMPDIR=os.path.join(tmp, ".tmp"))
+        os.makedirs(wenv["TMPDIR"], exist_ok=True)
+        p = subprocess.Popen([sys.executable, "-u", "-c", WORKER, tmp, ",".join(GATES)],
+                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
+                             env=wenv)
+        feed = "".join(json.dumps(j) + "\n" for j in pending)
+        threading.Thread(target=lambda: (p.stdin.write(feed), p.stdin.close()), daemon=True).start()
+        for line in p.stdout:
+            r = json.loads(line)
+            out[r["i"]] = r["red"]
+            on_result(r["i"], r["red"], line)
+        p.wait()
+        for fn in MS.RULE_FILES:
+            shutil.copy(os.path.join(ROOT, "rules", fn), os.path.join(tmp, "rules", fn))
+        rest = [j for j in pending if j["i"] not in out]
+        if rest and p.returncode != 0:
+            h = rest[0]["i"]
+            tries[h] = tries.get(h, 0) + 1
+            if tries[h] >= 2:
+                out[h] = ["CRASH"]
+                on_result(h, ["CRASH"], json.dumps({"i": h, "red": ["CRASH"]}))
+                rest = rest[1:]
+        pending = rest
+    return out
 
 
 if __name__ == "__main__":

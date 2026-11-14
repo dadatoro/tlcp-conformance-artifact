@@ -19,5 +19,13 @@
 | `c1_probe/` | B | C1 point-check probe (Section 7) |
 | `padding_oracle/` | C | padding-check distinguisher (Section 6) - detection only |
 | `verify_sm2_kreuse.py` | C | SM2 nonce-reuse: (r-e) mod n bucketing detector; `recover_d()` runs only on a synthetic key generated in the script |
+| `msverify/tlskdf.py`, `msverify/tls_ms_verify.py` | A | participatory verification for TLS 1.2 (incl. EMS, EtM) and TLS 1.3 (incl. HRR); RFC 8448 vectors |
+| `pms_probe/` | A | malformed pre-master secret probe (Section 5.4): inspector-client hook `pmsinject.go`, `apply_pms.py` (also builds the `vercheck` / `nolencheck` GoTLCP controls), judge `judge_pms.py` |
+| `padding_oracle/classify_random.py` | B | offline three-way split (full / length-only / invalid padding) of random probing samples (Section 6.2) |
+| `h2c/` | B | RFC 9380 hash-to-curve, all 20 suites plus a custom SM2 suite (Z = -9); official vectors in `vectors/` |
+| `point_probe/` | B | point-validation probe for TLS ECDHE groups on other curves (sandbox results in `out/point_probe/`) |
+| `weakkey/`, `test_weakscalar_pipeline.py`, `gen_weakkey_bench_samples.py` | B | small-scalar private-key scanner and samples (G30/G31) |
+| `envcheck/detcheck.py`, `memcheck.py`, `armcheck.py` | B | determinism and crash-rate checks of the analysis on the host (AF3 "Host instability") |
+| `kreuse/` | C | SM2 and ECDSA nonce-reuse detectors with synthetic samples; recovery only on keys the scripts generate |
 
 Most docstrings and console messages are in Chinese; CLI usage lines are given in each tool's header.

@@ -1,0 +1,119 @@
+{
+ "note": "\u81ea\u7b97\u53c2\u8003\u8f93\u51fa\uff08\u975e\u6807\u51c6\u5411\u91cf\uff09\u3002\u5957\u4ef6\u6309 RFC 9380 \u00a78.9 \u6784\u9020\uff1b\u751f\u6210\u65f6 test_sm2_suite.py \u5168\u90e8\u901a\u8fc7\u3002",
+ "suite": "sm2p256v1_XMD:SM3_SSWU_{RO,NU}_",
+ "Z": -9,
+ "L": 48,
+ "dst_ro": "QUUX-V01-CS02-with-sm2p256v1_XMD:SM3_SSWU_RO_",
+ "vectors": [
+  {
+   "msg": "",
+   "RO": {
+    "u": [
+     "0x236212f2b0e18430d9438c5ab9cbef5cb576aaa2016392192a49bae3bf20cf82",
+     "0x39eebc9836805980dfd697ee108b39d4b983d4521cd91b58eede4c390fab95af"
+    ],
+    "P": [
+     "0x51bf71bfa7397c58ecabce36b5bce3ef3308620a5f6f2d558fc0711ecf3fb127",
+     "0x96f51dcc0d2d7c49d5dfbe7b9a1ab3a0e802e55d1a84e4a81160d0944ba82ad3"
+    ]
+   },
+   "NU": {
+    "u": [
+     "0x3c06e7bb9f7d3672069fa86914ebf349d5898396df2f81afbd023abb4baa49c"
+    ],
+    "P": [
+     "0xe43ea2575ba6f10093a09fdd97a91da5868302ab1d98536060c3c8bb9bee5f0a",
+     "0x911b23193548cfbb1a0839929eeeb42c15d3527163c06f9067987493889f98a6"
+    ]
+   }
+  },
+  {
+   "msg": "abc",
+   "RO": {
+    "u": [
+     "0x61250f648f3aea0b290b496155c224a594870964e97437dee8954c3b47d3d112",
+     "0x554ffd88ef728154d442ae34d469cb3a6c2e328feeb3b5a11e328175a2d8f212"
+    ],
+    "P": [
+     "0x68d7606010d9b6b8757bf89b9a8d41e3b42cacb16a75ad951e7cad7d72030a1",
+     "0xe7a52cec53fb73aa39a5e02f4e8218697596a0ba4737807610ff8cd711b4205f"
+    ]
+   },
+   "NU": {
+    "u": [
+     "0x3cc9a5eb77a40cfc8e3d201861d7edd7068fb86babd3148838b2e0e26bbea972"
+    ],
+    "P": [
+     "0xc41e633bad7576743ff18029c4020247a87e004f9e4dd4bda4f36bb5dfa8758f",
+     "0x8f6c4235529fc812dc1f151d08230f0a84d9d79e936d0bf8367f521737896886"
+    ]
+   }
+  },
+  {
+   "msg": "abcdef0123456789",
+   "RO": {
+    "u": [
+     "0xf0c47372c2ee3a2e49dc6768c884eb18fd16f1b7475ff144b77a0c7a85b6722b",
+     "0x80f57e57a7e2c877417e973fa3a463914f0dbfd6356999048f8cb3d7382ed410"
+    ],
+    "P": [
+     "0x4a230f91bdd1286d2cae36f3f5e9e453fa704fbc73022d51a253f90d9c79ddf8",
+     "0xec96365ebc60c500084648f4a76c520580658944367aacf84c11c74a2bddd90b"
+    ]
+   },
+   "NU": {
+    "u": [
+     "0x56705fa21d9139d07fff43ca3d60df5fd570d21c1638b42aaec88552ecbad141"
+    ],
+    "P": [
+     "0x946746bb7981b479032520b587412eaecc22b0d1687ac40b3d840a1566adc492",
+     "0x920d3684b9318d5781175f31c8cab7db60d56902bebc45627195411c5f514241"
+    ]
+   }
+  },
+  {
+   "msg": "q128_qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+   "RO": {
+    "u": [
+     "0x766c92723250500b49d2b985e54521d62365a434a0628ad8549f92e677a5911a",
+     "0xf66945209b342dd41be670c773bee5d5ae33094ab0a5d162b40baf4a5dc5b396"
+    ],
+    "P": [
+     "0xa9f34a85805fc552d48eb0ce080d11fdbddcabb1b100348dedea25f17e587261",
+     "0xf9c67101b9a66259305cc97e5c99221eaea404711093b47be66c164b4bcbb984"
+    ]
+   },
+   "NU": {
+    "u": [
+     "0x158e5cc3268d6cbf46ade6686c29bce11d13733af2c3912f9deab95ef4e43075"
+    ],
+    "P": [
+     "0x446359391735854cddc94f230a11febbca34b31ecb0dccfd3f492a8bdbbfb40c",
+     "0x4f81759b8440ce5f9fb2784ae0d4aa1f8c1a66472c74c552d53f952fe0ae93ef"
+    ]
+   }
+  },
+  {
+   "msg": "a512_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "RO": {
+    "u": [
+     "0xc72ea3679606e94b0be9856076b56ab9db0671a065f5a68d1947a43f04b91b3a",
+     "0xfe7e7afdbb57ec7a628c9081604246c7eb1ef8b1c83ec54aecb074fdd7019288"
+    ],
+    "P": [
+     "0xeab494006d511276b022b4f638138bc73f5aca1305a09bf3109494d507f6fe66",
+     "0x36e2645bc39930b6b6e7911b5a9fd19f7c46fa07c1475f446c7f12a732de44b8"
+    ]
+   },
+   "NU": {
+    "u": [
+     "0xaa6d8ac806e5e68ea368c69c63411fb66455d33440dcebb563ab2815154cd38e"
+    ],
+    "P": [
+     "0x2344d26e8785501b8e7ee9b1b6d4c1d967e50fa6879663472b74f609cd31908c",
+     "0x2438fe2ad57ba57ac6c2c76ee1ab012f15221868448f6705669e4677970a0f86"
+    ]
+   }
+  }
+ ]
+}

@@ -41,10 +41,10 @@ VERSION_NAME = {
     # ⚠ 只加到名字表，**绝不要加进 facts.VERSION_RANK** —— 详见那里的注释。
     0x0101: "TLCP1.1",
 }
-# RFC 8446 §4.1.3 规定的降级保护哨兵
+# RFC 9846 §4.2.3 规定的降级保护哨兵
 DOWNGRADE_SENTINEL_12 = bytes.fromhex("444F574E47524401")
 DOWNGRADE_SENTINEL_11 = bytes.fromhex("444F574E47524400")
-# RFC 8446 §4.1.3：HelloRetryRequest 的特殊 random 值
+# RFC 9846 §4.2.3：HelloRetryRequest 的特殊 random 值
 HRR_RANDOM = bytes.fromhex(
     "CF21AD74E59A6111BE1D8C021E65B891C2A211167ABB8C5E079E09E2C8A8339C")
 
@@ -436,7 +436,7 @@ def parse_tlcp_cke(msg: HandshakeMsg, side: ParsedSide, kx: str) -> dict:
 def negotiated_version(ch: dict | None, sh: dict | None) -> tuple:
     """返回 (version_code, 判定依据, 偏移, 违规说明列表)。
 
-    RFC 8446 §4.2.1 的两条硬约束必须校验，否则注入 6 字节
+    RFC 9846 §4.3.1 的两条硬约束必须校验，否则注入 6 字节
     `002B 0002 0304` 就能把一个 TLS 1.0 会话伪装成 TLS 1.3，
     从而抹掉"使用已废止版本"的告警，并把明文可见的证书改判为"加密不可见"：
       * 协商 TLS 1.3 的服务端 MUST 把 legacy_version 置为 0x0303；
@@ -455,12 +455,12 @@ def negotiated_version(ch: dict | None, sh: dict | None) -> tuple:
         if sh["legacy_version"] != 0x0303:
             violations.append(
                 "ServerHello 发送了 supported_versions，但 legacy_version 不是 "
-                f"0x0303（实为 0x{sh['legacy_version']:04X}），违反 RFC 8446 §4.2.1；"
+                f"0x0303（实为 0x{sh['legacy_version']:04X}），违反 RFC 9846 §4.3.1；"
                 "该扩展不予采信")
         elif sv != 0x0304:
             violations.append(
                 f"ServerHello 的 supported_versions 指向 0x{sv:04X}（非 TLS 1.3），"
-                "违反 RFC 8446 §4.2.1；该扩展不予采信")
+                "违反 RFC 9846 §4.3.1；该扩展不予采信")
         else:
             return sv, "ServerHello.supported_versions", sv_off, violations
     return (sh["legacy_version"], "ServerHello.legacy_version",

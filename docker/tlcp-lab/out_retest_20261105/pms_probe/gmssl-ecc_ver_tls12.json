@@ -1,0 +1,192 @@
+{
+ "target": "gmssl-ecc",
+ "case": "ver_tls12",
+ "n": 20,
+ "dist": {
+  "alert_before_ccs:fatal/illegal_parameter": 20
+ },
+ "server_key_pms_mismatch": 0,
+ "stray_connections": 0,
+ "rows": [
+  {
+   "client_random": "6aec3f106d81aa25fcffec2f430739a38ddf6467cc4a7477f89838067aaed38a",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f105a1b464b04f52d7d462fa3c4c243cf94f93a533835ab2f1498834aa7",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10f9f31f2cdabf9ccd8de4925f257f3ebd61b7933cdbfbc6df87468d2b",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10c046524d20b6ab28da113c4137c472cf8923fbb46622141257877c8f",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10ef33ab6b3e3af439b23edd396a02815c53ea32e551b83e8c284f461f",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f1071ca62ac63a11b2291b71a807cd3ce66ebaa3f1c03bb584672b6ebdd",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f108e1615604131310a4ed8170e7aa815708c576c3cd1db2c71bdea4c2a",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10c9989ec5828dce1f3e0ef57b0f24d9392f68f714ea2e9dcb8b5d72eb",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f100b3ef1dd3e861fce0016161b07c5ded5f7ba33ef15b206e52aabc748",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f102fc016472d606ea931f9601758f8cf39029624ed00b9a5334dbbc6b2",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f1018fac53993d4a67b71763384b13dfc3bb00761a8640798ca662f3414",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f106e5e6380b3ce249ed9cbd4c7795dc1aa82dc2379fff65a807b8eda6f",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10e8e5bf132f8f469e99459a4160ef2a4326f2aa9ae66318ffc3157d9a",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f100ed70873c6a1bb66515dc3c7227cf3956b7aa4a25cf13fa6aa7197e4",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10c1a6bbd5de651f991ab02494e753364b7bb6b940f96007028ac69707",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10cc8a55796dd47fe2e90308a10f02272537506a0b59dd89c5b465f5ab",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10630ea5a64c752f73526cff72611ef9987fe53afa097eab3ab5b3f6fa",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f108b588e2a5680340c6c9891ac94938bf94fa6f687985531159776e818",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10c62053c4c8a0edbc4572d1c64e28b905c943a1c5248d648a3b006eed",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  },
+  {
+   "client_random": "6aec3f10a913afae51036110f5f6279f510578db1a6a87cf10048f2093bf232b",
+   "pms_len": 48,
+   "pms_head": "0303",
+   "case_seen": "ver_tls12",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/illegal_parameter"
+  }
+ ]
+}

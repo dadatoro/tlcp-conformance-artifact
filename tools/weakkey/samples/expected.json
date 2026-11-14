@@ -1,0 +1,58 @@
+{
+ "wk01_emudhra_chain.pcap": [
+  [
+   "not_in_range",
+   null
+  ],
+  [
+   "weak_small_scalar",
+   4
+  ]
+ ],
+ "wk02_p256_n_minus_k.pem": [
+  [
+   "weak_small_scalar",
+   -2147483653
+  ]
+ ],
+ "wk07_sm2_algoid_d7.pem": [
+  [
+   "weak_small_scalar",
+   7
+  ]
+ ],
+ "wk08_tlcp_weak_enc_cert.pcap": [
+  [
+   "not_in_range",
+   null
+  ],
+  [
+   "weak_small_scalar",
+   4660
+  ]
+ ],
+ "wk03_p384_edge.pem": [
+  [
+   "weak_small_scalar",
+   4294967295
+  ]
+ ],
+ "wk04_p384_outside.pem": [
+  [
+   "not_in_range",
+   null
+  ]
+ ],
+ "wk05_sm2_d7.pem": [
+  [
+   "weak_small_scalar",
+   7
+  ]
+ ],
+ "wk06_p384_random.pem": [
+  [
+   "not_in_range",
+   null
+  ]
+ ]
+}

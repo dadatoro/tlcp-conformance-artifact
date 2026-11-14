@@ -1,0 +1,187 @@
+{
+ "z3": "4.13.0",
+ "python": "3.10.12",
+ "time": "2026-10-06T15:15:15+0800",
+ "exclusivity": {
+  "C14": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.02
+  },
+  "C16": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.01
+  },
+  "D15": {
+   "no_fd": "sat",
+   "fd_axioms": 1,
+   "with_fd": "unsat",
+   "s": 0.02
+  },
+  "G03": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.01
+  },
+  "G11": {
+   "no_fd": "sat",
+   "fd_axioms": 1,
+   "with_fd": "unsat",
+   "s": 0.03
+  },
+  "G12": {
+   "no_fd": "sat",
+   "fd_axioms": 1,
+   "with_fd": "unsat",
+   "s": 0.03
+  },
+  "G19": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.02
+  },
+  "G20": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.01
+  },
+  "G21": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.01
+  },
+  "G22": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.01
+  },
+  "G23": {
+   "no_fd": "sat",
+   "fd_axioms": 1,
+   "with_fd": "unsat",
+   "s": 0.02
+  },
+  "G24": {
+   "no_fd": "sat",
+   "fd_axioms": 1,
+   "with_fd": "unsat",
+   "s": 0.02
+  },
+  "G25": {
+   "no_fd": "unsat",
+   "fd_axioms": 0,
+   "with_fd": "unsat",
+   "s": 0.01
+  },
+  "G26": {
+   "no_fd": "sat",
+   "fd_axioms": 1,
+   "with_fd": "unsat",
+   "s": 0.02
+  },
+  "G27": {
+   "no_fd": "sat",
+   "fd_axioms": 1,
+   "with_fd": "unsat",
+   "s": 0.02
+  }
+ },
+ "completeness": {
+  "G11": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.03
+  },
+  "G12": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.03
+  },
+  "G20": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.02
+  },
+  "G22": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.07
+  },
+  "G23": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.02
+  },
+  "G24": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.02
+  },
+  "G25": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.02
+  },
+  "G26": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.02
+  },
+  "G27": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.02
+  },
+  "D15": {
+   "result": "unsat",
+   "witness": null,
+   "s": 0.02
+  }
+ },
+ "negative_controls_completeness": {
+  "G22": {
+   "fallback_removed": [
+    "U32"
+   ],
+   "result": "sat",
+   "witness": [
+    "s(\"nvalid\")",
+    "s(\"l\")",
+    "s(\"v\")",
+    "s(\"indeterminate\")",
+    "s(\"alid\")",
+    "s(\"i\")"
+   ]
+  },
+  "G23": {
+   "fallback_removed": [
+    "U30"
+   ],
+   "result": "sat",
+   "witness": [
+    "s(\"s\")",
+    "s(\"server_key_exchange\")",
+    "s(\"undecidable\")"
+   ]
+  },
+  "G20": {
+   "fallback_removed": [
+    "U23"
+   ],
+   "result": "sat",
+   "witness": [
+    "s(\"c\")",
+    "s(\"client_key_exchange\")",
+    "s(\"on_curve\")"
+   ]
+  }
+ }
+}

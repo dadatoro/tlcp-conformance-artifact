@@ -1,0 +1,212 @@
+{
+ "target": "gotlcp-vercheck-ecc",
+ "case": "ver_zero",
+ "n": 20,
+ "dist": {
+  "alert_before_ccs:fatal/handshake_failure": 20
+ },
+ "server_key_pms_mismatch": 0,
+ "stray_connections": 0,
+ "rows": [
+  {
+   "client_random": "6aec3e5079570593b1a28ad404906176f8f245c8c95c371c537d29c680727c9d",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e50b4d5b4fcfd604b2a29db9e8925e4e324583a62e3da9e5216f78c2dda",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e504a9f0fd14d0dc9b2d283c86f465faa4bad4544cb086f27437f1d894b",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e515cc5b04bbef0bc46c0e99238023142a01d1783b6091319f6d3621b17",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51458060e341d27435025350c0fe8aa5646e4c36f676fa158727156613",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51ced6bb113399103ec57a72d1d42f1e03c746e1bda14880b6c4b2e4aa",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51a46ef15b35adc7a9e787a2129e0eb80698e5f660257331657f57e013",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51c411c1a1e6ad5d35d20a1b506ad47ad9eaf8b27e02d187dfac5011ef",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51a9a67eca6a47c91e4bd4bc3e3a83299f843e25ca35684ee696bd6ad1",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51e22fc6a83adfa0ced10ae38a9106da0149f54f4cc6ca6758e7f7bdc2",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51bb28c01deae84ab0b619a0086828f2abcfa7e08a660afc80284c0a76",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51b9c6ec84f49ec801db2b2296439b0034c3f691a647f464df6d7a143c",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e510a36e5fb40cbc8e1627b74943fe6c6d68b81e67708f7ed473e14dc93",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e5106cc5219e77ab85a42a5ff6e5c04d272682cfabd127e8782f295ccff",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51b094c36cbec6e37746c82da9a6e514510f5c7610b3a0168fa7c2b6a3",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51ba1eaae8f84b1756104ac3d7c276b7b13c5e8e4d5cff4a04467f475c",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e512b00bc8647332412aae6c55a3cf9a191404b829e522d440ebc886d91",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51c43b18ae58ba90546e9ed3284dac65494b360309e38393514649fc6a",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51ed4aba28a16cce57add11851c0fd244ac77499af9fde9badfbdf213a",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  },
+  {
+   "client_random": "6aec3e51418f9bd2eb3e758a4a9221b6105c12c1f432aaaef8af20ab540debd9",
+   "pms_len": 48,
+   "pms_head": "0000",
+   "case_seen": "ver_zero",
+   "msverify_verdict": "DERIVED_BUT_FINISHED_FAILED",
+   "server_key_pms_match": true,
+   "outcome": "alert_before_ccs",
+   "alert": "fatal/handshake_failure"
+  }
+ ]
+}

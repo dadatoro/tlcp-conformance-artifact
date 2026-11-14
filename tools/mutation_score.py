@@ -243,6 +243,7 @@ def main() -> int:
                     help="合并若干分片结果 JSON 后退出（同一 idx 以后出现者为准）")
     ap.add_argument("--gates", nargs="*", default=[], help="合并时并入 mutation_gates.py 的 jsonl 结果")
     ap.add_argument("--only-survivors", default="", help="只重跑某次结果里的存活者")
+    ap.add_argument("--baseline-runs", type=int, default=3, help="基线独立求值次数，取严格多数（2026-11-04）")
     a = ap.parse_args()
 
     if a.merge:
@@ -264,10 +265,28 @@ def main() -> int:
     t0 = time.time()
     tmp = make_copy()
     try:
-        base = run_jobs(tmp, [{"i": -1}])[-1]
-        if "load" in base or "crash" in base:
-            print(f"基线本身不可用：{base}")
+        # 2026-11-04：基线多次表决。lab 上同一输入偶发算出不同结论（修订记录第 15 步）；
+        # 单次基线若恰好出错，要么整片返回 2，要么（静默差异）把整片变异体判成 killed_*。
+        # 每次基线用新的 worker 进程（独立解释器），取严格多数；没有多数就拒绝计算。
+        # 有少数派时最多追加到 baseline_runs+2 次，仍须严格过半（崩溃与加载失败也算在分母里）。
+        votes = [run_jobs(tmp, [{"i": -1}])[-1] for _ in range(max(1, a.baseline_runs))]
+        while True:
+            tally_b = {}
+            for v in votes:
+                tally_b.setdefault(_sig(v), []).append(v)
+            top_sig, top = max(tally_b.items(), key=lambda kv: len(kv[1]))
+            ok = len(top) * 2 > len(votes) and top_sig[0] == "ok"
+            if ok or len(votes) >= max(1, a.baseline_runs) + 2:
+                break
+            votes.append(run_jobs(tmp, [{"i": -1}])[-1])
+        if not ok:
+            print(f"基线 {len(votes)} 次无可用多数：{[_sig(v)[:2] for v in votes]}")
             return 2
+        base = top[0]
+        base_info = {"runs": len(votes), "agree": len(top), "digest": base["digest"], "full": base["full"],
+                     "minority": [list(_sig(v)[:2]) for v in votes if _sig(v) != top_sig]}
+        if base_info["minority"]:
+            print(f"⚠ 基线 {len(votes)} 次中 {len(votes) - len(top)} 次与多数不同：{base_info['minority']}")
         # 基线必须与 ground truth 完全一致，否则"变异体的判定变了"无从谈起。
         # 2026-10-03 前只查 load/crash：副本缺依赖时基线 fn>0 照样被当成有效基线。
         off = {k: v for k, v in base["counts"].items() if k != "tp" and v}
@@ -277,27 +296,86 @@ def main() -> int:
         jobs = [{"i": i, "file": m["file"], "text": m["text"], "orig": origs[m["file"]]}
                 for i, m in enumerate(muts)]
         res = run_jobs(tmp, jobs)
+        # 2026-11-04：复核。偶发异常只会让结果"与基线不同"（被误判为 killed_*），不会让它恰好等于基线，
+        # 所以只复核被杀的：在新 worker 里再算一次，签名相同才采信；不同则继续独立求值，
+        # 直到某个签名得 2 票（崩溃不算票，总计最多 5 次），仍不够记为 unstable（与 crash 一样不进分母）。
+        verdict = {i: _classify(res[i], base) for i in res}
+        recheck = [j for j in jobs if verdict[j["i"]].startswith("killed")]
+        res2 = run_jobs(tmp, recheck) if recheck else {}
+        mism = [j for j in recheck if _sig(res2[j["i"]]) != _sig(res[j["i"]])]
+        # 两次不同者继续追加独立求值，直到某个非崩溃签名得到 2 票；崩溃不算票；总次数上限 5。
+        runs = {j["i"]: [res[j["i"]], res2[j["i"]]] for j in mism}
+        todo = list(mism)
+        for _ in range(3):
+            if not todo:
+                break
+            more = run_jobs(tmp, todo)
+            for j in todo:
+                runs[j["i"]].append(more[j["i"]])
+            todo = [j for j in todo if not _two_votes(runs[j["i"]])]
+        unstable = 0
+        for j in mism:
+            i = j["i"]
+            w = _two_votes(runs[i])
+            if w:
+                res[i] = w
+            else:
+                res[i] = {"i": i, "unstable": True, "runs": [list(_sig(r)[:2]) for r in runs[i]]}
+                unstable += 1
+        base_info.update({"rechecked": len(recheck), "recheck_mismatch": len(mism), "unstable": unstable})
+        if mism:
+            print(f"⚠ 复核 {len(recheck)} 个被杀变异体，{len(mism)} 个两次结果不同（追加求值后仍无 2 票、记 unstable 的 {unstable} 个）")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
     rows, tally = [], {}
     for i, m in enumerate(muts):
         r = res[i]
-        if r.get("crash"):
-            k = "crash"
-        elif "load" in r:
-            k = "killed_load"
-        elif r["digest"] != base["digest"] or r["counts"] != base["counts"]:
-            k = "killed_score"          # K1：基准标注判定变了（verify.py 会红）
-        elif r["full"] != base["full"]:
-            k = "killed_regress"        # K2：只有 regress 全输出比对能发现（verify.py 不会红）
-        else:
-            k = "survived"
+        k = _classify(r, base)
         rows.append({k2: m[k2] for k2 in ("idx", "file", "rule", "op", "desc")} | {"result": k,
-                    "load_error": r.get("load", "")})
+                    "load_error": r.get("load", "")} | ({"runs": r["runs"]} if r.get("unstable") else {}))
     summary = summarize(rows, time.time() - t0, a)
+    summary["baseline"] = base_info
     write_and_print(summary, rows, a.out)
     return 0
+
+
+def _sig(r) -> tuple:
+    """一次求值结果的签名：用于基线表决与复核比对。"""
+    if r.get("crash"):
+        return ("crash", "")
+    if r.get("unstable"):
+        return ("unstable", "")
+    if "load" in r:
+        return ("load", r["load"])
+    return ("ok", r["digest"], r["full"], json.dumps(r["counts"], sort_keys=True))
+
+
+def _two_votes(runs):
+    """返回得到至少 2 票的非崩溃结果（有则唯一取先到者），否则 None。"""
+    c = {}
+    for r in runs:
+        s = _sig(r)
+        if s[0] in ("crash", "unstable"):
+            continue
+        c.setdefault(s, []).append(r)
+        if len(c[s]) >= 2:
+            return c[s][0]
+    return None
+
+
+def _classify(r, base) -> str:
+    if r.get("crash"):
+        return "crash"
+    if r.get("unstable"):
+        return "unstable"
+    if "load" in r:
+        return "killed_load"
+    if r["digest"] != base["digest"] or r["counts"] != base["counts"]:
+        return "killed_score"          # K1：基准标注判定变了（verify.py 会红）
+    if r["full"] != base["full"]:
+        return "killed_regress"        # K2：只有 regress 全输出比对能发现（verify.py 不会红）
+    return "survived"
 
 
 def summarize(rows, elapsed, a=None):
@@ -305,14 +383,14 @@ def summarize(rows, elapsed, a=None):
     for r in rows:
         tally.setdefault(r["op"], {}).setdefault(r["result"], 0)
         tally[r["op"]][r["result"]] += 1
-    n = sum(1 for r in rows if r["result"] != "crash")
+    n = sum(1 for r in rows if r["result"] not in ("crash", "unstable"))
     cnt = lambda k: sum(1 for r in rows if r["result"] == k)
     k1 = cnt("killed_load") + cnt("killed_score") + cnt("killed_gate")
     k2 = k1 + cnt("killed_regress")
     return {"mutants": len(rows), "evaluated": n, "killed": k2,
             "killed_load": cnt("killed_load"), "killed_score": cnt("killed_score"),
             "killed_regress": cnt("killed_regress"), "killed_gate": cnt("killed_gate"),
-            "survived": cnt("survived"), "crash": cnt("crash"),
+            "survived": cnt("survived"), "crash": cnt("crash"), "unstable": cnt("unstable"),
             # 两个得分分开报，绝不合并：
             #   K1 = verify.py 门禁（加载期 + 基准标注）会发现的比例
             #   K2 = 再加上 regress.py 全输出比对（只说"变了"，不说"对不对"）
@@ -346,7 +424,7 @@ def write_and_print(summary, rows, out):
         json.dump({"summary": summary, "survivors": [r for r in rows if r["result"] == "survived"],
                    "all": rows}, f, ensure_ascii=False, indent=2)
     s = summary
-    print(f"变异体 {s['mutants']}（有效 {s['evaluated']}，崩溃 {s['crash']}），用时 {s['elapsed_s']} s")
+    print(f"变异体 {s['mutants']}（有效 {s['evaluated']}，崩溃 {s['crash']}，不稳定 {s.get('unstable', 0)}），用时 {s['elapsed_s']} s")
     print(f"加载期 {s['killed_load']} + 基准判定 {s['killed_score']} + 合成输入门禁 {s.get('killed_gate', 0)}"
           f" + 仅回归比对 {s['killed_regress']}，"
           f"存活 {s['survived']}")
@@ -357,27 +435,46 @@ def write_and_print(summary, rows, out):
 
 
 def merge(paths, out, gates=()) -> int:
-    rows, el = {}, 0.0
+    rows, el, bases, rc = {}, 0.0, {}, 0
+    rech = {"rechecked": 0, "recheck_mismatch": 0, "unstable": 0, "baseline_minority": 0}
     for p in paths:
         d = json.load(open(p, encoding="utf-8"))
         el += d["summary"]["elapsed_s"]
+        b = d["summary"].get("baseline")
+        if b:
+            bases.setdefault((b.get("digest"), b.get("full")), []).append(os.path.basename(p))
+            for k in ("rechecked", "recheck_mismatch", "unstable"):
+                rech[k] += b.get(k, 0)
+            rech["baseline_minority"] += len(b.get("minority", []))
         for r in d["all"]:
             rows[r["idx"]] = r
+    # 2026-11-04：各分片的基线是各自独立求出的，必须完全相同——否则说明某片的基线本身算错了。
+    if len(bases) > 1:
+        print(f"⚠ 各分片基线摘要不一致，合并结果不可用（返回 1）：{ {k[0][:12] + '/' + k[1][:12]: v for k, v in bases.items()} }")
+        rc = 1
+    # 同一 idx 的门禁结果以最后一行为准（mutation_gates.py 复核后会追加带 runs 的终判行）
+    glast = {}
     for gp in gates:
         for line in open(gp, encoding="utf-8"):
-            if not line.strip():
-                continue
-            g = json.loads(line)
-            r = rows.get(g["i"])
-            if r and g["red"] and g["red"] != ["CRASH"] and r["result"] in ("survived", "killed_regress"):
-                r["result"] = "killed_gate"
-                r["gates_red"] = g["red"]
+            if line.strip():
+                g = json.loads(line)
+                glast[g["i"]] = g
+    for i, g in glast.items():
+        r = rows.get(i)
+        if r and g["red"] and g["red"] != ["CRASH"] and r["result"] in ("survived", "killed_regress"):
+            r["result"] = "killed_gate"
+            r["gates_red"] = g["red"]
     expect = len(all_mutants())
     rows = [rows[i] for i in sorted(rows)]
     if len(rows) != expect:
         print(f"⚠ 合并后 {len(rows)} 个，全集应为 {expect} 个——有分片缺失")
-    write_and_print(summarize(rows, el), rows, out)
-    return 0 if len(rows) == expect else 1
+        rc = 1
+    s = summarize(rows, el)
+    s["baseline"] = {"shards_agree": len(bases) == 1, "digest": next(iter(bases))[0] if len(bases) == 1 else None,
+                     "full": next(iter(bases))[1] if len(bases) == 1 else None,
+                     "shards_with_baseline": sum(len(v) for v in bases.values()), **rech}
+    write_and_print(s, rows, out)
+    return rc
 
 
 if __name__ == "__main__":

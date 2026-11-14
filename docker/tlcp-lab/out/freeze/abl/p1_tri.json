@@ -1,0 +1,423 @@
+{
+  "_baseline": {
+    "sessions": 104,
+    "tp": 121,
+    "fn": 0,
+    "extra": 0,
+    "recall": 1.0,
+    "global_detected": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ]
+  },
+  "A3_trivalent": {
+    "sessions_total": 104,
+    "clean_with_trivalent": 0,
+    "false_clean_if_binary": 27,
+    "of_which_cert_group": 5,
+    "sessions": [
+      {
+        "session": "b01_baseline_tls13",
+        "scopes": [
+          "C-group",
+          "peer-point-validation"
+        ],
+        "reasons": [
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行",
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "b02_baseline_tls12",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b18_rng_reuse_a",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b19_rng_reuse_b",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b20_shared_cert_host1",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b21_shared_cert_host2",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b22_identity_cert_a",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b23_identity_cert_b",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b25_cert_ku_correct",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "b38_x25519_keyshare_bad_group",
+        "scopes": [
+          "C-group",
+          "G-group",
+          "peer-point-validation"
+        ],
+        "reasons": [
+          "密钥交换公钥所声称的 NamedGroup 已登记参数，但点无法解码（长度或编码",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行",
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "b40_x25519_keyshare_as_x448",
+        "scopes": [
+          "C-group",
+          "G-group",
+          "peer-point-validation"
+        ],
+        "reasons": [
+          "x25519/x448 密钥交换公钥长度与 RFC 7748 规定不符，未做低阶",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行",
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "gm01_t850p2_ecc_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm02_gotlcp_ecdhe_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "peer-point-validation",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm03_t850p2_ecc_cbc",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm12_rfc8998_sm4gcm",
+        "scopes": [
+          "C-group",
+          "peer-point-validation"
+        ],
+        "reasons": [
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行",
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "gm19_t840_ecc_cbc",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm20_t840_ecc_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm23_rfc8998_sm4ccm",
+        "scopes": [
+          "C-group",
+          "peer-point-validation"
+        ],
+        "reasons": [
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行",
+          "证书链不可观测（TLS 1.3 握手加密，或未发送 Certificate）"
+        ]
+      },
+      {
+        "session": "gm31_gotlcp_ecc_gcm",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm32_gotlcp_ecc_cbc",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "kx-group",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "无法从 ServerKeyExchange 判定密钥交换群",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gm36_point_unrecognized_ske",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "peer-point-validation",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "密钥交换消息中 ECPoint 所声称的命名曲线不在已核对参数的曲线表内，无法代",
+          "密钥交换消息中 ECPoint 的点编码无法识别（首字节与长度不匹配 X9.62",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gs01_tlcp_cert_baseline",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gs06_spki_algorithm_oid",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "pms-check",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 cl",
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "gs10_profile_gate_load_bearing",
+        "scopes": [
+          "G-group",
+          "cert-crypto",
+          "name-binding",
+          "revocation",
+          "spki-encoding"
+        ],
+        "reasons": [
+          "SubjectPublicKeyInfo 的 algorithm 位在 GM/T",
+          "TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请",
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 ",
+          "被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘"
+        ]
+      },
+      {
+        "session": "p01_pki_chain_ok",
+        "scopes": [
+          "peer-point-validation"
+        ],
+        "reasons": [
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      },
+      {
+        "session": "p10_pki_crl_stale",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行",
+          "给出吊销结论的 CRL 或 OCSP 响应已过有效期（nextUpdate 早于"
+        ]
+      },
+      {
+        "session": "p11_pki_crl_forged",
+        "scopes": [
+          "peer-point-validation",
+          "revocation"
+        ],
+        "reasons": [
+          "吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL",
+          "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行"
+        ]
+      }
+    ]
+  }
+}

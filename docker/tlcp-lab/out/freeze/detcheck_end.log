@@ -1,0 +1,45 @@
+工作目录 /work/freeze/cib | 结果文件 /out/freeze/detcheck_end
+== 默认分配器 x10
+     8  DIGEST 974 4ee542818786e6cc INPUT 64e13518a68abafa
+     2  CRASH rc=-11
+  崩溃 rc=-11: (无 stderr)
+  崩溃 rc=-11: (无 stderr)
+== PYTHONMALLOC=malloc x10
+     8  DIGEST 974 4ee542818786e6cc INPUT 64e13518a68abafa
+     1  DIGEST 958 7903efa5c9237725 INPUT 64e13518a68abafa
+     1  DIGEST 960 5ffd71badacd16c2 INPUT 64e13518a68abafa
+  -- 差异 DIGEST 958 7903efa5c9237725 INPUT 64e13518a68abafa
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'C14', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G03', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G12', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G19', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G20', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G21', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G23', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G24', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'confirmed', 'G25', 'None', 'None')
+     多数派有：('gm21_t840_ecdhe_cbc', 'findings', 'G11', 'cke_layout', 'bare')
+     多数派有：('gm21_t840_ecdhe_cbc', 'u', 'G-group', '被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内')
+     多数派有：('gm21_t840_ecdhe_cbc', 'u', 'cert-crypto', '未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定')
+     多数派有：('gm21_t840_ecdhe_cbc', 'u', 'name-binding', 'TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行')
+     多数派有：('gm21_t840_ecdhe_cbc', 'u', 'peer-point-validation', '本方法不判定对端是否对收到的 ECPoint 执行了合法性校验：该校验发生在对端本地，握手字节中不存在可证实或证伪它的证据。此处给出的是我们观测到的点本身是否合法（G20/G21），两者不可互相推断')
+     多数派有：('gm21_t840_ecdhe_cbc', 'u', 'revocation', '吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立')
+     少数派有：('gm21_t840_ecdhe_cbc', 'u', 'all', "分析失败，本样本未得出任何结论：AttributeError: 'tuple' object has no attribute 'add'")
+  -- 差异 DIGEST 960 5ffd71badacd16c2 INPUT 64e13518a68abafa
+     多数派有：('gm01_t850p2_ecc_gcm', 'confirmed', 'C14', 'None', 'None')
+     多数派有：('gm01_t850p2_ecc_gcm', 'confirmed', 'G03', 'None', 'None')
+     多数派有：('gm01_t850p2_ecc_gcm', 'confirmed', 'G21', 'None', 'None')
+     多数派有：('gm01_t850p2_ecc_gcm', 'confirmed', 'G23', 'None', 'None')
+     多数派有：('gm01_t850p2_ecc_gcm', 'confirmed', 'G25', 'None', 'None')
+     多数派有：('gm01_t850p2_ecc_gcm', 'confirmed', 'G26', 'None', 'None')
+     多数派有：('gm01_t850p2_ecc_gcm', 'confirmed', 'G27', 'None', 'None')
+     多数派有：('gm01_t850p2_ecc_gcm', 'u', 'G-group', '被动分析不重算 TLCP 握手的密钥派生、Finished 与记录保护（需握手秘密），本分析器只做结构检查与证书属性检查；派生链核验属参与式判据 I，由独立工具 tools/msverify 以检查方自持的客户端秘密完成，不在本报告内')
+     多数派有：('gm01_t850p2_ecc_gcm', 'u', 'cert-crypto', '未对 SM2 证书做签名验算：SM2 验签需要签名者标识 ID（无特殊约定时为 GB/T 35276-2017 第 10 章的默认值 1234567812345678），证书签名实际所用标识取决于签发 CA，无法仅凭流量确定')
+     多数派有：('gm01_t850p2_ecc_gcm', 'u', 'kx-group', '无法从 ServerKeyExchange 判定密钥交换群')
+     多数派有：('gm01_t850p2_ecc_gcm', 'u', 'name-binding', 'TLCP(GB/T 38636-2020) 握手不携带 SNI，观测不到客户端请求的服务身份，证书名称绑定类检查无法进行')
+     多数派有：('gm01_t850p2_ecc_gcm', 'u', 'pms-check', 'GB/T 38636-2020 6.4.5.8 要求服务端校验预主密钥中的 client_version；该检查需解密预主密钥（T2），T0 观测不可判定')
+     多数派有：('gm01_t850p2_ecc_gcm', 'u', 'revocation', '吊销状态不可判定：证书无 CRL 分发点 / OCSP 地址且未提供本地 CRL，或吊销源不可达、响应未通过验签，或路径未成立')
+     多数派有：('gm01_t850p2_ecc_gcm', 'u', 'spki-encoding', 'SubjectPublicKeyInfo 的 algorithm 位在 GM/T 0015 下二义：2023 版规范性附录并列 id-ecPublicKey(1.2.840.10045.2.1) 与 SM2(1.2.156.10197.1.301) 两个合法取值，2012 版正文则是未替换的占位符且两个附录互相矛盾。编码形式已作为事实记录，但不
+     多数派有：('gm01_t850p2_ecc_gcm', 'weaknesses', 'G15', '0xE053', 'ECC_SM4_GCM_SM3')
+     少数派有：('gm01_t850p2_ecc_gcm', 'u', 'all', "分析失败，本样本未得出任何结论：TypeError: 'Engine' object is not subscriptable")
+结论摘要 3 种，输入摘要 1 种

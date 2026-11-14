@@ -1,0 +1,28 @@
+{
+  "pcap": "normal.pcap",
+  "n": 2000,
+  "skipped": 0,
+  "classes": {
+    "invalid": 1622,
+    "lenonly": 363,
+    "full": 15
+  },
+  "resp_by_class": {
+    "invalid": {
+      "alert:fatal/bad_record_mac": 1622
+    },
+    "lenonly": {
+      "alert:fatal/bad_record_mac": 363
+    },
+    "full": {
+      "alert:fatal/bad_record_mac": 15
+    }
+  },
+  "full_L": {
+    "0": 15
+  },
+  "ptlen": {
+    "48": 2000
+  },
+  "mac_ok": {}
+}

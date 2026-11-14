@@ -1,0 +1,55 @@
+[
+ {
+  "steps": [
+   {
+    "id": "S0",
+    "title": "握手概况",
+    "status": "INFO",
+    "values": {
+     "cipher_suite": "0xE013 ECC_SM4_CBC_SM3",
+     "client_random": "6aec3e23d7798a386b2c7e3f6c37c61fe651779702efca5e0cdfab399711abd7",
+     "server_random": "6aec3e233d4bcd9e4ab7df8479e32a21fa577aab3e255d5a8558fbb466256069",
+     "ClientHello.client_version": "0101",
+     "server_cert_count": 3,
+     "client_msgs": [
+      "ClientHello",
+      "ClientKeyExchange"
+     ],
+     "server_msgs": [
+      "ServerHello",
+      "Certificate",
+      "ServerKeyExchange",
+      "ServerHelloDone"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "S1",
+    "title": "私钥与证书链匹配（TLCP：第 0 张签名证书、第 1 张加密证书）",
+    "status": "FAIL",
+    "values": {
+     "keys": [
+      {
+       "key": "senc.key",
+       "matches_cert_index": null
+      }
+     ]
+    },
+    "note": "没有私钥与加密证书（链中第 1 张）的公钥匹配"
+   }
+  ],
+  "verdict": "DERIVATION_FAILED",
+  "client_random": "6aec3e23d7798a386b2c7e3f6c37c61fe651779702efca5e0cdfab399711abd7",
+  "suite": "ECC_SM4_CBC_SM3",
+  "finished": {},
+  "derivations": [],
+  "meta": {
+   "client_ip": "172.28.0.19",
+   "client_port": 50296,
+   "server_ip": "172.28.0.18",
+   "server_port": 15691,
+   "first_frame": 1
+  }
+ }
+]

@@ -7,7 +7,7 @@
 
 * 上电自检（本模块 power_on_self_test，秒级，每次出报告前强制执行，不可关闭；手动触发同此）：
     1. 判据库可加载：本体、规则、条款库经加载期门禁（元数、类型、分层、条款溯源）；
-    2. 已知答案测试：SM3 国标向量、SM2 曲线方程判定、推理引擎的分层否定与三值语义；
+    2. 已知答案测试：SM3 国标向量、SM2 曲线方程判定、推理引擎的分层否定与三值语义、小标量私钥判定（2026-11-04）；
     2′. 全量规则自检（2026-10-03）：全部规则在全部基准会话上逐条比对期望结论，并核对每条
        规则都有阳性样本或登记了运行时构造方式；
     3. 判据库指纹、基准指纹与自检凭证一致：凭证由 tools/verify.py 全量门禁通过后写出，
@@ -61,6 +61,7 @@ class SelfTestFailure(RuntimeError):
 CODE_GLOBS = (
     "cryptoimpl/**/*.py", "run_demo.py",
     "tools/msverify/*.py",                                   # 判据 I
+    "tools/pms_probe/*.py", "tools/pms_probe/*.go",          # 判据 I：畸形 PMS 探针（2026-11-02）
     "tools/padding_oracle/*.py", "tools/padding_oracle/craft/*.py",
     "tools/padding_oracle/craft/*.go",                       # 判据 II
     "tools/c1_probe/*.py", "tools/c1_probe/*.go",            # 判据 III
@@ -135,6 +136,13 @@ def _kat_sm3() -> str | None:
 def _kat_curve() -> str | None:
     from cryptoimpl import eccurve as EC
     bad = EC.self_test()
+    return "；".join(bad) if bad else None
+
+
+def _kat_weakscalar() -> str | None:
+    """小标量私钥判定（G30/G31，2026-11-04）：已知小私钥（含 n−5）必须求出原值，随机私钥必须判区间外。"""
+    from cryptoimpl import weakscalar as WS
+    bad = WS.self_test()
     return "；".join(bad) if bad else None
 
 
@@ -291,6 +299,7 @@ def power_on_self_test(allow_uncalibrated: bool = False, full: bool = True) -> d
     run("KAT：SM3（GB/T 32905 附录 A）", _kat_sm3)
     run("KAT：曲线方程判定（基点/翻位/越界/压缩点）", _kat_curve)
     run("KAT：推理引擎分层否定", _kat_engine)
+    run("KAT：小标量私钥判定（SM2/P-256/P-384）", _kat_weakscalar)
     full_stats = {}
 
     def _full():

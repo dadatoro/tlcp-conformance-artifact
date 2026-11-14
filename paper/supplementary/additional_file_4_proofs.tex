@@ -83,9 +83,13 @@ the stated assumption. $\square$
 implementation may be a deterministic function of public inputs and thus related to $ms^*$; standard PRF security definitions do not cover
 such related-key cases. Modelling HMAC-SM3 as a random oracle is itself a heuristic.
 
-The four boundaries that narrow this conclusion in practice---output agreement does not imply step agreement; ``standard value'' means the
-inspector's formalization; the client Finished provides no evidence about the target server; and the scope of a single session---are stated
-after the proposition in Section~8.1 of the main text.
+Four boundaries narrow this conclusion in practice (summarized after the proposition in Section~8.1 of the main text).
+\emph{Output agreement is not step agreement}: (b) concerns what the target knew, not the steps it executed, and leakage of the inspector's secrets
+(e.g., through its key log) voids (b) but not (a). \emph{``Standard value'' means our formalization}: if inspector and target misread a clause identically
+(key-block lengths, the ECDHE initiator role, the default SM2 identifier), closure still passes, and the standard gives no PRF example to calibrate against.
+\emph{The client Finished is evidence about the inspector only}: closure does not show that the server processed it, since a server holding $ms^*$ can
+compute the expected value itself; testing that would require sending a wrong client Finished, which we do not do. \emph{Scope}: one session, the
+negotiated suite and the verified Finished records; not resumption, other suites or the handling of malformed inputs.
 
 \section*{Proposition 2: Order-Two Probe}
 
@@ -147,7 +151,7 @@ The construction and predicted shared points are computed by independent stdlib-
 
 The detection is conditional. \texttt{order2e} relies on the implementation encoding the point at infinity as an empty string, which
 GB/T 32918.4 does not specify; an implementation using complete formulas involving $b$ is not computing on $E'$.
-The main text reports that gmsm, the cryptographic base of GoTLCP, collapses the product to the point at infinity for every $d > 1$,
+We observed that gmsm, the cryptographic base of GoTLCP, collapses the product to the point at infinity for every $d > 1$,
 so on gmsm \texttt{order2e} is effective regardless of parity; this is a gmsm phenomenon whose mechanism was not investigated, not a general
 property of order-two points, and other non-checking libraries may fail under both predictions.
 
@@ -167,7 +171,7 @@ In random probing, let each trial replace the ciphertext after the IV with fresh
 and let the receiver read the padding length from the last plaintext byte (the TLS field order; see Section~10.2 of the main text, item (iii)).
 Then the last plaintext block is exactly uniform in each trial (it is a block-cipher inverse of a uniform block, XORed with a fixed or uniform block),
 and trials are independent; a trial yields valid padding with probability $p \geq 2^{-8}$ (last byte zero suffices), so $N$ trials all miss with probability at most $(1 - 2^{-8})^N$.
-Obtaining a sample for the distinguishability verdict with probability $\geq 1 - \delta$ needs $N \geq \ln \delta / \ln(1 - 2^{-8})$, i.e., $N \geq 1177$ for $\delta = 0.01$.
+A sample for the distinguishability verdict is obtained with probability $\geq 1 - \delta$ whenever $N \geq \ln \delta / \ln(1 - 2^{-8})$, e.g., $N \geq 1177$ for $\delta = 0.01$ (sufficient, from the lower bound on $p$).
 If the distribution of the last byte is only within statistical distance $\varepsilon$ of uniform per trial, the bound becomes $p \geq 2^{-8} - \varepsilon$. With no valid-padding sample the second
 level returns \emph{undecidable}, never negative; the 100-trial batch of Section~9.3 of the main text illustrates that branch and is not a detection-rate comparison.
 
@@ -201,7 +205,7 @@ Only the last byte matters for $L = 0$, so the bound needs uniformity of that by
 distance $\varepsilon$ of uniform per trial, $\Pr[\text{last byte} = \texttt{00}] \ge 2^{-8} - \varepsilon$, hence $p \ge 2^{-8} - \varepsilon$.
 
 \textbf{Probability of no valid sample.} Since trials are independent, all $N$ miss with probability $(1-p)^N \le (1-2^{-8})^N$.
-Requiring $(1 - 2^{-8})^N \le \delta$ and dividing by $\ln(1 - 2^{-8}) < 0$ gives $N \ge \ln \delta / \ln(1 - 2^{-8})$.
+Requiring the upper bound $(1 - 2^{-8})^N \le \delta$ (sufficient for $(1-p)^N \le \delta$) and dividing by $\ln(1 - 2^{-8}) < 0$ gives $N \ge \ln \delta / \ln(1 - 2^{-8})$.
 For $\delta = 0.01$ this is $N \ge 1176.6$, i.e., $N \ge 1177$; indeed $(1 - 2^{-8})^{1177} \approx 0.00999$.
 For comparison, $(1 - 2^{-8})^{100} \approx 0.68$ and $(1 - 2^{-8})^{2000} \approx 4.0 \times 10^{-4}$.
 
@@ -234,8 +238,8 @@ which does not rely on random valid-padding samples.
 \begin{itemize}
 \item Proposition~2: since $E$ contains no point $(x_0,0)$, a completed handshake with $C_1 = (x_0,0)$ proves B1 was skipped, without any premise on $E'$;
   the converse needs a positive control.
-\item Proposition~3: with fresh uniform ciphertext after the IV and the padding length read from the last byte, random probing needs
-  $N \ge 1177$ trials for a valid-padding sample with probability $0.99$ ($p \ge 2^{-8} - \varepsilon$ if only $\varepsilon$-close to uniform); without one, Level~2 is undecidable.
+\item Proposition~3: with fresh uniform ciphertext after the IV and the padding length read from the last byte, random probing obtains a valid-padding sample with probability $\ge 0.99$ once
+  $N \ge 1177$ (sufficient) ($p \ge 2^{-8} - \varepsilon$ if only $\varepsilon$-close to uniform); without one, Level~2 is undecidable.
 \end{itemize}
 
 \end{document}

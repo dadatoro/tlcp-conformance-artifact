@@ -1,0 +1,133 @@
+[
+ {
+  "tag": "ossl_tls13_aes128gcm_x25519",
+  "port": 15901,
+  "server": "OpenSSL 3.0.2",
+  "client": "OpenSSL s_client",
+  "client_secrets": "client_keylog.txt",
+  "server_key": "server.key",
+  "server_args": [
+   "-tls1_3",
+   "-ciphersuites",
+   "TLS_AES_128_GCM_SHA256",
+   "-groups",
+   "X25519"
+  ],
+  "cert": "rsa",
+  "bytes_c2s": 353,
+  "bytes_s2c": 6281,
+  "mode": "lab_local_openssl"
+ },
+ {
+  "tag": "ossl_tls13_aes256gcm_p256",
+  "port": 15903,
+  "server": "OpenSSL 3.0.2",
+  "client": "OpenSSL s_client",
+  "client_secrets": "client_keylog.txt",
+  "server_key": "server.key",
+  "server_args": [
+   "-tls1_3",
+   "-ciphersuites",
+   "TLS_AES_256_GCM_SHA384",
+   "-groups",
+   "P-256"
+  ],
+  "cert": "rsa",
+  "bytes_c2s": 627,
+  "bytes_s2c": 6484,
+  "mode": "lab_local_openssl"
+ },
+ {
+  "tag": "ossl_tls13_chacha_x25519",
+  "port": 15905,
+  "server": "OpenSSL 3.0.2",
+  "client": "OpenSSL s_client",
+  "client_secrets": "client_keylog.txt",
+  "server_key": "server.key",
+  "server_args": [
+   "-tls1_3",
+   "-ciphersuites",
+   "TLS_CHACHA20_POLY1305_SHA256",
+   "-groups",
+   "X25519"
+  ],
+  "cert": "ec",
+  "bytes_c2s": 353,
+  "bytes_s2c": 5721,
+  "mode": "lab_local_openssl"
+ },
+ {
+  "tag": "ossl_tls12_ecdhe_rsa_gcm256",
+  "port": 15907,
+  "server": "OpenSSL 3.0.2",
+  "client": "OpenSSL s_client",
+  "client_secrets": "client_keylog.txt",
+  "server_key": "server.key",
+  "server_args": [
+   "-tls1_2",
+   "-cipher",
+   "ECDHE-RSA-AES256-GCM-SHA384",
+   "-groups",
+   "P-256"
+  ],
+  "cert": "rsa",
+  "bytes_c2s": 392,
+  "bytes_s2c": 3897,
+  "mode": "lab_local_openssl"
+ },
+ {
+  "tag": "ossl_tls12_ecdhe_rsa_cbc128",
+  "port": 15909,
+  "server": "OpenSSL 3.0.2",
+  "client": "OpenSSL s_client",
+  "client_secrets": "client_keylog.txt",
+  "server_key": "server.key",
+  "server_args": [
+   "-tls1_2",
+   "-cipher",
+   "ECDHE-RSA-AES128-SHA256",
+   "-groups",
+   "X25519"
+  ],
+  "cert": "rsa",
+  "bytes_c2s": 475,
+  "bytes_s2c": 3956,
+  "mode": "lab_local_openssl"
+ },
+ {
+  "tag": "ossl_tls12_ecdhe_ecdsa_gcm128",
+  "port": 15911,
+  "server": "OpenSSL 3.0.2",
+  "client": "OpenSSL s_client",
+  "client_secrets": "client_keylog.txt",
+  "server_key": "server.key",
+  "server_args": [
+   "-tls1_2",
+   "-cipher",
+   "ECDHE-ECDSA-AES128-GCM-SHA256",
+   "-groups",
+   "P-256"
+  ],
+  "cert": "ec",
+  "bytes_c2s": 392,
+  "bytes_s2c": 3329,
+  "mode": "lab_local_openssl"
+ },
+ {
+  "tag": "ossl_tls12_rsa_cbc128_sha",
+  "port": 15913,
+  "server": "OpenSSL 3.0.2",
+  "client": "OpenSSL s_client",
+  "client_secrets": "client_keylog.txt",
+  "server_key": "server.key",
+  "server_args": [
+   "-tls1_2",
+   "-cipher",
+   "AES128-SHA"
+  ],
+  "cert": "rsa",
+  "bytes_c2s": 664,
+  "bytes_s2c": 3575,
+  "mode": "lab_local_openssl"
+ }
+]

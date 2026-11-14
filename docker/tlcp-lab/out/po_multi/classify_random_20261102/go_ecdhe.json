@@ -1,0 +1,28 @@
+{
+  "pcap": "go_ecdhe.pcap",
+  "n": 2000,
+  "skipped": 0,
+  "classes": {
+    "lenonly": 386,
+    "invalid": 1609,
+    "full": 5
+  },
+  "resp_by_class": {
+    "lenonly": {
+      "alert:fatal/bad_record_mac": 386
+    },
+    "invalid": {
+      "alert:fatal/bad_record_mac": 1609
+    },
+    "full": {
+      "alert:fatal/bad_record_mac": 5
+    }
+  },
+  "full_L": {
+    "0": 5
+  },
+  "ptlen": {
+    "48": 2000
+  },
+  "mac_ok": {}
+}

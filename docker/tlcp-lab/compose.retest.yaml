@@ -1,0 +1,38 @@
+# 补测叠加文件（2026-11-05）：GmSSL 3.2.0、Tongsuo 8.5.0。只在补测时与 compose.yaml 叠加使用：
+#   docker compose -f compose.yaml -f compose.retest.yaml up -d
+# 做三件事，其余服务与 compose.yaml 完全相同：
+#   1 ts850-ecc 换成 tongsuo:8.5.0 镜像（主机名、端口不变，harness 各脚本无需改动）
+#   2 gmssl-ecc 换成 gmssl:3.2.0 镜像，PKI 写独立卷 pki-gmssl320（3.1.1 的 PKI 卷 pki-gmssl 不碰）
+#   3 harness 的 /out 改挂 ./out_retest_20261105——冻结结果所在的 ./out 在补测期间不会被写
+# 补测结束后用不带 -f compose.retest.yaml 的 `docker compose up -d` 回到冻结配置。
+services:
+  pki-gmssl320-init:
+    image: tlcp-lab/gmssl:3.1.1
+    entrypoint: ["/bin/sh", "/retest/gmssl_pki_v311.sh"]
+    network_mode: "none"
+    environment: {GMSSL_PKI: "${GMSSL_PKI:-v311}"}
+    volumes:
+      - pki-gmssl320:/pki-gmssl
+      - ./retest_20261105:/retest:ro
+
+  ts850-ecc:
+    image: tlcp-lab/tongsuo:8.5.0
+
+  gmssl-ecc:
+    image: tlcp-lab/gmssl:3.2.0
+    entrypoint: ["/bin/sh", "/retest/gmssl320_entrypoint.sh"]
+    environment: {PORT: "15691", GMSSL_PKI: "${GMSSL_PKI:-v311}"}
+    depends_on:
+      pki-init: {condition: service_completed_successfully}
+      pki-gmssl320-init: {condition: service_completed_successfully}
+    volumes:
+      - pki-gmssl320:/pki-gmssl
+      - ./retest_20261105:/retest:ro
+
+  harness:
+    volumes:
+      - ./out_retest_20261105:/out
+      - pki-gmssl320:/pki-gmssl:ro
+
+volumes:
+  pki-gmssl320: {}

@@ -121,7 +121,11 @@ def cve57826():
     raw = os.path.join(C, "samples/_raw_cve57826")
     der = lambda n: x509.load_pem_x509_certificate(
         open(os.path.join(raw, n + ".crt"), "rb").read()).public_bytes(Encoding.DER)
-    now = dt.datetime.now(dt.timezone.utc)
+    # The CVE-2026-57826 control chains were issued with short validity; evaluating them "now" after they expire adds
+    # "expired" problems that are not part of the experiment. CRYPTOIMPL_EVAL_AT (ISO 8601) pins the evaluation time;
+    # the paper uses the time of the original evaluation, 2026-10-17T15:17:23+00:00. (added 2026-11-14)
+    at = os.environ.get("CRYPTOIMPL_EVAL_AT")
+    now = dt.datetime.fromisoformat(at) if at else dt.datetime.now(dt.timezone.utc)
     res = {"evaluated_at": now.isoformat(timespec="seconds"),
            "source": "samples/_raw_cve57826/*.crt via cryptoimpl.pki.pathval.validate"}
     for chain, leaf, inter in (("v1inter", "leaf", "inter"), ("v3inter", "leaf3", "inter3")):

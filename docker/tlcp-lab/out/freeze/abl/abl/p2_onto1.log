@@ -1,0 +1,20 @@
+[A2 本体门禁] ['profile_family', 'suite', 'ext_list_incomplete', 'downgrade_sentinel', 'cert_ca_flag', 'trust_anchors_configured']
+  profile_family               rename  门禁开=blocked          门禁关=caught_by_labels
+  profile_family               arity   门禁开=blocked          门禁关=caught_by_labels
+  profile_family               domain  门禁开=blocked          门禁关=caught_by_labels
+  suite                        rename  门禁开=blocked          门禁关=caught_by_labels
+  suite                        arity   门禁开=blocked          门禁关=caught_by_labels
+  suite                        domain  门禁开=blocked          门禁关=caught_by_labels
+  ext_list_incomplete          rename  门禁开=no_effect        门禁关=no_effect
+  ext_list_incomplete          arity   门禁开=no_effect        门禁关=no_effect
+  ext_list_incomplete          domain  门禁开=no_effect        门禁关=no_effect
+  downgrade_sentinel           rename  门禁开=blocked          门禁关=caught_by_labels
+  downgrade_sentinel           arity   门禁开=blocked          门禁关=caught_by_labels
+  downgrade_sentinel           domain  门禁开=silent           门禁关=silent
+  cert_ca_flag                 rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_ca_flag                 arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_ca_flag                 domain  门禁开=blocked          门禁关=caught_by_labels
+  trust_anchors_configured     rename  门禁开=blocked          门禁关=caught_by_labels
+  trust_anchors_configured     arity   门禁开=blocked          门禁关=caught_by_labels
+  trust_anchors_configured     domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p2_onto1.json

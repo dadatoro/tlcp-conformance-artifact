@@ -1,0 +1,5 @@
+﻿            X509v3 Basic Constraints: critical
+                CA:FALSE
+  318:d=5  hl=2 l=   3 prim: OBJECT            :X509v3 Basic Constraints
+  323:d=5  hl=2 l=   1 prim: BOOLEAN           :255
+  326:d=5  hl=2 l=   2 prim: OCTET STRING      [HEX DUMP]:3000

@@ -1,0 +1,20 @@
+[A2 本体门禁] ['cert', 'negotiated_version', 'cert_time_status', 'negotiated_group', 'cert_eku', 'session_ticket_key']
+  cert                         rename  门禁开=blocked          门禁关=caught_by_labels
+  cert                         arity   门禁开=blocked          门禁关=caught_by_labels
+  cert                         domain  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_version           domain  门禁开=blocked          门禁关=blocked
+  cert_time_status             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_time_status             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_time_status             domain  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_group             domain  门禁开=blocked          门禁关=blocked
+  cert_eku                     rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_eku                     arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_eku                     domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  session_ticket_key           rename  门禁开=blocked          门禁关=caught_by_labels
+  session_ticket_key           arity   门禁开=blocked          门禁关=caught_by_labels
+  session_ticket_key           domain  门禁开=silent           门禁关=silent
+→ out/abl/p1_onto2.json

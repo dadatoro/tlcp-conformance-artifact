@@ -22,14 +22,14 @@
 \section*{Scope and provenance}
 
 This additional file expands Section~8.2 (the checker's safeguards) and RQ3 (Section~9.4) of the main text. It adds no new
-experiment: every figure is read from the frozen artifacts of the 2026-10-17 freeze (criteria fingerprint
-\f{7bdab1b6cadd0bbd...}, 
-benchmark fingerprint \f{00c722dad38be58b...}, 
-code fingerprint \f{85ae1ca23c0d20aa...}, 
-247 gates passed, 0 failed, credential issued 2026-10-17T15:13:37+0000 by \f{tools/verify.py} on host
+experiment: every figure is read from the frozen artifacts of the 2026-11-05 freeze (criteria fingerprint
+\f{b0dc4f593b863a77...}, 
+benchmark fingerprint \f{ef2364a653bc168e...}, 
+code fingerprint \f{178ddf781e342e43...}, 
+252 gates passed, 0 failed, credential issued 2026-11-05T01:53:17+0000 by \f{tools/verify.py} on host
 \f{harness}, Python 3.14.8). 
-Criteria and benchmark fingerprints and all verdict, mutation and ablation numbers are those of the 2026-10-06
-freeze; that freeze differs only in its gate count (236) and timing figures (\S\ref{sec:e-aborted}).
+The submitted version reported the 2026-10-17 freeze (criteria \f{7bdab1b6...}); the revision added rules, samples and
+safeguards, and the freezes in between are listed in \S\ref{sec:e-aborted}.
 Where a number comes from a non-frozen file we say so. ``Section~N of the main text'' refers to the manuscript, an unqualified ``\S N'' to this file. File names are relative to the artifact root
 \f{cryptoimpl-demo/}.
 
@@ -102,8 +102,8 @@ cross-checked by closure among implementations.
 \emph{Mechanism.} \f{tools/formal/z3_rules.py} (exclusivity), \f{tools/formal/z3_complete.py} (completeness,
 with a hand-maintained coverage table \f{COVER}) and \f{tools/formal/fd_assumptions.py} (the functional
 dependencies \f{FDS}); 150, 125 and 46 lines respectively (measured with \f{wc -l}).
-Exclusivity is proven for 15 rules, 8 without premises and 7 under a functional dependency; completeness for
-10 rules. 
+Exclusivity is proven for 17 rules, 10 without premises and 7 under a functional dependency; completeness for
+12 rules (solver run of 2026-11-04, \f{tools/formal/run_all.py}; AF1). 
 The dependencies are checked on all benchmark facts by gate T28, including a self-mutation (``inject a
 \f{cke_layout} fact violating the premise, must be detected'') and the inclusion dependency
 \f{cert_sig_oracle} $\subseteq$ \f{cert}. 
@@ -120,11 +120,11 @@ clause was masked by the fact that verification had been attempted), fixed by a 
 \emph{Mechanism.} The rule set is evaluated by the project's own evaluator (\f{cryptoimpl/datalog.py}) and by
 Soufflé 2.5 (binary digest recorded in \f{env.txt}); 
 \f{tools/export_souffle.py --compare} diffs six output relations tuple by tuple. On the frozen benchmark all six
-agree: finding 138, undetermined 390, not\_applicable 1, global\_finding 41, confirmed 325, weakness 30.
-These are the compared tuple sets, which differ from the benchmark table of the main text (Table~5: 302 undecidable,
-12 cross-session) in two ways: the compared undetermined set also contains the 88 resident capability statements
-(\f{constant_limits}), $302 + 88 = 390$; and cross-session findings are compared as the 41 unaggregated raw tuples, which
-the report aggregates by rule and key into 12.
+agree: finding 154, undetermined 478, not\_applicable 1, global\_finding 43, confirmed 386, weakness 34.
+These are the compared tuple sets, which differ from the benchmark table of the main text (Table~5: 386 undecidable,
+14 cross-session) in two ways: the compared undetermined set also contains the 92 resident capability statements
+(\f{constant_limits}), $386 + 92 = 478$; and cross-session findings are compared as the 43 unaggregated raw tuples, which
+the report aggregates by rule and key into 14.
 The comparison runs as a step of \f{harness/freeze_pipeline.sh} and its result is recorded with a freshness
 flag by \f{tools/freeze_numbers.py}; besides T11 (Soufflé export self-consistency), gate T31 of
 \f{tools/verify.py} reads the comparison result.
@@ -197,7 +197,10 @@ every report and also on demand (\f{--selftest}).
 \item \emph{KAT engine}: a three-rule program (\f{seen}, \f{ok}, \f{bad :- sess, !seen}) on two sessions must
   give \texttt{ok} $=\{$s1$\}$ and \texttt{bad} $=\{$s2$\}$: forward derivation, stratified negation, and ``negation must not read
   missing evidence as safe''. 
-\item \emph{Full rule self-test}: all rules on all benchmark sessions (64 rules $\times$ 96 sessions, 63 with
+\item \emph{KAT small-scalar keys} (since 2026-11-04): \f{weakscalar.self_test()} on SM2, P-256 and P-384; the private keys
+  1, 237, $2^{20}+3$, $n-5$ and $n-(2^{20}+7)$ must be recovered with their sign, and a random key $\ge 2^{30}$ must be reported
+  outside the search range. 
+\item \emph{Full rule self-test}: all rules on all benchmark sessions (68 rules $\times$ 104 sessions, 67 with
   a resident positive sample); fails on any miss, extra alarm, violated expected-absent, missing or extra
   confirmed/weak verdict, missed or extra cross-session verdict, or a rule with neither a resident positive nor
   an entry in \f{NO_RESIDENT_POSITIVE} (only G22, constructed at run time by T21).
@@ -214,14 +217,14 @@ power-on self-test; this is the division stated in Section~8.2 of the main text.
 
 \subsection{Error state}
 
-Items 1--5 are hard failures; item 6 alone may be bypassed with \f{--allow-uncalibrated}, and the report is
+Items 1--6 are hard failures; item 7 alone may be bypassed with \f{--allow-uncalibrated}, and the report is
 then marked ``uncalibrated, not to be used as an inspection verdict''. On any unbypassed failure
 \f{run_demo.py} prints only the failed items, generates no report and exits with code~2.
 A credential is never deleted when gates fail; \f{revoke_certificate()} writes an explicit revocation record,
 both to distinguish ``never issued'' from ``revoked'' and because the deployment mount refused
 \f{os.remove} (observed 2026-09-29). 
-Gate T25 (18 items in the frozen run) tests this machinery by mutation: engine KAT turns red when
-\f{run} is a no-op; appending a comment to a criteria file changes the fingerprint and restoring it restores
+Gate T25 (20 items in the frozen run) tests this machinery by mutation: engine KAT turns red when
+\f{run} is a no-op; the small-scalar KAT turns red when the search runs in the positive direction only; appending a comment to a criteria file changes the fingerprint and restoring it restores
 the value; CRLF and LF checkouts give the same fingerprint; fingerprint mismatch and a revoked credential each
 make \f{run_demo} exit 2 without emitting verdicts or rewriting the report; \f{--allow-uncalibrated} cannot
 bypass a KAT failure; a silently disabled rule (G23) turns the full self-test red; deleting G22's
@@ -230,7 +233,7 @@ registration is reported; tampering with the ground truth is reported and moves 
 \subsection{Credential and fingerprints}
 
 The frozen credential contains exactly: \f{criteria_fingerprint}, \f{benchmark_fingerprint},
-\f{code_fingerprint}, \f{environment} (\f{python}, \f{platform}), \f{gates_passed} (247), \f{gates_failed} (0),
+\f{code_fingerprint}, \f{environment} (\f{python}, \f{platform}), \f{gates_passed} (252), \f{gates_failed} (0),
 \f{issued_at}, \f{issued_by}, \f{host}, \f{python}.
 It is written by \f{tools/verify.py} only when all gates pass. 
 The criteria fingerprint is SHA-256 over ``path NUL per-file-SHA-256 LF'' for eight files in fixed order:
@@ -239,9 +242,9 @@ The criteria fingerprint is SHA-256 over ``path NUL per-file-SHA-256 LF'' for ei
 to LF. 
 The benchmark fingerprint covers every \f{samples/*.pcap} and \f{samples/ground_truth.json}.
 The code fingerprint (\f{code_fingerprint()}) uses the same construction over the files matched by \f{CODE_GLOBS}:
-\f{cryptoimpl/**/*.py}, \f{run_demo.py}, \f{tools/msverify/*.py} (Criterion~I), \f{tools/padding_oracle/*.py} and
+\f{cryptoimpl/**/*.py}, \f{run_demo.py}, \f{tools/msverify/*.py} and \f{tools/pms_probe/*.py}, \f{*.go} (Criterion~I), \f{tools/padding_oracle/*.py} and
 \f{craft/*.py}, \f{craft/*.go} (Criterion~II), \f{tools/c1_probe/*.py}, \f{*.go} (Criterion~III), and
-\f{docker/tlcp-lab/harness/*.sh}; in the frozen run it covers 72 files.
+\f{docker/tlcp-lab/harness/*.sh}; in the frozen run it covers 84 files.
 \emph{What the credential binds.} The three fingerprints bind the criteria (\f{rules/*.dl}, \f{rules/rule_meta.json},
 the ontology YAML files \f{ontology/cryptoproto-onto.yaml} and \f{ontology/spec_clauses.yaml}, \f{data/params.json}), the benchmark,
 and the parser, computation modules, active-criterion tools, self-test code and lab harness scripts. A code change
@@ -257,28 +260,30 @@ outside test-PKI directories, lab addresses, backup files, missing licence) and 
 
 \subsection{Gate count and cost}
 
-\f{tools/verify.py} defines 32 gate functions \f{t1}--\f{t32}; each emits one or more checked items.
-The frozen run passed 247 items, 0 failed; by prefix, T20:~12, T21:~1, T24:~5, T25:~18, T26:~3, T27:~4,
-T28:~10, T29:~4, T30:~6, T31:~4, T32:~11, and 169 items without a T-number prefix. 
+\f{tools/verify.py} defines 33 gate functions \f{t1}--\f{t33}; each emits one or more checked items.
+The frozen run passed 252 items, 0 failed; by prefix, T21:~1, T24:~5, T25:~20, T26:~4, T27:~4,
+T28:~10, T29:~5, T30:~6, T31:~4, T32:~11, T33:~5, and 177 items without a T-number prefix. 
+T20, which checked the mapping of the rules onto an automotive inspection tool (12 items in the 2026-11-04 freeze), has only printed a
+notice since that mapping was frozen on 2026-11-04 and no longer counts as a gate. 
 Gate T32 (new in the 2026-10-17 freeze) enforces evidence declarations at load time: a fact of a predicate declared
 \f{evidence: required} is rejected when its evidence is missing, its frame is $-1$ or its length is 0, and accepted
 with valid evidence; the one exemption, \f{protocol_profile} = \f{unknown} without evidence, is accepted, while
 \f{protocol_profile} = \f{tlcp} without evidence is rejected. It also checks that the C14 \f{issuer_not_ca} evidence of
-sample p04 points to chain certificate \#1 (the intermediate), that the code fingerprint is reproducible over 72
+sample p04 points to chain certificate \#1 (the intermediate), that the code fingerprint is reproducible over 84
 files covering the Criteria I--III tools, and that a credential with a matching code fingerprint yields state
 \f{operational} and one with a mismatching fingerprint \f{uncalibrated}.
 In the frozen run T21's real back-end assertions were skipped (``no \f{CRYPTOIMPL_ORACLE_*_HOST}
 configured'') because the freeze pipeline unsets the oracle hosts. 
-The cost of about 3~s per report quoted in Section~8.2 of the main text (3.2--3.4~s in three runs) is a separate
+The cost of the self-test, about 3~s per report (3.2--3.4~s in three runs), is a separate
 measurement, not a frozen figure: three runs of \f{python3 run_demo.py --selftest} on 2026-10-06 printed 3377,
 3179 and 3166~ms. \f{power_on_self_test()} returns its own wall time (\f{elapsed_ms}) and \f{run_demo.py} prints
 it before every report, so the cost can be re-measured on any host.
 \f{tools/collect_formal_numbers.py} still hard-codes an older value, the constant \f{selftest_full_s = 3.84},
 annotated ``sandbox measurement, 2026-10-03''. It was entered by hand: it is not produced by the freeze
 pipeline, and no log of that measurement was kept.
-For comparison, the frozen end-to-end analysis of the 96 sessions is $1427.2 \pm 14.6$~ms (min 1402.6, max 1446.0;
-10 runs, 1 warm-up, local disk; 11823 base facts, 5366 derived), of which extraction takes $895.5 \pm 8.3$~ms,
-single-session reasoning $167.5 \pm 3.0$~ms and cross-session reasoning $219.2 \pm 5.9$~ms.
+For comparison, the frozen end-to-end analysis of the 104 sessions is $1501.2 \pm 9.9$~ms (min 1479.9, max 1513.1;
+10 runs, 1 warm-up, local disk; 12884 base facts, 6115 derived), of which extraction takes $901.4 \pm 6.7$~ms,
+single-session reasoning $193.4 \pm 7.2$~ms and cross-session reasoning $247.4 \pm 5.8$~ms.
 
 \section{Mutation testing of the criteria}
 \label{sec:e-mutation}
@@ -290,7 +295,7 @@ four rule files \f{rules.dl}, \f{gm.dl}, \f{pki.dl}, \f{global.dl}:
 \f{DEL} (delete the whole statement), \f{DROP} (delete one positive body literal, each in turn), \f{NEG}
 (turn \f{!p(...)} into \f{p(...)}), \f{CONST} (replace one string constant with \f{"__MUT__"}), \f{INT}
 (increment one integer constant). Ontology, clause library, parameter sets and extractor are out of scope;
-they have their own gates (T9 for the ontology, T20's 28 mutations for clause mapping).
+the ontology has its own gate (T9), and the automotive clause mapping, formerly checked by T20, is frozen (\S\ref{sec:e-selftest}).
 Each mutant runs on a temporary copy of the repository; the real tree is never written.
 
 \begin{table}[h]
@@ -302,13 +307,13 @@ Each mutant runs on a temporary copy of the repository; the real tree is never w
 \toprule
 Operator & Mutants & load & score & gate & regress & survived \\
 \midrule
-DEL   & 198 & 51  & 62  & 29  & 25 & 31  \\
-DROP  & 435 & 110 & 119 & 33  & 21 & 152 \\
-CONST & 260 & 0   & 159 & 35  & 8  & 58  \\
-INT   & 66  & 0   & 36  & 2   & 4  & 24  \\
-NEG   & 33  & 0   & 19  & 5   & 2  & 7   \\
+DEL   & 214 & 55  & 69  & 32  & 27 & 31  \\
+DROP  & 452 & 114 & 132 & 34  & 31 & 141 \\
+CONST & 276 & 0   & 171 & 41  & 6  & 58  \\
+INT   & 66  & 0   & 37  & 2   & 3  & 24  \\
+NEG   & 35  & 0   & 21  & 5   & 2  & 7   \\
 \midrule
-Total & 992 & 161 & 395 & 104 & 60 & 272 \\
+Total & 1043 & 169 & 430 & 114 & 69 & 261 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -323,10 +328,12 @@ changes, otherwise \emph{survived}.
 Survivors and \emph{killed\_regress} mutants are then re-run through 17 rule-sensitive gates of
 \f{verify.py} that build synthetic inputs at run time (\f{tools/mutation_gates.py}, \f{GATES}); a red gate
 re-labels them \emph{killed\_gate}. 
-K1 $=$ (load $+$ score $+$ gate)$/N$ $= 660/992 = 0.6653$; K2 $=$ (load $+$ score $+$ gate $+$ regress)$/N = 720/992 = 0.7258$.
+K1 $=$ (load $+$ score $+$ gate)$/N$ $= 713/1043 = 0.6836$; K2 $=$ (load $+$ score $+$ gate $+$ regress)$/N = 782/1043 = 0.7498$.
 The four kill classes are disjoint, so K2 counts the union of mutants caught by any criterion and K2 $\geq$ K1 by construction.
-0 crashes; full run (not sampled), 2292.8~s. 
-These match RQ3 in Section~9.4 of the main text (66.5\%, 72.6\%, 272 survivors); the breakdown 161/395/104/60 is given only here. 
+0 crashes, 0 unstable; full run (not sampled) in 12 parallel shards, 4926.0~s summed over shards. 
+Since the 2026-11-04 freezes the unmutated baseline is computed three times per shard and taken by majority (no minority observed; all 12 shards
+agree on the baseline digest), and every killed mutant is re-run once: of 731 re-checked, none changed class. 
+These match RQ3 in Section~9.4 of the main text (68.4\%, 75.0\%, 261 survivors); the breakdown 169/430/114/69 is given only here. 
 
 Two guards protect the score itself. Freshness: \f{rules_digest()} hashes the rule files \emph{and}
 \f{ground_truth.json} and every sample pcap; the first version hashed rules only, so after six samples were
@@ -339,8 +346,8 @@ counts; earlier versions of T26 twice failed their own baseline because of round
 \subsection{Survivors and unexercised clauses}
 
 \f{tools/freeze_numbers.py} counts a rule clause as \emph{unexercised} if its \f{DEL} mutant survived. In the
-frozen run there are 14 of 153: D02, D02b (\f{rules.dl}); G07b, G07d, G17b, the first clause of U32 (listed as
-U32\#1) and eight unlabelled clauses L527, L540, L567, L579, L628, L685, L695, L720 (\f{gm.dl}).
+frozen run there are 14 of 167: D02, D02b (\f{rules.dl}); G07b, G07d, G17b, the first clause of U32 (listed as
+U32\#1) and eight unlabelled clauses L533, L546, L573, L585, L634, L691, L701, L726 (\f{gm.dl}).
 We checked the bodies of the eight \f{L}-clauses: each carries \f{kx_branch(S, "IBSDH")} under
 \f{profile_family(P, "tlcp")}, i.e.\ they are the IBSDH continuation clauses of G11, G12 and G19.
 The project's classification covers 13 of them (all but U32\#1):
@@ -352,9 +359,9 @@ the eight IBSDH clauses \emph{no implementation to sample} (none of Tongsuo, GoT
 U32\#1, the \f{indeterminate} clause of U32, is \emph{not exercised by any gate}: T28 injects a back-end that always returns
 \f{unavailable}, which exercises only the second clause. 
 That document predates the final freeze (2026-09-30) and also names L711 as the clause lit by the new sample
-gm36. It is a different clause from the frozen L720: identifiers are line numbers, and gm36's target, recorded
+gm36. It is a different clause from the frozen L726: identifiers are line numbers, and gm36's target, recorded
 in the ground truth as \f{point_encoding_bad_session(S) :- tlcp_point_encoding(S, _, "unrecognized")}, now
-starts at line~730 of \f{gm.dl}, and its \f{DEL} mutant is killed in the frozen run. The frozen L720 is the
+starts at line~736 of \f{gm.dl}, and its \f{DEL} mutant is killed in the frozen run. The frozen L726 is the
 IBSDH continuation clause of G19's conformant verdict, i.e.\ one of the eight IBSDH clauses above.
 
 Until the 2026-10-06 freeze the list had 13 entries and undercounted by one (found and fixed; \S\ref{sec:e-aborted}).
@@ -363,7 +370,8 @@ identifier the later result overwrote the earlier. U32 has two clauses: deleting
 \f{indeterminate}) survives, deleting the second (\f{unavailable}) is killed by a gate. U32 was therefore not
 listed. The script now pairs \f{DEL} mutants with clauses one by one, in generation order, and labels a clause
 by its position when an identifier has several; the 14 listed equal the whole-clause \f{DEL} survivors in
-\f{mutation_score.json}. The mutation run itself is unchanged (same 992 outcomes in the 2026-10-03, 2026-10-06 and 2026-10-17 freezes).
+\f{mutation_score.json}. (The run was unchanged across the 2026-10-03, 2026-10-06 and 2026-10-17 freezes, 992 identical outcomes; the 2026-11 rule additions
+raised it to 1031 and then to 1043.)
 The classification above predates U32 and does not cover it.
 
 \emph{Survivor classes.} \f{tools/mutation_triage.py} classifies survivors by mechanically checkable causes:
@@ -373,10 +381,10 @@ counter-example; T4 the rule produces output but no sample distinguishes origina
 needs manual adjudication. 
 The only triage output on disk, \f{out/mutation_triage.json} (dated 2026-09-29), gives T1~200, T2~6, T3~52,
 T4~68, i.e.\ 326 survivors; it belongs to an earlier run. Re-running \f{mutation_triage.py} on the frozen
-\f{mutation_score.json}, with rule files and samples identical to the freeze, classifies the 272 frozen survivors
-as T1~108, T2~6, T3~66, T4~92; so 92 survivors need manual adjudication.
+\f{mutation_score.json}, with rule files and samples identical to the freeze, classifies the 261 frozen survivors
+as T1~108, T2~5, T3~58, T4~90; so 90 survivors need manual adjudication.
 The script assigns a multi-line rule whose first line lacks \f{:-} to the policy-constant class, so one of the
-six T2 entries (L628, an IBSDH clause) is in fact a T1 case.
+five T2 entries (L634, an IBSDH clause) is in fact a T1 case.
 
 \subsection{Baseline versus now}
 
@@ -389,32 +397,32 @@ six T2 entries (L628, an IBSDH clause) is in fact a T1 case.
 Run & Mutants & Survived & K1 & K2 \\
 \midrule
 Baseline (last freeze before gap-filling, 2026-09-30) & 891 & 263 & 64.20\% & 70.48\% \\
-Frozen (2026-10-06; unchanged 2026-10-17) & 992 & 272 & 66.53\% & 72.58\% \\
+Submitted (2026-10-06; unchanged 2026-10-17) & 992 & 272 & 66.53\% & 72.58\% \\
+Frozen (2026-11-05) & 1043 & 261 & 68.36\% & 74.98\% \\
 \bottomrule
 \end{tabular}
 \end{table}
-The mutant population grew by 101 because rules were added, so the survivor count rises while both scores
-rise by 2.33 and 2.10 points. 
+The mutant population grew by 101 and then by 51 because rules were added; from the baseline to now K1 rises by 4.16 and K2 by 4.49 points (from the unrounded fractions).
 The baseline K1 equals the T26 floor ($572/891 = 0.6420$). 
-Section~9.4 of the main text reports K1 rising from 64.2\% to the current 66.5\%; consistent.
+Section~9.4 of the main text reports K1 rising from 64.2\%; the current value is 68.4\%.
 
 \section{Ablation A1--A4}
 \label{sec:e-ablation}
 
 \f{tools/ablation.py} removes one component at a time and compares against a baseline of the \emph{same}
 version (\f{analyze_dir} $+$ \f{score}); results go to \f{out/ablation.json}. 
-Baseline: 96 sessions, 106 labelled true positives, 0 misses, 0 extra, cross-session rules X01--X05 detected.
+Baseline: 104 sessions, 121 labelled true positives, 0 misses, 0 extra, cross-session rules X01--X05 detected.
 A fifth ablation (removing byte-level evidence and timing human review) needs a user study and was not run.
 
 \subsection{A1: no cross-session graph}
 
 \emph{Setup.} \f{a1_kg()} evaluates \f{global.dl} on each session's facts in isolation and takes the union of
 what fires, instead of simply emptying the cross-session output (``that would be a tautology'').
-\emph{Result.} With the graph, X01--X05 all fire (12 cross-session findings, 41 raw tuples); per session only
+\emph{Result.} With the graph, X01--X05 all fire (14 cross-session findings, 43 raw tuples); per session only
 X02 fires, so X01, X03, X04, X05 are lost. 
 X02 (issuer blast radius, \f{weak_cert} and \f{cert_issuer} over two certificates) can fire within one
 session that carries both issuer and certificate. 
-Matches Section~9.4 and Table~7 of the main text (``4 of 5 cross-session rules lose their verdict'').
+Matches Section~9.4 of the main text (``4 of 5 cross-session rules lose their verdict'').
 
 \subsection{A2: ontology load-time gate off}
 
@@ -444,14 +452,15 @@ no\_effect & no\_effect & 5 \\
 \end{tabular}
 \end{table}
 Marginals: gate on 89 blocked, 7 by labels, 7 silent, 5 no effect; gate off 92 by labels, 4 blocked,
-7 silent, 5 no effect, as in Table~7 of the main text; each arm sums to 108.
+7 silent, 5 no effect, consistent with Section~9.4 of the main text; each arm sums to 108.
 The 4 injections blocked even with the gate off are all \emph{domain} corruptions of
 \f{negotiated_version}, \f{negotiated_group}, \f{compression_negotiated}, \f{cert_validity_days}. \f{ablation.py}
 records only that samples errored. Re-running these four injections with the gate off traces every error to
 the evaluator's comparison type check: a string-valued argument meets an integer in a comparison literal
 (e.g.\ \f{'303' < 303}), and \f{datalog.py} raises \f{DatalogError} instead of falling back to string
-comparison. This affects 57, 69, 57 and 49 of the 96 sessions respectively. This supports the attribution to ``engine type
-checks'' in Table~7 of the main text. 
+comparison. In that re-run (2026-10-06, then 96 sessions) this affected 57, 69, 57 and 49 sessions respectively; the frozen 2026-11-05 run
+has the same four blocked injections. This supports the attribution to ``engine type
+checks'' in Section~9.4 of the main text. 
 The 7 silent cases with the gate on are \emph{domain} corruptions of \f{cert_spki_hash},
 \f{cert_key_anomaly}, \f{client_random}, \f{downgrade_sentinel}, \f{cert_path_status},
 \f{cert_revocation}, \f{session_ticket_key}. 
@@ -470,10 +479,14 @@ labels.
 \emph{Setup.} \f{a3_trivalent()} counts sessions with no finding but at least one \emph{decisional}
 undetermined verdict (resident capability statements, \f{constant_limits}, are excluded): a binary
 ``alarm / no anomaly'' system would report these as clean. 
-\emph{Result.} 24 of 96 sessions would be reported clean; 3 of them have an undecidable certificate group;
-only 1 session is clean under three values. 
-Matches Section~9.4 of the main text. The earlier aborted freeze of 2026-10-02 had 0 truly clean sessions because of the
-ticket-format defect (\S\ref{sec:e-aborted}). 
+\emph{Result.} 27 of 104 sessions would be reported clean; 5 of them have an undecidable certificate group;
+no session is clean under three values. 
+Matches Section~9.4 of the main text. In the submitted version the figures were 24 of 96 with one truly clean session
+(p01, a correct PKI chain). The multi-curve extension added a boundary statement that applies to every session with an
+observed key-exchange public key: the passive method cannot tell whether the peer validated that key or aborted on an
+all-zero shared secret (scope \f{peer-point-validation}), so p01 now carries one decisional undetermined verdict;
+samples b38 and b40 account for the other two of the three new false-clean sessions. (The aborted freeze of 2026-10-02 also had 0 truly
+clean sessions, for an unrelated reason: the ticket-format defect, \S\ref{sec:e-aborted}.) 
 
 \subsection{A4: single engine}
 \label{sec:e-a4}
@@ -504,9 +517,9 @@ Fault & Description & Labels & Soufflé diff \\
 \end{tabular}
 \end{table}
 Of 7 terminating faults, the Soufflé diff finds 6 and labels find 5; the increment of the second engine is one
-class (\f{undet_dropped}: 95 differing undetermined tuples), because labels score by rule identifier.
+class (\f{undet_dropped}: 106 differing undetermined tuples), because labels score by rule identifier.
 \f{one_iteration} is equivalent on this benchmark (no same-stratum multi-iteration chain).
-Matches Table~7 and Section~9.4 of the main text (``of 7 terminating faults, Soufflé comparison finds 6, labels find 5''; the second
+Matches Section~9.4 of the main text (``of 7 terminating faults, Soufflé comparison finds 6, labels find 5''; the second
 engine adds one fault class). 
 
 \section{Independent cryptography}
@@ -554,7 +567,7 @@ produce the ``KAT turns red'' lines that T24 counts.
   decryption; ENTL unit in $Z$; $w$ in key exchange; $Z_A/Z_B$ roles; $t$ in verification; $R$ computed from
   the $y$ coordinate; upper bound on $s$ (B2); $(1+d)^{-1}$ in signing.
 \end{itemize}
-In total there are 21 source-level mutants (SM2, SM3, SM4/GCM), of which 11 are in SM2, as stated in Section~8.2 of the main text;
+In total there are 21 source-level mutants (SM2, SM3, SM4/GCM), of which 11 are in SM2;
 \f{collect_formal_numbers.py} counts the SM2 subset as the lines using the \f{P2} or \f{SG} module.
 Deleting the upper bound on $r$ (B1) is a documented equivalent mutant---$R = (e + x_1) \bmod n < n$, so
 $r \geq n$ fails anyway---and is therefore not seeded; B2 is not equivalent, since $(r, s+n)$ would be accepted.
@@ -590,20 +603,23 @@ so the error thrown by the former counted as success of the latter; they were sp
 \subsection{Aborted re-freezes}
 \label{sec:e-aborted}
 
-Four aborted freeze directories and the superseded 2026-10-03 and 2026-10-06 freezes are archived next to the frozen one.
-\begin{table}[h]
-\centering
+The aborted freeze directories and the superseded freezes are archived next to the frozen one.
+{\small
+\begin{longtable}{@{}p{3.6cm}p{4.4cm}p{6.2cm}@{}}
 \caption{Archived aborted and superseded freezes, and the freeze of record (values read from each directory's \f{paper_numbers.json}/\f{verify.json})}
-\label{tab:aborted}
-\small
-\begin{tabular}{@{}p{3.6cm}p{4.4cm}p{6.2cm}@{}}
+\label{tab:aborted}\\
 \toprule
 Directory & Gates / key numbers & What was wrong or changed \\
 \midrule
+\endfirsthead
+\toprule
+Directory & Gates / key numbers & What was wrong or changed \\
+\midrule
+\endhead
 \f{freeze_20261002_1708_ticketfmt_bug} & 208/0; 90 sessions, 59 rules, fp \f{2fa89716}; undetermined 306; A3 clean 0 &
 \f{cryptoimpl/tlsticket.py} recognized only the GnuTLS ticket layout; OpenSSL tickets became
 \f{unknown_format}, D15 undecidable on 11 sessions. Fixed with the OpenSSL layout and \f{tools/test_tlsticket.py}. \\
-\f{freeze_20261003_1150_msverify_missing} & 222/0; fp \f{f0cd8453}; base facts 7316 (frozen: 11823); K1 = K2 = 100\%, 0 survivors &
+\f{freeze_20261003_1150_msverify_missing} & 222/0; fp \f{f0cd8453}; base facts 7316 (correct value then: 11823); K1 = K2 = 100\%, 0 survivors &
 \f{tools/msverify} not copied into the statistics and mutation copies; every TLCP session failed analysis in the
 copy while gates, run on the full tree, were green. \\
 \f{freeze_20261003_1226_t26_below_floor} & 220/2; K1 63.6\%, K2 69.7\%, 301 survivors & T26 floors (64.2\%/70.5\%) not met;
@@ -623,12 +639,30 @@ Superseded: reason texts of U14/U15 and the level of G12 did not match the paper
 \f{freeze_20261017_1336_pre_unify_anon} & 247/0; fp \f{170176bf}; 14 unexercised clauses; end-to-end 1703.8~ms &
 U14/U15 reason texts corrected, G12 SR-1 $\to$ SR-2, one report hint and one sample provenance note corrected.
 All verdicts, the mutation result and both engines unchanged; only fingerprints and clause line numbers moved. \\
-\f{freeze} (2026-10-17, of record) & 247/0; fp \f{7bdab1b6}; 14 unexercised clauses; end-to-end 1427.2~ms &
-Clause library with shortened quotations of Chinese standards (display text only) and placeholder lab-connection defaults in
+\f{freeze_20261017_CYSE-S-26-03394_submitted} & 247/0; fp \f{7bdab1b6}; 14 unexercised clauses; end-to-end 1427.2~ms &
+Freeze of the submitted version. Clause library with shortened quotations of Chinese standards (display text only) and placeholder lab-connection defaults in
 nine files, as in the public artifact. All verdicts, the mutation result and both engines unchanged. \\
+\f{freeze_20261103_0322_gt_g23_corrupted} & 259/1; 98 sessions, fp \f{c0905682}; credential revoked &
+Revision rules and samples. Failed item: with a revoked credential \f{run_demo} also exits with code 2 (T25); the cause was not
+established. The directory name records a first, wrong diagnosis (a G23 label lost from the ground truth), which happened in a sandbox copy, not in this run. \\
+\f{freeze_20261103_0417_no_paper_numbers} & 260/0; dual engine identical &
+Ablation A4 process ended silently after its alarm; the number step then failed, and the directory kept the 2026-10-17 \f{paper_numbers.json}.
+Ablation now writes each result as it completes, and the pipeline checks every step's return code. \\
+\f{freeze_20261103_1450_compare_segv} & -- &
+The dual-engine comparison process was killed by a segmentation fault (exit code 139) after Soufflé had written all outputs. \\
+\f{freeze_20261104_0507_abl_onto_segv} & -- &
+Aborted by design: ablation A2 crashed (exit code 139) three times. Investigation showed that A2 had failed silently in all three
+2026-11-03 runs, and that one A4 fault fell into an exception branch that logged nothing; both fixed. \\
+\f{freeze_20261104_0603_r4} & 261/0; 100 sessions, fp \f{1c70763c}; 15 unexercised clauses &
+Complete and verified. Superseded because the new clause V19b (session-level negation of G29) had no sample; sample b40 added. \\
+\f{freeze_20261104_0802_r5} & 261/0; 101 sessions, fp \f{1c70763c}; 14 unexercised clauses; end-to-end 1554.0~ms &
+Complete and verified (b40 added; no signal retry). Superseded by the small-scalar key rules G30/G31 with samples gm43, b41 and gs16,
+the migration of the clause library to RFC 9846, and the freezing of the automotive mapping (T20 no longer counted). \\
+\f{freeze} (2026-11-05, of record) & 252/0; 104 sessions, fp \f{b0dc4f59}; 14 unexercised clauses; end-to-end 1501.2~ms &
+Two signal retries in the ablation step and two manual resumes after environmental failures; start and end determinism majorities agreed (\S\ref{sec:e-host}). \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}
+}
 
 After the T7 failure (Table~\ref{tab:aborted}), the second 2026-10-17 run passed 247/0, but its credential's code fingerprint covered only 60 files, because the
 freeze copy did not include \f{docker/tlcp-lab/harness}. \f{freeze_pipeline.sh} now copies it; the gate run and
@@ -640,7 +674,7 @@ source tree adopted the clause library and the lab-connection defaults of the pu
 three fingerprints. In both re-runs every verdict tuple on the 96 sessions, the dual-engine comparison, the gate count and the mutation
 result (992 mutants, 272 survivors) are identical; the fingerprints change, and unexercised clause identifiers shift with the line
 numbers in the first re-run only. End-to-end time varied between runs on the same host (1550.4, 1703.8 and 1427.2~ms means), which we
-attribute to host load; the code path is unchanged. The result is the freeze of record (credential 15:13:37, numbers frozen 15:13:59).
+attribute to host load; the code path is unchanged. The result was the freeze of the submitted version (credential 15:13:37, numbers frozen 15:13:59).
 
 The first 2026-10-06 run of \f{freeze_numbers.py} reported \f{stale = ['ablation']}: the new pairing code reused
 the variable name \f{res}, overwriting the session results that the ablation freshness check compares against
@@ -660,7 +694,7 @@ baseline must reproduce the ground truth exactly.
 For the T26 failure the floor was not lowered; gate T29 was added (rules G23--G27 must not fire, confirm, or
 declare U30/U31 on TLS sessions injected with the corresponding facts; a non-minimal BER length must be judged
 conformant by G25), and \f{t29_new_rule_guards} was added to \f{mutation_gates.GATES}.
-Its docstring announces ``three gaps'' but enumerates two. Comparing the aborted run with the frozen one (same 992
+Its docstring announces ``three gaps'' but enumerates two. Comparing the aborted run with the 2026-10-17 freeze (same 992
 mutants, index by index) shows which survivors the added gates closed: 29, with no new survivor ($301 - 29 = 272$).
 24 are the profile-guard \f{DROP} mutants of G23--G27, U30 and U31 (gap 1 of the docstring), and one is the deletion of
 \f{sig_struct_ok("ber_long_length")} (V18, gap 2). The remaining four are the \f{DEL}, both \f{NEG} and the
@@ -668,6 +702,41 @@ mutants, index by index) shows which survivors the added gates closed: 29, with 
 \f{mutation_gates.GATES} on the same day, \f{t28_fd_assumptions}, which constructs U32 at run time with an
 always-unavailable back-end. The third gap is thus U32, and the closing gate is T28, not T29. This is inferred from the
 two runs, not stated in the docstring.
+
+\subsection{Host instability and the hardened pipeline (2026-11)}
+\label{sec:e-host}
+
+During the November re-freezes the lab host showed nondeterministic failures that we could not attribute to the checker:
+a determinism probe (\f{tools/envcheck/detcheck.py}) analysing the same benchmark 30 times with identical input digests gave,
+with Python's default allocator, 17 normal runs, 10 segmentation faults, one other error and 2 runs with a different verdict
+digest (e.g.\ one session turned into ``analysis failed'' through an impossible interpreter error); with the system allocator
+30 runs on the lab's local disk agreed, but 3 of 30 on the shared project folder still differed. The cause is not established: an overnight run of MemTest64 on the host reported no error, but it runs inside the
+operating system and cannot test memory the system holds, and the CPU, the virtualization layer and drivers were not examined. The two divergent runs only lost verdicts
+(they became undecidable or failed); no divergent run produced a spurious finding, but two cases do not justify a general claim.
+Since a single evaluation cannot be trusted under such conditions, the freeze pipeline (\f{docker/tlcp-lab/harness/freeze_pipeline.sh},
+covered by the code fingerprint) was changed so that a wrong number cannot pass silently:
+every step's exit code is checked, and only a step killed by a signal (exit code $\geq 128$) is retried, at most three times, each retry
+logged in \f{signal_retries.txt}; any other failure aborts the freeze, so no step is ``re-run until green'';
+long steps write each result as it completes and can resume;
+the mutation baseline is computed three times per shard and taken by majority, all shards must agree on it, and every killed mutant
+is re-run once (\S\ref{sec:e-kill});
+each ablation is run twice in independent processes and the two results are compared, with a third run only for disagreeing items;
+the frozen numbers are recomputed once in an independent process and must agree with the first computation;
+the determinism probe runs at the start and end of the freeze ($2\times 10$ runs each), and the freeze aborts if the majority digests differ.
+The freeze of record did not run through unattended. Two ablation processes were killed by segmentation faults and retried
+automatically. Two failures that were not signals stopped the freeze, and we resumed it by hand, each time from the failed step and
+reusing the results already computed: in the first full gate run, both mutation items of T27 failed because a subprocess raised
+an impossible error inside the YAML reader (an integer added to a loader object), while the same test passed when re-run in the lab
+and twice in a separate copy; in the subsequent number step, the timing subprocess was killed by a segmentation fault. The resume
+script (\f{docker/tlcp-lab/freeze_resume_gate.sh}) is outside \f{harness/} and not covered by the code fingerprint; it executes the
+pipeline's own definitions from the resume point on and appends each resume to \f{signal_retries.txt}. Before the second resume
+\f{tools/freeze_numbers.py}, which is also outside the code fingerprint, was changed to retry a signal-killed timing subprocess
+(at most three times, counted in the number file); no retry was needed. The resumed gate run passed 252 of 252.
+Otherwise the safeguards held: the mutation baseline had no minority and 731 re-checked mutants kept their class; the ablation
+runs disagreed on 0 of 18 files; the two number computations were identical except for timestamps and timings. The determinism
+probe gave one digest in all 20 start runs; at the end, 16 of 20 runs gave that digest, two ended in segmentation faults and two
+(with the system allocator) lost all verdicts of one session each through impossible interpreter errors. The majority digests
+agreed, so the freeze passed; as on 2026-11-04, no divergent run produced a spurious finding.
 
 \subsection{Gate false-greens and other gate defects}
 

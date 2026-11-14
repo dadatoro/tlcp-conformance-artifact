@@ -402,7 +402,7 @@ def render(bundle: dict, scoreboard: dict, out_path: str,
 </div>
 <table><tr><th>检查</th><th>验证手段</th></tr>
 <tr><td>证书字段交叉验证</td><td>把从流量抠出的 DER 交给 <code>openssl x509</code> 独立解析，逐字段比对</td></tr>
-<tr><td>抗规避（RFC 8446 §4.2.1）</td><td>注入 6 字节 supported_versions 伪装 TLS 1.3，断言高危告警未被抹掉且违规本身被报出</td></tr>
+<tr><td>抗规避（RFC 9846 §4.3.1）</td><td>注入 6 字节 supported_versions 伪装 TLS 1.3，断言高危告警未被抹掉且违规本身被报出</td></tr>
 <tr><td>证书解析失败</td><td>破坏 DER 首字节，断言不输出"干净"结论而是判为不可判定</td></tr>
 <tr><td>快照截断</td><td>模拟 <code>tcpdump -s 60</code>，断言判为不可判定</td></tr>
 <tr><td>乱序重组</td><td>打乱服务端帧顺序，断言结论与基线完全一致（按序列号重组）</td></tr>

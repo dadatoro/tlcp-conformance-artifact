@@ -1,0 +1,8 @@
+﻿/build/src/tls_vrf.c:125:tls_cert_chain_check_name():
+/build/src/tls_vrf.c:396:tls_cert_chain_verify():
+/build/src/tlcp.c:801:tlcp_recv_server_certificate():
+/build/src/tlcp.c:2036:tlcp_do_client_handshake():
+/build/src/tlcp.c:2160:tlcp_client_handshake():
+/build/src/tlcp.c:2212:tlcp_do_connect():
+/build/tools/tlcp_client.c:75:do_handshake_select():
+tlcp_client: error

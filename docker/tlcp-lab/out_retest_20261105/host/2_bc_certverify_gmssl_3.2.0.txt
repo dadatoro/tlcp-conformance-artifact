@@ -1,0 +1,19 @@
+﻿== chain_a_pki
+/build/src/x509_ext.c:2141:x509_basic_constraints_from_der():
+/build/src/x509_ext.c:3062:x509_exts_check():
+/build/src/x509_cer.c:1882:x509_cert_check():
+/build/src/x509_cer.c:2166:x509_certs_verify_tlcp():
+certverify: Vcerification failure: certificate
+exit=1
+== chain_b_emptybc
+/build/src/x509_ext.c:2141:x509_basic_constraints_from_der():
+/build/src/x509_ext.c:3062:x509_exts_check():
+/build/src/x509_cer.c:1882:x509_cert_check():
+/build/src/x509_cer.c:2166:x509_certs_verify_tlcp():
+certverify: Vcerification failure: certificate
+exit=1
+== chain_c_nobc
+/build/src/x509_cer.c:2209:x509_certs_verify_tlcp():
+certverify: Vcerification failure: certificate
+exit=1
+

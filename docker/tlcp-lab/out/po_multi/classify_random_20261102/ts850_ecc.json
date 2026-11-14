@@ -1,0 +1,28 @@
+{
+  "pcap": "ts850_ecc.pcap",
+  "n": 2000,
+  "skipped": 0,
+  "classes": {
+    "lenonly": 366,
+    "invalid": 1624,
+    "full": 10
+  },
+  "resp_by_class": {
+    "lenonly": {
+      "alert:fatal/bad_record_mac": 366
+    },
+    "invalid": {
+      "alert:fatal/bad_record_mac": 1624
+    },
+    "full": {
+      "alert:fatal/bad_record_mac": 10
+    }
+  },
+  "full_L": {
+    "0": 10
+  },
+  "ptlen": {
+    "48": 2000
+  },
+  "mac_ok": {}
+}

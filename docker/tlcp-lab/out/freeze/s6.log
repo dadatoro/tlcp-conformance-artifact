@@ -1,0 +1,9 @@
+变异体 87（有效 87，崩溃 0，不稳定 0），用时 422.7 s
+加载期 12 + 基准判定 36 + 合成输入门禁 0 + 仅回归比对 15，存活 24
+K1 门禁变异得分 55.2%；K2 含回归比对 72.4%
+  CONST  killed_regress=6  killed_score=14  survived=7
+  DEL    killed_load=4  killed_regress=5  killed_score=9  survived=1
+  DROP   killed_load=8  killed_regress=4  killed_score=9  survived=14
+  INT    killed_score=2  survived=2
+  NEG    killed_score=2
+存活清单与逐条结果：out/mutation4/s6.json

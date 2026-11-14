@@ -197,7 +197,13 @@ enums:
   PointValidity: [on_curve, off_curve, undecidable]
   # 点出现在哪条密钥交换消息里。两个槽位独立判定：服务端与客户端
   # 可能由不同代码路径编码，实测中确实出现过一侧合规一侧不合规。
-  KxPointSlot: [server_key_exchange, client_key_exchange]
+  # 2026-11-02 扩曲线：TLS 1.3 的 key_share 也是密钥交换点的载体，各加一个槽位。
+  KxPointSlot: [server_key_exchange, client_key_exchange, server_key_share, client_key_share]
+  # RFC 7748 曲线（x25519/x448）线上只有 u 坐标，没有 v，**判不了曲线方程**，于是没有 off_curve
+  # 这个结论可下。能判的只有"u 是否落在 RFC 7748 §6.1 的低阶点上"。这是与 PointValidity 分开成
+  # 另一个枚举的原因：合并会让"查了低阶点"被读成"验了曲线方程"。取值与 eccurve.py 逐字对应。
+  MontgomeryUValidity: [low_order, not_low_order, undecidable]
+  WeakKeyStatus: [small_scalar, not_in_range, undecidable]
   # 握手签名所在消息（hs_sig，R88）
   HsSigSlot: [server_key_exchange, certificate_verify]
   HsSigVerdict: [valid, invalid, undecidable]
@@ -332,7 +338,7 @@ predicates:
       - {name: version, class: ProtocolVersion}
       - {name: rank, datatype: int}
     graph: {subject: 0, edge: {pred: negotiatedVersion, object: 1}}
-    doc: 实际协商版本（须按 RFC 8446 §4.2.1 校验后采信）
+    doc: 实际协商版本（须按 RFC 9846 §4.3.1 校验后采信）
 
   offered_suite:
     id: R07
@@ -518,7 +524,7 @@ predicates:
     evidence: required
     args: [{name: sid, class: Session}, {name: version, class: ProtocolVersion}]
     graph: {subject: 0, props: {1: downgradeSentinel}}
-    doc: RFC 8446 §4.1.3 降级哨兵比对结果
+    doc: RFC 9846 §4.2.3 降级哨兵比对结果
 
   # ---- 证书 -------------------------------------------------------
   cert:
@@ -976,6 +982,18 @@ predicates:
       会出现"既 finding 又 confirmed"的自相矛盾结论。
       **unrecognized 刻意不在此集合内**：那是判不了（U22），
       不是判为违规。
+
+  montgomery_bad_session:
+    id: D21
+    kind: derived
+    encodes_absence: false
+    evidence: none
+    args: [{name: sid, class: Session}]
+    graph: {subject: 0}
+    doc: |
+      本会话任一 x25519/x448 密钥交换槽位的 montgomery_u_validity 为 low_order 或 undecidable。
+      仅用作 G29 阴性规则的否定前提，结构与 ec_point_bad_session 相同（V19 / V19b）：
+      一个没被判过的槽位不得让会话拿到"均不在低阶点列表上"的阴性结论。
 
   ec_point_bad_session:
     id: D15
@@ -1554,6 +1572,60 @@ predicates:
       验得过（例如 INTEGER 带冗余 0x00）、结构好而签名验不过，两种都会出现。判据只看字节，
       不依赖签名者 ID 假设。§7.3 未规定编码规则（DER/BER），故 ber_long_length 不判违规。
       对应袁波 2025 §2"当无法获取签名原文时，可以分析签名消息 SIG 是否为 r‖s 数据结构"。
+
+  montgomery_u_validity:
+    id: R91
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: slot, enum: KxPointSlot}
+      - {name: validity, enum: MontgomeryUValidity}
+    graph: {subject: 0}
+    doc: |
+      x25519 / x448 密钥交换公钥（TLS 1.3 key_share、TLS 1.2 ECDHE 的 SKE/CKE）的 u 坐标判定，
+      由 `eccurve.validate_montgomery_u()` 计算（2026-11-02 扩曲线）。
+
+      与 `ec_point_validity` 分工：Weierstrass 曲线能代入曲线方程，Montgomery 曲线线上只传 u，
+      没有 v，**任何 u 都对应曲线或其二次扭曲线上的某个点**（X25519 的设计就是两者都接受），
+      所以这里没有"不在曲线上"这个结论。low_order 指 u 是 RFC 7748 §6.1 列出的低阶点（含
+      u ≥ p 的非规范编码），用它做密钥交换共享秘密恒为全零；RFC 9846 §7.4.2 要求收到全零时中止。
+      not_low_order 只是"不在列表上"，不是对点的任何正面保证。长度不对判 undecidable。
+
+      与 U24 同理：本谓词判的是我们看见的 u，不是对端收到它之后有没有中止。
+
+  cert_weak_key:
+    id: R92
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: fp, class: Certificate}
+      - {name: status, enum: WeakKeyStatus}
+    graph: {subject: 0}
+    doc: |
+      证书 EC 公钥的小标量私钥判定（2026-11-04 并入，eMudhra 类事件），由 `weakscalar.check()` 计算：
+      BSGS 在 |d| ≤ 2^24 内求离散对数。small_scalar = 求出 d 且独立实现由 d 重算公钥逐字节一致（d 本身即证据，
+      任何人可复验）；not_in_range = 区间内无解，**只排除灾难性弱私钥，不是私钥强度合规的证明**；
+      undecidable = 计算对账失败或独立复验不可用/不一致。
+      只在 `cert_point_validity` 为 on_curve 时发出——点非法由 G20/G21 处理，本谓词不重复下结论。
+      "点合法"与"私钥有熵"正交：eMudhra 的 8 张 P-384 中间 CA 公钥全部 on_curve。
+
+  kx_weak_key:
+    id: R93
+    kind: computed
+    encodes_absence: false
+    evidence: required
+    args:
+      - {name: sid, class: Session}
+      - {name: slot, enum: KxPointSlot}
+      - {name: status, enum: WeakKeyStatus}
+    graph: {subject: 0}
+    doc: |
+      密钥交换临时公钥（TLS 1.3 key_share、TLS 1.2 ECDHE 的 SKE/CKE、TLCP ECDHE 的 SKE/CKE）的小标量私钥判定，
+      值域与语义同 `cert_weak_key`；只对 Weierstrass 曲线上已判 on_curve 的点发出（x25519/x448 不适用）。
+      临时私钥落在 2^24 内，任何旁观者可从抓包直接恢复该次会话的共享秘密。
 
   cke_sm2cipher:
     id: R90

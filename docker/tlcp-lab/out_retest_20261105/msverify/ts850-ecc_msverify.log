@@ -1,0 +1,22 @@
+
+=== 流 #0  172.28.0.19:37432 → 172.28.0.8:15641  [ECC_SM4_CBC_SM3]
+  [INFO] S0         握手概况
+                  cipher_suite = 0xE013 ECC_SM4_CBC_SM3
+                  client_random = 6aec3e1a69a0ec6e4a5d09e7a67baabdaed6284179f5282d0e2b7ac2c1456f77
+  [PASS] S1         私钥与证书链匹配（TLCP：第 0 张签名证书、第 1 张加密证书）
+                  keys = [{'key': 'senc.key', 'matches_cert_index': 1}]
+  [PASS] S2         SM2 解密 PMS（GB/T 32918.4 §7）
+                  pms = 01011e35da50c85503efc37ef0090225e782d149d0a84b44bd0b05869b189beba5a74b826b9d6d40ff817a6af8ce77da
+  [PASS] S3         PMS 结构（48 字节，前 2 字节 = 0x0101）
+                  pms[0:2] = 0101
+  [INFO] S4         master_secret = PRF(PMS, "master secret", CR||SR)[0:48]
+                  master_secret = 84d68046917a228ffb8a652024145dc2867a26efe7e0ddc01b37b15e5591c4d09b08b609e909e926c9d6d5a4aaca93bf
+  [PASS] S6.derived client Finished（记录完整性 + verify_data）
+                  verify_data_expected = f8c029a7c1cd45e995ca69b1
+                  verify_data_got = f8c029a7c1cd45e995ca69b1
+  [PASS] S7.derived server Finished（记录完整性 + verify_data）
+                  verify_data_expected = edf5e2693356ee2e04a57731
+                  verify_data_got = edf5e2693356ee2e04a57731
+  结论：VERIFIED_INDEPENDENT —— 独立推导的 master_secret 经双方 Finished 闭环确认
+
+汇总：1 条流，1 条通过闭环验证

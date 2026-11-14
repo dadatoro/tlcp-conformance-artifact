@@ -1,0 +1,3 @@
+Public Key operation error
+C070572E3E7F0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:1114:
+C070572E3E7F0000:error:1A880010:SM2 routines:ossl_sm2_decrypt:EC lib:crypto/sm2/sm2_crypt.c:355:

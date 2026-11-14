@@ -1,0 +1,20 @@
+[A2 本体门禁] ['observed', 'cke_layout', 'cert_spki_hash', 'cert_sig_hash', 'cert_path_status', 'hs_sig_struct']
+  observed                     rename  门禁开=blocked          门禁关=caught_by_labels
+  observed                     arity   门禁开=blocked          门禁关=caught_by_labels
+  observed                     domain  门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   rename  门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   arity   门禁开=blocked          门禁关=caught_by_labels
+  cke_layout                   domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_spki_hash               domain  门禁开=silent           门禁关=silent
+  cert_sig_hash                rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_sig_hash                arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_sig_hash                domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_path_status             rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_path_status             arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_path_status             domain  门禁开=silent           门禁关=silent
+  hs_sig_struct                rename  门禁开=blocked          门禁关=caught_by_labels
+  hs_sig_struct                arity   门禁开=blocked          门禁关=caught_by_labels
+  hs_sig_struct                domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p2_onto4.json

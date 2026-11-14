@@ -11,7 +11,7 @@
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-403 1070,-403 1070,4 -4,4"/>
 <text text-anchor="start" x="396" y="-384.9" font-family="Noto Sans CJK SC" font-weight="bold" font-size="12.00">G11 proof tree — real output of analyze_pcap()</text>
 <text text-anchor="start" x="396" y="-372.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">session gm10_t850p2_ecdhe_gcm · criteria fingerprint</text>
-<text text-anchor="start" x="396" y="-361.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> 7bdab1b6cadd0bbd… (= frozen: True)</text>
+<text text-anchor="start" x="396" y="-361.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> b0dc4f593b863a77… (= frozen: True)</text>
 <!-- n0 -->
 <g id="node1" class="node">
 <title>n0</title>
@@ -26,7 +26,7 @@
 <title>n1</title>
 <path fill="#e8eefc" stroke="black" d="M632,-263C632,-263 381,-263 381,-263 375,-263 369,-257 369,-251 369,-251 369,-195 369,-195 369,-189 375,-183 381,-183 381,-183 632,-183 632,-183 638,-183 644,-189 644,-195 644,-195 644,-251 644,-251 644,-257 638,-263 632,-263"/>
 <text text-anchor="start" x="378.5" y="-251" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">⇐ 规则 G11</text>
-<text text-anchor="start" x="378.5" y="-238.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">rules/gm.dl:522</text>
+<text text-anchor="start" x="378.5" y="-238.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">rules/gm.dl:528</text>
 <text text-anchor="start" x="378.5" y="-226.8" font-family="Noto Sans Mono CJK SC" font-size="9.00">finding(S, &quot;G11&quot;, &quot;cke_layout&quot;, &quot;bare&quot;) :&#45;</text>
 <text text-anchor="start" x="378.5" y="-214.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;protocol_profile(S, P, _), profile_family(P, &quot;tlcp&quot;),</text>
 <text text-anchor="start" x="378.5" y="-202.8" font-family="Noto Sans Mono CJK SC" font-size="9.00"> &#160;&#160;&#160;kx_branch(S, &quot;ECDHE&quot;),</text>

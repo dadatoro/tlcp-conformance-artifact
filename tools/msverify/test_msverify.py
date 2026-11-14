@@ -280,7 +280,23 @@ def test_client_path_mutations():
                lambda old: lambda d, r, P, R, is_responder, klen=48, trace=None:
                    old(d, r, P, R, not is_responder, klen, trace)):
         v = verdict(cd, sd, keys, [], csec, ckeys)
-    check(v == "DERIVED_BUT_FINISHED_FAILED", f"C3 ECDHE：A/B 角色标反 → {v}")
+    # 2026-11-02：角色标反等价于"被测端按相反读法实现"。换角色重算后闭合 → 假设冲突，不可判定；
+    # 不能是 VERIFIED（否则角色错了也放行），也不再是 DERIVED_BUT_FINISHED_FAILED（那会把标准未定的事判成目标错）。
+    check(v == "UNDECIDABLE_ECDHE_ROLE_CONFLICT", f"C3 ECDHE：A/B 角色标反 → {v}")
+
+    cd, sd, keys, kls, csec, ckeys = case(ecdhe)
+    with patch(S, "key_exchange",
+               lambda old: lambda d, r, P, R, is_responder, klen=48, trace=None:
+                   old(d, r, P, R, not is_responder, klen, trace)):
+        with patch(V, "ROLE_SWAP_RETRY", lambda old: False):
+            v = verdict(cd, sd, keys, [], csec, ckeys)
+    check(v == "DERIVED_BUT_FINISHED_FAILED",
+          f"R1 ECDHE：关掉角色反转重算后，同一角色错误退回 DERIVED_BUT_FINISHED_FAILED（证明 C3 的不可判定来自重算）→ {v}")
+
+    cd, sd, keys, kls, csec, ckeys = case(ecdhe)
+    res = V.analyze_flow(cd, sd, keys, [], csec, ckeys)
+    check(res["verdict"] == "VERIFIED_INDEPENDENT" and not any(st["id"] in {"S2r", "S6r", "S7r", "S8r"} for st in res["steps"]),
+          f"R2 ECDHE 正例：闭合时不触发角色反转重算 → {res['verdict']}")
 
     cd, sd, keys, kls, csec, ckeys = case(ecdhe)
     with patch(S, "key_exchange",

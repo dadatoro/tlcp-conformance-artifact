@@ -1,0 +1,73 @@
+Can't use SSL_get_servername
+depth=2 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-root
+verify return:1
+depth=1 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-subca
+verify return:1
+depth=0 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gmssl.test
+verify return:1
+depth=2 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-root
+verify return:1
+depth=1 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-subca
+verify return:1
+depth=0 C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gmssl.test
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gmssl.test
+   i:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-subca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Nov  5 08:17:19 2026 GMT; NotAfter: Feb  7 08:17:19 2029 GMT
+ 1 s:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gmssl.test
+   i:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-subca
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Nov  5 08:17:19 2026 GMT; NotAfter: Feb  7 08:17:19 2029 GMT
+ 2 s:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-subca
+   i:C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-root
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: SM2-SM3
+   v:NotBefore: Nov  5 08:17:18 2026 GMT; NotAfter: Nov  2 08:17:18 2036 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBmDCCAT6gAwIBAgIMDstfv/mDejGrNpYqMAoGCCqBHM9VAYN1MEUxCzAJBgNV
+BAYTAkNOMSMwIQYDVQQKExpDcnlwdG9JbXBsLUJlbmNoIFRFU1QgT05MWTERMA8G
+A1UEAxMIZ20tc3ViY2EwHhcNMjYxMTA1MDgxNzE5WhcNMjkwMjA3MDgxNzE5WjBH
+MQswCQYDVQQGEwJDTjEjMCEGA1UEChMaQ3J5cHRvSW1wbC1CZW5jaCBURVNUIE9O
+TFkxEzARBgNVBAMTCmdtc3NsLnRlc3QwWTATBgcqhkjOPQIBBggqgRzPVQGCLQNC
+AATrq9WGYHIuI4O4TipufIWq3rwT4zfXF4b26NO9N39gV+fVtKMhCrVeU6pKy968
+FtZrYjt72Mdf32Nx5N+Q43PYoxIwEDAOBgNVHQ8BAf8EBAMCB4AwCgYIKoEcz1UB
+g3UDSAAwRQIhAMCRTeHOgqNmD8qPtM+ZmXkisww70KKfORquM6ei6L+kAiAf0TPb
+8w6qREfMRMSugzQYezXgrp4HTWJBY9dy9pct2Q==
+-----END CERTIFICATE-----
+subject=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gmssl.test
+issuer=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = gm-subca
+---
+No client certificate CA names sent
+Peer signing digest: SM3
+Peer signature type: SM2
+---
+SSL handshake has read 1505 bytes and written 309 bytes
+Verification: OK
+---
+New, NTLSv1.1, Cipher is ECC-SM2-SM4-CBC-SM3
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : NTLSv1.1
+    Cipher    : ECC-SM2-SM4-CBC-SM3
+    Session-ID: 
+    Session-ID-ctx: 
+    Master-Key: A5694A1EF9898963274DEC287ED02D119DBEE73CAD2A947834D0AB93290D18E836B5A1DF59B608824F767D441E84C346
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1793867024
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    QUIC: no
+---
+DONE

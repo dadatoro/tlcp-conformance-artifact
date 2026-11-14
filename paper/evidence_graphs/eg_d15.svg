@@ -11,7 +11,7 @@
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-451.5 982.5,-451.5 982.5,4 -4,4"/>
 <text text-anchor="start" x="352.25" y="-433.4" font-family="Noto Sans CJK SC" font-weight="bold" font-size="12.00">D15 proof tree — real output of analyze_pcap()</text>
 <text text-anchor="start" x="352.25" y="-420.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">session cve01_gnutls3613_ticket_zerokey · criteria f</text>
-<text text-anchor="start" x="352.25" y="-409.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ingerprint 7bdab1b6cadd0bbd… (= frozen: True)</text>
+<text text-anchor="start" x="352.25" y="-409.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">ingerprint b0dc4f593b863a77… (= frozen: True)</text>
 <g id="clust1" class="cluster">
 <title>cluster_neg</title>
 <path fill="none" stroke="#888888" stroke-dasharray="5,2" d="M620.5,-8C620.5,-8 958.5,-8 958.5,-8 964.5,-8 970.5,-14 970.5,-20 970.5,-20 970.5,-382.5 970.5,-382.5 970.5,-388.5 964.5,-394.5 958.5,-394.5 958.5,-394.5 620.5,-394.5 620.5,-394.5 614.5,-394.5 608.5,-388.5 608.5,-382.5 608.5,-382.5 608.5,-20 608.5,-20 608.5,-14 614.5,-8 620.5,-8"/>
@@ -70,7 +70,7 @@
 <text text-anchor="start" x="330.5" y="-325" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">bound clause (rule_meta.json → spec_clauses.yaml)</text>
 <text text-anchor="start" x="330.5" y="-312" font-family="Noto Sans CJK SC" font-weight="bold" font-size="10.00">RFC5077#5.2</text>
 <text text-anchor="start" x="330.5" y="-298" font-family="Noto Sans CJK SC" font-size="10.00">RFC 5077 — Stolen Tickets（会话票据的保护）</text>
-<text text-anchor="start" x="330.5" y="-286.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">level MUST · checked 2026&#45;10&#45;02</text>
+<text text-anchor="start" x="330.5" y="-286.6" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">level MUST · checked 2026&#45;11&#45;04</text>
 </g>
 <!-- n1&#45;&gt;cl0 -->
 <g id="edge4" class="edge">

@@ -1,0 +1,97 @@
+PKI 加密私钥 d = …e55db793（末位决定奇偶：奇）
+
+== 0 独立演算（纯 Python，不依赖任何实现）
+     [OK ] G 在 SM2 曲线上
+     [OK ] n·G = O
+     [OK ] n 为素数（⇒ E 无 2 阶点 ⇒ x³+ax+b 在 F_p 上无根）
+     [OK ] a = p−3
+     [OK ] 0 < x₀ < p
+     [OK ] x₀³ + a·x₀ + b ≠ 0（x₀ 不是 SM2 的 2 阶点横坐标）
+     [OK ] b′ ≠ b（E′ 不是 SM2）
+     [OK ] (x₀,0) 满足 E′ : y² = x³ + ax + b′
+     [OK ] (x₀,0) 不满足 SM2
+     [OK ] 2·(x₀,0) = O（在 E′ 上，用同一个 a）
+     [OK ] 随机 8 个 x₀ 都能构造出 E′ 上的 2 阶点
+     [OK ] d = …001(奇) ⟹ d·(x₀,0) = (x₀,0)  实算 (x₀,0)
+     [OK ] d = …002(偶) ⟹ d·(x₀,0) = O  实算 O
+     [OK ] d = …003(奇) ⟹ d·(x₀,0) = (x₀,0)  实算 (x₀,0)
+     [OK ] d = …005(奇) ⟹ d·(x₀,0) = (x₀,0)  实算 (x₀,0)
+     [OK ] d = …559(奇) ⟹ d·(x₀,0) = (x₀,0)  实算 (x₀,0)
+     [OK ] d = …544(偶) ⟹ d·(x₀,0) = O  实算 O
+     [OK ] d = …859(奇) ⟹ d·(x₀,0) = (x₀,0)  实算 (x₀,0)
+     [OK ] d = …058(偶) ⟹ d·(x₀,0) = O  实算 O
+   ①～⑥ 定义级重算    ok
+   独立演算 DER 长度 = 123
+
+== 1 逐字节自证（C₂/C₃ 算式与 gmsm 是否逐字节一致）
+   c1dbg 校验侧 panic（校验生效） ok
+   c1dbg 无校验侧 MATCH（构造正确） ok
+   纯 Python(空共享点) 与 gmsm 逐字节相同 ok
+   纯 Python(正确群运算) 与 gmsm 不同 ok
+
+== 2 基线握手（mode=none；剖面 strict 优先，回退 gmt0024）
+  gotlcp-ecc       ok   剖面=strict
+  gotlcp-nlen      ok   剖面=strict
+  gotlcp-nocheck   ok   剖面=strict
+  ts840-ecc        ok   剖面=strict
+  ts850-ecc        ok   剖面=strict
+  openhitls-ecc    FAIL 剖面=none
+  gmssl-ecc        ok   剖面=strict
+
+== 3 探针矩阵（C₁ 构造方式 × 目标）
+  gotlcp-ecc       offcurve  fail
+  gotlcp-ecc       order2    fail
+  gotlcp-ecc       order2e   fail
+  gotlcp-nlen      offcurve  fail
+  gotlcp-nlen      order2    fail
+  gotlcp-nlen      order2e   fail
+  gotlcp-nocheck   offcurve  fail
+  gotlcp-nocheck   order2    fail
+  gotlcp-nocheck   order2e   ok
+  ts840-ecc        offcurve  fail
+  ts840-ecc        order2    fail
+  ts840-ecc        order2e   fail
+  ts850-ecc        offcurve  fail
+  ts850-ecc        order2    fail
+  ts850-ecc        order2e   fail
+  openhitls-ecc 跳过（基线未通）
+  gmssl-ecc        offcurve  fail
+  gmssl-ecc        order2    fail
+  gmssl-ecc        order2e   fail
+
+  gotlcp-ecc（原版） 三种全失败 ⟹ 校验 C₁（或密文未被解析，见段 4）
+  gotlcp-nlen      三种全失败 ⟹ 校验 C₁（或密文未被解析，见段 4）
+  gotlcp-nocheck   order2e 成功 ⟹ **不校验 C₁**
+  ts840-ecc        三种全失败 ⟹ 校验 C₁（或密文未被解析，见段 4）
+  ts850-ecc        三种全失败 ⟹ 校验 C₁（或密文未被解析，见段 4）
+  openhitls-ecc    非预期组合 a=x b=x c=x
+  gmssl-ecc        三种全失败 ⟹ 校验 C₁（或密文未被解析，见段 4）
+
+== 4 Tongsuo 库级三重差分（pkeyutl，用 /pki/senc.key）
+  normal       期望「解密成功」→ ok
+  bad_c3       期望「reason(102)」→ ok
+  order2       期望「point is not on curve」→ ok
+  malformed    期望「asn1_check_tlen」→ ok
+  —— 四种输入的完整报错 ——
+   [normal] 
+   [bad_c3] Public Key operation error
+   [order2] Public Key operation error
+   [malformed] Public Key operation error
+
+== 5 判据门禁
+  [ok  ] 构造正确：纯 Python(空共享点) 与 gmsm 逐字节相同
+  [ok  ] 对照成立：gmsm 的群运算确实与正确演算不同（塌陷）
+  [ok  ] 库级证据：Tongsuo 拒绝停在 point is not on curve
+  [ok  ] 库级证据：结构坏的密文报的是 ASN.1 错（与上一条分得开）
+  [ok  ] ★ 阳性对照点亮：不校验 C₁ 的实现接受了探针
+  [ok  ] 匹配对另一侧：校验 C₁ 的实现拒绝了探针
+  [ok  ] 匹配对另一侧：order2 也被拒
+  [ok  ] 真实实现 ts840-ecc 拒绝探针
+  [ok  ] 真实实现 ts850-ecc 拒绝探针
+  [FAIL] 真实实现 openhitls-ecc 拒绝探针（probe_openhitls-ecc_order2e = <缺>，期望 fail）
+  [ok  ] 真实实现 gmssl-ecc 拒绝探针
+  ---- 必须项失败 1 项，已知缺口 0 项
+
+== 汇总：非 probe 项失败 1 ['base_openhitls-ecc']
+结果目录 /out/c1（已写回 Windows 项目目录 docker/tlcp-lab/out/c1）
+!! 判据门禁未过：1 项必须项失败

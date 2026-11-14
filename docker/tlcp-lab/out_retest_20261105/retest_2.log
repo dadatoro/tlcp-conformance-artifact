@@ -1,0 +1,30 @@
+== 参与式核验（master_secret 独立推导）
+
+=== gotlcp-ecc (port 15661, profile strict) ===
+  [ok  ] VERIFIED_INDEPENDENT
+
+=== ts840-ecc (port 15621, profile strict) ===
+  [ok  ] VERIFIED_INDEPENDENT
+
+=== ts850-ecc (port 15641, profile strict) ===
+  [ok  ] VERIFIED_INDEPENDENT
+
+=== openhitls-ecc (port 15681, profile strict) ===
+  [ok  ] VERIFIED_INDEPENDENT
+
+=== gmssl-ecc (port 15691, profile strict) ===
+  [FAIL] 验证出错（退出码 1）
+  [FAIL] S1         私钥与证书链匹配（TLCP：第 0 张签名证书、第 1 张加密证书） —— 没有私钥与加密证书（链中第 1 张）的公钥匹配
+                  keys = [{'key': 'senc.key', 'matches_cert_index': None}]
+  结论：DERIVATION_FAILED —— 给了私钥但推导链中途失败（见上方 FAIL），且无 keylog 可检验
+
+汇总：1 条流，0 条通过闭环验证
+
+== 汇总
+ts850-ecc        VERIFIED_INDEPENDENT
+gotlcp-ecc       VERIFIED_INDEPENDENT
+openhitls-ecc    VERIFIED_INDEPENDENT
+ts840-ecc        VERIFIED_INDEPENDENT
+gmssl-ecc        ERROR
+
+门禁: FAIL

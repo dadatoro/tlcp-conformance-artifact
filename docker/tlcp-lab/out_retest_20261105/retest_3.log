@@ -1,0 +1,558 @@
+{"target": "gotlcp-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/none 客户端自报 ok=20/20
+{"target": "gotlcp-ecc", "case": "ver_tls12", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/ver_tls12 客户端自报 ok=20/20
+{"target": "gotlcp-ecc", "case": "ver_zero", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/ver_zero 客户端自报 ok=20/20
+{"target": "gotlcp-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/len47 客户端自报 ok=0/20
+{"target": "gotlcp-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/len49 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/none 客户端自报 ok=20/20
+{"target": "gotlcp-vercheck-ecc", "case": "ver_tls12", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/ver_tls12 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "ver_zero", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/ver_zero 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/len47 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/len49 客户端自报 ok=0/20
+{"target": "gotlcp-nolencheck-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-nolencheck-ecc/none 客户端自报 ok=20/20
+{"target": "gotlcp-nolencheck-ecc", "case": "ver_tls12", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-nolencheck-ecc/ver_tls12 客户端自报 ok=20/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 189, in analyze_flow
+    okc, cfin = check_finished(rep, f"S6.{tag}", "client", ms, mode, cr, sr, crecs, t_client)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 84, in check_finished
+    kb = K.prf(ms, b"key expansion", sr + cr, K.key_block_len(mode))
+  File "/repo/tools/msverify/tlcpkdf.py", line 39, in prf
+    a = hmac_sm3(secret, a)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 49, in _cf
+    if j < 16:
+       ^^^^^^
+TypeError: '<' not supported between instances of 'tuple' and 'int'
+   gotlcp-nolencheck-ecc/ver_zero 客户端自报 ok=20/20
+{"target": "gotlcp-nolencheck-ecc", "case": "len47", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-nolencheck-ecc/len47 客户端自报 ok=20/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 193, in analyze_flow
+    oks, _ = check_finished(rep, f"S7.{tag}", "server", ms, mode, cr, sr, srecs, t_server)
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 84, in check_finished
+    kb = K.prf(ms, b"key expansion", sr + cr, K.key_block_len(mode))
+  File "/repo/tools/msverify/tlcpkdf.py", line 40, in prf
+    blk = hmac_sm3(secret, a + s)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 49, in _cf
+    if j < 16:
+       ^^^^^^
+TypeError: '<' not supported between instances of 'tuple' and 'int'
+   gotlcp-nolencheck-ecc/len49 客户端自报 ok=20/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 193, in analyze_flow
+    oks, _ = check_finished(rep, f"S7.{tag}", "server", ms, mode, cr, sr, srecs, t_server)
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 94, in check_finished
+    exp = K.expected_verify_data(ms, label, transcript, vt)
+  File "/repo/tools/msverify/tlcpkdf.py", line 117, in expected_verify_data
+    vd = prf(ms, label, h, 12)
+  File "/repo/tools/msverify/tlcpkdf.py", line 40, in prf
+    blk = hmac_sm3(secret, a + s)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+                      ~~~^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 49, in _cf
+    if j < 16:
+       ^^^^^^
+TypeError: '<' not supported between instances of 'tuple' and 'int'
+   ts840-ecc/none 客户端自报 ok=20/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 193, in analyze_flow
+    oks, _ = check_finished(rep, f"S7.{tag}", "server", ms, mode, cr, sr, srecs, t_server)
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 84, in check_finished
+    kb = K.prf(ms, b"key expansion", sr + cr, K.key_block_len(mode))
+  File "/repo/tools/msverify/tlcpkdf.py", line 40, in prf
+    blk = hmac_sm3(secret, a + s)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+                      ~~~^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 49, in _cf
+    if j < 16:
+       ^^^^^^
+TypeError: '<' not supported between instances of 'tuple' and 'int'
+   ts840-ecc/ver_tls12 客户端自报 ok=20/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 189, in analyze_flow
+    okc, cfin = check_finished(rep, f"S6.{tag}", "client", ms, mode, cr, sr, crecs, t_client)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 84, in check_finished
+    kb = K.prf(ms, b"key expansion", sr + cr, K.key_block_len(mode))
+  File "/repo/tools/msverify/tlcpkdf.py", line 40, in prf
+    blk = hmac_sm3(secret, a + s)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+                      ~~~^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 58, in _cf
+    return tuple(x ^ y for x, y in zip((a, b, c, d, e, f, g, h), v))
+                                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable
+   ts840-ecc/ver_zero 客户端自报 ok=20/20
+{"target": "ts840-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/decrypt_error": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts840-ecc/len47 客户端自报 ok=0/20
+{"target": "ts840-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/decrypt_error": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts840-ecc/len49 客户端自报 ok=0/20
+{"target": "ts850-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts850-ecc/none 客户端自报 ok=20/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 189, in analyze_flow
+    okc, cfin = check_finished(rep, f"S6.{tag}", "client", ms, mode, cr, sr, crecs, t_client)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 94, in check_finished
+    exp = K.expected_verify_data(ms, label, transcript, vt)
+  File "/repo/tools/msverify/tlcpkdf.py", line 116, in expected_verify_data
+    h = sm3(transcript)
+  File "/repo/tools/msverify/tlcpkdf.py", line 25, in sm3
+    return CB.sm3(b)
+           ~~~~~~^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 85, in sm3
+    return _dispatch("sm3", bytes(b))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 49, in _cf
+    if j < 16:
+       ^^^^^^
+TypeError: '<' not supported between instances of 'tuple' and 'int'
+   ts850-ecc/ver_tls12 客户端自报 ok=0/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 189, in analyze_flow
+    okc, cfin = check_finished(rep, f"S6.{tag}", "client", ms, mode, cr, sr, crecs, t_client)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 88, in check_finished
+    pt = K.decrypt_record(mode, keys, who, 0, T.CT_HANDSHAKE, recs[0].payload, tr)
+  File "/repo/tools/msverify/tlcpkdf.py", line 93, in decrypt_record
+    exp = hmac_sm3(mk, mac_in)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 49, in _cf
+    if j < 16:
+       ^^^^^^
+TypeError: '<' not supported between instances of 'tuple' and 'int'
+   ts850-ecc/ver_zero 客户端自报 ok=0/20
+{"target": "ts850-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts850-ecc/len47 客户端自报 ok=0/20
+{"target": "ts850-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts850-ecc/len49 客户端自报 ok=0/20
+{"target": "openhitls-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   openhitls-ecc/none 客户端自报 ok=20/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 189, in analyze_flow
+    okc, cfin = check_finished(rep, f"S6.{tag}", "client", ms, mode, cr, sr, crecs, t_client)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 84, in check_finished
+    kb = K.prf(ms, b"key expansion", sr + cr, K.key_block_len(mode))
+  File "/repo/tools/msverify/tlcpkdf.py", line 40, in prf
+    blk = hmac_sm3(secret, a + s)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+                      ~~~^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 40, in _cf
+    w = [int.from_bytes(blk[i:i + 4], "big") for i in range(0, 64, 4)]
+         ^^^^^^^^^^^^^^
+SystemError: attempting to create PyCMethod with a METH_METHOD flag but no class
+   openhitls-ecc/ver_tls12 客户端自报 ok=0/20
+{"target": "openhitls-ecc", "case": "ver_zero", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   openhitls-ecc/ver_zero 客户端自报 ok=0/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 189, in analyze_flow
+    okc, cfin = check_finished(rep, f"S6.{tag}", "client", ms, mode, cr, sr, crecs, t_client)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 84, in check_finished
+    kb = K.prf(ms, b"key expansion", sr + cr, K.key_block_len(mode))
+  File "/repo/tools/msverify/tlcpkdf.py", line 40, in prf
+    blk = hmac_sm3(secret, a + s)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+                      ~~~^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 54, in _cf
+    tt1 = (ff + d + ss2 + w1[j]) & _M
+           ~~~^~~
+TypeError: can only concatenate tuple (not "int") to tuple
+   openhitls-ecc/len47 客户端自报 ok=0/20
+{"target": "openhitls-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   openhitls-ecc/len49 客户端自报 ok=0/20
+Traceback (most recent call last):
+  File "/repo/tools/pms_probe/judge_pms.py", line 170, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 166, in main
+    return cmd_one(a) if a.cmd == "one" else cmd_gate(a)
+           ~~~~~~~^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 101, in cmd_one
+    rows = [judge_flow(cd, sd, secrets, keys, a.case) for cd, sd, _ in flows]
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/pms_probe/judge_pms.py", line 86, in judge_flow
+    res = V.analyze_flow(cd, sd, keys, [], {cr: {"pms": pms}}, [])
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 145, in analyze_flow
+    m, src = derive_from_client(rep, kx, cm, cs, sm, ss, certs, sec, client_keys or [], cr, sr, cver)
+             ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/tlcp_ms_verify.py", line 323, in derive_from_client
+    ms = K.prf(pms, b"master secret", cr + sr, 48, tr)
+  File "/repo/tools/msverify/tlcpkdf.py", line 40, in prf
+    blk = hmac_sm3(secret, a + s)
+  File "/repo/tools/msverify/tlcpkdf.py", line 29, in hmac_sm3
+    return CB.hmac_sm3(k, m)
+           ~~~~~~~~~~~^^^^^^
+  File "/repo/tools/msverify/cryptobackend.py", line 89, in hmac_sm3
+    return _dispatch("hmac_sm3", bytes(k), bytes(m))
+  File "/repo/tools/msverify/cryptobackend.py", line 67, in _dispatch
+    return pure(*args)
+  File "/repo/tools/msverify/sm3pure.py", line 80, in hmac_sm3
+    return sm3(opad + sm3(ipad + bytes(msg)))
+                      ~~~^^^^^^^^^^^^^^^^^^^
+  File "/repo/tools/msverify/sm3pure.py", line 68, in sm3
+    v = _cf(v, padded[i:i + 64])
+  File "/repo/tools/msverify/sm3pure.py", line 47, in _cf
+    ss1 = _rotl((a12 + e + _TJ[j]) & _M, 7)
+TypeError: 'range_iterator' object is not callable
+   gmssl-ecc/none 客户端自报 ok=20/20
+{"target": "gmssl-ecc", "case": "ver_tls12", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/ver_tls12 客户端自报 ok=0/20
+{"target": "gmssl-ecc", "case": "ver_zero", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/ver_zero 客户端自报 ok=0/20
+{"target": "gmssl-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/len47 客户端自报 ok=0/20
+{"target": "gmssl-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/len49 客户端自报 ok=0/20
+{
+ "gmssl-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_failed",
+   "len47": "inconclusive",
+   "len49": "inconclusive",
+   "ver_tls12": "inconclusive",
+   "ver_zero": "inconclusive"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   },
+   "ver_tls12": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   },
+   "ver_zero": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   }
+  }
+ },
+ "gotlcp-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "no_violation_observed",
+   "len49": "no_violation_observed",
+   "ver_tls12": "violation",
+   "ver_zero": "violation"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_tls12": {
+    "accepted": 20
+   },
+   "ver_zero": {
+    "accepted": 20
+   }
+  }
+ },
+ "gotlcp-nolencheck-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "violation",
+   "ver_tls12": "violation"
+  },
+  "dist": {
+   "len47": {
+    "accepted": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_tls12": {
+    "accepted": 20
+   }
+  }
+ },
+ "gotlcp-vercheck-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "no_violation_observed",
+   "len49": "no_violation_observed",
+   "ver_tls12": "no_violation_observed",
+   "ver_zero": "no_violation_observed"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_tls12": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "ver_zero": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   }
+  }
+ },
+ "openhitls-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len49": "no_violation_observed",
+   "ver_zero": "no_violation_observed"
+  },
+  "dist": {
+   "len49": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_zero": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   }
+  }
+ },
+ "ts840-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_failed",
+   "len47": "inconclusive",
+   "len49": "inconclusive"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/decrypt_error": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/decrypt_error": 20
+   }
+  }
+ },
+ "ts850-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "no_violation_observed",
+   "len49": "no_violation_observed"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   },
+   "none": {
+    "accepted": 20
+   }
+  }
+ }
+}

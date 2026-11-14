@@ -1,0 +1,20 @@
+[A2 本体门禁] ['protocol_profile', 'negotiated_suite', 'ext_present', 'client_random', 'cert_validity_days', 'cert_revocation']
+  protocol_profile             rename  门禁开=blocked          门禁关=caught_by_labels
+  protocol_profile             arity   门禁开=blocked          门禁关=caught_by_labels
+  protocol_profile             domain  门禁开=no_effect        门禁关=no_effect
+  negotiated_suite             rename  门禁开=blocked          门禁关=caught_by_labels
+  negotiated_suite             arity   门禁开=blocked          门禁关=caught_by_labels
+  negotiated_suite             domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  ext_present                  rename  门禁开=blocked          门禁关=caught_by_labels
+  ext_present                  arity   门禁开=blocked          门禁关=caught_by_labels
+  ext_present                  domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  client_random                rename  门禁开=blocked          门禁关=caught_by_labels
+  client_random                arity   门禁开=blocked          门禁关=caught_by_labels
+  client_random                domain  门禁开=silent           门禁关=silent
+  cert_validity_days           rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_validity_days           arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_validity_days           domain  门禁开=blocked          门禁关=blocked
+  cert_revocation              rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_revocation              arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_revocation              domain  门禁开=silent           门禁关=silent
+→ out/abl/p1_onto0.json

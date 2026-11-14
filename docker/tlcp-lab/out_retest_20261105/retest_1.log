@@ -1,0 +1,16 @@
+== 1 握手
+  ts840-ecc      ok
+  ts840-ecdhe    ok
+  ts850-ecc      ok
+  gotlcp-ecdhe   ok
+  gotlcp-ecc     ok
+  gotlcp-faulty  ok
+  openhitls-ecc  FAIL
+  gmssl-ecc      ok
+== 2 填充预言机 N=200
+  ts840-ecc      iface=eth1 样本 200/200 第一级=conformant（期望 conformant）→ ok
+  gotlcp-ecc     iface=eth1 样本 200/200 第一级=conformant（期望 conformant）→ ok
+  gotlcp-faulty  iface=eth1 样本 200/200 第一级=violation（期望 violation）→ ok
+== 汇总：/out/smoke/summary.json，未通过 0 项（另有已知缺口 1 项，不计入退出码）
+   已知缺口： hs_openhitls-ecc （详见 LAB核验记录 §7.1）
+   ⚠ KNOWN_GAP_FIXED： hs_gmssl-ecc 现在是绿的，请从 smoke.sh 的白名单里删掉

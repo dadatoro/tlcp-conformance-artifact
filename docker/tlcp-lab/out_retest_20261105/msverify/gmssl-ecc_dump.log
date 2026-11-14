@@ -1,0 +1,5 @@
+dumpcap: '-P' is deprecated; use '-F pcap' to set the output format to pcap.
+Capturing on 'eth1'
+File: /work/msverify/gmssl-ecc.pcap
+Packets captured: 22
+Packets received/dropped on interface 'eth1': 22/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

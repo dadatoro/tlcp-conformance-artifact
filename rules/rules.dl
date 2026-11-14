@@ -354,3 +354,91 @@ undetermined(S, "all", "流量结构异常，部分内容未能解析") :- malfo
 undetermined(S, "cert-der",
   "证书能被通用 X.509 库加载，但自写 DER 解析拒绝了它；两个解析器对同一段字节理解不一致，依赖 DER 细节的证书规则一律不下结论") :-
     cert_der_unparsable(S, _, _).
+
+% ======================================================================
+%  G28 / G29  TLS 族密钥交换公钥的数学有效性（2026-11-02 扩曲线）
+% ======================================================================
+%
+% 与 G20 是同一判据、不同剖面族。曲线由线上 NamedGroup 指明，点由同一消息的
+% key_exchange（TLS 1.3 key_share）或 ECPoint（TLS 1.2 SKE/CKE）给出，判定是对
+% 已观测字节的确定性计算，SR-1。G28 只收 off_curve；undecidable 走 U33。
+%
+% G29 是 Montgomery 曲线（x25519/x448）的对应物，但判的是另一件事：线上只有 u，
+% 没有 v，验不了曲线方程；能验的是 u 是否落在 RFC 7748 §6.1 的低阶点上。
+% 两条规则消费两个不同的谓词，不可合并（理由见本体 MontgomeryUValidity 的说明）。
+%
+% 会话级否定与 G20 的 V14/V14b 同构：任一槽位 off_curve 或 undecidable，
+% 都不得给出"均在曲线上"的阴性结论。
+%@ G28
+finding(S, "G28", Slot, "密钥交换公钥不满足其声称 NamedGroup 的曲线方程，该点不在该曲线上") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    ec_point_validity(S, Slot, "off_curve").
+
+%@ G28
+confirmed(S, "G28", "密钥交换公钥均落在其声称 NamedGroup 的曲线上（已逐点代入曲线方程验算）") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    ec_point_validity(S, _, "on_curve"),
+    !ec_point_bad_session(S).
+
+%@ G29
+finding(S, "G29", Slot, "x25519/x448 密钥交换公钥的 u 坐标是 RFC 7748 §6.1 列出的低阶点，共享秘密恒为全零") :-
+    montgomery_u_validity(S, Slot, "low_order").
+
+%@ G29
+confirmed(S, "G29", "x25519/x448 密钥交换公钥的 u 坐标均不在 RFC 7748 §6.1 的低阶点列表上（不验曲线方程：线上无 v 坐标）") :-
+    montgomery_u_validity(S, _, "not_low_order"),
+    !montgomery_bad_session(S).
+
+%@ V19
+montgomery_bad_session(S) :- montgomery_u_validity(S, _, "low_order").
+%@ V19b
+montgomery_bad_session(S) :- montgomery_u_validity(S, _, "undecidable").
+
+% TLS 族的 U23 对应物：群认识但点解不出（长度不对、编码首字节未定义）时不下结论。
+%@ U33
+undetermined(S, "G-group",
+  "密钥交换公钥所声称的 NamedGroup 已登记参数，但点无法解码（长度或编码首字节不符），未代入曲线方程判定") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    ec_point_validity(S, _, "undecidable").
+%@ U33b
+undetermined(S, "G-group",
+  "x25519/x448 密钥交换公钥长度与 RFC 7748 规定不符，未做低阶点判定") :-
+    montgomery_u_validity(S, _, "undecidable").
+
+% U24 的 TLS 族版本：我们判的是看见的点，不是对端有没有校验它（RFC 9846 §7.4.2 的全零中止发生在对端本地）。
+%@ U34
+undetermined(S, "peer-point-validation",
+  "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行为发生在对端本地，握手字节中不存在可证实或证伪它的证据") :-
+    protocol_profile(S, P, _), profile_family(P, "tls"),
+    ec_point_validity(S, _, _).
+%@ U34b
+undetermined(S, "peer-point-validation",
+  "本方法不判定对端是否对收到的密钥交换公钥执行了合法性校验或全零共享秘密中止：该行为发生在对端本地，握手字节中不存在可证实或证伪它的证据") :-
+    montgomery_u_validity(S, _, _).
+
+% ======================================================================
+%  G30 / G31  小标量私钥（2026-11-04 并入，eMudhra 类事件）
+% ======================================================================
+%
+% "点合法"与"私钥有熵"正交：eMudhra 的 8 张 P-384 中间 CA 公钥全部 on_curve，G20/G21/G28 全放绿灯。
+% 事实由 weakscalar.check() 计算（BSGS，|d| ≤ 2^24），只对已判 on_curve 的点发出；
+% small_scalar 带由 d 重算公钥的独立复验，d 本身即证据，SR-1。
+% 只设 finding 与不可判定，**不设阴性结论**：区间内无解只排除灾难性弱私钥，
+% 不能证明"由随机数发生器产生"这一条款要求，给出 confirmed 就是越权。
+% 剖面不限：证书与临时公钥在 TLS 与 TLCP 中同理（国际 + 国密曲线均覆盖）。
+%@ G30
+finding(S, "G30", F, "证书公钥对应的私钥 d 落在 |d| ≤ 2^24 内，已由公钥求出并经独立实现复验：私钥可被任何人计算") :-
+    cert(S, _, F, _), cert_weak_key(F, "small_scalar").
+
+%@ G31
+finding(S, "G31", Slot, "密钥交换临时公钥对应的临时私钥落在 |d| ≤ 2^24 内，已由公钥求出并经独立实现复验：该次会话的共享秘密可被旁观者计算") :-
+    kx_weak_key(S, Slot, "small_scalar").
+
+%@ U35
+undetermined(S, "G-group",
+  "证书公钥的小标量私钥判定未能下结论（计算对账失败，或独立实现复验不可用/不一致）") :-
+    cert(S, _, F, _), cert_weak_key(F, "undecidable").
+%@ U36
+undetermined(S, "G-group",
+  "密钥交换临时公钥的小标量私钥判定未能下结论（计算对账失败，或独立实现复验不可用/不一致）") :-
+    kx_weak_key(S, _, "undecidable").

@@ -1,0 +1,8 @@
+d=2e598fd3…(d 为奇)
+panic: sm2/elliptic: ScalarMult was called on an invalid point
+
+goroutine 1 [running]:
+github.com/emmansun/gmsm/sm2/sm2ec.(*sm2Curve).ScalarMult(0x6607f0, 0xc000124018?, 0x542f5d?, {0xc00013c1e0, 0x20, 0x20})
+	github.com/emmansun/gmsm@v0.44.0/sm2/sm2ec/sm2ec.go:118 +0xa5
+main.main()
+	gitee.com/Trisia/gotlcp/example/c1dbg/main.go:88 +0x41c

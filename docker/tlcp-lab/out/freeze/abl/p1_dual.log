@@ -1,0 +1,17 @@
+[A4 双引擎]
+  neg_ignored     标注发现=True  Soufflé 比对发现=True  {'finding': 353, 'undetermined': 26, 'global_finding': 88, 'confirmed': 18}
+  neg_inverted    标注发现=True  Soufflé 比对发现=True  {'finding': 318, 'undetermined': 78, 'global_finding': 113, 'confirmed': 237}
+  no_stratify     标注发现=True  Soufflé 比对发现=True  {'finding': 3, 'global_finding': 1, 'confirmed': 13}
+  one_iteration   标注发现=False Soufflé 比对发现=False {}
+  join_unchecked  超过 60 s 未完成（组合爆炸），单列
+  lt_as_le        标注发现=True  Soufflé 比对发现=True  {'finding': 188, 'global_finding': 27}
+[A4 双引擎]
+  neg_ignored     标注发现=True  Soufflé 比对发现=True  {'finding': 353, 'undetermined': 26, 'global_finding': 88, 'confirmed': 18}
+  neg_inverted    标注发现=True  Soufflé 比对发现=True  {'finding': 318, 'undetermined': 78, 'global_finding': 113, 'confirmed': 237}
+  no_stratify     标注发现=True  Soufflé 比对发现=True  {'finding': 3, 'global_finding': 1, 'confirmed': 13}
+  one_iteration   标注发现=False Soufflé 比对发现=False {}
+  join_unchecked  超过 60 s 未完成（组合爆炸），单列
+  lt_as_le        标注发现=True  Soufflé 比对发现=True  {'finding': 188, 'global_finding': 27}
+  head_swap       标注发现=True  Soufflé 比对发现=True  {'finding': 308, 'global_finding': 35}
+  undet_dropped   标注发现=False Soufflé 比对发现=True  {'undetermined': 109}
+→ out/abl/p1_dual.json

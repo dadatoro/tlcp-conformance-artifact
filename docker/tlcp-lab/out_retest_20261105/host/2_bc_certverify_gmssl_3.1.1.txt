@@ -1,0 +1,10 @@
+﻿== chain_a_pki
+certverify: illegal option '-tlcp_server'
+exit=1
+== chain_b_emptybc
+certverify: illegal option '-tlcp_server'
+exit=1
+== chain_c_nobc
+certverify: illegal option '-tlcp_server'
+exit=1
+

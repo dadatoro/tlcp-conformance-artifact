@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-10-17T15:17:20+00:00",
- "criteria_fingerprint_live": "7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749",
- "criteria_fingerprint_frozen": "7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749",
+ "generated_at": "2026-11-13T18:02:58+00:00",
+ "criteria_fingerprint_live": "b0dc4f593b863a7713dc60dbc3084ebf61e3c9744d9fefda0eeffd6fd303f252",
+ "criteria_fingerprint_frozen": "b0dc4f593b863a7713dc60dbc3084ebf61e3c9744d9fefda0eeffd6fd303f252",
  "fingerprint_match": true,
  "checker": "cryptoimpl.analyze.analyze_pcap (unmodified)",
  "rule_sources": {
   "G11": [
    {
     "file": "rules/gm.dl",
-    "line": 522,
+    "line": 528,
     "text": "finding(S, \"G11\", \"cke_layout\", \"bare\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"ECDHE\"),\n    cke_layout(S, _, \"bare\").\nfinding(S, \"G11\", \"cke_layout\", \"bare\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"IBSDH\"),\n    cke_layout(S, _, \"bare\").",
     "head": "finding",
     "body_predicates": [
@@ -20,7 +20,7 @@
    },
    {
     "file": "rules/gm.dl",
-    "line": 535,
+    "line": 541,
     "text": "confirmed(S, \"G11\", \"遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"ECDHE\"),\n    cke_layout(S, _, \"u16_prefixed\").\nconfirmed(S, \"G11\", \"遵循标准：ECDHE ClientKeyExchange 带 u16 向量前缀\") :-\n    protocol_profile(S, P, _), profile_family(P, \"tlcp\"),\n    kx_branch(S, \"IBSDH\"),\n    cke_layout(S, _, \"u16_prefixed\").",
     "head": "confirmed",
     "body_predicates": [

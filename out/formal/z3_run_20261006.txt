@@ -1,0 +1,30 @@
+keys ['annotations', 'global', 'global_src', 'local', 'local_src', 'meta', 'onto']
+exclusivity rule IDs: 15 ['C14', 'C16', 'D15', 'G03', 'G11', 'G12', 'G19', 'G20', 'G21', 'G22', 'G23', 'G24', 'G25', 'G26', 'G27']
+EXCL C14: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL C16: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL D15: no-FD sat; with 1 FD unsat  (0.0s)
+EXCL G03: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL G11: no-FD sat; with 1 FD unsat  (0.0s)
+EXCL G12: no-FD sat; with 1 FD unsat  (0.0s)
+EXCL G19: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL G20: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL G21: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL G22: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL G23: no-FD sat; with 1 FD unsat  (0.0s)
+EXCL G24: no-FD sat; with 1 FD unsat  (0.0s)
+EXCL G25: no-FD unsat; with 0 FD unsat  (0.0s)
+EXCL G26: no-FD sat; with 1 FD unsat  (0.0s)
+EXCL G27: no-FD sat; with 1 FD unsat  (0.0s)
+COMPL G11: unsat  (0.0s)
+COMPL G12: unsat  (0.0s)
+COMPL G20: unsat  (0.0s)
+COMPL G22: unsat  (0.1s)
+COMPL G23: unsat  (0.0s)
+COMPL G24: unsat  (0.0s)
+COMPL G25: unsat  (0.0s)
+COMPL G26: unsat  (0.0s)
+COMPL G27: unsat  (0.0s)
+COMPL D15: unsat  (0.0s)
+CONTROL G22 without fallback ['U32']: sat ['s("nvalid")', 's("l")', 's("v")', 's("indeterminate")', 's("alid")', 's("i")']
+CONTROL G23 without fallback ['U30']: sat ['s("s")', 's("server_key_exchange")', 's("undecidable")']
+CONTROL G20 without fallback ['U23']: sat ['s("c")', 's("client_key_exchange")', 's("on_curve")']

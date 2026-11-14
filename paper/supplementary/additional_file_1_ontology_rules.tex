@@ -33,9 +33,9 @@ It is written only from the artifact: the ontology and clause YAML files, the ru
 the Z3 scripts and the frozen number file. Paths are relative to the artifact root.
 Unless stated otherwise, numbers come from the frozen file
 \texttt{docker/tlcp-lab/out/freeze/paper\_numbers.json}, 
-frozen at 2026-10-17T15:13:59+0000 with criteria fingerprint \texttt{7bdab1b6cadd0bbd\ldots}. 
-The rule base is unchanged since the 2026-10-03 freeze (same fingerprint); the numbers in this file were re-checked against the
-2026-10-17 freeze, which differs from the 2026-10-06 one only in the gate count and timing. 
+frozen at 2026-11-05T01:56:19+0000 with criteria fingerprint \texttt{b0dc4f593b863a77\ldots}. 
+Since the submitted version the rule base has gained the multi-curve point-validity rules G28/G29 and the small-scalar key rules G30/G31,
+and the clause library has been migrated to RFC 9846; the numbers in this file were re-checked against the 2026-11-05 freeze. 
 We recomputed the fingerprint on the working tree used for this file and obtained the same digest, 
 so the rule and ontology files quoted below are the frozen ones. The fingerprint covers \texttt{rules/rules.dl}, \texttt{rules/pki.dl},
 \texttt{rules/gm.dl}, \texttt{rules/global.dl}, \texttt{rules/rule\_meta.json}, \texttt{ontology/cryptoproto-onto.yaml},
@@ -52,8 +52,8 @@ The ontology is \texttt{ontology/cryptoproto-onto.yaml}, version 3.5.
 Its header describes it as an executable contract consumed in three places: the fact extractor and rule loader (load-time checks),
 the knowledge graph (each predicate declares its graph mapping) and the Soufflé exporter (each predicate yields a \texttt{.decl}).
 The file has five top-level keys: \texttt{namespace}, \texttt{version}, \texttt{classes}, \texttt{enums} and \texttt{predicates},
-with 25 classes, 29 enumerations and 124 predicates. 
-The frozen counts of classes (25) and predicates (124) match Section~4.1 of the main text. 
+with 25 classes, 31 enumerations and 128 predicates. 
+The frozen counts of classes (25) and predicates (128) match Section~4.1 of the main text. 
 
 \subsection{Classes}
 
@@ -100,9 +100,9 @@ Examples used by the rules quoted in Section~\ref{sec:rules}:
 \subsection{Predicate declarations}
 
 Every predicate entry has the fields \texttt{id}, \texttt{kind}, \texttt{encodes\_absence}, \texttt{evidence}, \texttt{args} and \texttt{doc}
-(present in all 124); \texttt{graph} is present in 119, \texttt{absence\_note} in 17 and \texttt{absence\_when} in 6.
-Each argument has a \texttt{name} and exactly one type source among \texttt{class} (146 arguments), \texttt{datatype} (106; values
-\texttt{string} or \texttt{int}) and \texttt{enum} (57); 25 arguments additionally carry a per-argument provenance \texttt{tier}.
+(present in all 128); \texttt{graph} is present in 123, \texttt{absence\_note} in 17 and \texttt{absence\_when} in 6.
+Each argument has a \texttt{name} and exactly one type source among \texttt{class} (150 arguments), \texttt{datatype} (106; values
+\texttt{string} or \texttt{int}) and \texttt{enum} (62); 25 arguments additionally carry a per-argument provenance \texttt{tier}.
 Two real declarations (Chinese \texttt{doc}/\texttt{absence\_note} text replaced; trimmed):
 \begin{lstlisting}
   observed:
@@ -139,7 +139,7 @@ The comment block above the predicates defines seven kinds: \texttt{observed} (r
 (dimension table), \texttt{policy} (compliance thresholds defined in \texttt{rules.dl}), \texttt{derived} (derived by rules) and
 \texttt{oracle} (verdict returned by an external cryptographic library over network/subprocess, carrying an assumption that the
 traffic cannot confirm, e.g.\ the SM2 signer identifier). 
-The kinds actually used by the 124 predicates are: observed 46, computed 28, derived 18, policy 17, oracle 9, dimension 3 and
+The kinds actually used by the 128 predicates are: observed 46, computed 31, derived 19, policy 17, oracle 9, dimension 3 and
 \texttt{closed\_set} 3; no predicate uses \texttt{registry}. 
 The registry role is instead played by the three \texttt{closed\_set} predicates (\texttt{suite}, \texttt{suite\_profile},
 \texttt{sig\_scheme}), whose arguments must each declare a \texttt{tier} among \texttt{registered}, \texttt{normative},
@@ -150,19 +150,19 @@ The nine oracle predicates are \texttt{cert\_path\_status}, \texttt{trust\_ancho
 \texttt{revocation\_access} and \texttt{cert\_sig\_oracle}. 
 
 \paragraph{Evidence.}
-\texttt{evidence} is one of \texttt{required}, \texttt{optional}, \texttt{none} (64 / 1 / 59 predicates). 
+\texttt{evidence} is one of \texttt{required}, \texttt{optional}, \texttt{none} (67 / 1 / 60 predicates). 
 Of the 46 observed predicates 32 declare \texttt{required}, 13 \texttt{none} (e.g.\ \texttt{session}, \texttt{capture\_time},
-\texttt{server\_endpoint}) and 1 \texttt{optional}; of the 28 computed predicates 25 declare \texttt{required} and 3 \texttt{none}.
+\texttt{server\_endpoint}) and 1 \texttt{optional}; of the 31 computed predicates 28 declare \texttt{required} and 3 \texttt{none}.
 Facts emitted by the extractor carry \texttt{frame}, \texttt{file\_offset} and \texttt{length} fields. 
 Since 2026-10-17 the declaration is enforced at load time: \texttt{Ontology.check\_evidence} rejects any fact of a
 \texttt{required} predicate whose evidence does not resolve to a frame $\ge 1$, a file offset $\ge 0$ and a positive length.
 The only exemption, listed in \texttt{EVIDENCE\_EXEMPT}, is \texttt{protocol\_profile} with value \texttt{unknown}: without an observed
 ServerHello there is no byte to point to, and the fuzzing gate T7 showed that rejecting such facts turned malformed captures into
-analysis failures. On the benchmark all 6445 facts of required predicates pass. Gate T32 checks the rejection and the exemption by mutation.
+analysis failures. On the benchmark all 6996 facts of required predicates pass. Gate T32 checks the rejection and the exemption by mutation.
 
 \paragraph{Absence (\texttt{encodes\_absence}).}
 The real field is \texttt{encodes\_absence} with values \texttt{true}, \texttt{false} or \texttt{conditional}
-(113 false, 6 conditional, 5 true). 
+(117 false, 6 conditional, 5 true). 
 A \texttt{conditional} predicate names the argument and the values under which an atom encodes absence (\texttt{absence\_when}).
 The five \texttt{true} predicates are \texttt{ext\_absent} (R15), \texttt{cert\_not\_applicable} (R39), \texttt{undetermined} (D02),
 \texttt{not\_applicable} (D03) and \texttt{trust\_anchors\_configured} (R80); the six conditional ones are \texttt{observed} (R03),
@@ -207,7 +207,7 @@ The comment on \texttt{check\_emitted\_kinds} records why it exists: \texttt{kx\
 the Soufflé exporter wrote no \texttt{.facts} for it and G07/G08 lost 4 verdicts on the Soufflé side only. 
 The comment in the argument-type check records that the check had once been placed outside the inner loop and so inspected only
 the last argument of each predicate. 
-These gates are the mechanism behind ablation A2 of the main text (Section~9.4, Table~7; 108 injections; gate on: 89 blocked, 7 caught by labels,
+These gates are the mechanism behind ablation A2 of the main text (Section~9.4; 108 injections; gate on: 89 blocked, 7 caught by labels,
 7 silent, 5 no effect; gate off: 92 caught by labels, 4 blocked, 7 silent, 5 no effect).
 
 \section{Clause library}
@@ -216,10 +216,19 @@ These gates are the mechanism behind ablation A2 of the main text (Section~9.4, 
 Its header states that entries are transcribed by hand from the original text, not extracted by a language model,
 and that an empty \texttt{checked} field means the clause has not been checked against the official text, in which case
 every rule depending on it must carry \texttt{advisory: true}. 
-All 80 entries have \texttt{doc}, \texttt{title}, \texttt{level}, \texttt{statement}, \texttt{url} and \texttt{checked};
-28 also have \texttt{checked\_note} and 3 have \texttt{rationale}. 
-The library has 80 entries, 71 of which are referenced by rules (frozen; consistent with Section~4.1 of the main text). 
-In the current file all 80 entries have a non-empty \texttt{checked} date. 
+All 89 entries have \texttt{doc}, \texttt{title}, \texttt{level}, \texttt{statement}, \texttt{url} and \texttt{checked};
+30 also have \texttt{checked\_note} and 3 have \texttt{rationale}; the RFC 9846 migration below added \texttt{migrated\_from} (8),
+\texttt{obsoleted\_by} and \texttt{status\_note} (8 each), \texttt{migration\_note} and \texttt{status\_note\_extra} (2 each). 
+The library has 89 entries, 80 of which are referenced by rules (frozen; consistent with Section~4.1 of the main text). 
+In the current file all 89 entries have a non-empty \texttt{checked} date. 
+
+RFC 9846 (July 2026) obsoletes RFC 8446, which specified TLS 1.3, together with RFC 5246, 5077, 6961, 7627 and 8422.
+The library was migrated on 2026-11-04 after re-reading both texts. The eight TLS 1.3 entries now cite RFC 9846, whose sections were
+renumbered (e.g.\ RFC 8446 \S4.1.3 $\to$ RFC 9846 \S4.2.3, \S4.2.8.2 $\to$ \S4.3.8.2, \S7.4.2 unchanged); each records its
+predecessor in \texttt{migrated\_from}. One bound requirement changed wording: RFC 9846 forbids negotiating below TLS 1.2 and requires
+servers that do so anyway to write the \texttt{...00} downgrade sentinel; the rules only use the \texttt{...01} sentinel and are unaffected.
+RFC 9846 does not restate TLS 1.2 (its Appendix D still refers to ``Section 8.1 of [RFC5246]''), so the eight TLS 1.2 entries keep their
+RFC 5246/5077/7627/8422 IDs, were re-checked against those texts and carry \texttt{obsoleted\_by: RFC 9846}.
 
 A real entry (verbatim; the URL value is replaced by \texttt{<url>}):
 \begin{lstlisting}
@@ -236,9 +245,9 @@ requirements, e.g.\ \texttt{GBT38636-2020\#6.4.5.8} and \texttt{GBT38636-2020\#6
 For Chinese national and sector standards, \texttt{statement} is a Chinese summary or, for 22 entries whose verbatim text is long,
 a clause reference (clause, page) with a short English paraphrase; the full transcriptions are kept outside the criteria files
 because clause text is display-only and is not read by any rule.
-The \texttt{level} field is free text rather than an enumeration: besides RFC 2119 terms (\texttt{MUST} 16, \texttt{MUST NOT} 7,
-\texttt{SHOULD}, \texttt{SHOULD NOT}, \texttt{RECOMMENDED}, \texttt{SHALL} once each) it contains Chinese qualifiers such as
-``provision'' (26 entries), ``derived (the standard does not state who is party A in TLCP)'' and ``ambiguous optional (the standard
+The \texttt{level} field is free text rather than an enumeration: besides RFC 2119 terms (\texttt{MUST} 20, \texttt{MUST NOT} 7,
+\texttt{SHALL} 2; \texttt{SHOULD}, \texttt{SHOULD NOT}, \texttt{RECOMMENDED} once each) it contains Chinese qualifiers such as
+``provision'' (28 entries), ``derived (the standard does not state who is party A in TLCP)'' and ``ambiguous optional (the standard
 lists several legal values)''. 
 These qualifiers are how the library records requirements that are derived or ambiguous rather than read
 (cf.\ Section~8.1 of the main text, second boundary of Proposition~1). The \texttt{doc} field is also free text; e.g.\ GB/T 38636-2020 appears under two
@@ -249,24 +258,24 @@ spellings (12 + 1 entries).
 
 \subsection{Files, syntax and metadata}
 
-Rules live in four files: \texttt{rules/rules.dl} (P, D, C groups and U boundary rules), \texttt{rules/gm.dl} (TLCP/SM group G),
+Rules live in four files: \texttt{rules/rules.dl} (P, D, C groups, U boundary rules, G28/G29, the point-validity rules of the TLS family, and G30/G31, the small-scalar key rules for all curves), \texttt{rules/gm.dl} (TLCP/SM group G),
 \texttt{rules/pki.dl} (certificate path, signature, revocation) and \texttt{rules/global.dl} (cross-session group X).
 \texttt{load\_rules()} concatenates the first three into the single-session program and parses \texttt{global.dl} separately.
 The syntax is a Soufflé subset: \texttt{head :- body.} with \texttt{!} for negation, comparisons, upper-case variables, \texttt{\_}
 wildcards and double-quoted strings; \texttt{\%} starts a comment and \texttt{\%@ ID} annotates the rule that follows.
-The parser yields 70, 107, 13 and 8 clauses for the four files, 198 in total, of which 45 are bodiless policy facts
-(e.g.\ \texttt{min\_version\_rank(303).}) and 153 have a body. 
-The 64 rule IDs (frozen; P 1, D 15, C 17, G 26, X 5) are the keys of \texttt{rules/rule\_meta.json} other than \texttt{\_schema};
-they match the ``64 rules, 153 clauses'' of Section~4.2 of the main text. 
+The parser yields 84, 109, 13 and 8 clauses for the four files, 214 in total, of which 47 are bodiless policy facts
+(e.g.\ \texttt{min\_version\_rank(303).}) and 167 have a body. 
+The 68 rule IDs (frozen; P 1, D 15, C 17, G 30, X 5) are the keys of \texttt{rules/rule\_meta.json} other than \texttt{\_schema};
+they match the ``68 rules, 167 clauses'' of Section~4.2 of the main text. 
 U-group boundary rules, \texttt{confirmed} clauses and V-group views carry no own metadata entry; only heads
 \texttt{finding}, \texttt{weakness} and \texttt{global\_finding} define rule IDs. 
 
 Each metadata entry has \texttt{title}, \texttt{severity}, \texttt{sr}, \texttt{impact}, \texttt{remediation} and \texttt{clauses}
-(all 64), usually \texttt{template} (63) and \texttt{spec} (59), and optionally \texttt{scope} (5), \texttt{advisory} (5),
+(all 68), usually \texttt{template} (67) and \texttt{spec} (63), and optionally \texttt{scope} (5), \texttt{advisory} (5),
 \texttt{citation\_caveat} (4) and \texttt{class} (3). 
 \texttt{\_schema} defines \texttt{sr} as: ``SR-1 = the verdict depends only on observable byte facts and deterministic computation, with no
 LLM extraction step; SR-2/3/4 successively introduce alignment, extraction and semantic inference''. 
-The \texttt{sr} field is free text beginning with the level. By its leading token, 59 rules are SR-1, two (G19, cross-carrier extrapolation; G12, value derived from profile constraints) are SR-2, and three
+The \texttt{sr} field is free text beginning with the level. By its leading token, 63 rules are SR-1, two (G19, cross-carrier extrapolation; G12, value derived from profile constraints) are SR-2, and three
 (G22, G23, G24) are ``finding branch SR-2'' with an SR-1 confirmed branch. 
 The five \texttt{scope} entries are the X rules (\texttt{cross\_session}); \texttt{advisory} is \texttt{true} for X01, X02, X04 and
 \texttt{false} for D13, D14; \texttt{class} is \texttt{weak} for G15, G16 and \texttt{verdict} for D15.
@@ -356,11 +365,88 @@ global_finding("X03", RND, S2, S1) :-
     client_random(S1, RND), client_random(S2, RND), S1 != S2.
 \end{lstlisting}
 Metadata: title ``ClientHello.random repeated across sessions'', severity \texttt{critical}, \texttt{sr: SR-1},
-\texttt{scope: cross\_session}, clauses \texttt{RFC8446\#4.1.2} (MUST) and \texttt{RFC5246\#7.4.1.2}, both checked 2026-09-22.
+\texttt{scope: cross\_session}, clauses \texttt{RFC9846\#4.2.2} (MUST) and \texttt{RFC5246\#7.4.1.2}, both re-checked 2026-11-04.
 X03 is evaluated on the union of all sessions' facts by the same engine (\texttt{analyze\_global()}); its head has no session as
 first argument. In ablation A1 it is one of the four X rules (X01, X03, X04, X05) that lose their verdict without the graph, while
 X02 can fire within a single session. 
 The other X rules use the views V01--V03; X02 is the one X rule with explicit negation (\texttt{!weak\_cert(F2, \_)}).
+
+\subsection{Modality of the dual-certificate rules}\label{sec:ku-modality}
+GM/T 0015-2023 Annex~C is marked normative; C.1 says the tables define the mandatory and optional content of each certificate type, and both
+end-entity tables list KeyUsage under ``mandatory extensions'' with criticality TRUE. The KeyUsage rows give each bit a value of 1 or 0 without a
+modal verb. Table~\ref{tab:ku-modality} states, per clause, which entry it rests on and how the entry is read.
+
+\begin{table}[h]
+\centering
+\caption{Clause basis and reading of the dual-certificate KeyUsage rules}
+\label{tab:ku-modality}
+\footnotesize
+\begin{tabular}{@{}lllp{6.4cm}@{}}
+\toprule
+Clause & table entry & reading & bits checked \\
+\midrule
+G04, G04b & C.3: value 1 & required & digitalSignature; nonRepudiation \\
+G04c & C.3: value 0 & read as \emph{shall not} & keyEncipherment, dataEncipherment, keyAgreement, keyCertSign, cRLSign, encipherOnly \\
+-- & C.3: no value & not judged & decipherOnly \\
+G05 & C.4: value 1 & required & keyEncipherment, dataEncipherment, keyAgreement \\
+G05b & C.4: value 0 & read as \emph{shall not} & digitalSignature, nonRepudiation, keyCertSign, cRLSign, encipherOnly, decipherOnly \\
+G18 & C.3/C.4: mandatory extension & required & presence of KeyUsage \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ``shall not'' reading of a 0 entry is ours. A reader who takes 0 to mean only ``not required'' should keep G04, G04b, G05 and G18 and
+discard G04c and G05b.
+
+\subsection{Small-scalar key rules G30/G31}\label{sec:weakscalar}
+
+\paragraph{Why a separate check.} Point validity and key entropy are orthogonal. The eight eMudhra P-384 intermediate keys of October 2026
+are $d\cdot G$ with $d \in \{4, 56, 66, 115, 155, 156, 230, 237\}$ (Mozilla Bugzilla bug 2083449, cited in Section~9.5 of the main text): correctly encoded points on the right curve with cofactor 1,
+so G20, G21 and G28 pass them. Before G30/G31, the checker reported a capture carrying one of them (sample b41, below) with C03/D09 only and no key verdict.
+
+\paragraph{Computation.} \texttt{cryptoimpl/weakscalar.py} (covered by the code fingerprint) solves the discrete logarithm by baby-step giant-step
+over $|d| \le 2^{24}$, i.e.\ $d \in [1, 2^{24}] \cup [n-2^{24}, n-1]$, on the five curves of \texttt{eccurve.CURVES} (sm2p256v1, secp256r1, secp384r1,
+secp521r1, secp256k1). The baby table holds $x(jG)$ for $1 \le j \le 2^{14}$, built once per process and curve and spot-checked by independent scalar
+multiplication; about $2^{10}$ giant steps $Q - iBG$ follow, a match on $x$ giving $d = iB \pm j$; a second pass on $-Q$ covers $n-k$. A negative
+result is accepted only if the accumulated end point equals a direct scalar multiplication (a guard against the silent arithmetic faults of the host,
+Additional file~3); computation faults are retried three times and then reported as \texttt{undecidable}. A hit is accepted only if an independent
+implementation recomputes the public key from $d$ byte for byte (\texttt{cryptography} for the NIST curves and secp256k1; the \texttt{gmssl} pure-Python
+SM2 implementation, falling back to the \texttt{openssl} command line, for SM2); otherwise the result is \texttt{undecidable}.
+The extractor emits \texttt{cert\_weak\_key(F, Status)} (R92) for every elliptic-curve certificate key in every chain, including both TLCP certificates,
+and \texttt{kx\_weak\_key(S, Slot, Status)} (R93) for TLS~1.3 \texttt{key\_share}, TLS~1.2 ServerKeyExchange/ClientKeyExchange and TLCP ECDHE
+key-exchange points; both only for points already found on the curve. \texttt{Status} ranges over the new enumeration
+\texttt{WeakKeyStatus} $=$ \{\texttt{small\_scalar}, \texttt{not\_in\_range}, \texttt{undecidable}\}. X25519/X448 keys are not searched.
+
+\paragraph{Rules (trimmed).}
+\begin{lstlisting}
+%@ G30
+finding(S, "G30", F, <...>) :- cert(S, _, F, _), cert_weak_key(F, "small_scalar").
+%@ G31
+finding(S, "G31", Slot, <...>) :- kx_weak_key(S, Slot, "small_scalar").
+%@ U35
+undetermined(S, "G-group", <...>) :- cert(S, _, F, _), cert_weak_key(F, "undecidable").
+%@ U36
+undetermined(S, "G-group", <...>) :- kx_weak_key(S, _, "undecidable").
+\end{lstlisting}
+Both rules are SR-1 and \texttt{critical}. G30 binds \texttt{GBT32918.1-2016\#6.1} (``generate an integer $d \in [1, n-2]$ with a random number generator'')
+and \texttt{CABF-BR\#6.1.1.3} (v2.3.1: the CA shall reject a request whose key corresponds to an industry-demonstrated weak private key; \S4.9.1.1(4)
+and \S4.9.1.2(3) add revocation deadlines); G31 binds \texttt{GBT32918.3-2016\#6.1-A1} (A1/B1: ephemeral $r_A$, $r_B$ from a random number generator),
+\texttt{GBT32918.1-2016\#6.1} and \texttt{RFC9846\#C.1} (``TLS requires a cryptographically secure pseudorandom number generator''). All four entries were
+checked against the original texts on 2026-11-04. The violation is an inference, recorded in the clause note: a uniformly generated 256-bit $d$ falls in
+the searched range with probability about $2^{-231}$. There is no conformant branch, because \texttt{not\_in\_range} excludes only catastrophically
+weak keys and says nothing about the generator; for the same reason G30/G31 are outside the Z3 properties (Section on machine proofs below).
+FIPS 186-5 and SEC~1 were not available in the original and are not in the library.
+
+\paragraph{Samples and tests.} Three deterministic samples (\texttt{tools/gen\_weakkey\_bench\_samples.py}, byte-identical on regeneration) give the
+positives: gm43 replaces the curveSM2 \texttt{key\_share} of an RFC~8998 ClientHello by $[\texttt{0x1234}]G$ (G31, SM2 side); b41 is a TLS~1.2 handshake
+whose chain carries the real intermediate ``EM OV TLS CA - G3C'' ($d = 4$; G30, international side; the leaf is self-built and nothing is signed with the
+weak key); gs16 is a TLCP dual-certificate chain whose encryption certificate has $d = \texttt{0x1234}$ (G30, SM2 side). G31 on the international curves has
+no benchmark sample (the benchmark has no P-curve TLS handshake with a weak ephemeral key) and is covered by \texttt{tools/test\_weakscalar\_pipeline.py}
+(43 items over the five curves, run by gate T29). The power-on self-test runs a small-scalar KAT (Additional file~3). In the frozen mutation run all
+12 mutants of G30, G31, U35 and U36 are killed (load 4, score 3, regress 3, gate 2).
+Run on the 16 affected eMudhra certificates (eight keys), the frozen module recovers the published value of every key with independent confirmation;
+on the 101 sessions of the benchmark before these rules (237 point checks, 81 distinct on-curve points; 201 certificates with 121 distinct keys) it found no hit.
+\texttt{tools/weakkey/} keeps a standalone field tool with a $2^{32}$ search, outside the code fingerprint.
 
 \section{Stratification, negation and the hidden-negation inventory}
 
@@ -376,7 +462,7 @@ No load-time check rejects recursion as such: \texttt{stratify()} keeps a positi
 is accepted, and neither \texttt{check\_program()} nor \texttt{analyze.load\_rules()} tests for cycles. The docstring of
 \texttt{z3\_rules.py}, which says non-recursiveness is ``checked at load time, see cryptoimpl/datalog.py'', overstates this.
 Non-recursiveness is a property of the current rule base, which we checked directly: the predicate dependency graph of the frozen
-rules has no cycle (31 derived predicates in the single-session program, 4 in the cross-session one).
+rules has no cycle (32 head predicates in the single-session program, 4 in the cross-session one).
 A recursive rule added later would therefore pass loading; the Z3 encoding, which replaces each derived predicate by the disjunction
 of its rule bodies, relies on this property without checking it. 
 
@@ -388,13 +474,13 @@ listed values. A variable in that position is conservatively counted as a hit.
 The module docstring states the limitation: the gate enforces that declarations are \emph{complete}, not that they are \emph{correct}.
 The inventory is written to \texttt{out/hidden\_negation.json} by \texttt{tools/verify.py} as a side effect of the release gates;
 the file is \emph{not} in the frozen directory. 
-We regenerated it on the frozen-fingerprint working tree and obtained an identical result. 
-Of 198 parsed clauses (including the 45 bodiless facts), 27 contain syntactic negation and 17 contain hidden negation.
+Because the frozen gates ran on the lab host, we regenerated it on a copy of the frozen-fingerprint tree (two runs identical) and stored the result as \texttt{out/hidden\_negation.json}. 
+Of 214 parsed clauses (including the 47 bodiless facts), 29 contain syntactic negation and 17 contain hidden negation.
 The 11 absence predicates in use are \texttt{cert\_eku\_ext}, \texttt{cert\_key\_usage\_ext}, \texttt{cert\_not\_applicable},
 \texttt{cert\_san\_ext}, \texttt{cert\_spki\_form}, \texttt{cke\_layout}, \texttt{ext\_absent}, \texttt{not\_applicable},
 \texttt{observed}, \texttt{trust\_anchors\_configured} and \texttt{undetermined}. 
 Table~\ref{tab:hidden} lists the 17 clauses. Identifiers are clause identifiers as the parser assigns them (a rule with several clauses
-gets suffixes such as \texttt{D09b}; un-annotated continuation clauses get positional names such as \texttt{r124}).
+gets suffixes such as \texttt{D09b}; un-annotated continuation clauses get positional names such as \texttt{r136}).
 
 \begin{table}[h]
 \centering
@@ -409,14 +495,14 @@ C05  & 0 & 1 & \texttt{cert\_san\_ext(F, 0)} \\
 C15  & 0 & 1 & \texttt{trust\_anchors\_configured(S, 1)} \\
 D09, D09b & 0 & 1 & \texttt{ext\_absent(S, "client"/"server", "extended\_master\_secret")} \\
 D11, D11b & 0 & 1 & \texttt{ext\_absent(S, "server", "renegotiation\_info")} \\
-G11, r124 & 0 & 1 & \texttt{cke\_layout(S, \_, "bare")} \\
+G11, r140 & 0 & 1 & \texttt{cke\_layout(S, \_, "bare")} \\
 G18  & 0 & 1 & \texttt{cert\_key\_usage\_ext(F, 0)} \\
 U01  & 2 & 3 & \texttt{observed(S, "certificate\_chain", "no")} \\
 U02  & 0 & 1 & \texttt{observed(S, "server\_hello", "no")} \\
 U08  & 0 & 1 & \texttt{observed(S, "kx\_group", "no")} \\
 U10  & 0 & 1 & \texttt{cert\_not\_applicable(S, R)} \\
 U16  & 0 & 1 & \texttt{observed(S, "client\_key\_exchange", "no")} \\
-U20, r134 & 0 & 1 & \texttt{cke\_layout(S, \_, "unparsable")} \\
+U20, r150 & 0 & 1 & \texttt{cke\_layout(S, \_, "unparsable")} \\
 U25  & 0 & 1 & \texttt{trust\_anchors\_configured(S, 0)} \\
 \bottomrule
 \end{tabular}
@@ -448,7 +534,7 @@ words get a trailing underscore.
 every single-session rule body is joined on the session variable. 
 (iv) Relations with \texttt{kind: derived} are never written as \texttt{.input}; a guard aborts the export if any relation is both
 \texttt{.input} and derived. 
-The frozen export has 83 input relations with 8008 facts in total and passes a self-consistency check that every fact file's column count
+The frozen export has 86 input relations with 8805 facts in total and passes a self-consistency check that every fact file's column count
 equals the \texttt{.decl} arity. 
 
 \paragraph{Compared relations and frozen tuple counts.}
@@ -469,20 +555,20 @@ analysis host) and the outputs were compared afterwards.
 \toprule
 Relation & ours & Soufflé & main-text Table~5 (``Results on the frozen benchmark'') \\
 \midrule
-\texttt{finding}        & 138 & 138 & non-conformant 138 \\
-\texttt{confirmed}      & 325 & 325 & conformant 325 \\
-\texttt{undetermined}   & 390 & 390 & undecidable 302 (different unit) \\
+\texttt{finding}        & 154 & 154 & non-conformant 154 \\
+\texttt{confirmed}      & 386 & 386 & conformant 386 \\
+\texttt{undetermined}   & 478 & 478 & undecidable 386 (different unit) \\
 \texttt{not\_applicable} & 1   & 1   & -- \\
-\texttt{global\_finding} & 41  & 41  & cross-session 12 (different unit) \\
-\texttt{weakness}       & 30  & 30  & weak 30 \\
+\texttt{global\_finding} & 43  & 43  & cross-session 14 (different unit) \\
+\texttt{weakness}       & 34  & 34  & weak 34 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The figures 138/325/390/1/41/30 quoted in Section~8.2 of the main text match the frozen file. 
-The 302 undecidable verdicts of that table (Section~9.2 of the main text) count only the per-session \texttt{undetermined} list, excluding \texttt{constant\_limits}; the
-12 cross-session verdicts are aggregated by (rule, key), while 41 is the raw tuple count. 
-The difference $390-302=88$ is therefore the number of \texttt{chain-validation} scope tuples; we derived it by subtraction and did not count it directly.
+The figures 154/386/478/1/43/34 quoted in Section~8.2 of the main text match the frozen file. 
+The 386 undecidable verdicts of that table (Section~9.2 of the main text) count only the per-session \texttt{undetermined} list, excluding \texttt{constant\_limits}; the
+14 cross-session verdicts are aggregated by (rule, key), while 43 is the raw tuple count. 
+The difference $478-386=92$ is therefore the number of \texttt{chain-validation} scope tuples; a direct count of \texttt{constant\_limits} over the benchmark gives the same 92, all with that scope.
 The value of the comparison is measured by ablation A4: of 8 injected evaluator faults (\texttt{neg\_ignored}, \texttt{neg\_inverted},
 \texttt{no\_stratify}, \texttt{one\_iteration}, \texttt{join\_unchecked}, \texttt{lt\_as\_le}, \texttt{head\_swap},
 \texttt{undet\_dropped}), \texttt{join\_unchecked} did not terminate; of the other 7, the Soufflé comparison caught 6 and the labels 5.
@@ -490,10 +576,10 @@ The value of the comparison is measured by ablation A4: of 8 injected evaluator 
 
 \section{Machine proofs with Z3}
 
-\paragraph{Scope.} The proofs cover two properties of listed rules only: exclusivity for the 15 rules that have both a
-\texttt{finding} and a \texttt{confirmed} head, and completeness for the 10 rules of the coverage table (\texttt{COVER}).
+\paragraph{Scope.} The proofs cover two properties of listed rules only: exclusivity for the 17 rules that have both a
+\texttt{finding} and a \texttt{confirmed} head, and completeness for the 12 rules of the coverage table (\texttt{COVER}).
 An \texttt{unsat} answer establishes the property for all valuations of the input predicates, not for all byte inputs (mapping bytes
-to facts is the extractor's job), and not for the other rules of the 64-rule base or for the active Criteria I--III.
+to facts is the extractor's job), and not for the other rules of the 68-rule base or for the active Criteria I--III.
 
 \subsection{Encoding}
 
@@ -534,8 +620,8 @@ declared values) and one inclusion axiom (\texttt{cert\_sig\_oracle}$[0,1]\subse
 
 \subsection{Rules covered and functional-dependency assumptions}
 
-\paragraph{Exclusivity.} The rules with both a \texttt{finding} and a \texttt{confirmed} head are exactly 15: C14, C16, D15, G03, G11,
-G12, G19, G20, G21, G22, G23, G24, G25, G26, G27. 
+\paragraph{Exclusivity.} The rules with both a \texttt{finding} and a \texttt{confirmed} head are exactly 17: C14, C16, D15, G03, G11,
+G12, G19, G20, G21, G22, G23, G24, G25, G26, G27, G28, G29. 
 \texttt{fd\_assumptions.py} is the single source of the functional-dependency premises, used both as Z3 axioms and by release gate T28.
 It lists 7 entries over 5 predicates: 
 \begin{center}
@@ -552,40 +638,50 @@ Predicate (arity) & key $\to$ value positions & rule & extractor guarantee (tran
 \bottomrule
 \end{tabular}
 \end{center}
-Hence 7 of the 15 rules are proved under an FD and 8 without, the split reported in Section~8.2 of the main text.
+Hence 7 of the 17 rules are proved under an FD and 10 without, the split reported in Section~8.2 of the main text.
 One inclusion dependency (\texttt{cert\_sig\_oracle} positions [0,1] $\subseteq$ \texttt{cert} positions [0,1]) is the premise of the
 completeness proof. 
 Gate T28 checks every FD and the inclusion dependency on all benchmark facts, failing if the predicate has no facts at all, and
 self-mutates by injecting a contradicting \texttt{cke\_layout} fact that must be detected. 
 The frozen gate log records the inclusion dependency holding on 2 facts. 
 
-\paragraph{Completeness.} The hand-maintained \texttt{COVER} table lists 10 rules with their trigger predicate, TLCP-profile premise and
+\paragraph{Completeness.} The hand-maintained \texttt{COVER} table lists 12 rules with their trigger predicate, profile-family premise and
 covering boundary rules: G11 (\texttt{cke\_layout}; U20), G12 (\texttt{tlcp\_ske\_curve}; none), G20 (\texttt{ec\_point\_validity}; U23),
 G22 (\texttt{cert\_sig\_oracle}, not TLCP-restricted; U32), G23 and G24 (\texttt{hs\_sig}, per slot; U30), G25 (\texttt{hs\_sig\_struct}; none),
-G26 (\texttt{cke\_sm2cipher}; none), G27 (\texttt{cke\_sm2cipher}; U31), D15 (\texttt{session\_ticket\_key}; D15).
+G26 (\texttt{cke\_sm2cipher}; none), G27 (\texttt{cke\_sm2cipher}; U31), G28 (\texttt{ec\_point\_validity}, TLS family; U33),
+G29 (\texttt{montgomery\_u\_validity}, not profile-restricted; U33b), D15 (\texttt{session\_ticket\_key}; D15).
+Rules without a family entry carry no profile premise; G20 and G28 share a trigger predicate and differ only in the family.
 G11 and G12 carry the extra premise \texttt{kx\_branch(S, "ECDHE")}. 
-The count 10 equals \texttt{len(COVER)}. 
+The count 12 equals \texttt{len(COVER)}. 
 
 \paragraph{What the number file does and does not record.}
 \texttt{out/formal\_numbers.json} is not in the frozen directory, and \texttt{collect\_formal\_numbers.py} computes its Z3 entries
 \emph{syntactically}: the exclusivity count is the number of rule IDs with both heads, the FD split is membership in \texttt{FDS}, and
 the completeness count is the size of \texttt{COVER}. It does not run Z3 and does not record any solver result. 
+Since 2026-11-04 the solver results are written by \texttt{tools/formal/run\_all.py} (below), and the Z3 entries of the number file were updated from them.
 T28 states that ``the proof itself is not part of the gates (depends on z3)''. 
-\paragraph{Solver run of record (2026-10-06).}
-We re-ran all queries with Z3 4.13.0 (wheel \texttt{z3\_solver-4.13.0.0}, SHA-256 matching PyPI) on the frozen rule base; the per-query
-results are stored in \texttt{out/formal/z3\_results\_20261006.json} and the console log in \texttt{out/formal/z3\_run\_20261006.txt}.
+\paragraph{Solver run of record (2026-11-04).}
+The first run (2026-10-06, Z3 4.13.0, wheel \texttt{z3\_solver-4.13.0.0}, SHA-256 matching PyPI) covered the rule base as submitted;
+its results are in \texttt{out/formal/z3\_results\_20261006.json} and \texttt{z3\_run\_20261006.txt}. After the multi-curve rules G28/G29 were
+added we wrote the driver \texttt{tools/formal/run\_all.py}, reproduced the 2026-10-06 results on the submitted rules with it (all 15 + 10 queries
+identical, all three controls \texttt{sat}), and ran it with the same Z3 version on the rule base of the 2026-11-04 freeze, twice with identical results;
+per-query results are in \texttt{out/formal/z3\_results\_20261104.json} and the log in \texttt{out/formal/z3\_run\_20261104.txt}.
 \begin{itemize}
-\item \textbf{Exclusivity (15 rule IDs with both heads).} With the FD premises all 15 return \texttt{unsat}. Without them, the 8 rules
-  C14, C16, G03, G19, G20, G21, G22, G25 are already \texttt{unsat}, and the 7 rules D15, G11, G12, G23, G24, G26, G27 are \texttt{sat};
-  each of the 7 has exactly one FD axiom in \texttt{FDS}. This matches the 15 rules, 7 of them under functional dependencies, in Section~8.2 of the main text.
-\item \textbf{Completeness (10 rules in \texttt{COVER}).} All 10 return \texttt{unsat}.
+\item \textbf{Exclusivity (17 rule IDs with both heads).} With the FD premises all 17 return \texttt{unsat}. Without them, the 10 rules
+  C14, C16, G03, G19, G20, G21, G22, G25, G28, G29 are already \texttt{unsat}, and the 7 rules D15, G11, G12, G23, G24, G26, G27 are \texttt{sat};
+  each of the 7 has exactly one FD axiom in \texttt{FDS}. This matches the 17 rules, 7 of them under functional dependencies, in Section~8.2 of the main text. G28 and G29 need no FD: their session-level
+  negations (\texttt{ec\_point\_bad\_session}, \texttt{montgomery\_bad\_session}) already exclude the conformant branch.
+\item \textbf{Completeness (12 rules in \texttt{COVER}).} All 12 return \texttt{unsat}.
+\item \textbf{Rules added later.} G30 and G31 (small-scalar keys, 2026-11-04) have a \texttt{finding} head and an undecidable fallback
+  (U35/U36) but deliberately no conformant branch, since no search result can show that a key was randomly generated. Exclusivity
+  therefore does not apply, and they are not in \texttt{COVER}; the queried rules are unchanged and the solver was not re-run.
 \item \textbf{Negative control.} To rule out a vacuous encoding, we removed the undetermined fallback from the coverage entry of G22 (U32),
-  G23 (U30) and G20 (U23) in memory only: each query then returns \texttt{sat} with a concrete witness, e.g.\ for G22 a back-end status
+  G23 (U30), G20 (U23), G28 (U33) and G29 (U33b) in memory only: each query then returns \texttt{sat} with a concrete witness, e.g.\ for G22 a back-end status
   \texttt{indeterminate}, for G23 an \texttt{undecidable} signature check on \texttt{server\_key\_exchange}. The G22 witness is the gap
   described below, recovered by the solver.
 \end{itemize}
-Each query takes under 0.1\,s. Re-running \texttt{python3 tools/formal/z3\_rules.py <rule IDs>} and \texttt{python3 tools/formal/z3\_complete.py}
-prints the same results per rule.
+Each query takes under 0.2\,s. \texttt{python3 tools/formal/run\_all.py OUT.json} reruns all of them; \texttt{python3 tools/formal/z3\_rules.py <rule IDs>}
+and \texttt{python3 tools/formal/z3\_complete.py} print the same results per rule.
 
 \subsection{Counterexamples found}
 
@@ -618,8 +714,8 @@ Verdicts are then projected by code, not by the ontology: \texttt{Finding} (edge
 edges. 
 Rule and clause nodes are created only for rules that produced a verdict. 
 
-\paragraph{Frozen counts.} The benchmark graph has 970 nodes and 3971 edges (matches Section~4.2 of the main text). 
-Table~\ref{tab:kg} gives the per-class and per-edge counts; they sum to 970 and 3971. 
+\paragraph{Frozen counts.} The benchmark graph has 1050 nodes and 4273 edges (matches Section~4.2 of the main text). 
+Table~\ref{tab:kg} gives the per-class and per-edge counts; they sum to 1050 and 4273. 
 
 \begin{table}[h]
 \centering
@@ -630,20 +726,20 @@ Table~\ref{tab:kg} gives the per-class and per-edge counts; they sum to 970 and 
 \toprule
 Node class & $n$ & Edge & $n$ & Edge & $n$ \\
 \midrule
-RandomValue & 189 & offersSigScheme & 1176 & serverRandom & 96 \\
-Finding & 125 & hasExtension & 538 & offersMaxVersion & 96 \\
-Certificate & 106 & offersSuite & 364 & clientRandom & 96 \\
-CipherSuite & 100 & offersGroup & 269 & negotiatedVersion & 96 \\
-Session & 96 & byRule & 167 & negotiatedSuite & 96 \\
-SpecClause & 70 & presentsCertificate & 151 & coversName & 72 \\
-Rule & 63 & detectedIn & 125 & negotiatedGroup & 69 \\
-Endpoint & 58 & groundedIn & 118 & requestedName & 49 \\
-Issuer & 34 & concerns & 116 & spansSession & 41 \\
-SignatureScheme & 31 & issuedBy & 105 & observedIn & 30 \\
-Weakness & 30 & servedBy & 96 & extKeyUsage & 5 \\
-DnsName & 21 & & & & \\
+RandomValue & 205 & offersSigScheme & 1239 & serverRandom & 104 \\
+Finding & 141 & hasExtension & 579 & offersMaxVersion & 104 \\
+Certificate & 116 & offersSuite & 383 & clientRandom & 104 \\
+Session & 104 & offersGroup & 300 & negotiatedVersion & 104 \\
+CipherSuite & 100 & byRule & 189 & negotiatedSuite & 104 \\
+SpecClause & 79 & presentsCertificate & 161 & coversName & 73 \\
+Rule & 67 & detectedIn & 141 & negotiatedGroup & 73 \\
+Endpoint & 62 & concerns & 131 & requestedName & 52 \\
+Issuer & 40 & groundedIn & 129 & spansSession & 43 \\
+Weakness & 34 & issuedBy & 115 & observedIn & 34 \\
+SignatureScheme & 31 & servedBy & 104 & extKeyUsage & 7 \\
+DnsName & 22 & & & & \\
+CrossSessionFinding & 14 & & & & \\
 Extension, NamedGroup & 13 each & & & & \\
-CrossSessionFinding & 12 & & & & \\
 ProtocolVersion & 7 & & & & \\
 EkuPurpose & 2 & & & & \\
 \bottomrule
@@ -652,9 +748,9 @@ EkuPurpose & 2 & & & & \\
 
 Three observations follow from the code. (i) \texttt{Weakness} is a graph node class created in \texttt{kg.py} but is not one of the
 25 ontology classes. 
-(ii) There are 63 \texttt{Rule} nodes for 64 rules because G22 never fired on the frozen benchmark. 
-(iii) \texttt{Finding} nodes are keyed by session, rule and subject, so the 138 \texttt{finding} tuples (which also include the detail)
-collapse to 125 nodes. 
+(ii) There are 67 \texttt{Rule} nodes for 68 rules because G22 never fired on the frozen benchmark. 
+(iii) \texttt{Finding} nodes are keyed by session, rule and subject, so the 154 \texttt{finding} tuples (which also include the detail)
+collapse to 141 nodes. 
 
 \section{Artifact pointers}
 

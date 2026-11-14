@@ -1,0 +1,26 @@
+﻿docker : Certificate request self-signature ok
+所在位置 <repo>\docker\tlcp-lab\retest_20261105\retest_host2.ps1:43 字符: 6
++ $r = docker run --rm -v tlcp-lab_pki:/pki:ro -v "${Bc}:/bc" -v "${Rt} ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Certificate request self-signature ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+subject=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = bcs.test
+Certificate request self-signature ok
+subject=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = bcs.test
+Certificate request self-signature ok
+subject=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = bce.test
+Certificate request self-signature ok
+subject=C = CN, O = CryptoImpl-Bench TEST ONLY, CN = bce.test
+== /bc/s_bc.crt
+  316:d=5  hl=2 l=   3 prim: OBJECT            :X509v3 Basic Constraints
+  321:d=5  hl=2 l=   1 prim: BOOLEAN           :255
+  324:d=5  hl=2 l=   2 prim: OCTET STRING      [HEX DUMP]:3000
+== /bc/s_nobc.crt
+(no basicConstraints)
+== /pki/ssign.crt
+  318:d=5  hl=2 l=   3 prim: OBJECT            :X509v3 Basic Constraints
+  323:d=5  hl=2 l=   1 prim: BOOLEAN           :255
+  326:d=5  hl=2 l=   2 prim: OCTET STRING      [HEX DUMP]:3000
+BC_GEN_OK
+

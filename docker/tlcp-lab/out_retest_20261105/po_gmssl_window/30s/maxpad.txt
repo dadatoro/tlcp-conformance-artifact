@@ -1,0 +1,5 @@
+POCRAFT case=maxpad hs=ok resp=data close=n/a
+POCRAFT case=maxpad hs=ok resp=data close=n/a
+POCRAFT case=maxpad hs=ok resp=data close=n/a
+POCRAFT case=maxpad hs=ok resp=data close=n/a
+POCRAFT case=maxpad hs=ok resp=data close=n/a

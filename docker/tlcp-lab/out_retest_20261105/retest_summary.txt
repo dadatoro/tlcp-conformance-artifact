@@ -1,0 +1,16 @@
+retest start 2026-11-05T08:23:43Z
+Linux harness 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 GNU/Linux
+Python 3.14.8
+reach ts850-ecc ok
+reach gmssl-ecc ok
+reach gotlcp-ecc ok
+reach gotlcp-ecdhe ok
+step 1 smoke.sh rc=0 257s
+step 2 msverify_batch.sh rc=1 23s
+step 3 pms_probe.sh 20 rc=0 251s
+step 4 po_craft.sh 100 100 rc=0 886s
+step 5 c1.sh rc=1 6s
+gmssl_ecc level1 after po_craft = violation
+step 6a po_gmssl_window.sh 10s 21 rc=0 848s
+step 6b po_gmssl_window.sh 30s 20 rc=0 2410s
+retest end 2026-11-05T09:41:44Z

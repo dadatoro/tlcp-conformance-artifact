@@ -1,0 +1,60 @@
+{"target": "gotlcp-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/none 客户端自报 ok=20/20
+{"target": "gotlcp-ecc", "case": "ver_tls12", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/ver_tls12 客户端自报 ok=20/20
+{"target": "gotlcp-ecc", "case": "ver_zero", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/ver_zero 客户端自报 ok=20/20
+{"target": "gotlcp-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/len47 客户端自报 ok=0/20
+{"target": "gotlcp-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-ecc/len49 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/none 客户端自报 ok=20/20
+{"target": "gotlcp-vercheck-ecc", "case": "ver_tls12", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/ver_tls12 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "ver_zero", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/ver_zero 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/len47 客户端自报 ok=0/20
+{"target": "gotlcp-vercheck-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/handshake_failure": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-vercheck-ecc/len49 客户端自报 ok=0/20
+{"target": "gotlcp-nolencheck-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-nolencheck-ecc/none 客户端自报 ok=20/20
+{"target": "gotlcp-nolencheck-ecc", "case": "ver_tls12", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-nolencheck-ecc/ver_tls12 客户端自报 ok=20/20
+   gotlcp-nolencheck-ecc/ver_zero 客户端自报 ok=20/20
+{"target": "gotlcp-nolencheck-ecc", "case": "len47", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gotlcp-nolencheck-ecc/len47 客户端自报 ok=20/20
+   gotlcp-nolencheck-ecc/len49 客户端自报 ok=20/20
+   ts840-ecc/none 客户端自报 ok=20/20
+   ts840-ecc/ver_tls12 客户端自报 ok=20/20
+   ts840-ecc/ver_zero 客户端自报 ok=20/20
+{"target": "ts840-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/decrypt_error": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts840-ecc/len47 客户端自报 ok=0/20
+{"target": "ts840-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/decrypt_error": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts840-ecc/len49 客户端自报 ok=0/20
+{"target": "ts850-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts850-ecc/none 客户端自报 ok=20/20
+   ts850-ecc/ver_tls12 客户端自报 ok=0/20
+   ts850-ecc/ver_zero 客户端自报 ok=0/20
+{"target": "ts850-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts850-ecc/len47 客户端自报 ok=0/20
+{"target": "ts850-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   ts850-ecc/len49 客户端自报 ok=0/20
+{"target": "openhitls-ecc", "case": "none", "n": 20, "dist": {"accepted": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   openhitls-ecc/none 客户端自报 ok=20/20
+   openhitls-ecc/ver_tls12 客户端自报 ok=0/20
+{"target": "openhitls-ecc", "case": "ver_zero", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   openhitls-ecc/ver_zero 客户端自报 ok=0/20
+   openhitls-ecc/len47 客户端自报 ok=0/20
+{"target": "openhitls-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/bad_record_mac": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   openhitls-ecc/len49 客户端自报 ok=0/20
+   gmssl-ecc/none 客户端自报 ok=20/20
+{"target": "gmssl-ecc", "case": "ver_tls12", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/ver_tls12 客户端自报 ok=0/20
+{"target": "gmssl-ecc", "case": "ver_zero", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/ver_zero 客户端自报 ok=0/20
+{"target": "gmssl-ecc", "case": "len47", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/len47 客户端自报 ok=0/20
+{"target": "gmssl-ecc", "case": "len49", "n": 20, "dist": {"alert_before_ccs:fatal/illegal_parameter": 20}, "server_key_pms_mismatch": 0, "stray_connections": 0}
+   gmssl-ecc/len49 客户端自报 ok=0/20

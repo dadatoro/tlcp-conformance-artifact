@@ -2,15 +2,15 @@
   "identical": true,
   "relations": {
     "finding": {
-      "ours": 138,
-      "souffle": 138,
+      "ours": 154,
+      "souffle": 154,
       "only_ours": [],
       "only_souffle": [],
       "identical": true
     },
     "undetermined": {
-      "ours": 390,
-      "souffle": 390,
+      "ours": 478,
+      "souffle": 478,
       "only_ours": [],
       "only_souffle": [],
       "identical": true
@@ -23,27 +23,27 @@
       "identical": true
     },
     "global_finding": {
-      "ours": 41,
-      "souffle": 41,
+      "ours": 43,
+      "souffle": 43,
       "only_ours": [],
       "only_souffle": [],
       "identical": true
     },
     "confirmed": {
-      "ours": 325,
-      "souffle": 325,
+      "ours": 386,
+      "souffle": 386,
       "only_ours": [],
       "only_souffle": [],
       "identical": true
     },
     "weakness": {
-      "ours": 30,
-      "souffle": 30,
+      "ours": 34,
+      "souffle": 34,
       "only_ours": [],
       "only_souffle": [],
       "identical": true
     }
   },
-  "criteria_fingerprint": "7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749",
-  "benchmark_fingerprint": "00c722dad38be58ba6d0571f9df7a6d4b043f650d4e8e6b682a5ffd8073216db"
+  "criteria_fingerprint": "b0dc4f593b863a7713dc60dbc3084ebf61e3c9744d9fefda0eeffd6fd303f252",
+  "benchmark_fingerprint": "ef2364a653bc168e13245a1f4660c87e9c89f06077c399d7ff6f7df7cdf6ec96"
 }

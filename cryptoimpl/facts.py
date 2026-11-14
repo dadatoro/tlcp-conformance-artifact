@@ -40,6 +40,7 @@ from cryptography.hazmat.primitives.asymmetric import dsa, ec, rsa
 from . import certder as CD
 from . import eccurve as EC
 from . import tlsparse as T
+from . import weakscalar as WS
 from .oracle import registry as oracle_registry
 from .pcapio import read_pcap
 
@@ -198,7 +199,7 @@ def cert_role(idx: int, family: str, ca_flag: bool = False) -> str:
     迟早要在某条规则上打架。
 
     ⚠ 2026-09-29 收窄：`ca_flag` 守卫**只作用于 TLCP 的 idx1**。此前它也作用于 idx0，
-    而 idx0 在 TLS（RFC 8446 §4.4.2 / RFC 5246 §7.4.2）与 TLCP 里都是发送方自己的
+    而 idx0 在 TLS（RFC 9846 §4.5.1 / RFC 5246 §7.4.2）与 TLCP 里都是发送方自己的
     终端实体证书——位置本身就定义了角色。把 CA:TRUE 的 idx0 降成 "chain"，
     恰好让 C10（叶证书上 CA:TRUE）在结构上**永远不可能开火**：它的阳性情形被抽取层
     自己吃掉了。C10 因此长期挂在"从未命中"登记里，被当成缺样本；是判据变异消融
@@ -245,6 +246,7 @@ def cert_facts(der: bytes, idx: int, capture_time: dt.datetime,
     # 全部 C 组规则无从谈起。这就是 SH-4。
     key_anomaly, spki_form, key_oid, key_param_oid = "", "other", "", ""
     point_validity, point_validity_detail = "", ""
+    weak_key, weak_key_detail = "", ""
     if di:
         _ck = CD.classify_key(di)
         spki_form = _ck["form"]
@@ -254,6 +256,16 @@ def cert_facts(der: bytes, idx: int, capture_time: dt.datetime,
         # 哪天 `cryptography` 支持了 sm2p256v1，异常不再抛出，规则静默失效。
         point_validity = _ck["point_validity"]
         point_validity_detail = _ck["point_validity_detail"]
+        # 小标量私钥（2026-11-04 并入，eMudhra 类）：只对已判 on_curve 的点做——
+        # 点非法由 G20/G21/G28 处理，这里不重复下结论。
+        # cert_point_validity 目前只对国密集合判曲线方程（NIST 曲线证书记 undecidable，不在本次改动内）；
+        # 弱私钥判定需要"点在曲线上"这一前提，对 eccurve 表内的其他曲线在此就地验算，不改 cert_point_validity。
+        _on = point_validity == EC.ON_CURVE or (
+            EC.curve_of(key_param_oid)[0] is not None
+            and EC.validate_point(key_param_oid, di["pubkey_point"])["status"] == EC.ON_CURVE)
+        if _on:
+            _wk = WS.check(key_param_oid or key_oid, di["pubkey_point"])
+            weak_key, weak_key_detail = _wk["status"], _wk["detail"]
     try:
         pk = c.public_key()
     except Exception:
@@ -336,6 +348,7 @@ def cert_facts(der: bytes, idx: int, capture_time: dt.datetime,
         "key_type": ktype, "key_bits": kbits, "key_anomaly": key_anomaly,
         "point_validity": point_validity,
         "point_validity_detail": point_validity_detail,
+        "weak_key": weak_key, "weak_key_detail": weak_key_detail,
         "not_before": nb.isoformat(), "not_after": na.isoformat(),
         "not_before_epoch": int(nb.timestamp()),
         # 向上取整：CA/B BR 的有效期上限精确到秒，地板除会在边界少算一天
@@ -468,6 +481,37 @@ def _ev(cdir, sdir, from_client, stream_off, length, label):
     return {"direction": "client→server" if from_client else "server→client",
             "frame": frame, "file_offset": foff, "stream_offset": stream_off,
             "length": length, "bytes": snippet.hex(), "label": label}
+
+
+def _emit_kx_point_validity(x, sid, slot, group_name, key_bytes, cdir, sdir, from_client, off, where):
+    """TLS 1.2/1.3 密钥交换公钥的数学有效性（2026-11-02 扩曲线）。按群分两条路：
+    Weierstrass 曲线（secp*、curveSM2）→ ec_point_validity（曲线方程）；
+    Montgomery 曲线（x25519/x448）→ montgomery_u_validity（只有 u 坐标，只判低阶点）。
+    两个谓词**不能合并**：后者没有 off_curve 这个结论可下。不认识的群不发事实（U23 由 ec_point_validity 的 undecidable 触发，
+    但这里"没发"与"发 undecidable"的区别是刻意的：FFDHE 等非椭圆曲线群根本不属于点合法性判据的论域）。"""
+    g = (group_name or "").lower()
+    if g in EC.MONTGOMERY:
+        v = EC.validate_montgomery_u(g, key_bytes)
+        x.emit("montgomery_u_validity", sid, slot, v["status"],
+               ev=_ev(cdir, sdir, from_client, off, min(len(key_bytes), 8), f"{where} {g} u 坐标：{v['detail']}"))
+        return
+    key, _ = EC.curve_of(group_name)
+    if key is None:
+        return
+    v = EC.validate_point(group_name, key_bytes)
+    x.emit("ec_point_validity", sid, slot, v["status"],
+           ev=_ev(cdir, sdir, from_client, off, min(len(key_bytes), 8), f"{where} ECPoint 曲线方程判定：{v['detail']}"))
+    _emit_kx_weak_key(x, sid, slot, group_name, key_bytes, v["status"],
+                      _ev(cdir, sdir, from_client, off, min(len(key_bytes), 8), where))
+
+
+def _emit_kx_weak_key(x, sid, slot, curve_name, key_bytes, validity, ev):
+    """密钥交换临时公钥的小标量私钥判定（R93，2026-11-04）。只对 on_curve 的 Weierstrass 点做。"""
+    if validity != EC.ON_CURVE:
+        return
+    w = WS.check(curve_name, key_bytes)
+    x.emit("kx_weak_key", sid, slot, w["status"],
+           ev=dict(ev, label=f"{ev['label']} 临时公钥小标量私钥判定：{w['detail']}"))
 
 
 def extract(pcap_path: str, registry: dict) -> Extraction:
@@ -650,7 +694,7 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                     x.emit("offered_group", sid, gi["name"] if gi else f"0x{g:04X}",
                            gi["bits"] if gi else 0)
             if et == 0x000D and len(body) >= 2:      # signature_algorithms
-                # RFC 8446 §4.2.3：SignatureScheme supported_signature_algorithms<2..2^16-2>
+                # RFC 9846 §4.3.3：SignatureScheme supported_signature_algorithms<2..2^16-2>
                 #
                 # 与 key_share 同批补上（2026-09-24）。`sig_scheme_offered` 同样是
                 # **被本体声明、被 G14b 当作否定前提消费、却从无代码发出**的谓词。
@@ -668,7 +712,7 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                            ev=_ev(cdir, sdir, True, off + i, 2,
                                   f"signature_algorithms 条目 {code}"))
             if et == 0x0033 and len(body) >= 2:      # key_share（客户端侧）
-                # RFC 8446 §4.2.8：ClientHello 的 key_share 是
+                # RFC 9846 §4.3.8：ClientHello 的 key_share 是
                 #   KeyShareEntry client_shares<0..2^16-1>，每项
                 #   { NamedGroup group; opaque key_exchange<1..2^16-1>; }
                 # 与 ServerHello 侧**结构不同**（那边是单个 entry，没有外层向量），
@@ -689,6 +733,10 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                            gi["name"] if gi else f"0x{g:04X}",
                            ev=_ev(cdir, sdir, True, off + i, 2,
                                   "ClientHello key_share 的 NamedGroup"))
+                    if i + 4 + klen <= end:
+                        _emit_kx_point_validity(x, sid, "client_key_share", gi["name"] if gi else None,
+                                                body[i + 4:i + 4 + klen], cdir, sdir, True, off + i + 4,
+                                                "ClientHello key_share")
                     i += 4 + klen
         # 闭世界结论的前提有两条：一是"扩展块完整可信"，二是**该剖面确实
         # 定义了这些扩展**。GB/T 38636-2020 不定义 Hello 扩展，在 TLCP 剖面
@@ -724,7 +772,7 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
     if sh:
         nver, how, noff, violations = T.negotiated_version(ch, sh)
         for v in violations:
-            x.emit("protocol_violation", sid, "rfc8446_4.2.1", v,
+            x.emit("protocol_violation", sid, "rfc9846_4.3.1", v,
                    ev=_ev(cdir, sdir, False, sh["legacy_version_off"], 2,
                           "ServerHello.legacy_version"))
             x.notes.append(f"协议违规：{v}")
@@ -732,7 +780,7 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
         # 剖面分流判定 legacy_version 不可信时（与记录层版本、套件剖面矛盾），
         # 回落到记录层版本，并把证据指向真正支撑结论的那两个字节。
         # 不这样做，向 TLS 1.0 会话注入 2 字节 0x0101 就能让 D01 静默消失——
-        # 这与 RFC 8446 §4.2.1 的 supported_versions 注入是同一种规避。
+        # 这与 RFC 9846 §4.3.1 的 supported_versions 注入是同一种规避。
         if prof["version_override"] is not None:
             nver = prof["version_override"]
             vn = T.vname(nver)
@@ -759,7 +807,7 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                ev=_ev(cdir, sdir, False, sh["compression_off"], 1,
                       "ServerHello 压缩方法"))
 
-        # RFC 8446 §4.1.3 降级保护哨兵
+        # RFC 9846 §4.2.3 降级保护哨兵
         suffix = sh["random"][24:32]
         sent_ev = _ev(cdir, sdir, False, sh["random_off"] + 24, 8,
                       "ServerHello.random 末 8 字节")
@@ -770,10 +818,10 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
         x.emit("server_random_suffix", sid, suffix.hex().upper(), ev=sent_ev)
         if suffix == T.DOWNGRADE_SENTINEL_12:
             x.emit("downgrade_sentinel", sid, "TLS1.2",
-                   ev=dict(sent_ev, label="RFC 8446 §4.1.3 降级哨兵 DOWNGRD\\x01"))
+                   ev=dict(sent_ev, label="RFC 9846 §4.2.3 降级哨兵 DOWNGRD\\x01"))
         elif suffix == T.DOWNGRADE_SENTINEL_11:
             x.emit("downgrade_sentinel", sid, "TLS1.1",
-                   ev=dict(sent_ev, label="RFC 8446 §4.1.3 降级哨兵 DOWNGRD\\x00"))
+                   ev=dict(sent_ev, label="RFC 9846 §4.2.3 降级哨兵 DOWNGRD\\x00"))
 
         # RFC 5077 §5.2 会话票据保护（计划 A：CVE-2020-13777）。只看 TLS 1.2：
         # 1.2 的 NewSessionTicket(4) 在服务端 CCS 之前、明文；1.3 的在加密之后，此处看不到。
@@ -803,6 +851,11 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                 x.emit("negotiated_group", sid, gi["name"] if gi else f"0x{g:04X}",
                        gi["bits"] if gi else 0,
                        ev=_ev(cdir, sdir, False, off, 2, "ServerHello key_share 群"))
+                if len(body) >= 4:
+                    klen = struct.unpack("!H", body[2:4])[0]
+                    if 4 + klen <= len(body):
+                        _emit_kx_point_validity(x, sid, "server_key_share", gi["name"] if gi else None,
+                                                body[4:4 + klen], cdir, sdir, False, off + 4, "ServerHello key_share")
         if not sh.get("ext_complete", True):        # 同客户端侧的三分支
             x.emit("ext_list_incomplete", sid, "server")
         elif family == "tls":
@@ -834,6 +887,10 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                    ev=_ev(cdir, sdir, False,
                           sside.to_stream(m.buf_off + 4 + 1), 2,
                           "ServerKeyExchange 命名群"))
+            if family == "tls" and len(b) >= 4 and 4 + b[3] <= len(b):
+                _emit_kx_point_validity(x, sid, "server_key_exchange", gi["name"] if gi else None,
+                                        b[4:4 + b[3]], cdir, sdir, False, sside.to_stream(m.buf_off + 4 + 4),
+                                        "TLS 1.2 ServerKeyExchange")
         elif ku.startswith("DH") and len(b) >= 2:
             # 经典 DHE：以 dh_p 的 2 字节长度开头。不按 kx 分派就会把它
             # 误解成 named_curve，进而发出伪造的群事实（Logjam 类弱 DH 反而漏掉）
@@ -884,6 +941,9 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                            ev=_ev(cdir, sdir, False, ske["point_off"],
                                   min(ske["point_len"], 8),
                                   f"TLCP SKE ECPoint 曲线方程判定：{_v['detail']}"))
+                    _emit_kx_weak_key(x, sid, "server_key_exchange", curve_name, ske["point"], _v["status"],
+                                      _ev(cdir, sdir, False, ske["point_off"], min(ske["point_len"], 8),
+                                          "TLCP SKE ECPoint"))
             except T.Malformed as e:
                 x.emit("malformed", sid, "tlcp_ske", str(e))
                 x.notes.append(f"TLCP ServerKeyExchange 解析失败：{e}")
@@ -921,6 +981,9 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
                            ev=_ev(cdir, sdir, True, cke["point_off"],
                                   min(cke["point_len"], 8),
                                   f"TLCP CKE ECPoint 曲线方程判定：{_v['detail']}"))
+                    _emit_kx_weak_key(x, sid, "client_key_exchange", curve_name, cke["point"], _v["status"],
+                                      _ev(cdir, sdir, True, cke["point_off"], min(cke["point_len"], 8),
+                                          "TLCP CKE ECPoint"))
                     enc = T.classify_ec_point(cke["point"])
                     x.emit("tlcp_point_encoding", sid, "client_key_exchange", enc,
                            ev=_ev(cdir, sdir, True, cke["point_off"],
@@ -937,6 +1000,17 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
         # 非 TLCP 或无协商套件时，只记录观测状态
         found_cke = any(m.msg_type == T.HS_CLIENT_KEY_EXCHANGE for m in cside.messages)
         x.emit("observed", sid, "client_key_exchange", "yes" if found_cke else "no")
+        # TLS 1.2 ECDHE 的 CKE：ClientECDiffieHellmanPublic = [len u8][ECPoint]（RFC 8422 §5.7），群沿用 SKE 的
+        if family == "tls" and kx and kx.upper().startswith("ECDH"):
+            ske_group = next((m_ for m_ in sside.messages if m_.msg_type == T.HS_SERVER_KEY_EXCHANGE), None)
+            if ske_group is not None and len(ske_group.body) >= 3 and ske_group.body[0] == 3:
+                gname = (groups.get(f"0x{struct.unpack('!H', ske_group.body[1:3])[0]:04X}") or {}).get("name")
+                for m_ in cside.messages:
+                    if m_.msg_type == T.HS_CLIENT_KEY_EXCHANGE and m_.body and 1 + m_.body[0] <= len(m_.body):
+                        _emit_kx_point_validity(x, sid, "client_key_exchange", gname, m_.body[1:1 + m_.body[0]],
+                                                cdir, sdir, True, cside.to_stream(m_.buf_off + 4 + 1),
+                                                "TLS 1.2 ClientKeyExchange")
+                        break
 
     # ---------------- Certificate
     chain, cert_err = [], None
@@ -1052,6 +1126,11 @@ def extract(pcap_path: str, registry: dict) -> Extraction:
             x.emit("cert_point_validity", fp, cf["point_validity"] or "undecidable",
                    ev=cev(di["pubkey_point_off"], di["pubkey_point_len"],
                           f"公钥点曲线方程判定：{cf['point_validity_detail']}"))
+            # 小标量私钥（R92，2026-11-04）：只在点已判 on_curve 时发（weak_key 非空）。
+            if cf["weak_key"]:
+                x.emit("cert_weak_key", fp, cf["weak_key"],
+                       ev=cev(di["pubkey_point_off"], di["pubkey_point_len"],
+                              f"公钥点小标量私钥判定：{cf['weak_key_detail']}"))
 
             kue = di["extensions"].get(CD.OID_KEY_USAGE)
             x.emit("cert_key_usage_ext", fp, 1 if cf["ku_ext"] else 0,

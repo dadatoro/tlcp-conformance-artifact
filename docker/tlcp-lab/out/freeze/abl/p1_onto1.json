@@ -1,0 +1,144 @@
+{
+  "_baseline": {
+    "sessions": 104,
+    "tp": 121,
+    "fn": 0,
+    "extra": 0,
+    "recall": 1.0,
+    "global_detected": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ]
+  },
+  "A2_onto": [
+    {
+      "relation": "profile_family",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 104,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "profile_family",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 104,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "profile_family",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 104,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "suite",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 104,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "suite",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 104,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "suite",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 104,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "ext_list_incomplete",
+      "corruption": "rename",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "ext_list_incomplete",
+      "corruption": "arity",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "ext_list_incomplete",
+      "corruption": "domain",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "downgrade_sentinel",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 5,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "downgrade_sentinel",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 5,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "downgrade_sentinel",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "cert_ca_flag",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_ca_flag",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_ca_flag",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "trust_anchors_configured",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "trust_anchors_configured",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "trust_anchors_configured",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    }
+  ]
+}

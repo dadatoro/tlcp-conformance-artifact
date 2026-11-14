@@ -72,6 +72,12 @@ enc_cert_forbidden_ku("keyCertSign",
   "加密证书置了 keyCertSign 位；终端实体证书不得具备证书签发能力").
 enc_cert_forbidden_ku("cRLSign",
   "加密证书置了 cRLSign 位；终端实体证书不得具备黑名单签名能力").
+% 2026-11-03 补：表 C.4（GM/T 0015-2023 PDF 第 42 页，原图已核）对这两位同样写 0，此前漏列。
+% 与上面各条同一解读（0 读作"不得"，正文与 AF1 已写明这是解读）。
+enc_cert_forbidden_ku("encipherOnly",
+  "加密证书置了 encipherOnly 位；GM/T 0015 表 C.4 规定加密证书该位为 0").
+enc_cert_forbidden_ku("decipherOnly",
+  "加密证书置了 decipherOnly 位；GM/T 0015 表 C.4 规定加密证书该位为 0").
 
 % 承担终端实体职责的 TLCP 证书角色（链证书不在其列）
 terminal_cert_role("sign").

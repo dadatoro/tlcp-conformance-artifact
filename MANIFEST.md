@@ -1,6 +1,7 @@
 # MANIFEST
 
-Total: about 13 MB on disk, 1 310 files (rebuilt 2026-10-17 from the freeze of record; 2026-10-18: upload guide removed for the public mirror).
+Total: about 33 MB on disk, about 2 140 files (rebuilt 2026-11-14 from the freeze of record of 2026-11-05, plus the 2026-11-05 retest of
+Tongsuo 8.5.0 / GmSSL 3.2.0; the 2026-10-18 version corresponded to the first submission).
 Largest single file: `paper/supplementary/additional_file_2_evidence_graphs.pdf` (1.8 MB). Categories follow the open-source scope decision:
 A = decision chain (must open), B = calibration and reproduction (recommended), C = dual-use, detection only,
 P = paper material, R = repository/meta files.
@@ -12,14 +13,17 @@ P = paper material, R = repository/meta files.
 | `README.md`, `MANIFEST.md`, `ANONYMIZATION_REPORT.md` | ~30K | 3 | R | documentation |
 | `anon_check.sh`, `.gitignore`, `.gitattributes`, `.dockerignore` | ~4K | 4 | R | residual-identifier scan; git/docker hygiene |
 | `run_demo.py` | 8.5K | 1 | A | one-command analysis, power-on self-test, report |
-| `cryptoimpl/` | 369K | 29 | A | pcapio, tlsparse, certder, facts, absence, eccurve, layout, hssig, tlsticket, datalog, analyze, ontology, selftest, report, kg |
+| `cryptoimpl/` | ~380K | 30 | A | pcapio, tlsparse, certder, facts, absence, eccurve (SM2, P-256/384/521, secp256k1, X25519/X448), weakscalar, layout, hssig, tlsticket, datalog, analyze, ontology, selftest, report, kg |
 | `cryptoimpl/oracle/` | 38K | 7 | A | signature back-end adapters (Tongsuo, GmSSL, openHiTLS; local or SSH via env vars) |
 | `cryptoimpl/pki/` | 42K | 6 | A | path validation, revocation, trust, signature verification |
 | `rules/` | 145K | 5 | A | `rules.dl`, `pki.dl`, `gm.dl`, `global.dl`, `rule_meta.json` (criteria files) |
 | `ontology/` | 112K | 2 | A | ontology v3.3, clause library (shortened quotations, see README section 6) |
 | `data/params.json` | 84K | 1 | A | closed parameter registry (criteria file) |
-| `out/` | 190K | 3 | B | `regress_baseline.json` (all verdict tuples of the frozen run, for `tools/regress.py --check`), `formal_numbers.json`, `selftest_certificate.json` (frozen credential) |
-| `tools/msverify/` | 115K | 15 | A | participatory verification, pure-Python SM2/SM3/SM4/KDF, keylog peers |
+| `out/` | 1.1M | 15 | B | `regress_baseline.json` (all verdict tuples of the frozen tree, for `tools/regress.py --check`), `formal_numbers.json`, `formal/` (Z3 results), `hidden_negation.json`, `point_probe/` (sandbox point probe), `selftest_certificate.json` (frozen credential) |
+| `tools/msverify/` | ~150K | 20 | A | participatory verification (TLCP, and TLS 1.2/1.3 via `tlskdf.py`, `tls_ms_verify.py`), pure-Python SM2/SM3/SM4/KDF, keylog peers |
+| `tools/pms_probe/` | 28K | 4 | A | malformed pre-master secret probe: client hook, patch tool, judge, tests |
+| `tools/h2c/`, `tools/point_probe/` | 432K | 41 | B | RFC 9380 hash-to-curve (all suites + SM2 suite, official vectors); sandbox point-validation probe |
+| `tools/weakkey/`, `tools/envcheck/` | 204K | 21 | B | small-scalar key scanner and samples (G30/G31 context); determinism / crash-rate checks |
 | `tools/export_souffle.py` | 14K | 1 | A | dual-engine export and comparison |
 | `tools/verify.py`, `regress.py`, `mutation_*.py`, `ablation.py`, `freeze_numbers.py`, `collect_*.py`, `cve_controls_summary.py` | ~250K | 10 | B | gates, regression, mutation score, ablation, freezing |
 | `tools/gen_*.py`, `tools/remote/` | ~240K | 20 | B | sample generators and capture scripts |
@@ -27,15 +31,16 @@ P = paper material, R = repository/meta files.
 | `tools/hello_profile/`, `tools/c1_probe/` | 37K | 8 | B | inspector-client hooks for Hello profile and C1 probe |
 | `tools/gmssl_keylog_patch/`, `tools/gotlcp_keylog_patch/` | 26K | 6 | B | client-side keylog patches as unified diffs |
 | `tools/padding_oracle/` | 107K | 29 | C | padding-check distinguisher and judging (no plaintext recovery) |
-| `tools/verify_sm2_kreuse.py` | 4.5K | 1 | C | (r-e) bucketing detector; `recover_d()` on a synthetic key only |
-| `samples/*.pcap`, `ground_truth.json` | ~0.6M | 98 | B | frozen benchmark (fingerprint `dff26137...`) |
+| `tools/verify_sm2_kreuse.py`, `tools/kreuse/` | 225K | 32 | C | SM2 (r-e) and ECDSA nonce-reuse bucketing detectors with synthetic samples; recovery only on keys the scripts generate |
+| `samples/*.pcap`, `ground_truth.json` | ~0.7M | 105 | B | frozen benchmark, 104 sessions (fingerprint `ef2364a6...`) |
 | `samples/pki*/` | 293K | 261 | B | TEST-ONLY PKI |
-| `samples/_raw_*/` | 1.9M | 552 | B | raw lab captures, logs, keylogs, TEST-ONLY PKI per case |
+| `samples/_raw_*/` | 3.9M | ~590 | B | raw lab captures, logs, keylogs, TEST-ONLY PKI per case; `_raw_msverify_tls/` (7 loopback OpenSSL TLS 1.2/1.3 handshakes, one-time keys) |
 | `docker/tlcp-lab/` (compose, versions.lock, fetch_vendor.sh, build_lab.sh, harness/, targets/, reference/, pki/) | ~224K | 41 | B | lab build files |
 | `docker/tlcp-lab/vendor/` | 15K | 4 | B | our patches + `SHA256SUMS` only |
-| `docker/tlcp-lab/out/` | 680K | 172 | B | frozen outputs: freeze, c1, po_craft, po_multi (summaries), po_gmssl_window (10 s / 30 s), po_cve, cve_controls, msverify, oracle, smoke, audit |
-| `paper/supplementary/` | 4.7M | 18 | P | Additional files 1-6 (PDF + LaTeX, comments removed; recompiled text identical to the submitted PDFs) and `assets/` |
-| `paper/evidence_graphs/` | 1.7M | 20 | P | evidence graphs (dot/svg/pdf/html), generator scripts, `proofs.json` |
+| `docker/tlcp-lab/out/` | 11M | 464 | B | frozen outputs: freeze (2026-11-05, with logs, ablation shards, determinism checks, `signal_retries.txt`), c1, po_craft, po_multi (summaries, `classify_random_20261102/`), po_gmssl_window (10 s / 30 s), pms_probe (captures, client key logs, `sandbox_rejudge/`), po_cve, cve_controls, msverify, oracle, smoke, audit |
+| `docker/tlcp-lab/retest_20261105/`, `out_retest_20261105/`, `compose.retest.yaml`, `targets/gmssl320/` | 4.6M | 355 | B | retest of Tongsuo 8.5.0 / GmSSL 3.2.0 outside the freeze: scripts (Chinese README) and all results; PMS verdicts from `pms_probe/sandbox_rejudge/` |
+| `paper/supplementary/` | ~4.8M | 18 | P | Additional files 1-6 of the revision (PDF + LaTeX, comments removed) and `assets/` |
+| `paper/evidence_graphs/` | 1.7M | 20 | P | evidence graphs (dot/svg/pdf/html), generator scripts, `proofs.json` (re-extracted 2026-11-13 under criteria `b0dc4f59...`) |
 
 ## Excluded from the source tree, with reasons
 
@@ -59,3 +64,6 @@ P = paper material, R = repository/meta files.
 | `README.md` (old, Chinese), `标准文档卡点分析.md` | 25K | internal |
 | `supplementary_h_recommendations.tex`, `*.bak_20261005`, LaTeX aux/log files, main paper sources | - | not requested / internal |
 | SSH credentials, M02 key map, real-site pcaps | - | never part of the source tree; category D |
+| `docker/tlcp-lab/out/pms_probe/senc.key` | <1K | lab PKI key; the published judge results do not need it |
+| `tools/release_check.py`, `tools/container_souffle.py`, `tools/gen_auto_matrix.py`, `tools/remote/measure/` (except `tcp_record_relay.py`), `tools/pms_probe/README.md`, `samples/_raw_tlcp/README.md`, `tools/envcheck/*.md` and logs | ~60K | internal hygiene / UI / automotive / measurement helpers; Chinese notes |
+| `docker/tlcp-lab/out/freeze_2026*` other than the freeze of record, `out/freeze_2026110*_r4`, `_r5` | ~20M | superseded or aborted freezes (listed in AF3) |

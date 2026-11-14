@@ -1,0 +1,152 @@
+[
+ {
+  "steps": [
+   {
+    "id": "S0",
+    "title": "握手概况",
+    "status": "INFO",
+    "values": {
+     "cipher_suite": "0xE013 ECC_SM4_CBC_SM3",
+     "client_random": "6aec3e1a69a0ec6e4a5d09e7a67baabdaed6284179f5282d0e2b7ac2c1456f77",
+     "server_random": "4fb6e88fc0690a0063fe57c0ec6dabd66bbe32e19515acf9bccab17783531ce2",
+     "ClientHello.client_version": "0101",
+     "server_cert_count": 2,
+     "client_msgs": [
+      "ClientHello",
+      "ClientKeyExchange"
+     ],
+     "server_msgs": [
+      "ServerHello",
+      "Certificate",
+      "ServerKeyExchange",
+      "ServerHelloDone"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "S1",
+    "title": "私钥与证书链匹配（TLCP：第 0 张签名证书、第 1 张加密证书）",
+    "status": "PASS",
+    "values": {
+     "keys": [
+      {
+       "key": "senc.key",
+       "matches_cert_index": 1
+      }
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "S2",
+    "title": "SM2 解密 PMS（GB/T 32918.4 §7）",
+    "status": "PASS",
+    "values": {
+     "C1.x": "0b8b43d84ed0d810a2471f2c44476e51a7eb3bd7f5049c1c34a8e396593ca916",
+     "C1.y": "1e4694a67cfed62efa67186e9a2119462630e0bafbdcc43460c096dc603d626c",
+     "C3": "f9f49b44a4a23883aecf4aa1fa3f9652e217cd8a88d49b0d1903654e035c94f0",
+     "C2_len": 48,
+     "der_notes": [],
+     "x2": "979ee8c4306687e7cbb2c2aa7d5a1c2004e8e097b1050585529a3870343374d3",
+     "y2": "62f3531598de25a399dab19c54d064257f09f22050d1b04b9e39cac7957f327c",
+     "t": "fa87ce13505e9b8947c4aaa3999be623b62df92b24914bf8107f58f6105b10551e002d6099e029ba28f0b5262df9db60",
+     "u": "f9f49b44a4a23883aecf4aa1fa3f9652e217cd8a88d49b0d1903654e035c94f0",
+     "u_eq_C3": true,
+     "pms": "01011e35da50c85503efc37ef0090225e782d149d0a84b44bd0b05869b189beba5a74b826b9d6d40ff817a6af8ce77da",
+     "backend_gmssl_python": "一致"
+    },
+    "note": ""
+   },
+   {
+    "id": "S3",
+    "title": "PMS 结构（48 字节，前 2 字节 = 0x0101）",
+    "status": "PASS",
+    "values": {
+     "pms_len": 48,
+     "pms[0:2]": "0101",
+     "ClientHello.client_version": "0101"
+    },
+    "note": ""
+   },
+   {
+    "id": "S4",
+    "title": "master_secret = PRF(PMS, \"master secret\", CR||SR)[0:48]",
+    "status": "INFO",
+    "values": {
+     "seed": "6d6173746572207365637265746aec3e1a69a0ec6e4a5d09e7a67baabdaed6284179f5282d0e2b7ac2c1456f774fb6e88fc0690a0063fe57c0ec6dabd66bbe32e19515acf9bccab17783531ce2",
+     "rounds": [
+      {
+       "i": 1,
+       "A": "ecf0a60fa9c1afd2518cc904c8199ab5ef453bf5f078ea717033900e557e7913",
+       "block": "84d68046917a228ffb8a652024145dc2867a26efe7e0ddc01b37b15e5591c4d0"
+      },
+      {
+       "i": 2,
+       "A": "25d9d7a1242b7465d058c391037ef3b2be625586e46450041e5d54a112018e47",
+       "block": "9b08b609e909e926c9d6d5a4aaca93bf96b55927c3aaf0c4caf0050d0dd0fa3a"
+      }
+     ],
+     "master_secret": "84d68046917a228ffb8a652024145dc2867a26efe7e0ddc01b37b15e5591c4d09b08b609e909e926c9d6d5a4aaca93bf"
+    },
+    "note": ""
+   },
+   {
+    "id": "S6.derived",
+    "title": "client Finished（记录完整性 + verify_data）",
+    "status": "PASS",
+    "values": {
+     "transcript_len": 1366,
+     "transcript_sm3": "a795128d1747e9ee6c4bb1c69bd64f37e70bb85294a517da9509aee9c89e3097",
+     "verify_data_expected": "f8c029a7c1cd45e995ca69b1",
+     "explicit_IV": "d96e4983098aac301b0f4206a9204e6f",
+     "padding_length": 15,
+     "padding_ok": true,
+     "mac_input": "000000000000000016010100101400000cf8c029a7c1cd45e995ca69b1",
+     "mac_got": "523c4e5a63c67cf267a29eaf058b2f93ce811fba1f8e85afaa7a726f3f285919",
+     "mac_expected": "523c4e5a63c67cf267a29eaf058b2f93ce811fba1f8e85afaa7a726f3f285919",
+     "mac_ok": true,
+     "finished_plaintext": "1400000cf8c029a7c1cd45e995ca69b1",
+     "verify_data_got": "f8c029a7c1cd45e995ca69b1"
+    },
+    "note": ""
+   },
+   {
+    "id": "S7.derived",
+    "title": "server Finished（记录完整性 + verify_data）",
+    "status": "PASS",
+    "values": {
+     "transcript_len": 1382,
+     "transcript_sm3": "28946651653afda153c0e4a252de89ee8421655bab59f819982e573fff4e75ac",
+     "verify_data_expected": "edf5e2693356ee2e04a57731",
+     "explicit_IV": "ab3e1fe1edb271dd7e35fa3067a53e01",
+     "padding_length": 15,
+     "padding_ok": true,
+     "mac_input": "000000000000000016010100101400000cedf5e2693356ee2e04a57731",
+     "mac_got": "313fba3a490f19a061f92a6d33c367962366f8b5da1954932caf0786fb85094c",
+     "mac_expected": "313fba3a490f19a061f92a6d33c367962366f8b5da1954932caf0786fb85094c",
+     "mac_ok": true,
+     "finished_plaintext": "1400000cedf5e2693356ee2e04a57731",
+     "verify_data_got": "edf5e2693356ee2e04a57731"
+    },
+    "note": ""
+   }
+  ],
+  "verdict": "VERIFIED_INDEPENDENT",
+  "client_random": "6aec3e1a69a0ec6e4a5d09e7a67baabdaed6284179f5282d0e2b7ac2c1456f77",
+  "suite": "ECC_SM4_CBC_SM3",
+  "finished": {
+   "derived": true
+  },
+  "derivations": [
+   "derived"
+  ],
+  "meta": {
+   "client_ip": "172.28.0.19",
+   "client_port": 37432,
+   "server_ip": "172.28.0.8",
+   "server_port": 15641,
+   "first_frame": 1
+  }
+ }
+]

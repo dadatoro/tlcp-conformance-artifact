@@ -279,7 +279,13 @@ def patch_ske_off_curve(body: bytes) -> bytes:
 
 
 def patch_ske_foreign_curve(body: bytes) -> bytes:
-    """ECDHE SKE：把命名曲线改成**曲线表里没有**的那一条（secp256r1 = 0x0017）。
+    """ECDHE SKE：把命名曲线改成**曲线表里没有**的那一条（secp192r1 = 0x0013）。
+
+    2026-11-02 改过一次：原来用 secp256r1(0x0017)。扩曲线后 secp256r1 进了曲线表，
+    同一份样本会变成"命名曲线认识、SM2 的点代入 P-256 方程不成立"——那是 G20 的
+    阳性而不是 U23 的载荷。U23 要的是"参数不在表内"，所以换成 IANA 已登记、
+    但本工具刻意不收参数的 secp192r1（96 位安全强度，D08 另会报弱群——两条结论
+    说的仍是不同的事）。
 
     这份样本要点亮的是 **U23**（"曲线参数不在已核对的曲线表内，
     无法代入方程判定该点"）。在它之前 U23 是一条**死规则**——
@@ -294,7 +300,7 @@ def patch_ske_foreign_curve(body: bytes) -> bytes:
     改曲线号不改点字节，长度全不变，无需动任何长度字段。
     """
     assert len(body) >= 4 and body[0] == 3, "非 named_curve 形态的 SKE"
-    return body[:1] + struct.pack("!H", 0x0017) + body[3:]
+    return body[:1] + struct.pack("!H", 0x0013) + body[3:]
 
 
 def patch_ske_unrecognized(body: bytes) -> bytes:

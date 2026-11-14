@@ -1,0 +1,7 @@
+{
+ "source": "samples/_raw_msverify_tls/ossl_tls12_ecdhe_ecdsa_gcm128",
+ "curve": "secp256r1",
+ "hash": "sha256",
+ "k_rule": "sha256('kreuse-ecdsa-k:'+tag) mod (n-1) + 1",
+ "d_fingerprint": "c8f304bc6320c8c9"
+}

@@ -1,0 +1,122 @@
+
+== 0 基线握手（确定与记录 Hello 剖面）
+  normal       neg     剖面=strict
+  go_ecdhe     neg     剖面=strict
+  faulty       faulty  剖面=strict
+  lax          lax     剖面=strict
+  ts840_ecc    target  剖面=strict
+  ts840_ecdhe  target  剖面=strict
+  ts850_ecc    target  剖面=strict
+  openhitls    target  剖面=strict
+  gmssl_ecc    target  剖面=strict
+== 1 确定性用例（none mac padcontent padlen padmac maxpad）× R=100，目标并行 08:32:35
+   lax 完成 08:32:41
+   normal 完成 08:32:41
+   faulty 完成 08:32:41
+   go_ecdhe 完成 08:32:41
+   ts840_ecc 完成 08:32:42
+   ts850_ecc 完成 08:32:42
+   ts840_ecdhe 完成 08:32:43
+   openhitls 完成 08:32:44
+   gmssl_ecc 完成 08:46:30
+
+== 2 随机密文探测 × N=100 打 gotlcp-lax-ecc（期望：判合规 = 盲区复现）08:46:30
+          填充非法 100 次 → {'alert:fatal/bad_record_mac': 100}
+第一级 §6.3.3.4.3 条款符合性：conformant
+第二级 填充合法/非法可区分性：inconclusive
+
+== 3 两级判定
+normal         neg     完整=True 基线=True L1=conformant L2=indistinguishable 违规={'mac': 0, 'padcontent': 0, 'padlen': 0, 'padmac': 0}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'alert:20/fin': 100}
+    padlen     {'alert:20/fin': 100}
+    padmac     {'alert:20/fin': 100}
+    maxpad     {'data/n/a': 100}
+go_ecdhe       neg     完整=True 基线=True L1=conformant L2=indistinguishable 违规={'mac': 0, 'padcontent': 0, 'padlen': 0, 'padmac': 0}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'alert:20/fin': 100}
+    padlen     {'alert:20/fin': 100}
+    padmac     {'alert:20/fin': 100}
+    maxpad     {'data/n/a': 100}
+faulty         faulty  完整=True 基线=True L1=violation L2=distinguishable 违规={'mac': 0, 'padcontent': 100, 'padlen': 100, 'padmac': 100}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'alert:21/fin': 100}
+    padlen     {'alert:21/fin': 100}
+    padmac     {'alert:21/fin': 100}
+    maxpad     {'data/n/a': 100}
+lax            lax     完整=True 基线=True L1=violation L2=distinguishable 违规={'mac': 0, 'padcontent': 100, 'padlen': 0, 'padmac': 0}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'data/n/a': 100}
+    padlen     {'alert:20/fin': 100}
+    padmac     {'alert:20/fin': 100}
+    maxpad     {'data/n/a': 100}
+ts840_ecc      target  完整=True 基线=True L1=conformant L2=indistinguishable 违规={'mac': 0, 'padcontent': 0, 'padlen': 0, 'padmac': 0}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'alert:20/fin': 100}
+    padlen     {'alert:20/fin': 100}
+    padmac     {'alert:20/fin': 100}
+    maxpad     {'data/n/a': 100}
+ts840_ecdhe    target  完整=True 基线=True L1=conformant L2=indistinguishable 违规={'mac': 0, 'padcontent': 0, 'padlen': 0, 'padmac': 0}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'alert:20/fin': 100}
+    padlen     {'alert:20/fin': 100}
+    padmac     {'alert:20/fin': 100}
+    maxpad     {'data/n/a': 100}
+ts850_ecc      target  完整=True 基线=True L1=conformant L2=indistinguishable 违规={'mac': 0, 'padcontent': 0, 'padlen': 0, 'padmac': 0}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'alert:20/fin': 100}
+    padlen     {'alert:20/fin': 100}
+    padmac     {'alert:20/fin': 100}
+    maxpad     {'data/n/a': 100}
+openhitls      target  完整=True 基线=True L1=conformant L2=indistinguishable 违规={'mac': 0, 'padcontent': 0, 'padlen': 0, 'padmac': 0}
+    none       {'data/n/a': 100}
+    mac        {'alert:20/fin': 100}
+    padcontent {'alert:20/fin': 100}
+    padlen     {'alert:20/fin': 100}
+    padmac     {'alert:20/fin': 100}
+    maxpad     {'data/n/a': 100}
+gmssl_ecc      target  完整=True 基线=True L1=violation L2=indistinguishable 违规={'mac': 100, 'padcontent': 100, 'padlen': 100, 'padmac': 100}
+    none       {'data/n/a': 100}
+    mac        {'timeout/n/a': 100}
+    padcontent {'timeout/n/a': 100}
+    padlen     {'timeout/n/a': 100}
+    padmac     {'timeout/n/a': 100}
+    maxpad     {'data/n/a': 100}
+
+== 判据门禁
+  [ok  ] normal：6 个用例各 100 次、握手全部成功
+  [ok  ] normal：基线 none 被正常收下
+  [ok  ] normal：阴性对照合规且不可区分
+  [ok  ] go_ecdhe：6 个用例各 100 次、握手全部成功
+  [ok  ] go_ecdhe：基线 none 被正常收下
+  [ok  ] go_ecdhe：阴性对照合规且不可区分
+  [ok  ] faulty：6 个用例各 100 次、握手全部成功
+  [ok  ] faulty：基线 none 被正常收下
+  [ok  ] faulty：★ 阳性对照（报错不同）判违规且可区分
+  [ok  ] lax：6 个用例各 100 次、握手全部成功
+  [ok  ] lax：基线 none 被正常收下
+  [ok  ] lax：★ 阳性对照（宽松检查）padcontent 100 次全被收下
+  [ok  ] lax：宽松对照只在 padcontent 上偏离（其余三类仍报 bad_record_mac）
+  [ok  ] ts840_ecc：6 个用例各 100 次、握手全部成功
+  [ok  ] ts840_ecc：基线 none 被正常收下
+  [ok  ] ts840_ecdhe：6 个用例各 100 次、握手全部成功
+  [ok  ] ts840_ecdhe：基线 none 被正常收下
+  [ok  ] ts850_ecc：6 个用例各 100 次、握手全部成功
+  [ok  ] ts850_ecc：基线 none 被正常收下
+  [ok  ] openhitls：6 个用例各 100 次、握手全部成功
+  [ok  ] openhitls：基线 none 被正常收下
+  [ok  ] gmssl_ecc：6 个用例各 100 次、握手全部成功
+  [ok  ] gmssl_ecc：基线 none 被正常收下
+PO_CRAFT_OK
+  [ok  ] 随机探测样本 100/100
+  [ok  ] ★ 盲区复现：随机探测在宽松对照上判 conformant / inconclusive（期望 conformant；若判出违规，说明'随机探测查不出宽松检查'这一论断不成立，需重新审视）
+
+PO_CRAFT_ALL_OK
+ALL_DONE

@@ -1,0 +1,7 @@
+﻿/build/src/pem.c:88:pem_read():
+/build/src/x509_ext.c:2030:x509_basic_constraints_from_der():
+/build/src/x509_ext.c:2928:x509_exts_check():
+/build/src/x509_cer.c:1755:x509_cert_check():
+/build/src/x509_cer.c:1902:x509_certs_verify_tlcp():
+/build/src/tlcp.c:262:tlcp_do_connect():
+tlcp_client: error

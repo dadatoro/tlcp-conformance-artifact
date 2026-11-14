@@ -1,0 +1,17 @@
+﻿date: 2026-11-14T01:31:44.4616424+08:00
+[tongsuo:8.5.0] Tongsuo: Tongsuo 8.5.0 (Library: Tongsuo 8.5.0)
+OpenSSL 3.5.4 30 Sep 2026 (Library: OpenSSL 3.5.4 30 Sep 2026)
+
+[tongsuo:8.4.0] Tongsuo: Tongsuo 8.4.0 (Library: Tongsuo 8.4.0)
+OpenSSL 3.0.3 3 May 2022 (Library: OpenSSL 3.0.3 3 May 2022)
+
+[gmssl:3.2.0] GmSSL 3.2.0
+
+[gmssl:3.1.1] GmSSL 3.1.1
+
+[tlcp-lab/tongsuo:8.5.0] sha256:88fbc2308a90960567a3aa01c41951d0f3da0d978feb9de01b379841bc68d512
+[tlcp-lab/tongsuo:8.4.0] sha256:f946f67715ca6db66bd1eea533ee88861c23ac381074a4d9c4a679f4bd2f3ad8
+[tlcp-lab/gmssl:3.2.0] sha256:bfd566dc04729f38639436bf231ddf8f3dafe924c45f467fbc25e956401a089e
+[tlcp-lab/gmssl:3.1.1] sha256:55960f067fcb0f21cc7343ad9106dff2fd309b5d12e72c0e60ef94c751ba87f4
+
+

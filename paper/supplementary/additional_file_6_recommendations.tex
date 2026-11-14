@@ -32,7 +32,7 @@ Each section gives the clause(s), the issue, what the implementations we measure
 where a requirement had to be derived rather than read, and a recommended clarification. The recommendations are offered for future
 revisions to reduce common-mode deviations, not to judge any implementation. Suggested wording is a starting point, not proposed
 standard text. Implementation versions are those of Section~9.1 of the main text: Tongsuo 8.4.0 and 8.5.0-pre2, GoTLCP v1.5.0,
-openHiTLS (commit 93c13fa) and GmSSL 3.1.1. All measurements come from our laboratory.
+openHiTLS (commit 93c13fa) and GmSSL 3.1.1; a retest on the later releases Tongsuo 8.5.0 and GmSSL 3.2.0 is reported in Additional file~2. All measurements come from our laboratory.
 
 \section{On-Wire Encoding of Key-Exchange Parameters}\label{sec:enc}
 
@@ -52,8 +52,8 @@ delegate the SM2 key-exchange parameters; RFC~4492 \S5.4 (not cited by GB/T 3863
 
 \Impl On the inner prefix, the implementations we measured write the point with a one-byte length (0x41) followed by the
 65-byte point, which is the convention of RFC~4492 \S5.4. On the outer prefix, Tongsuo omits the two-byte prefix (reported by a third
-party as Tongsuo issue \#838), and the GoTLCP v1.5.0 client also omits it by default, while the GoTLCP server accepts both forms
-(Section~10.1 and Table~8 of the main text). In the captured sessions the ECDHE ClientKeyExchange body is 69 bytes beginning
+party as Tongsuo issue \#838; 8.5.0 keeps this default and adds an opt-in conforming encoding, which a Tongsuo 8.4.0 server rejects with \texttt{decode\_error}), and the GoTLCP v1.5.0 client also omits it by default, while the GoTLCP server accepts both forms
+(Section~10.1 and Table~7 of the main text). In the captured sessions the ECDHE ClientKeyExchange body is 69 bytes beginning
 \texttt{03 00 29 41 04}: curve type, named curve, the one-byte point length and the point, with no leading two-byte vector length.
 The form required by \S6.4.5.8 would be 71 bytes, \texttt{00 45} followed by the same 69 bytes (Additional file~2, Section~4).
 Because two independent implementations share the deviation by default, handshakes between them succeed and do not reveal it.
@@ -120,10 +120,12 @@ hello, but does not say what to do when the check fails: whether to continue wit
 check, or which alert to send. \S6.3.3.4.3 does specify the alert for padding failures (\texttt{bad\_record\_mac}) and can serve as a
 model, but it says nothing about the rest of the connection handling.
 
-\Impl We did not measure behaviour on a failed version check. For padding (Section~9.3 of the main text), stock GoTLCP, Tongsuo
+\Impl For the version check (Additional file~2, malformed pre-master secret probe), Tongsuo 8.4.0 and 8.5.0-pre2, GoTLCP v1.5.0 and
+GmSSL 3.1.1 do not perform it and derive keys from a value with wrong version bytes; openHiTLS rejects it with a fatal \texttt{bad\_record\_mac}.
+None continues with a random value. The later releases fixed it in the two ways the clause leaves open: Tongsuo 8.5.0 continues with a random value (implicit rejection, ending in \texttt{bad\_record\_mac}), GmSSL 3.2.0 aborts with \texttt{illegal\_parameter} (retest, Additional file~2)---the two releases diverge exactly where the clause is silent. For padding (Section~9.3 of the main text), stock GoTLCP, Tongsuo
 8.4.0, Tongsuo 8.5.0-pre2 and openHiTLS answered every error case with a fatal \texttt{bad\_record\_mac} followed by connection
 closure. GmSSL 3.1.1 sent no alert and did not close the connection for all four error cases within the 2\,s observation window
-of our harness, nor within extended windows of 10\,s and 30\,s; within those windows this is a violation of the alert requirement of \S6.3.3.4.3 (the clause sets no deadline), and because all
+of our harness, nor within extended windows of 10\,s and 30\,s (GmSSL 3.2.0 likewise in the retest); within those windows this is a violation of the alert requirement of \S6.3.3.4.3 (the clause sets no deadline), and because all
 error cases produced the same observed response, no difference was observed in the measured response classes (Section~9.3
 of the main text).
 
@@ -151,7 +153,7 @@ decrypts it with the corresponding private key. Moreover, \S6.4.5.4 and \S6.4.5.
 
 \Impl For $C_1$ in the ECC branch (Section~9.3 and Table~6 of the main text): removing the point check from GoTLCP makes the
 order-two probe succeed, so that positive control does not perform B1; Tongsuo 8.4.0 performs B1 (library-level evidence);
-Tongsuo 8.5.0-pre2, openHiTLS and GmSSL 3.1.1 show no violation; for stock GoTLCP the probe is undecidable. Receiver validation of
+Tongsuo 8.5.0-pre2, openHiTLS and GmSSL 3.1.1 show no violation (Tongsuo 8.5.0 and GmSSL 3.2.0 likewise in the retest); for stock GoTLCP the probe is undecidable. Receiver validation of
 the peer's ephemeral key in the ECDHE branch, and the handling of a mismatched curve identifier, were not measured
 (Section~11 of the main text).
 

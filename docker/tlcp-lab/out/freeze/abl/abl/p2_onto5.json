@@ -1,0 +1,144 @@
+{
+  "_baseline": {
+    "sessions": 104,
+    "tp": 121,
+    "fn": 0,
+    "extra": 0,
+    "recall": 1.0,
+    "global_detected": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05"
+    ]
+  },
+  "A2_onto": [
+    {
+      "relation": "tlcp_cert_role",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 41,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "tlcp_cert_role",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 41,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "tlcp_cert_role",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 41,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_oid",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_oid",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_oid",
+      "corruption": "domain",
+      "gate_on": "caught_by_labels",
+      "errors_gate_on": 0,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_anomaly",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 2,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_anomaly",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 2,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_key_anomaly",
+      "corruption": "domain",
+      "gate_on": "silent",
+      "errors_gate_on": 0,
+      "gate_off": "silent"
+    },
+    {
+      "relation": "cert_self_issued",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_self_issued",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_self_issued",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 92,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_problem",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 9,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_problem",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 9,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cert_path_problem",
+      "corruption": "domain",
+      "gate_on": "no_effect",
+      "errors_gate_on": 0,
+      "gate_off": "no_effect"
+    },
+    {
+      "relation": "cke_sm2cipher",
+      "corruption": "rename",
+      "gate_on": "blocked",
+      "errors_gate_on": 10,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_sm2cipher",
+      "corruption": "arity",
+      "gate_on": "blocked",
+      "errors_gate_on": 10,
+      "gate_off": "caught_by_labels"
+    },
+    {
+      "relation": "cke_sm2cipher",
+      "corruption": "domain",
+      "gate_on": "blocked",
+      "errors_gate_on": 10,
+      "gate_off": "caught_by_labels"
+    }
+  ]
+}

@@ -68,6 +68,15 @@ services:
     <<: *target
     image: tlcp-lab/gotlcp:v1.5.0
     environment: {BUILD: nocheck, MODE: ecc, PORT: "15711"}
+  # ---- 畸形预主密钥探针（harness/pms_probe.sh，2026-11-02）：与 gotlcp-ecc 各只差 key_agreement.go 一处 ----
+  gotlcp-vercheck-ecc:         # 补上 GB/T 38636 §6.4.5.8 的 client_version 比对
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: vercheck, MODE: ecc, PORT: "15761"}
+  gotlcp-nolencheck-ecc:       # 阳性对照：去掉 48 字节长度检查
+    <<: *target
+    image: tlcp-lab/gotlcp:v1.5.0
+    environment: {BUILD: nolencheck, MODE: ecc, PORT: "15771"}
   openhitls-ecc:
     <<: *target
     image: tlcp-lab/openhitls:93c13fa

@@ -1,0 +1,20 @@
+[A2 本体门禁] ['kx_branch', 'cert_key_usage', 'cert_wildcard_scope', 'compression_negotiated', 'sig_scheme_offered', 'hs_sig']
+  kx_branch                    rename  门禁开=blocked          门禁关=caught_by_labels
+  kx_branch                    arity   门禁开=blocked          门禁关=caught_by_labels
+  kx_branch                    domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  cert_key_usage               rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_key_usage               arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_key_usage               domain  门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          rename  门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          arity   门禁开=blocked          门禁关=caught_by_labels
+  cert_wildcard_scope          domain  门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       rename  门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       arity   门禁开=blocked          门禁关=caught_by_labels
+  compression_negotiated       domain  门禁开=blocked          门禁关=blocked
+  sig_scheme_offered           rename  门禁开=blocked          门禁关=caught_by_labels
+  sig_scheme_offered           arity   门禁开=blocked          门禁关=caught_by_labels
+  sig_scheme_offered           domain  门禁开=caught_by_labels 门禁关=caught_by_labels
+  hs_sig                       rename  门禁开=blocked          门禁关=caught_by_labels
+  hs_sig                       arity   门禁开=blocked          门禁关=caught_by_labels
+  hs_sig                       domain  门禁开=blocked          门禁关=caught_by_labels
+→ out/abl/p2_onto3.json

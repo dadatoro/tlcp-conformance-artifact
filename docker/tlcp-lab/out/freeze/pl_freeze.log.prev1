@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/work/freeze/cib/tools/freeze_numbers.py", line 213, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/work/freeze/cib/tools/freeze_numbers.py", line 200, in main
+    N["performance"] = perf()
+                       ~~~~^^
+  File "/work/freeze/cib/tools/freeze_numbers.py", line 72, in perf
+    raise RuntimeError(f"性能测量子进程失败 rc={r.returncode}: {r.stderr[-400:]}")
+RuntimeError: 性能测量子进程失败 rc=-11: 

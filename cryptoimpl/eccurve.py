@@ -67,13 +67,75 @@ CURVES = {
         "bytes": 32,      # 分量字节数
         "src": "GB/T 32918.5-2017 推荐曲线参数",
     },
+    # ---- 2026-11-02 扩曲线（国际算法与国密并列支持）。参数出处：SEC 2 v2.0 §2.4/§2.5/§2.6（P 曲线、secp256k1）。
+    # 与 tools/h2c/h2c.py 的曲线常量互校（tools/verify.py 的 eccurve 组）；基点与阶在 self_test 里用 Hasse 界与 n·G = O 复核。
+    "secp256r1": {
+        "p":  0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF,
+        "a":  0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC,
+        "b":  0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B,
+        "n":  0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551,
+        "gx": 0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296,
+        "gy": 0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5,
+        "h": 1, "bytes": 32, "src": "SEC 2 v2.0 §2.4.2 (= NIST P-256)",
+    },
+    "secp384r1": {
+        "p":  0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFF0000000000000000FFFFFFFF,
+        "a":  0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFF0000000000000000FFFFFFFC,
+        "b":  0xB3312FA7E23EE7E4988E056BE3F82D19181D9C6EFE8141120314088F5013875AC656398D8A2ED19D2A85C8EDD3EC2AEF,
+        "n":  0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0DB248B0A77AECEC196ACCC52973,
+        "gx": 0xAA87CA22BE8B05378EB1C71EF320AD746E1D3B628BA79B9859F741E082542A385502F25DBF55296C3A545E3872760AB7,
+        "gy": 0x3617DE4A96262C6F5D9E98BF9292DC29F8F41DBD289A147CE9DA3113B5F0B8C00A60B1CE1D7E819D7A431D7C90EA0E5F,
+        "h": 1, "bytes": 48, "src": "SEC 2 v2.0 §2.5.1 (= NIST P-384)",
+    },
+    "secp521r1": {
+        "p":  (1 << 521) - 1,
+        "a":  (1 << 521) - 4,
+        "b":  0x0051953EB9618E1C9A1F929A21A0B68540EEA2DA725B99B315F3B8B489918EF109E156193951EC7E937B1652C0BD3BB1BF073573DF883D2C34F1EF451FD46B503F00,
+        "n":  0x01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFA51868783BF2F966B7FCC0148F709A5D03BB5C9B8899C47AEBB6FB71E91386409,
+        "gx": 0x00C6858E06B70404E9CD9E3ECB662395B4429C648139053FB521F828AF606B4D3DBAA14B5E77EFE75928FE1DC127A2FFA8DE3348B3C1856A429BF97E7E31C2E5BD66,
+        "gy": 0x011839296A789A3BC0045C8A5FB42C7D1BD998F54449579B446817AFBD17273E662C97EE72995EF42640C550B9013FAD0761353C7086A272C24088BE94769FD16650,
+        "h": 1, "bytes": 66, "src": "SEC 2 v2.0 §2.6.1 (= NIST P-521)",
+    },
+    "secp256k1": {
+        "p":  0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F,
+        "a":  0,
+        "b":  7,
+        "n":  0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141,
+        "gx": 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798,
+        "gy": 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8,
+        "h": 1, "bytes": 32, "src": "SEC 2 v2.0 §2.4.1",
+    },
 }
+
+# ---- Montgomery 曲线（RFC 7748）：线上只传 u 坐标，**没有 y**，判不了"在不在曲线上"。
+# 能判的是另一件事：u 是否落在 RFC 7748 §6.1 列出的**低阶点**上（这些点让共享秘密恒为 0，
+# RFC 9846 §7.4.2 要求收到全零共享秘密时中止）。所以这类曲线走单独的值域 MONTGOMERY_LOW_ORDER /
+# MONTGOMERY_UNDECIDABLE，不与 on_curve/off_curve 混用——否则"判了低阶点"会被读成"验了曲线方程"。
+MONTGOMERY = {
+    "x25519": {"p": (1 << 255) - 19, "bytes": 32, "A": 486662, "h": 8, "src": "RFC 7748 §4.1/§6.1"},
+    "x448":   {"p": (1 << 448) - (1 << 224) - 1, "bytes": 56, "A": 156326, "h": 4, "src": "RFC 7748 §4.2/§6.1"},
+}
+# 低阶点的 u 坐标。25519：0、1、p−1 以及阶 4/8 的两个点（各有 u 与 u+p 两种非规范编码，见 RFC 7748 §5 的掩码说明）。
+# 448：0、1、p−1。数值来自 RFC 7748 §6.1 的列表与 Cremers–Jackson 2019 的汇总；self_test 用曲线方程复核每个 u 对应的点确实低阶。
+MONTGOMERY_LOW_ORDER_U = {
+    "x25519": (0, 1, (1 << 255) - 19 - 1,
+               0x00B8495F16056286FDB1329CEB8D09DA6AC49FF1FAE35616AEB8413B7C7AEBE0,
+               0x57119FD0DD4E22D8868E1C58C45C44045BEF839C55B1D0B1248C50A3BC959C5F),
+    "x448":   (0, 1, (1 << 448) - (1 << 224) - 1 - 1),
+}
+MONTGOMERY_LOW_ORDER = "low_order"
+MONTGOMERY_NOT_LOW_ORDER = "not_low_order"
 
 # TLCP 线上命名曲线名 / 证书里的曲线 OID → 曲线表的键
 CURVE_ALIASES = {
     "curveSM2": "sm2p256v1",
     "sm2p256v1": "sm2p256v1",
     "1.2.156.10197.1.301": "sm2p256v1",       # OID_SM2_CURVE
+    # TLS NamedGroup 名（data/params.json supported_groups）与证书曲线 OID（RFC 5480 §2.1.1.1 / SEC 2 附录 A）
+    "secp256r1": "secp256r1", "prime256v1": "secp256r1", "P-256": "secp256r1", "1.2.840.10045.3.1.7": "secp256r1",
+    "secp384r1": "secp384r1", "P-384": "secp384r1", "1.3.132.0.34": "secp384r1",
+    "secp521r1": "secp521r1", "P-521": "secp521r1", "1.3.132.0.35": "secp521r1",
+    "secp256k1": "secp256k1", "1.3.132.0.10": "secp256k1",
 }
 
 # 判定结果的值域。必须与本体枚举 ``PointValidity`` 逐字对应——
@@ -191,6 +253,54 @@ def validate_point(curve: str, pt: bytes) -> dict:
             "subgroup_implied": False}
 
 
+def validate_montgomery_u(curve: str, u_bytes: bytes) -> dict:
+    """RFC 7748 曲线的线上公钥只有 u 坐标（小端）。判不了曲线方程（没有 v），只判两件事：
+    长度是否为该曲线规定的 32/56 字节；解码后的 u（按 RFC 7748 §5 掩掉 25519 的最高位）是否落在
+    已知低阶点列表上。返回 ``{status, detail}``，status ∈ {low_order, not_low_order, undecidable}。
+
+    "not_low_order" 的含义只是"不在列表上"：u 坐标**总能**对应曲线或其二次扭曲线上的某个点，
+    X25519 的设计就是两者都接受，所以这里没有 off_curve 这个结论可下。"""
+    key = (curve or "").strip().lower()
+    M = MONTGOMERY.get(key)
+    if not M:
+        return {"status": UNDECIDABLE, "detail": f"{curve or '未知'} 不是已登记的 Montgomery 曲线"}
+    if len(u_bytes) != M["bytes"]:
+        return {"status": UNDECIDABLE,
+                "detail": f"{key} 公钥应为 {M['bytes']} 字节，实际 {len(u_bytes)} 字节，不解码"}
+    u = int.from_bytes(u_bytes, "little")
+    if key == "x25519":
+        u &= (1 << 255) - 1                     # RFC 7748 §5：解码时忽略最高位
+    u_norm = u % M["p"]                         # 非规范编码 u ≥ p 与 u−p 指向同一点
+    if u_norm in MONTGOMERY_LOW_ORDER_U[key]:
+        return {"status": MONTGOMERY_LOW_ORDER,
+                "detail": f"{key} 的 u 坐标是 RFC 7748 §6.1 列出的低阶点"
+                          f"{'（非规范编码 u ≥ p）' if u != u_norm else ''}；以它做密钥交换共享秘密恒为全零"}
+    return {"status": MONTGOMERY_NOT_LOW_ORDER,
+            "detail": f"{key} 的 u 坐标不在低阶点列表上（本判据不验曲线方程：只有 u 没有 v）"}
+
+
+def _montgomery_point_order_small(key: str, u: int) -> bool:
+    """自检用：u 对应的点（在曲线或其扭曲线上）阶是否整除 8。用 Montgomery 阶梯的 x-only 公式算 8·P 的 u 是否为无穷远。
+    无穷远在射影 (X:Z) 下表现为 Z = 0。"""
+    M = MONTGOMERY[key]
+    p, A = M["p"], M["A"]
+    a24 = (A + 2) * pow(4, p - 2, p) % p
+
+    def dbl(X, Z):
+        s_, d_ = (X + Z) % p, (X - Z) % p
+        s2, d2 = s_ * s_ % p, d_ * d_ % p
+        return s2 * d2 % p, (s2 - d2) * (d2 + a24 * (s2 - d2)) % p
+
+    X, Z = u % p, 1
+    if X == 0:                                  # (0,0) 是 2 阶点
+        return True
+    for _ in range(3):                          # 8·P
+        X, Z = dbl(X, Z)
+        if Z == 0:
+            return True
+    return False
+
+
 def self_test() -> list:
     """用曲线自身的基点 G 与几个构造点做自检，返回失败项清单。
 
@@ -222,10 +332,65 @@ def self_test() -> list:
         comp = bytes([0x02 + (C["gy"] & 1)]) + C["gx"].to_bytes(nb, "big")
         if validate_point(key, comp)["status"] != ON_CURVE:
             bad.append(f"{key}: 基点的压缩编码未被判为在曲线上")
-        # 未知曲线一律不判
-        if validate_point("secp384r1", g)["status"] != UNDECIDABLE:
-            bad.append("未在曲线表内的曲线没有被判为不可判定")
+        # n·G = O 且 h·n 落在 Hasse 区间：抄错 n 或 G 的任何一位都过不了
+        if _mul(C, C["n"], (C["gx"], C["gy"])) is not None:
+            bad.append(f"{key}: n·G ≠ O，基点或阶抄错")
+        import math
+        lo, hi = C["p"] + 1 - 2 * math.isqrt(C["p"]), C["p"] + 1 + 2 * math.isqrt(C["p"])
+        if not (lo <= C["h"] * C["n"] <= hi):
+            bad.append(f"{key}: h·n 不在 Hasse 区间内")
+    # 未知曲线一律不判（brainpoolP256r1 不在表内）
+    g = b"\x04" + CURVES["sm2p256v1"]["gx"].to_bytes(32, "big") + CURVES["sm2p256v1"]["gy"].to_bytes(32, "big")
+    if validate_point("brainpoolP256r1", g)["status"] != UNDECIDABLE:
+        bad.append("未在曲线表内的曲线没有被判为不可判定")
+    # Montgomery：列出的每个低阶 u 必须真的低阶（8·P = O）；基点 u=9（25519）/ u=5（448）必须不低阶
+    for key, us in MONTGOMERY_LOW_ORDER_U.items():
+        for u in us:
+            if not _montgomery_point_order_small(key, u):
+                bad.append(f"{key}: 低阶点列表里的 u={hex(u)[:12]}… 实际不是低阶点")
+        nb = MONTGOMERY[key]["bytes"]
+        base = {"x25519": 9, "x448": 5}[key]
+        if _montgomery_point_order_small(key, base):
+            bad.append(f"{key}: 基点 u={base} 被判成低阶")
+        if validate_montgomery_u(key, base.to_bytes(nb, "little"))["status"] != MONTGOMERY_NOT_LOW_ORDER:
+            bad.append(f"{key}: 基点 u 未被判为 not_low_order")
+        if validate_montgomery_u(key, (0).to_bytes(nb, "little"))["status"] != MONTGOMERY_LOW_ORDER:
+            bad.append(f"{key}: u=0 未被判为 low_order")
+        if validate_montgomery_u(key, bytes(nb - 1))["status"] != UNDECIDABLE:
+            bad.append(f"{key}: 长度错的公钥没有被判为不可判定")
+    # 25519 的非规范编码：u + p（最高位掩掉后仍 ≥ p）应与 u 同判
+    p25 = MONTGOMERY["x25519"]["p"]
+    if validate_montgomery_u("x25519", (1 + p25).to_bytes(32, "little"))["status"] != MONTGOMERY_LOW_ORDER:
+        bad.append("x25519: 非规范编码 u=1+p 未被判为 low_order")
     return bad
+
+
+def _mul(C: dict, k: int, P):
+    """自检用的仿射标量乘（不追求速度）。"""
+    p, a = C["p"], C["a"]
+
+    def add(P1, P2):
+        if P1 is None:
+            return P2
+        if P2 is None:
+            return P1
+        (x1, y1), (x2, y2) = P1, P2
+        if x1 == x2:
+            if (y1 + y2) % p == 0:
+                return None
+            lam = (3 * x1 * x1 + a) * pow(2 * y1, p - 2, p) % p
+        else:
+            lam = (y2 - y1) * pow(x2 - x1, p - 2, p) % p
+        x3 = (lam * lam - x1 - x2) % p
+        return (x3, (lam * (x1 - x3) - y1) % p)
+
+    R = None
+    while k:
+        if k & 1:
+            R = add(R, P)
+        P = add(P, P)
+        k >>= 1
+    return R
 
 
 if __name__ == "__main__":

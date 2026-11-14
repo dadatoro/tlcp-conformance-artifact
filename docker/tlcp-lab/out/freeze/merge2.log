@@ -1,0 +1,9 @@
+变异体 1043（有效 1043，崩溃 0，不稳定 0），用时 4926.0 s
+加载期 169 + 基准判定 430 + 合成输入门禁 114 + 仅回归比对 69，存活 261
+K1 门禁变异得分 68.4%；K2 含回归比对 75.0%
+  CONST  killed_gate=41  killed_regress=6  killed_score=171  survived=58
+  DEL    killed_gate=32  killed_load=55  killed_regress=27  killed_score=69  survived=31
+  DROP   killed_gate=34  killed_load=114  killed_regress=31  killed_score=132  survived=141
+  INT    killed_gate=2  killed_regress=3  killed_score=37  survived=24
+  NEG    killed_gate=5  killed_regress=2  killed_score=21  survived=7
+存活清单与逐条结果：out/mutation_score.json

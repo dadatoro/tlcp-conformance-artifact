@@ -43,9 +43,9 @@ The rules, ontology and samples were not modified. No Docker, freezing or mutati
 \paragraph{Fingerprint check.}
 Before analysing, \texttt{extract\_proofs.py} computes \texttt{selftest.criteria\_fingerprint()} and aborts if it differs from the
 frozen value in \texttt{docker/tlcp-lab/out/freeze/paper\_numbers.json}. The live digest was
-\texttt{7bdab1b6cadd0bbd8d04d50445a0c2d315d4fcbda763337fa776911d09fa9749}, equal to the frozen one, so the proofs below come from the
+\texttt{b0dc4f593b863a7713dc60dbc3084ebf61e3c9744d9fefda0eeffd6fd303f252}, equal to the frozen one, so the proofs below come from the
 rule base behind the numbers in the main text. The generator repeats this check against \texttt{proofs.json}.
-Proofs were extracted on 2026-10-17 (UTC).
+Proofs were extracted on 2026-11-13 (UTC); against the first extraction (2026-10-17, criteria \texttt{7bdab1b6\ldots}) every proof tree is identical and only the source line of the G11 clause moved. The CVE-2026-57826 chains are evaluated at the time of that first extraction, since the control certificates have since expired.
 
 \paragraph{Graph conventions.} Each proof graph comes from the flat \texttt{proof} list
 (\texttt{[\{depth, line, evidence\}]}): a line's parent is the closest earlier line at depth$-1$. The red node is the verdict
@@ -127,7 +127,8 @@ that the v1 chain yields the same status and problem code that C14's body consum
 3.6.13 (\texttt{ground\_truth.json}; provenance \texttt{real\_capture\_cve\_control}). Expected rules: C04, C15, D15, all of which fire. Rule
 D15, \texttt{rules/rules.dl:129}:
 \texttt{finding(S,"D15",F,D) :- session\_ticket\_key(S,"zero\_key\_confirmed",F,D).}
-Bound clause: \texttt{RFC5077\#5.2} (MUST; checked 2026-10-02).
+Bound clause: \texttt{RFC5077\#5.2} (MUST; re-checked 2026-11-04). RFC 9846 obsoletes RFC 5077 and replaces tickets by the
+TLS 1.3 PSK mechanism, but does not restate TLS 1.2 tickets, so a TLS 1.2 session is still judged against RFC 5077 (Additional file 1, Clause library).
 
 \paragraph{Reading guide (Fig.~\ref{fig:d15}).} The proof is one step. The single body atom
 \texttt{session\_ticket\_key(cve01\ldots, zero\_key\_confirmed, hmac\_sha1, \ldots)} is ontology predicate R87, \texttt{kind=computed}.
@@ -150,7 +151,7 @@ The figure therefore shows the base fact that matches that clause's body, drawn 
 
 \paragraph{Sample and rule.} Session \texttt{gm10\_t850p2\_ecdhe\_gcm}, a real Tongsuo 8.5.0-pre2 TLCP handshake with suite
 ECDHE\_SM4\_GCM\_SM3 (0xE051) and no injection (\texttt{ground\_truth.json}). 8.5.0-pre2 is the version in which issue \#838 was
-reported. The rule is G11. Its ECDHE clause, \texttt{rules/gm.dl:522}:
+reported. The rule is G11. Its ECDHE clause, \texttt{rules/gm.dl:528}:
 \texttt{finding(S,"G11","cke\_layout","bare") :- protocol\_profile(S,P,\_), profile\_family(P,"tlcp"), kx\_branch(S,"ECDHE"), cke\_layout(S,\_,"bare").}
 The block's second clause (IBSDH branch) does not match this proof. The generator selects the clause whose constants all occur in the
 proof lines. Bound clause: \texttt{GBT38636-2020\#6.4.5.8} (checked 2026-09-23), \texttt{opaque ClientECDHEParams<1..2\^{}16-1>}, i.e.\ a
@@ -191,8 +192,8 @@ therefore implies a fatal \texttt{bad\_record\_mac}. A trial with no response is
 \begin{itemize}
 \item Level 1 (clause conformance, GB/T 38636-2020 \S6.3.3.4.3) is violated if any trial of a malformed case
   (\texttt{judge\_craft.BAD}) is not \texttt{alert:20}.
-\item Level 2 asks whether the four malformed cases produced the same \emph{set} of observed signatures: \emph{indistinguishable}
-  if the sets are identical, \emph{distinguishable} otherwise. This is a statement about what was observed under the stated channel, cases
+\item Level 2 asks whether the four malformed cases produced the same \emph{set} of observed signatures: \emph{no difference observed}
+  if the sets are identical, \emph{difference observed} otherwise (the tool's labels \texttt{indistinguishable}/\texttt{distinguishable}). This is a statement about what was observed under the stated channel, cases
   and repetitions, not a statistical claim of indistinguishability. In every measured configuration each case produced a single
   signature in all 100 trials (Table~\ref{tab:pad}), so sets and frequencies coincide here.
 \item \texttt{none} must be accepted, or the endpoint is inconclusive. \texttt{maxpad} is recorded only.
@@ -204,14 +205,13 @@ and each group is drawn once with all its members listed, so no endpoint is omit
 \paragraph{Reading guide (Fig.~\ref{fig:pad}).}
 \begin{itemize}
 \item \textbf{Strict group.} Six endpoints share one signature: stock GoTLCP ECC and ECDHE (\texttt{neg}), Tongsuo 8.4.0 ECC and ECDHE,
-  Tongsuo 8.5.0-pre2 ECC and openHiTLS. All four malformed cases give \texttt{alert:20/fin} $\times$100, so the result is conformant and indistinguishable.
-\item \textbf{\texttt{faulty}} gives \texttt{alert:21/fin} for the three padding cases, so it is a violation and distinguishable.
-\item \textbf{\texttt{lax}} accepts \texttt{padcontent} as data 100/100, so it is a violation and distinguishable.
+  Tongsuo 8.5.0-pre2 ECC and openHiTLS. All four malformed cases give \texttt{alert:20/fin} $\times$100, so the result is conformant with no difference observed.
+\item \textbf{\texttt{faulty}} gives \texttt{alert:21/fin} for the three padding cases, so it is a violation with a difference observed.
+\item \textbf{\texttt{lax}} accepts \texttt{padcontent} as data 100/100, so it is a violation with a difference observed.
 \item \textbf{GmSSL (\texttt{gmssl\_ecc})} gives \texttt{timeout/n/a} for all four malformed cases: no alert within the 2\,s observation
   window set by the harness. A follow-up with the window extended to 10\,s (21 trials per case) and 30\,s (20 trials per case)
   gave the same result in every trial (\texttt{docker/tlcp-lab/out/po\_gmssl\_window/}). This is a Level 1 violation within 30\,s
-  (the required \texttt{bad\_record\_mac} was not received); it does not show that no alert is ever sent. Level 2 is indistinguishable because all four signatures are the same, i.e.\ no difference
-  was observed in the measured response classes.
+  (the required \texttt{bad\_record\_mac} was not received); it does not show that no alert is ever sent. Level 2 observes no difference because all four signatures are the same.
 \item \textbf{Random-probe branch, lax only} (\texttt{lax\_rand\_verdict.json}): \texttt{n\_pad\_bad}=100, all \texttt{alert:fatal/bad\_record\_mac},
   and \texttt{n\_pad\_ok}=0. \texttt{analyze\_batch.verdict()} returns Level 1 \emph{conformant} and Level 2 \emph{inconclusive}, because the
   padding-valid group is empty. The dotted red edge contrasts this with the deterministic Level 1 \emph{violation} on the same endpoint.
@@ -219,11 +219,145 @@ and each group is drawn once with all its members listed, so no endpoint is omit
 The random batch was run with $N = 100$: the analysis log matches 100 flows to 100 key-log lines. It is a separate rerun of the
 random-probe segment, written about 9.5 hours after the harness run whose \texttt{env.txt} records \texttt{N\_RAND=2000}; that harness
 gates on $n \ge 0.99\,N$, so the 100-sample file is not its output. Section~9.3 of the main text reports this 100-sample batch.
+The pcap of this 100-sample batch was not kept, so it cannot be split further than ``none with fully valid padding''.
+
+\paragraph{Three-way classification of the recorded random trials.} The 2{,}000-trial runs of \texttt{po\_multi.sh} kept pcap and key log.
+\texttt{classify\_random.py} decrypts each forged record with the client write key and sorts it into \emph{full} (last $L{+}1$ bytes all $L$),
+\emph{length-only} ($L < |pt|$, other padding bytes wrong: a lax receiver strips it, a strict one rejects it) and \emph{invalid} ($L \ge |pt|$),
+then recomputes the MAC after stripping $L{+}1$ bytes. All plaintexts were 48 bytes. Over five stock configurations (GoTLCP and Tongsuo 8.4.0,
+both suites; Tongsuo 8.5.0-pre2, ECC) and the faulty control: full 48 (all with $L=0$), length-only 2{,}227, invalid 9{,}725, against
+47.1 / 2{,}202.9 / 9{,}750.0 expected for uniform bytes ($\chi^2=0.35$, 2~d.f.). The MAC passed in none of the 12{,}000. Stock configurations
+answered all three classes with \texttt{bad\_record\_mac}; the faulty control answered \texttt{decryption\_failed} to length-only and invalid
+records and \texttt{bad\_record\_mac} to full ones. The full count of each configuration equals \texttt{analyze\_batch}'s \texttt{n\_pad\_ok}.
 
 \begin{table}[h]\centering\scriptsize
 \caption{Deterministic padding cases, all 9 endpoints (100 trials each; ``$\times n$'' shown only when $n\neq R$).}\label{tab:pad}
 \resizebox{\linewidth}{!}{\EGtablepad}
 \end{table}
+
+\section{Malformed Pre-master Secret Probe}\label{sec:pms}
+
+\paragraph{Not a Datalog proof.} Like the padding verdict, this one comes from a judge script (\texttt{judge\_pms.py}).
+
+\paragraph{Cases.} ECC\_SM4\_CBC\_SM3. The inspector client (GoTLCP with key-log and hook patches) rewrites the pre-master secret after
+generating it and before SM2 encryption, so the same value enters its own derivation, its key log and the ciphertext:
+\texttt{none} (unchanged), \texttt{ver\_tls12} (first two bytes 0x0303), \texttt{ver\_zero} (0x0000), \texttt{len47}, \texttt{len49}.
+The value is logged when generated, so rejected handshakes are judged too.
+
+\paragraph{Decision.} Per connection the judge (1) recovers the case from the logged value and flags a mismatch with the requested case;
+(2) recomputes the master secret from that value with the Criterion~I chain and checks both Finished messages; (3) classifies the server
+response as \emph{accepted} (server Finished verifies), \emph{alert before ChangeCipherSpec}, \emph{closed without alert} or
+\emph{ChangeCipherSpec but no match}. Per target: \texttt{none} must be accepted in every trial, else all cases are inconclusive; any
+acceptance of a malformed case is a violation; otherwise \emph{no violation observed}. Connections without a ClientHello (left by retries
+while GmSSL restarts its server process) are counted separately and not as trials.
+
+\paragraph{Lab self-checks (not needed on site).} With the server's encryption key, the judge also decrypts the ClientKeyExchange and compares
+the value byte for byte with the logged one. Re-judging all groups without the key gave identical per-connection results and verdicts.
+Two GoTLCP servers differ from stock in \texttt{key\_agreement.go} only: \emph{vercheck} adds the version comparison after the length check,
+\emph{nolencheck} removes the length check. Offline tests on recorded field sessions cover each response class (25 checks, 9 mutants all killed).
+
+\paragraph{Results} ($N=20$ per case; every \texttt{none} control accepted 20/20).
+\begin{table}[h]\centering\small
+\caption{Server responses to malformed pre-master secrets (20 trials each).}\label{tab:pms}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Server & wrong version (0x0303, 0x0000) & wrong length (47, 49 bytes) \\
+\midrule
+Tongsuo 8.4.0, 8.5.0-pre2 & accepted 20/20 (\textbf{violation}) & fatal \texttt{decrypt\_error} before CCS \\
+GoTLCP v1.5.0 & accepted 20/20 (\textbf{violation}) & fatal \texttt{handshake\_failure} before CCS \\
+GmSSL 3.1.1 & accepted 20/20 (\textbf{violation}) & fatal \texttt{decrypt\_error} before CCS \\
+openHiTLS & fatal \texttt{bad\_record\_mac} before CCS & fatal \texttt{bad\_record\_mac} before CCS \\
+\midrule
+GoTLCP \emph{vercheck} & fatal \texttt{handshake\_failure} before CCS & fatal \texttt{handshake\_failure} before CCS \\
+GoTLCP \emph{nolencheck} & accepted 20/20 & accepted 20/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+GmSSL's \texttt{len47} and \texttt{len49} groups each also contained 19 connections without a ClientHello, excluded as above.
+The lab copy of the judge crashed in 10 groups with interpreter-level errors; all 35 groups were re-judged in a separate virtual machine on the same physical host from the same
+captures, and the 25 groups judged in both places agree per connection.
+
+\section{Retest on Later Releases: Tongsuo 8.5.0 and GmSSL 3.2.0}\label{sec:retest}
+
+\paragraph{Why and how.} The frozen measurements use Tongsuo 8.4.0 and 8.5.0-pre2 and GmSSL 3.1.1. The releases Tongsuo 8.5.0 (2026-09-30)
+and GmSSL 3.2.0 (2026-06-21) appeared before submission, and Tongsuo issue \#839 (cited in the main text; filed 2026-09-07) reports the pre-master secret
+deviation of Section~\ref{sec:pms}. We therefore re-ran every active check that bears on Table~7 of the main text against both releases,
+built from the tagged source archives (SHA-256 recorded with the build files) without patches. The harness scripts were run unchanged,
+results went to a separate directory, and the code fingerprint is unaffected; none of the retest numbers enter the frozen figures.
+Criterion~I was not applied to GmSSL 3.2.0, whose server has no key-log patch and uses its own PKI.
+
+\begin{table}[h]\centering\small
+\caption{Retest results (same cases and trial counts as the frozen runs).}\label{tab:retest}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Check & Tongsuo 8.5.0 & GmSSL 3.2.0 \\
+\midrule
+Pre-master secret, wrong version / wrong length (20 each) & fatal \texttt{bad\_record\_mac} before CCS (implicit rejection) & fatal \texttt{illegal\_parameter} before CCS \\
+Padding check, 100 per case & conformant / no difference observed & \textbf{Level~1 violation}: no alert for all four error cases at 2\,s (400), 10\,s (84) and 30\,s (80); \texttt{none}, \texttt{maxpad} processed \\
+$C_1$ probes \texttt{offcurve}, \texttt{order2}, \texttt{order2e} & all rejected; library call fails with ``point is not on curve'' & all rejected \\
+ECDHE ClientKeyExchange (\#838) & no prefix by default; prefix only with the new opt-in \texttt{enable\_ntls\_strict\_\allowbreak ecdhe\_cke} & -- \\
+Empty BasicConstraints & -- & chain rejected in \texttt{x509\_basic\_\allowbreak constraints\_from\_der} \\
+Criterion~I closure & verified independently & not run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Details.} Controls behaved as in the frozen runs: the \emph{faulty} and \emph{lax} padding controls were flagged, the check-removed
+GoTLCP accepted \texttt{order2e}, and the GoTLCP \emph{vercheck}/\emph{nolencheck} pair behaved as built; Tongsuo 8.4.0 and GoTLCP v1.5.0
+again accepted wrong version bytes 20/20. Under implicit rejection Tongsuo 8.5.0 continues the handshake with a random pre-master secret,
+so wrong version, wrong length and the $C_1$ probes all end in the same \texttt{bad\_record\_mac}; the verdicts do not depend on the alert
+type. With the opt-in, the 8.5.0 client sends a 71-byte ClientECDHEParams body with the two-byte prefix; the GoTLCP server accepts it and
+the Tongsuo 8.4.0 server aborts with \texttt{decode\_error}, so the conforming encoding does not interoperate with the earlier release.
+GmSSL 3.2.0's TLCP client now requires a subject alternative DNS name on the server certificate, so the BasicConstraints check was run with
+\texttt{gmssl certverify -tlcp\_server}, which calls the same chain-verification routine as the handshake: two chains whose end-entity
+certificates carry the DER-mandated empty encoding (\texttt{30 00}) fail in \texttt{x509\_basic\_constraints\_from\_der}, while the same key
+pairs certified without the extension pass that check (that control chain then stops at an unrelated subject-match check of 3.2.0, because we gave the two certificates different names). The lab copy of the pre-master secret judge again crashed in 10 groups; all 35 groups
+were re-judged twice in a separate virtual machine (one disagreeing auxiliary field settled by a third run), and the 25 groups judged in both
+places agree per connection.
+
+\section{Point Validation on Other Curves}\label{sec:multicurve}
+
+\paragraph{Passive rules.} \texttt{cryptoimpl/eccurve.py} holds five short-Weierstrass curves (sm2p256v1, secp256r1, secp384r1, secp521r1,
+secp256k1; parameters from SEC~2 v2.0, cross-checked against the constants of the hash-to-curve library, which found one transcription error in
+the library's P-521 order) and, separately, X25519/X448. Its self-test checks $nG = O$, the Hasse bound and, for the Montgomery curves, that the
+listed low-order points have small order. The extractor routes TLS~1.3 \texttt{key\_share} points (both sides) and TLS~1.2 ECDHE points to
+\texttt{ec\_point\_validity} (values \texttt{on\_curve}/\texttt{off\_curve}/\texttt{undecidable}) or, for X25519/X448, to
+\texttt{montgomery\_u\_validity} (\texttt{low\_order}/\texttt{not\_low\_order}/\texttt{undecidable}); the two are kept apart because a $u$
+coordinate cannot be off the curve in the Weierstrass sense. G28 (TLS family, off-curve) and G29 (low-order $u$), each with a conformant verdict blocked by a session-level negation
+(\texttt{ec\_point\_bad\_session}; V19/V19b for G29), bind RFC 9846 \S4.3.8.2 and \S7.4.2, RFC 8422 \S5.4.1 and \S5.11, and RFC 7748 \S6.1; U33/U33b and U34/U34b state the
+undecidable cases and that the passive method cannot tell whether the peer validated the key. Benchmark positives: gm24 (group changed to P-256
+while the point is still an SM2 point; G28) and b37 (X25519 $u = 0$; G29); b38 (P-256 group with a 32-byte key) exercises U33 and
+b40 (X448 group with a 32-byte key) U33b and V19b. Points on the twist of X25519/X448 are not judged.
+
+\paragraph{Hash-to-curve library.} \texttt{tools/h2c/} implements RFC 9380: \texttt{expand\_message\_xmd/xof}, \texttt{hash\_to\_field},
+simplified SWU with isogenies (secp256k1, BLS12-381 G1/G2), Elligator~2 (curve25519/448, edwards25519/448). All 20 suites pass the 100 official
+vectors (files and commit recorded in \texttt{vectors/SOURCE.txt}). An additional suite \texttt{sm2p256v1\_XMD:SM3\_SSWU\_\{RO,NU\}\_}
+($Z = -9$, $L = 48$, built by the procedure of RFC 9380 \S8.9) is our construction, not a standard; with no official vectors it is checked
+structurally (parameters, the four conditions on $Z$, an independent SM3, outputs on the curve with order $n$) and its outputs are frozen as
+reference values. The library is outside the code fingerprint.
+
+\paragraph{Probes.} \texttt{tools/point\_probe/} sends, in a minimal TLS~1.3/1.2 client of our own, five kinds of key share per group:
+\texttt{none} (honest key; baseline), \texttt{order2} ($(x_0, 0)$, $x_0$ from SHA-256 of a label, group and index; predicted shared secret $x_0$ if the
+receiver skips the check, computes without $b$ and its ephemeral scalar is odd), \texttt{lowu} (each low-order $u$ of RFC 7748 \S6.1; predicted
+all-zero secret), \texttt{offcurve} (no prediction) and \texttt{h2c} (a valid point of unknown discrete logarithm, as the response-stage control).
+That $x^3 + ax + b$ has no root modulo $p$ is checked for each curve by $\gcd(x^p - x, x^3+ax+b) = 1$, not inferred from the cofactor.
+\texttt{judge\_point.py} re-judges every connection from the recorded bytes (recomputing the probe key and, for predicted cases, the key schedule and
+the server Finished) and decides per target, version, group and mode: the baseline must be accepted in every trial; an accepted \texttt{order2} or
+\texttt{lowu} is a violation; too few or invalid connections give \emph{inconclusive} ($\geq 20$ \texttt{order2}, each low-order $u$ once,
+$\geq 5$ \texttt{offcurve}); a probe whose response class never occurs for the \texttt{h2c} control gives \emph{rejected at key-share processing};
+otherwise \emph{no violation observed}. A non-checking receiver with a random scalar escapes 20 \texttt{order2} trials with probability $2^{-20}$;
+one whose scalar is always even escapes them entirely, which is why ``rejected at key-share processing'' is supporting evidence only.
+
+\paragraph{Sandbox results} (OpenSSL 3.0.2 \texttt{s\_server}; TLS~1.3 with a P-256 ECDSA certificate, TLS~1.2 with an RSA certificate because an
+ECDSA certificate restricts the groups; 288 connections). All 12 baselines were accepted. In TLS~1.3 every \texttt{order2} and \texttt{offcurve}
+probe drew \texttt{illegal\_parameter} and every \texttt{lowu} probe \texttt{internal\_error} before ServerHello, whereas the \texttt{h2c} control
+received a ServerHello; in TLS~1.2 the probes drew \texttt{internal\_error} after ClientKeyExchange, the control \texttt{bad\_record\_mac} at Finished.
+All 20 probe cells are \emph{rejected at key-share processing}; re-judging agreed with the client's classification on every connection, and two
+independent runs of the judge gave byte-identical output. Against our test server (\texttt{toy\_server.py}, used only to test the judge) with the check
+disabled and random scalars, \texttt{order2} was accepted in about half of 100 connections (42 in TLS~1.3, 51 in TLS~1.2) and \texttt{lowu} in all;
+with the check enabled every probe was rejected at key-share processing. Making OpenSSL itself skip the check by symbol interposition did not work
+(the internal call does not go through the PLT), so a positive control on a real library needs the planned lab variant of Tongsuo.
+The tools are outside the code fingerprint and the results are not frozen numbers.
 
 \section{Scope of the Evidence Links}
 \begin{enumerate}

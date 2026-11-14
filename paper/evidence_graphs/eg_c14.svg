@@ -11,7 +11,7 @@
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-370 1023.5,-370 1023.5,4 -4,4"/>
 <text text-anchor="start" x="373.75" y="-351.9" font-family="Noto Sans CJK SC" font-weight="bold" font-size="12.00">C14 proof tree — real output of analyze_pcap()</text>
 <text text-anchor="start" x="373.75" y="-339.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444">session p04_pki_issuer_not_ca · criteria fingerprint</text>
-<text text-anchor="start" x="373.75" y="-328.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> 7bdab1b6cadd0bbd… (= frozen: True)</text>
+<text text-anchor="start" x="373.75" y="-328.1" font-family="Noto Sans CJK SC" font-size="8.00" fill="#444444"> b0dc4f593b863a77… (= frozen: True)</text>
 <!-- n0 -->
 <g id="node1" class="node">
 <title>n0</title>

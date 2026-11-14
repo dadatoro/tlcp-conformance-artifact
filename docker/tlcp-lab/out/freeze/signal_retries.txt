@@ -1,0 +1,4 @@
+2026-11-04T17:38:32Z abl p1_dual 被信号杀死 rc=139 第 1 次（输出 2011 字节）
+2026-11-04T17:39:53Z abl p2_kg 被信号杀死 rc=139 第 1 次（输出 0 字节）
+2026-11-05T01:51:57Z 全量门禁首次返回 1（T27 [MUT]/[BND]：test_pki.py 子进程内 yaml/reader.py 报 TypeError int + _StrictLoader）， lab 复跑 test_pki.py 判为环境性，按人工裁定从全量门禁续跑一次（freeze_resume_gate.sh）
+2026-11-05T01:56:12Z 人工裁定续跑（第 1 次）：上次中止 = ABORTED rc=8 freeze_numbers 返回 1（1 = 有过期项）；原因 = 冻结数字失败（门禁已通过，不重跑门禁）；续跑点 = ^step "拷入 docker 版填充预言机结果

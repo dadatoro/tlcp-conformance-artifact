@@ -197,8 +197,28 @@ def analyze_flow(cd, sd, keys: list, keylogs: list | None,
         if v is None:
             results[label] = False
 
+    # ---- 角色反转重算（外部建议 2，2026-11-02）
+    # GB/T 38636 没有规定 ECDHE 中谁是 SM2 发起方 A；"服务端为 A"是推导（Table 1 假设）。
+    # 若被测端与其对端按相反读法实现，二者照样互通，但我方按 B 算必然闭合失败。
+    # 这种失败不能判"推导链与目标不一致"：换角色重算，若换后闭合，结论为 undecidable。
+    role_conflict = False
+    if ROLE_SWAP_RETRY and kx == "ECDHE" and "client_sm2kx" in derived and not results.get("client_sm2kx"):
+        pms_sw = sm2kx_client(rep, cm, cs, sm, ss, certs, sec, client_keys or [], is_responder=False, sid="S2r")
+        if pms_sw is not None:
+            ms_sw = K.prf(pms_sw, b"master secret", cr + sr, 48, [])
+            okc, cfin = check_finished(rep, "S6r", "client", ms_sw, mode, cr, sr, crecs, t_client)
+            oks = False
+            if cfin is not None:
+                oks, _ = check_finished(rep, "S7r", "server", ms_sw, mode, cr, sr, srecs, t_client + cfin + after_shd)
+            role_conflict = okc and oks
+            rep.add("S8r", "角色反转重算结论", "INFO", {"swapped_chain_closes": role_conflict},
+                    "按“我方为 A”算出的值闭合：被测端按相反角色实现，标准未规定哪种读法正确" if role_conflict
+                    else "换角色后仍不闭合：失败与角色假设无关")
+
     verdict = verdict_of(derived, kl_vals, results,
                          attempted=(kx == "ECC" and bool(keys)) or sec is not None)
+    if role_conflict and verdict == "DERIVED_BUT_FINISHED_FAILED":
+        verdict = "UNDECIDABLE_ECDHE_ROLE_CONFLICT"
     # 结构性步骤（S1–S3、S5）任何一项 FAIL 都不能被 Finished 通过"洗白"：
     # 例如 PMS 版本字节不合规时 Finished 照样能过，但那是被测端的合规问题。
     struct_fail = [st["id"] for st in rep.steps if st["status"] == "FAIL" and not st["id"].startswith(("S6", "S7"))]
@@ -306,13 +326,15 @@ def derive_from_client(rep, kx, cm, cs, sm, ss, certs, sec, client_keys, cr, sr,
     return ms, src
 
 
-def sm2kx_client(rep, cm, cs, sm, ss, certs, sec, client_keys):
-    """ECDHE：我方为响应方 B（见 spec_clauses GBT35276-2017#9.6-role）。
-    输入 d_B（我方加密证书私钥）、r_B（导出的临时私钥）、P_A（服务端加密证书公钥）、R_A（SKE 中的点）。"""
+def sm2kx_client(rep, cm, cs, sm, ss, certs, sec, client_keys, is_responder=True, sid="S2c"):
+    """ECDHE：默认我方为响应方 B（见 spec_clauses GBT35276-2017#9.6-role）。
+    输入 d_B（我方加密证书私钥）、r_B（导出的临时私钥）、P_A（服务端加密证书公钥）、R_A（SKE 中的点）。
+    is_responder=False 只用于角色反转重算（role_swap_retry）：同一组密钥按"我方为 A"计算，
+    即另一种读法下对端会算出的值。标准没有规定哪种读法，所以这条路径只用来判 undecidable。"""
     eph = sec.get("ephemeral")
     v = {}
     if eph is None or len(eph) != 32:
-        rep.add("S2c", "SM2 密钥交换（GB/T 35276 §9.6 / GB/T 32918.3）", "FAIL",
+        rep.add(sid, "SM2 密钥交换（GB/T 35276 §9.6 / GB/T 32918.3）", "FAIL",
                 note="客户端秘密里没有 32 字节的 TLCP_SM2KX_CLIENT_EPHEMERAL")
         return None
     try:
@@ -336,12 +358,13 @@ def sm2kx_client(rep, cm, cs, sm, ss, certs, sec, client_keys):
         ske = T.parse_tlcp_ske(sm[12], ss, "ECDHE")
         R_A = S.parse_point(ske["point"])
         P_A = S.cert_pubkey(certs[1])
-        K_ = S.key_exchange(d_B, r_B, P_A, R_A, is_responder=True, klen=48, trace=v)
+        K_ = S.key_exchange(d_B, r_B, P_A, R_A, is_responder=is_responder, klen=48, trace=v)
     except (S.SM2Error, KeyError, T.Malformed) as e:
-        rep.add("S2c", "SM2 密钥交换（GB/T 35276 §9.6 / GB/T 32918.3）", "FAIL", v, str(e))
+        rep.add(sid, "SM2 密钥交换（GB/T 35276 §9.6 / GB/T 32918.3）", "FAIL", v, str(e))
         return None
     v["pms"] = K_.hex()
-    rep.add("S2c", "SM2 密钥交换（GB/T 35276 §9.6 / GB/T 32918.3，我方为 B）", "PASS", v)
+    role = "我方为 B" if is_responder else "角色反转重算：我方为 A"
+    rep.add(sid, f"SM2 密钥交换（GB/T 35276 §9.6 / GB/T 32918.3，{role}）", "PASS", v)
     return K_
 
 def verdict_of(derived, kl_vals, res, attempted=False):
@@ -360,6 +383,9 @@ def verdict_of(derived, kl_vals, res, attempted=False):
         return "KEYLOG_VERIFIED_BY_FINISHED" if all(res.get(k) for k in kls) else "KEYLOG_WRONG"
     return "DERIVATION_FAILED" if attempted else "NOTHING_TO_VERIFY"
 
+# 角色反转重算开关：只给 test_msverify 的 C11 关掉，用来证明 undecidable 确实来自重算。
+ROLE_SWAP_RETRY = True
+
 GOOD = {"VERIFIED_INDEPENDENT", "VERIFIED_INDEPENDENT_KEYLOG_MATCH", "KEYLOG_VERIFIED_BY_FINISHED"}
 
 VERDICT_TEXT = {
@@ -367,6 +393,7 @@ VERDICT_TEXT = {
     "VERIFIED_INDEPENDENT_KEYLOG_MATCH": "独立推导值经 Finished 确认，且与被测端 keylog 逐字节一致",
     "VERIFIED_INDEPENDENT_KEYLOG_WRONG": "独立推导值经 Finished 确认，但至少一份 keylog 给出的值是错的",
     "DERIVED_BUT_FINISHED_FAILED": "推导出了 48 字节，但 Finished 不通过——推导链某处有误",
+    "UNDECIDABLE_ECDHE_ROLE_CONFLICT": "按“服务端为 A”不闭合、按相反角色闭合——属假设冲突，标准未规定发起方，不可判定",
     "KEYLOG_VERIFIED_BY_FINISHED": "无法独立推导（ECDHE 或无私钥），全部 keylog 值经 Finished 闭环确认",
     "KEYLOG_WRONG": "至少一份 keylog 缺条目或未通过 Finished——被测端导出的值不对",
     "NOTHING_TO_VERIFY": "既无私钥可推导也无 keylog 可检验",

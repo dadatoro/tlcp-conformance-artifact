@@ -1,0 +1,153 @@
+{
+ "gmssl-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_failed",
+   "len47": "inconclusive",
+   "len49": "inconclusive",
+   "ver_tls12": "inconclusive",
+   "ver_zero": "inconclusive"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   },
+   "ver_tls12": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   },
+   "ver_zero": {
+    "alert_before_ccs:fatal/illegal_parameter": 20
+   }
+  }
+ },
+ "gotlcp-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "no_violation_observed",
+   "len49": "no_violation_observed",
+   "ver_tls12": "violation",
+   "ver_zero": "violation"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_tls12": {
+    "accepted": 20
+   },
+   "ver_zero": {
+    "accepted": 20
+   }
+  }
+ },
+ "gotlcp-nolencheck-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "violation",
+   "ver_tls12": "violation"
+  },
+  "dist": {
+   "len47": {
+    "accepted": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_tls12": {
+    "accepted": 20
+   }
+  }
+ },
+ "gotlcp-vercheck-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "no_violation_observed",
+   "len49": "no_violation_observed",
+   "ver_tls12": "no_violation_observed",
+   "ver_zero": "no_violation_observed"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_tls12": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   },
+   "ver_zero": {
+    "alert_before_ccs:fatal/handshake_failure": 20
+   }
+  }
+ },
+ "openhitls-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len49": "no_violation_observed",
+   "ver_zero": "no_violation_observed"
+  },
+  "dist": {
+   "len49": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   },
+   "none": {
+    "accepted": 20
+   },
+   "ver_zero": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   }
+  }
+ },
+ "ts840-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_failed",
+   "len47": "inconclusive",
+   "len49": "inconclusive"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/decrypt_error": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/decrypt_error": 20
+   }
+  }
+ },
+ "ts850-ecc": {
+  "clause": "GB/T 38636-2020 §6.4.5.8",
+  "verdicts": {
+   "none": "control_passed",
+   "len47": "no_violation_observed",
+   "len49": "no_violation_observed"
+  },
+  "dist": {
+   "len47": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   },
+   "len49": {
+    "alert_before_ccs:fatal/bad_record_mac": 20
+   },
+   "none": {
+    "accepted": 20
+   }
+  }
+ }
+}

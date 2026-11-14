@@ -31,6 +31,8 @@ from cryptoimpl import datalog as D          # noqa: E402
 from cryptoimpl import ontology as O         # noqa: E402
 
 SAMPLES = os.path.join(ROOT, "samples")
+# 2026-11-04：输出路径可由环境变量改写，供 freeze_pipeline 多遍独立求值后表决（见 vote()）
+OUT = os.environ.get("ABLATION_OUT") or os.path.join(ROOT, "out", "ablation.json")
 
 
 def sb_key(sb: dict) -> dict:
@@ -119,12 +121,18 @@ def corrupt(kind: str, rel: str):
     return fx
 
 
-def a2_onto(b, sb, rels=None, kinds=("rename", "arity", "domain")):
+def a2_onto(b, sb, rels=None, kinds=("rename", "arity", "domain"), done=(), on_row=None):
+    """done：已完成的 (relation, corruption)，跳过；on_row：每完成一行回调（用于逐行落盘、断点续跑）。
+
+    2026-11-04：原来 36 个关系 × 3 × 2 = 216 次 analyze_dir 在一个进程里跑完才写盘。lab 上进程偶发段错误，
+    11-03/11-04 三次重冻这一项全部无声失败（0 行、27 行、连崩 3 次），旧管线不看返回码，一直没发现。"""
     base_full, base_sb = full_digest(b), sb_key(sb)
     rels = rels or top_relations()
     rows = []
     for rel in rels:
         for kind in kinds:
+            if (rel, kind) in done:
+                continue
             row = {"relation": rel, "corruption": kind}
             for gate in (True, False):
                 A.extract, orig = corrupt(kind, rel), A.extract
@@ -153,6 +161,8 @@ def a2_onto(b, sb, rels=None, kinds=("rename", "arity", "domain")):
             rows.append(row)
             print(f"  {rel:28s} {kind:7s} 门禁开={row['gate_on']:16s} 门禁关={row['gate_off']}",
                   flush=True)
+            if on_row:
+                on_row(row)
     return rows
 
 
@@ -258,7 +268,7 @@ def a4_dual(b, sb, only=None):
         t0 = time.time()
         import signal
 
-        class _TO(Exception):
+        class _TO(BaseException):        # 不是 Exception：analyze_pcap 的 except Exception 不得把超时吞成"单样本失败"后继续
             pass
 
         def _alarm(*_):
@@ -276,14 +286,21 @@ def a4_dual(b, sb, only=None):
             rows.append({"bug": name, "desc": desc, "timeout_s": BUG_TIMEOUT_S,
                          "outcome": "nonterminating"})
             print(f"  {name:15s} 超过 {BUG_TIMEOUT_S} s 未完成（组合爆炸），单列", flush=True)
+            # 2026-11-03：lab 重冻 #2 在这一行之后进程无声消失（无 traceback、后三条缺陷未跑、ablation.json 没写），
+            # 而 40 分钟前同一代码在重冻 #1 正常。SIGALRM 在 analyze_dir 深处任意位置打断后解释器状态不可信。
+            # 对策：每条缺陷跑完就把部分结果落盘，后面即使死了也不丢；freeze_pipeline 再检查键是否齐全。
+            _checkpoint(rows, base_same)
             continue
         except Exception as e:
-            bb, crashed = None, f"{type(e).__name__}"
+            bb, crashed = None, f"{type(e).__name__}: {str(e)[:200]}"
         finally:
             signal.alarm(0)
             A.Engine = orig
         if bb is None:
-            rows.append({"bug": name, "desc": desc, "labels": "crash", "souffle": "crash"})
+            # 2026-11-04：原来这里既不打印也不记异常——11-04 重冻 join_unchecked 落到这里，日志里整行消失。
+            rows.append({"bug": name, "desc": desc, "labels": "crash", "souffle": "crash", "error": crashed})
+            print(f"  {name:15s} 异常：{crashed}", flush=True)
+            _checkpoint(rows, base_same)
             continue
         mine = ES._ours(bb)
         diff = {r: len(mine.get(r, set()) ^ theirs[r]) for r in ES.OUTPUTS}
@@ -302,15 +319,103 @@ def a4_dual(b, sb, only=None):
         rows.append(row)
         print(f"  {name:15s} 标注发现={row['labels_catch']!s:5s} Soufflé 比对发现={row['souffle_catch']!s:5s}"
               f" {row['souffle_diff_by_relation']}", flush=True)
+        _checkpoint(rows, base_same)
     return {"baseline_identical_to_souffle": base_same, "bugs": rows}
+
+
+def _checkpoint(rows, base_same):
+    """A4 每条缺陷跑完就把部分结果合并写进 out/ablation.json（按缺陷名合并，与 main 的分批逻辑一致），标 partial。"""
+    out = OUT
+    res = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {}
+    prev = {x["bug"]: x for x in res.get("A4_dual", {}).get("bugs", [])}
+    prev.update({x["bug"]: x for x in rows})
+    res["A4_dual"] = {"baseline_identical_to_souffle": base_same,
+                      "bugs": [prev[k] for k in BUGS if k in prev], "partial": True}
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+
+# ---------------------------------------------------------------- 多遍表决（2026-11-04）
+def vote(argv) -> int:
+    """python3 tools/ablation.py vote [--rels a,b,c] 文件...
+
+    每个文件是一遍独立进程的结果（ABLATION_OUT 指定，可只含部分键）。逐项表决：
+    _baseline、A1_kg、A3_trivalent 整体；A4 按缺陷名（忽略 elapsed_s）；A2 按 (关系, 注入类型)
+    比 gate_on/gate_off/errors_gate_on。某项得到 2 票即定；全部定了才写 OUT 并返回 0，
+    否则逐行打印 NEED <ablation.py 参数>，返回 3，由调用方补跑一遍再表决。"""
+    rels = []
+    if argv[:1] == ["--rels"]:
+        rels, argv = [r for r in argv[1].split(",") if r], argv[2:]
+    docs = [json.load(open(p, encoding="utf-8")) for p in argv if os.path.exists(p)]
+    canon = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False)
+    won, need, split = {}, [], []
+
+    def pick(key, cands):
+        c = {}
+        for x in cands:
+            c.setdefault(canon(x[0]), []).append(x[1])
+        for k, v in c.items():
+            if len(v) >= 2:
+                if len(c) > 1:
+                    split.append(key)
+                return v[0]
+        if len(c) > 1:
+            split.append(key)
+        return None
+
+    for key in ("_baseline", "A1_kg", "A3_trivalent"):
+        won[key] = pick(key, [(d[key], d[key]) for d in docs if key in d])
+    for name, need_arg in (("A1_kg", "kg"), ("A3_trivalent", "trivalent")):
+        if won[name] is None:
+            need.append(need_arg)
+    bugs, nb = [], []
+    for name in BUGS:
+        rows = [x for d in docs for x in d.get("A4_dual", {}).get("bugs", []) if x["bug"] == name]
+        w = pick("A4:" + name, [({k: v for k, v in x.items() if k != "elapsed_s"}, x) for x in rows])
+        (bugs.append(w) if w else nb.append(name))
+    bis = pick("A4:baseline", [(d["A4_dual"]["baseline_identical_to_souffle"],) * 2 for d in docs if "A4_dual" in d])
+    if nb or bis is None:
+        need.append("dual:" + ",".join(nb or BUGS))
+    a2, nr = [], set()
+    for rel in rels:
+        for kind in ("rename", "arity", "domain"):
+            rows = [x for d in docs for x in d.get("A2_onto", []) if (x["relation"], x["corruption"]) == (rel, kind)]
+            w = pick(f"A2:{rel}/{kind}", [({k: x.get(k) for k in ("gate_on", "gate_off", "errors_gate_on")}, x)
+                                          for x in rows])
+            (a2.append(w) if w else nr.add(rel))
+    if nr:
+        need.append("onto:#" + ",".join(r for r in rels if r in nr))
+    if won["_baseline"] is None:
+        need.append("kg")
+    print(f"表决：{len(docs)} 个文件；两遍不一致的项 {len(split)} 个：{split[:20]}")
+    if need:
+        for n in dict.fromkeys(need):
+            print("NEED", n)
+        return 3
+    res = {"_baseline": won["_baseline"], "A1_kg": won["A1_kg"], "A3_trivalent": won["A3_trivalent"],
+           "A4_dual": {"baseline_identical_to_souffle": bis, "bugs": bugs, "partial": False},
+           "_vote": {"files": [os.path.basename(p) for p in argv], "split_items": split}}
+    if rels:
+        res["A2_onto"] = a2
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"→ {OUT}（A2 {len(a2)} 行，A4 {len(bugs)} 条）")
+    return 0
 
 
 # ---------------------------------------------------------------- 入口
 def main() -> int:
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    out = os.path.join(ROOT, "out", "ablation.json")
+    if which == "vote":
+        return vote(sys.argv[2:])
+    out = OUT
     res = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {}
     b, sb = baseline()
+    # 2026-11-04：基线必须与 ground truth 一致（同 mutation_score），否则所有消融结论都是对着坏基线比的
+    off = {k: v for k, v in sb_key(sb).items() if k != "tp" and v}
+    if off:
+        print(f"基线与期望结论不一致，拒绝计算：{off}")
+        return 2
     res["_baseline"] = {"sessions": len(b["results"]), "tp": sb["tp"], "fn": sb["fn"],
                         "extra": sb["extra"], "recall": sb["recall"],
                         "global_detected": sb["global_detected"]}
@@ -336,8 +441,11 @@ def main() -> int:
         print(f"[A2 本体门禁] {rels}")
         res.setdefault("A2_onto", [])
         done = {(x["relation"], x["corruption"]) for x in res["A2_onto"]}
-        rows = a2_onto(b, sb, [r for r in rels if any((r, k) not in done for k in ("rename", "arity", "domain"))])
-        res["A2_onto"] += rows
+        def _save(row):                     # 逐行落盘：进程被杀后重跑同一命令只补缺的
+            res["A2_onto"].append(row)
+            json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        a2_onto(b, sb, rels, done=done, on_row=_save)
     if which in ("dual", "all") or which.startswith("dual:"):
         only = which.split(":", 1)[1].split(",") if ":" in which else None
         print("[A4 双引擎]")
@@ -345,6 +453,9 @@ def main() -> int:
         prev = {x["bug"]: x for x in res.get("A4_dual", {}).get("bugs", [])}
         prev.update({x["bug"]: x for x in r["bugs"]})           # 分批跑：按缺陷名合并
         r["bugs"] = [prev[k] for k in BUGS if k in prev]
+        r["partial"] = False
+        if os.path.exists(out):                       # 取回 _checkpoint 期间写入的其它键
+            res = {**json.load(open(out, encoding="utf-8")), **{k: v for k, v in res.items() if k != "A4_dual"}}
         res["A4_dual"] = r
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

@@ -25,19 +25,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from z3_rules import Enc, Val, const, load_rules   # noqa: E402
 
-TLCP = True
-# 规则号: (触发谓词, 元数, 剖面限 TLCP?, 兜底的 undetermined 规则号)
+TLCP, TLS, ANY = "tlcp", "tls", None
+# 规则号: (触发谓词, 元数, 剖面族前提（None = 不限剖面）, 兜底的 undetermined 规则号)
+# 2026-11-04：第三项由布尔"限 TLCP?"改为剖面族名，以便纳入 TLS 族的 G28；G28/G29 为 11-02 多曲线扩展新增规则。
 COVER = {
     "G11": ("cke_layout", 3, TLCP, ["U20"]),
     "G12": ("tlcp_ske_curve", 2, TLCP, []),
     "G20": ("ec_point_validity", 3, TLCP, ["U23"]),
-    "G22": ("cert_sig_oracle", 6, not TLCP, ["U32"]),
+    "G22": ("cert_sig_oracle", 6, ANY, ["U32"]),
     "G23": ("hs_sig", 3, TLCP, ["U30"]),
     "G24": ("hs_sig", 3, TLCP, ["U30"]),
     "G25": ("hs_sig_struct", 3, TLCP, []),
     "G26": ("cke_sm2cipher", 3, TLCP, []),
     "G27": ("cke_sm2cipher", 3, TLCP, ["U31"]),
-    "D15": ("session_ticket_key", 4, not TLCP, ["D15"]),
+    "G28": ("ec_point_validity", 3, TLS, ["U33"]),
+    "G29": ("montgomery_u_validity", 3, ANY, ["U33b"]),
+    "D15": ("session_ticket_key", 4, ANY, ["D15"]),
 }
 # 槽位类判据只对自己的槽位谈完备（G23 不对 CV 负责）
 SLOT = {"G23": (1, "server_key_exchange"), "G24": (1, "certificate_verify")}
@@ -87,8 +90,8 @@ def heads(enc, rel, pred, S):
     return z3.Exists(rest, f)
 
 
-def complete(enc, onto, rid, timeout_ms=60000):
-    trig, k, tlcp, us = COVER[rid]
+def complete(enc, onto, rid, timeout_ms=60000, drop_fallback=False):
+    trig, k, family, us = COVER[rid]
     S = z3.Const("S", Val)
     args = [S] + [enc.fresh() for _ in range(k - 1)]
     if rid in SLOT:
@@ -98,13 +101,13 @@ def complete(enc, onto, rid, timeout_ms=60000):
     pre = [T]
     for rel, a in EXTRA.get(rid, []):
         pre.append(enc.fn(rel, len(a))(*[S if x == "S" else const(x) for x in a]))
-    if tlcp:
+    if family:
         P = enc.fresh()
         pre += [enc.fn("protocol_profile", 3)(S, P, enc.fresh()),
-                enc.fn("profile_family", 2)(P, const("tlcp"))]
+                enc.fn("profile_family", 2)(P, const(family))]
     concl = z3.Or(heads(enc, "finding", lambda r: r.head.terms[1] == rid, S),
                   heads(enc, "confirmed", lambda r: r.head.terms[1] == rid, S),
-                  heads(enc, "undetermined", lambda r: r.rid in us, S))
+                  heads(enc, "undetermined", lambda r: (not drop_fallback) and r.rid in us, S))
     s = z3.Solver()
     s.set("timeout", timeout_ms)
     s.add(enum_axioms(enc, onto) + incl_axioms(enc))
