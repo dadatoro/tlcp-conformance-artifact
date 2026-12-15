@@ -1,7 +1,8 @@
 # MANIFEST
 
 Total: about 33 MB on disk, about 2 140 files (rebuilt 2026-11-14 from the freeze of record of 2026-11-05, plus the 2026-11-05 retest of
-Tongsuo 8.5.0 / GmSSL 3.2.0; the 2026-10-18 version corresponded to the first submission).
+Tongsuo 8.5.0 / GmSSL 3.2.0; the 2026-10-18 version corresponded to the first submission; on 2026-12-15 the supplements in `paper/supplementary/` were
+replaced by the versions submitted to the *Journal of Computer Security*).
 Largest single file: `paper/supplementary/additional_file_2_evidence_graphs.pdf` (1.8 MB). Categories follow the open-source scope decision:
 A = decision chain (must open), B = calibration and reproduction (recommended), C = dual-use, detection only,
 P = paper material, R = repository/meta files.
@@ -39,7 +40,7 @@ P = paper material, R = repository/meta files.
 | `docker/tlcp-lab/vendor/` | 15K | 4 | B | our patches + `SHA256SUMS` only |
 | `docker/tlcp-lab/out/` | 11M | 464 | B | frozen outputs: freeze (2026-11-05, with logs, ablation shards, determinism checks, `signal_retries.txt`), c1, po_craft, po_multi (summaries, `classify_random_20261102/`), po_gmssl_window (10 s / 30 s), pms_probe (captures, client key logs, `sandbox_rejudge/`), po_cve, cve_controls, msverify, oracle, smoke, audit |
 | `docker/tlcp-lab/retest_20261105/`, `out_retest_20261105/`, `compose.retest.yaml`, `targets/gmssl320/` | 4.6M | 355 | B | retest of Tongsuo 8.5.0 / GmSSL 3.2.0 outside the freeze: scripts (Chinese README) and all results; PMS verdicts from `pms_probe/sandbox_rejudge/` |
-| `paper/supplementary/` | ~4.8M | 18 | P | Additional files 1-6 of the revision (PDF + LaTeX, comments removed) and `assets/` |
+| `paper/supplementary/` | ~5.1M | 18 | P | Additional files 1-6 as submitted to the *Journal of Computer Security* (PDF + LaTeX, comments removed) and `assets/` |
 | `paper/evidence_graphs/` | 1.7M | 20 | P | evidence graphs (dot/svg/pdf/html), generator scripts, `proofs.json` (re-extracted 2026-11-13 under criteria `b0dc4f59...`) |
 
 ## Excluded from the source tree, with reasons

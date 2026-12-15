@@ -6,8 +6,9 @@ This repository holds the complete decision chain of the checker: fact extractio
 library, Datalog rules, the evaluator with stratified negation and three-valued verdicts, cryptographic back-end
 adapters, report generation. It also holds the calibration evidence (release gates, mutation score, ablations,
 dual-engine comparison, Z3 proofs), the 104-session benchmark with its TEST-ONLY PKI, the containerized lab
-(build files only), and the frozen outputs behind every number in the paper and Additional files 1-6. This revision of the
-artifact corresponds to the revised manuscript (freeze of record 2026-11-05) and also holds the retest of the later releases
+(build files only), and the frozen outputs behind every number in the paper and Additional files 1-6. This version of the
+artifact corresponds to the manuscript submitted to the *Journal of Computer Security* (freeze of record 2026-11-05; on
+2026-12-15 only the supplements under `paper/` and this README were updated, code, criteria and data are unchanged) and also holds the retest of the later releases
 Tongsuo 8.5.0 and GmSSL 3.2.0 (Additional file 2, "Retest on Later Releases").
 
 ## 1. Quick start (sandbox path, no Docker, about 5 s)
@@ -74,16 +75,16 @@ non-signal failures judged environmental, and two ablation steps were re-run aft
 | RQ4 CVE-2020-13777 (D15) | `tools/cve_controls_summary.py`; samples `cve01/cve02` | `OUT/cve_controls/summary.json` | 3.6.13 zero_key_confirmed, 3.6.14 not_zero_key, 45 OpenSSL tickets conformant; first D15 version: 11 sessions undecidable (`OUT/freeze_20261002_1708_ticketfmt_bug/ablation.json`) |
 | RQ4 CVE-2026-57826 (Sec. 9.5) | `tools/cve_controls_summary.py`; chains in `samples/_raw_cve57826/` | `OUT/cve_controls/summary.json`; `samples/_raw_cve57826/README.md` | 0.3.2 accepts the v1-intermediate chain, 0.3.3 rejects; C14 invalid (issuer_not_ca) |
 | RQ4 padding CVEs (2016-2107, 2019-1559) | `harness/po_cve.sh` | `OUT/po_cve/summary.json` | no alert / closure difference observed (does not match the "violation" expectation, as stated in the paper) |
-| Sec. 8.2 / AF1: exclusivity (17 pairs: 10 unconditional + 7 under FDs), completeness (12 rules) | `pip install z3-solver`; `python3 tools/formal/run_all.py` (runs `z3_rules.py`, `z3_complete.py`); FD premises checked by gate T28 | `out/formal/z3_results_20261104.json`, `z3_run_20261104.txt`; `out/formal_numbers.json` | z3 4.13.0 |
+| Sec. 8.1 / AF1: exclusivity (17 pairs: 10 unconditional + 7 under FDs), completeness (12 rules) | `pip install z3-solver`; `python3 tools/formal/run_all.py` (runs `z3_rules.py`, `z3_complete.py`); FD premises checked by gate T28 | `out/formal/z3_results_20261104.json`, `z3_run_20261104.txt`; `out/formal_numbers.json` | z3 4.13.0 |
 | Prop. 3 (padding detection bound) | `tools/padding_oracle/summarize_multi.py` (`cp_upper`) | `paper_numbers.json` `padding_oracle[*].ub95` | |
 | AF5 auditable probing | `harness/audit_demo.sh`, `tools/audit/audit_check.py` | `OUT/audit/` | |
 | AF2 evidence graphs | `CRYPTOIMPL_EVAL_AT=2026-10-17T15:17:23+00:00 python3 paper/evidence_graphs/extract_proofs.py . out.json`, then `gen_evidence_graphs.py` | `paper/evidence_graphs/` (`proofs.json`: live criteria fingerprint = frozen `b0dc4f59...`) | `extract_proofs.py` aborts on a criteria-fingerprint mismatch; on a fresh clone it reproduces `proofs.json` except timestamps. `CRYPTOIMPL_EVAL_AT` pins the CVE-2026-57826 chain check to its original evaluation time (Section 8) |
-| Criterion I, malformed pre-master secret (Sec. 5.4, RQ2, Table 7) | `harness/pms_probe.sh` (lab); `tools/pms_probe/judge_pms.py` | `OUT/pms_probe/sandbox_rejudge/gate.json` (authoritative; the lab judge crashed in 10 groups) | wrong version bytes accepted 20/20 by Tongsuo 8.4.0 / 8.5.0-pre2, GoTLCP v1.5.0, GmSSL 3.1.1; openHiTLS rejects; wrong length rejected by all; `vercheck` / `nolencheck` controls as built |
+| Criterion I, malformed pre-master secret (Sec. 5.4, RQ2, Table 6) | `harness/pms_probe.sh` (lab); `tools/pms_probe/judge_pms.py` | `OUT/pms_probe/sandbox_rejudge/gate.json` (authoritative; the lab judge crashed in 10 groups) | wrong version bytes accepted 20/20 by Tongsuo 8.4.0 / 8.5.0-pre2, GoTLCP v1.5.0, GmSSL 3.1.1; openHiTLS rejects; wrong length rejected by all; `vercheck` / `nolencheck` controls as built |
 | Criterion II, offline three-way split of the random samples (Sec. 6.2) | `tools/padding_oracle/classify_random.py` | `OUT/po_multi/classify_random_20261102/*.json` | full 48 / length-only 2227 / invalid 9725 |
 | TLS 1.2 / 1.3 participatory verification (AF3) | `tools/msverify/tls_ms_verify.py`, `test_tls_msverify.py` | `samples/_raw_msverify_tls/` | RFC 8448 trace + 7 loopback OpenSSL handshakes verified |
 | Other curves (Sec. 7.3, AF2): passive G28/G29, sandbox point probe | `run_demo.py`; `tools/point_probe/run_matrix.py`; `tools/h2c/` (RFC 9380 suites + SM2 suite) | `samples/b37,b38,b40`; `out/point_probe/sandbox_openssl302_20261104/` | |
 | Small-scalar keys G30/G31 (RQ4, AF1) | `run_demo.py`; `tools/weakkey/` | `samples/b41,gm43,gs16`; `tools/weakkey/out/` | |
-| Retest of Tongsuo 8.5.0 / GmSSL 3.2.0 (AF2 "Retest on Later Releases", Table 7) | `docker/tlcp-lab/retest_20261105/` (`run_retest.sh`, `retest_host*.ps1`, `compose.retest.yaml`, `targets/gmssl320/`) | `docker/tlcp-lab/out_retest_20261105/` (`pms_probe/sandbox_rejudge/gate.json` authoritative, `po_craft/`, `po_gmssl_window/`, `c1/`, `host/2_*`) | outside the freeze; harness scripts unchanged, fingerprints unaffected |
+| Retest of Tongsuo 8.5.0 / GmSSL 3.2.0 (AF2 "Retest on Later Releases", Table 6) | `docker/tlcp-lab/retest_20261105/` (`run_retest.sh`, `retest_host*.ps1`, `compose.retest.yaml`, `targets/gmssl320/`) | `docker/tlcp-lab/out_retest_20261105/` (`pms_probe/sandbox_rejudge/gate.json` authoritative, `po_craft/`, `po_gmssl_window/`, `c1/`, `host/2_*`) | outside the freeze; harness scripts unchanged, fingerprints unaffected |
 
 ## 3. Docker lab path (active criteria, freeze pipeline)
 

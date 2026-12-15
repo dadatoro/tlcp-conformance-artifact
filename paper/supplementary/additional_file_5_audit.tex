@@ -4,6 +4,8 @@
 \geometry{margin=1in}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{hyperref}
 
 \lstset{
@@ -15,9 +17,10 @@
 
 \title{Additional file 5: Auditable Probing: Manifest and Independent Check}
 \author{Accompanies the manuscript\\ ``Evidence-grounded Conformance Checking of TLCP Implementations\\ for On-site Cryptographic Inspection''\\
-submitted to \emph{Cybersecurity} (authors withheld for double-anonymous review)}
+submitted to \emph{Journal of Computer Security}\\ (authors withheld for double-anonymous review)}
 \date{}
 
+\setlength{\emergencystretch}{3em}
 \begin{document}
 
 \maketitle
@@ -123,7 +126,7 @@ No key material is needed. The checks, in the order of the format specification,
 \item \textbf{Record-layer form}: the number of client ApplicationData records after ChangeCipherSpec must not exceed the declared maximum.
 \item \textbf{Missing}: a declared connection with no consistent counterpart in the capture is reported, so the manifest cannot over-declare.
 \end{enumerate}
-If \texttt{--digest} is given, the canonical digest of the supplied manifest is first compared with the digest delivered before inspection.
+If \texttt{-{}-digest} is given, the canonical digest of the supplied manifest is first compared with the digest delivered before inspection.
 
 The $C_1$ classification uses the same $x_0$ as the probe (Additional file 4, Proposition~2) and the SM2 curve equation
 (verbatim from \texttt{audit\_check.py}; \texttt{P}, \texttt{A}, \texttt{B} are the sm2p256v1 parameters):
@@ -201,7 +204,7 @@ capture: 6 TCP connections, 6 initiated by inspector 172.28.0.13; manifest decla
 verdict: inconsistent (1 item)
 exit code 1
 \end{lstlisting}
-As a control, the harness runs the same edited manifest without \texttt{--digest} (the inspected party did not keep the pre-inspection digest);
+As a control, the harness runs the same edited manifest without \texttt{-{}-digest} (the inspected party did not keep the pre-inspection digest);
 the logged verdict is ``consistent -- emitted traffic does not exceed the manifest''. Delivering the digest before inspection is therefore a
 necessary part of the mechanism, not an add-on.
 

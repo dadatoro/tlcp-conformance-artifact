@@ -1,6 +1,7 @@
 
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{geometry}
 \geometry{margin=1in}
 \usepackage{booktabs}
@@ -13,7 +14,7 @@
 \newcommand{\f}[1]{\nolinkurl{#1}}
 
 \title{Additional file 3: How the Checker Verifies Itself}
-\author{\small Accompanies the manuscript ``Evidence-grounded Conformance Checking of TLCP Implementations\\ for On-site Cryptographic Inspection''\\ submitted to \emph{Cybersecurity} (anonymized for review)\\ Expands Section 8 and Sections 9.4--9.5 (RQ3--RQ4) of the main text}
+\author{\small Accompanies the manuscript ``Evidence-grounded Conformance Checking of TLCP Implementations\\ for On-site Cryptographic Inspection''\\ submitted to \emph{Journal of Computer Security} (anonymized for review)\\ Expands Section 8 and Sections 9.4--9.5 (RQ3--RQ4) of the main text}
 \date{}
 
 \begin{document}
@@ -70,7 +71,7 @@ Agreement among engines, libraries or implementations is never used to decide th
 \toprule
 \textbf{Layer} & \textbf{Guaranteed property} & \textbf{Residual trust} & \textbf{Here} \\
 \midrule
-Criteria & criterion true $\Rightarrow$ clause satisfied & crypto assumptions; formalization & \S\ref{sec:e-criteria}; App.~A of main text; Add.\ file~4 \\
+Criteria & criterion true $\Rightarrow$ clause satisfied & crypto assumptions; formalization & \S\ref{sec:e-criteria}; Add.\ file~4 \\
 Rule base & verdicts exclusive; observed $\Rightarrow$ concluded & extraction invariants; solver & \S\ref{sec:e-rulebase} \\
 Reasoning & rules evaluated correctly & engines not wrong the same way & \S\ref{sec:e-reasoning}, \S\ref{sec:e-a4} (A4) \\
 Crypto & SM2/SM3/SM4 correct & coverage of the examples & \S\ref{sec:e-cryptolayer}, \S\ref{sec:e-crypto} \\
@@ -89,7 +90,7 @@ records, and the residual trust.
 \subsection{Criteria}
 \label{sec:e-criteria}
 
-\emph{Mechanism.} Propositions 1--3 of Section~8.1 of the main text, with the proof of Proposition~1 in Appendix~A of the main text and those of Propositions~2--3 in Additional file~4. They are
+\emph{Mechanism.} Propositions 1--3 of Section~8.1 of the main text, with the detailed proofs of all three propositions in Additional file~4. They are
 paper artifacts, not code.
 \emph{Caught in practice.} No incident in the files we read is attributed to this layer.
 \emph{Residual.} The cryptographic assumptions (random oracle model for the PRF) and the formalization of the
@@ -639,7 +640,7 @@ Superseded: reason texts of U14/U15 and the level of G12 did not match the paper
 \f{freeze_20261017_1336_pre_unify_anon} & 247/0; fp \f{170176bf}; 14 unexercised clauses; end-to-end 1703.8~ms &
 U14/U15 reason texts corrected, G12 SR-1 $\to$ SR-2, one report hint and one sample provenance note corrected.
 All verdicts, the mutation result and both engines unchanged; only fingerprints and clause line numbers moved. \\
-\f{freeze_20261017_CYSE-S-26-03394_submitted} & 247/0; fp \f{7bdab1b6}; 14 unexercised clauses; end-to-end 1427.2~ms &
+\f{freeze_20261017_submitted} & 247/0; fp \f{7bdab1b6}; 14 unexercised clauses; end-to-end 1427.2~ms &
 Freeze of the submitted version. Clause library with shortened quotations of Chinese standards (display text only) and placeholder lab-connection defaults in
 nine files, as in the public artifact. All verdicts, the mutation result and both engines unchanged. \\
 \f{freeze_20261103_0322_gt_g23_corrupted} & 259/1; 98 sessions, fp \f{c0905682}; credential revoked &
