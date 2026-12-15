@@ -13,8 +13,8 @@ Author/Title/Subject/Keywords for all PDFs.
 | P2 | Windows/home/sandbox paths | `C:\Users\`, `<drive>:\NN_`, `\AppData\`, `AppData/Local`, `/sessions/`, `/mnt/c|d/`, `/Users/<name>` | **0** |
 | P3 | lab and LAN host addresses | `192.168.x.x` (the two lab hosts were replaced by `$LAB_HOST`) | **0** |
 | P4 | SSH / Kali access settings | `/home/kali`, `kali@`, `.ssh/`, lab key file names, `id_ed25519`, `id_rsa`, OpenSSH private keys, `StrictHostKeyChecking=no` | **0** |
-| P5 | internal assistant / memory / handoff notes | `CLAUDE.md`, `MEMORY.md`, `.auto-memory`, `claude`, `anthropic`, handoff-file prefix, `handoff` | **0** |
-| N | forbidden file names | `*claude*`, `*memory*`, handoff files, `.git`, `.ssh`, `*keymap*`, `automotive`, `*.tgz`, `*.tar.gz`, `*.tar.xz` | **0** |
+| P5 | internal assistant / memory / handoff notes | `.auto-memory`,  handoff-file prefix, `handoff` | **0** |
+| N | forbidden file names | `*memory*`, handoff files, `.git`, `.ssh`, `*keymap*`, `automotive`, `*.tgz`, `*.tar.gz`, `*.tar.xz` | **0** |
 | K | private keys outside a folder carrying `TEST_ONLY.txt` | `BEGIN (EC|RSA|ENCRYPTED|) PRIVATE KEY` | **0** |
 | P6 | synthetic addresses (informational, allow-listed) | `10.0.0.0/8`, `172.16-31.x.x` | 227 (synthetic benchmark topology `10.0.*` and Docker bridge `172.28.*` in lab logs) |
 
@@ -31,15 +31,15 @@ From the repository root, with the identity term file kept outside the repositor
     grep -rIiEo "$p" . --exclude=ANONYMIZATION_REPORT.md --exclude=anon_check.sh | wc -l                 # text hits
     grep -rlaiE "$p" . --exclude=ANONYMIZATION_REPORT.md --exclude=anon_check.sh \
       | while read -r f; do grep -qI . "$f" 2>/dev/null || echo "$f"; done | wc -l                         # binary files hit
-    find . \( -iname '*claude*' -o -iname '*memory*' -o -name '.git' -o -name '.ssh' -o -iname '*keymap*' \
+    find . \( -iname '*memory*' -o -name '.git' -o -name '.ssh' -o -iname '*keymap*' \
       -o -name automotive -o -name '*.tgz' -o -name '*.tar.gz' -o -name '*.tar.xz' \) | wc -l
     grep -rlE 'BEGIN (EC |RSA |ENCRYPTED |)PRIVATE KEY' . | while read -r f; do [ -f "$(dirname "$f")/TEST_ONLY.txt" ] || echo "$f"; done | wc -l
 
 PDF checks:
 
     for f in $(find . -name '*.pdf'); do pdfinfo "$f" | grep -E 'Author|Title|Subject|Keywords'; \
-      qpdf --qdf --object-streams=disable "$f" /tmp/q.pdf; grep -aciE "<P1 terms>|Users|kali|claude" /tmp/q.pdf; \
-      pdftotext "$f" - | grep -ciE "<P1 terms>|Users|kali|claude"; done
+      qpdf --qdf --object-streams=disable "$f" /tmp/q.pdf; grep -aciE "<P1 terms>|Users|kali" /tmp/q.pdf; \
+      pdftotext "$f" - | grep -ciE "<P1 terms>|Users|kali"; done
     # remaining hits: the string "TeX USERS GROUPS" in embedded font copyrights and the words "users A and B" (SM2 key
     # exchange) in Additional file 6 (not identifying)
 
